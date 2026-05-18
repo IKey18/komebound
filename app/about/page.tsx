@@ -1,0 +1,182 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'About — RaceReady',
+  description: 'RaceReadyを作った理由と、使われている技術について。',
+};
+
+const TECH_STACK = [
+  {
+    category: 'Frontend',
+    items: ['Next.js 14 (App Router)', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    category: 'AI / Search',
+    items: ['Claude API (claude-haiku-4-5)', 'Web Search Tool', 'Prompt Caching'],
+  },
+  {
+    category: 'Backend',
+    items: ['Next.js API Routes', 'Server-Side Cache', 'SSG + ISR'],
+  },
+  {
+    category: 'Infrastructure',
+    items: ['Vercel', 'Vercel Analytics'],
+  },
+];
+
+const FEATURES = [
+  { icon: '🛂', title: 'ビザ・入国情報', desc: 'パスポート別の要否、申請方法、サプリ持ち込み規制' },
+  { icon: '✈️', title: 'フライト・空港移動', desc: 'ルート・所要時間・バイク輸送追加料金の目安' },
+  { icon: '🏨', title: '宿泊エリア', desc: 'キッチン付き・荷物保管・会場アクセス' },
+  { icon: '🍝', title: 'レース前後の食事', desc: 'カーボローディング対応店、食中毒リスク情報' },
+  { icon: '🌡️', title: '気候・天候', desc: '熱中症・低体温リスクの具体的な数値と対策' },
+  { icon: '🚴', title: '機材輸送', desc: '航空会社別の追加料金、梱包要件' },
+  { icon: '💰', title: '通貨・決済', desc: 'カード利用可否、現金必須な場面' },
+  { icon: '⚠️', title: '注意事項', desc: 'CBD・注射器等の持ち込み禁止物、治安情報' },
+  { icon: '📱', title: '必須現地アプリ', desc: '配車・地図・翻訳・決済アプリ' },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="max-w-3xl mx-auto">
+
+      {/* Origin Story */}
+      <section className="relative pt-6 pb-14 -mx-5 px-5 overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <div className="relative">
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-green-500/30 dark:border-lime-400/30 bg-green-500/5 dark:bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-green-700 dark:text-lime-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 dark:bg-lime-400" />
+            Why RaceReady
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter leading-[1.05] mb-8 text-gray-900 dark:text-white">
+            遠征準備に、<br />
+            <span className="bg-gradient-to-r from-blue-600 via-green-500 to-green-600 dark:from-cyan-300 dark:via-emerald-300 dark:to-lime-300 bg-clip-text text-transparent">
+              もっといいものが必要だった。
+            </span>
+          </h1>
+
+          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-5 text-gray-600 dark:text-zinc-300 leading-relaxed">
+            <p>
+              海外トライアスロンへの遠征を計画したとき、準備の煩雑さに気づいた。
+              ビザの要否、バイクを航空輸送するときの追加料金、レース前日のカーボローディングができる店、
+              現地で使える配車アプリ——それぞれ別のサイトを行き来しながら情報を集めていた。
+            </p>
+            <p>
+              旅行系サービスは観光客向けで、アスリートが本当に知りたいことが載っていない。
+              「大手スーパーで補給食が買える」ではなく「Tescoが徒歩5分にある」。
+              「追加料金がかかる」ではなく「JALでバイク輸送は¥20,000前後」。
+              そういう情報が、1ページに揃っていない。
+            </p>
+            <p>
+              だったら作ろうと思った。それがRaceReadyの始まり。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-zinc-800 to-transparent my-12" />
+
+      {/* What it does */}
+      <section className="mb-16">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-3">
+          What it does
+        </p>
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-6">
+          レース名を入力するだけで、<br />9セクションが1ページに。
+        </h2>
+        <p className="text-gray-500 dark:text-zinc-400 text-sm leading-relaxed mb-8">
+          Claude APIのweb_searchツールを使い、最新情報をリアルタイムで取得。
+          一般旅行者向けの情報ではなく、アスリートが遠征で実際に失敗・困惑するポイントに絞って生成します。
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {FEATURES.map((f) => (
+            <div
+              key={f.title}
+              className="p-4 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40"
+            >
+              <span className="text-xl mb-2 block">{f.icon}</span>
+              <p className="text-sm font-bold text-gray-900 dark:text-white mb-1">{f.title}</p>
+              <p className="text-xs text-gray-500 dark:text-zinc-500 leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-zinc-800 to-transparent mb-12" />
+
+      {/* Tech stack */}
+      <section className="mb-16">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-3">
+          Tech Stack
+        </p>
+        <h2 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-6">
+          使用技術
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {TECH_STACK.map((layer) => (
+            <div key={layer.category}>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-zinc-500 font-bold mb-2">
+                {layer.category}
+              </p>
+              <ul className="space-y-1.5">
+                {layer.items.map((item) => (
+                  <li
+                    key={item}
+                    className="text-xs text-gray-700 dark:text-zinc-300 flex items-center gap-1.5"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-green-500 dark:bg-lime-400 flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 p-5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900/40">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-zinc-500 font-bold mb-3">
+            Architecture Highlights
+          </p>
+          <ul className="space-y-2.5">
+            {[
+              'Claude APIのweb_searchツールで最新情報をリアルタイム取得、JSON構造で9セクション同時生成',
+              'SHA-256ハッシュベースのサーバーサイドキャッシュで同一条件のAPI再呼び出しを排除',
+              'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応',
+              'sessionStorage + サーバーAPIのフォールバックでURL共有・ページリロードに対応',
+              'Prompt CachingでシステムプロンプトをキャッシュしてAPIコストを削減',
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-zinc-300">
+                <span className="text-green-500 dark:text-lime-400 flex-shrink-0 mt-0.5">→</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-zinc-800 to-transparent mb-12" />
+
+      {/* Links */}
+      <section className="mb-16">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-5">
+          Links
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-green-500/60 dark:hover:border-lime-400/60 text-sm font-semibold text-gray-700 dark:text-zinc-200 hover:text-green-600 dark:hover:text-lime-300 transition-all shadow-sm dark:shadow-none"
+          >
+            <span>🏁</span>
+            アプリを使ってみる
+          </Link>
+        </div>
+      </section>
+
+    </div>
+  );
+}
