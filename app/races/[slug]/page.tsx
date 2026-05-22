@@ -109,7 +109,7 @@ export default function RaceDetailPage({ params }: { params: { slug: string } })
           <div className="absolute -inset-px bg-gradient-to-r from-cyan-400/20 via-emerald-400/15 to-lime-400/20 dark:from-cyan-400/30 dark:via-emerald-400/20 dark:to-lime-400/30 rounded-2xl blur-sm" />
           <div className="relative bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-2xl p-8 text-center">
             <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-3">
-              AI-Powered Race Trip Plan
+              Personalized Race Trip Plan
             </p>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-3">
               🇯🇵 日本からの遠征プランを<br className="sm:hidden" />今すぐ作成

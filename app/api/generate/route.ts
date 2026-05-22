@@ -42,13 +42,13 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     console.error('Generate API error:', error);
 
-    // Detect Anthropic API outage / rate limit and tell the user honestly
+    // Detect upstream outage / rate limit and tell the user honestly
     const status = (error as { status?: number })?.status;
     if (status === 529 || status === 503) {
       return NextResponse.json(
         {
           status: 'error',
-          error: 'Claude APIが現在混雑しています。1〜2分待ってからもう一度お試しください。',
+          error: '生成サーバーが現在混雑しています。1〜2分待ってからもう一度お試しください。',
           retryable: true,
         },
         { status: 503 }
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           status: 'error',
-          error: 'リクエスト制限に達しました。しばらく待ってからお試しください。',
+          error: 'リクエストが集中しています。しばらく待ってからお試しください。',
           retryable: true,
         },
         { status: 429 }

@@ -12,8 +12,8 @@ const TECH_STACK = [
     items: ['Next.js 14 (App Router)', 'TypeScript', 'Tailwind CSS'],
   },
   {
-    category: 'AI / Search',
-    items: ['Claude API (claude-haiku-4-5)', 'Web Search Tool', 'Prompt Caching'],
+    category: 'Intelligence',
+    items: ['Anthropic Claude (Haiku 4.5)', 'Web Search Tool', 'Prompt Caching'],
   },
   {
     category: 'Backend',
@@ -88,7 +88,7 @@ export default function AboutPage() {
           レース名を入力するだけで、<br />9セクションが1ページに。
         </h2>
         <p className="text-gray-500 dark:text-zinc-400 text-sm leading-relaxed mb-8">
-          Claude APIのweb_searchツールを使い、最新情報をリアルタイムで取得。
+          最新の現地情報を自動で検索・整理。
           一般旅行者向けの情報ではなく、アスリートが遠征で実際に失敗・困惑するポイントに絞って生成します。
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -143,7 +143,7 @@ export default function AboutPage() {
           </p>
           <ul className="space-y-2.5">
             {[
-              'Claude APIのweb_searchツールで最新情報をリアルタイム取得、JSON構造で9セクション同時生成',
+              'リアルタイムweb検索 + 構造化JSON生成で、9セクションを1回のリクエストで取得',
               'SHA-256ハッシュベースのサーバーサイドキャッシュで同一条件のAPI再呼び出しを排除',
               'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応',
               'sessionStorage + サーバーAPIのフォールバックでURL共有・ページリロードに対応',
