@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -46,6 +47,7 @@ export default function RootLayout({
 
         <main className="max-w-6xl mx-auto px-5 py-10">{children}</main>
 
+        <Analytics />
         <footer className="mt-20 border-t border-gray-200/80 dark:border-zinc-800/80 py-8">
           <div className="max-w-6xl mx-auto px-5 text-center">
             <p className="text-[11px] uppercase tracking-[0.25em] text-gray-400 dark:text-zinc-500 mb-2">

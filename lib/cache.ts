@@ -1,9 +1,18 @@
 import { createHash } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
+import os from 'os';
 import { BriefingInput, Briefing } from './types';
 
-const CACHE_DIR = path.join(process.cwd(), '.cache', 'briefings');
+/**
+ * Cache directory.
+ * - Vercel serverless: process.cwd() is read-only, so use /tmp (writable but ephemeral per instance).
+ * - Local dev: use repo-relative .cache/briefings for persistence across restarts.
+ */
+const CACHE_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'race-ready', 'briefings')
+  : path.join(process.cwd(), '.cache', 'briefings');
+
 const TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 export function makeKey(input: BriefingInput): string {

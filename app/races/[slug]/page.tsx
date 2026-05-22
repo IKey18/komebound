@@ -3,11 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RACES, defaultDistance, SPORT_ICON } from '@/lib/races';
 import { SPORT_LABELS } from '@/lib/types';
+import { getBaseUrl } from '@/lib/url';
 
-const BASE = (() => {
-  const url = process.env.NEXT_PUBLIC_APP_URL ?? '';
-  return url.startsWith('http://localhost') ? 'https://raceready.app' : (url || 'https://raceready.app');
-})();
+const BASE = getBaseUrl();
 
 export async function generateStaticParams() {
   return RACES.map((race) => ({ slug: race.slug }));

@@ -1,9 +1,7 @@
 import { MetadataRoute } from 'next';
+import { getBaseUrl } from '@/lib/url';
 
-const BASE = (() => {
-  const url = process.env.NEXT_PUBLIC_APP_URL ?? '';
-  return url.startsWith('http://localhost') ? 'https://raceready.app' : (url || 'https://raceready.app');
-})();
+const BASE = getBaseUrl();
 
 export default function robots(): MetadataRoute.Robots {
   return {
