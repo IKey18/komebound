@@ -18,9 +18,9 @@ export default function OG() {
           padding: '64px 80px',
           background: '#09090b',
           backgroundImage:
-            'radial-gradient(ellipse at top left, rgba(163, 230, 53, 0.14), transparent 60%), radial-gradient(ellipse at bottom right, rgba(34, 211, 238, 0.10), transparent 60%)',
+            'radial-gradient(ellipse at top left, rgba(163, 230, 53, 0.18), transparent 60%), radial-gradient(ellipse at bottom right, rgba(34, 211, 238, 0.12), transparent 60%)',
           color: '#fafafa',
-          fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif',
+          fontFamily: 'sans-serif',
         }}
       >
         {/* Top: badge + brand */}
@@ -29,35 +29,40 @@ export default function OG() {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 12,
-              padding: '8px 18px',
+              gap: 14,
+              padding: '10px 22px',
               borderRadius: 999,
-              border: '1px solid rgba(163, 230, 53, 0.4)',
-              background: 'rgba(163, 230, 53, 0.06)',
-              fontSize: 20,
+              border: '1px solid rgba(163, 230, 53, 0.5)',
+              background: 'rgba(163, 230, 53, 0.08)',
+              fontSize: 22,
               letterSpacing: '0.2em',
-              textTransform: 'uppercase',
               color: '#bef264',
               fontWeight: 700,
             }}
           >
-            <div style={{ width: 10, height: 10, borderRadius: 999, background: '#a3e635' }} />
-            Race Trip Plan
+            <div style={{ width: 12, height: 12, borderRadius: 999, background: '#a3e635' }} />
+            RACE TRIP PLAN
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, fontWeight: 900, letterSpacing: '0.18em' }}>
-            <span style={{ fontSize: 40 }}>🏁</span>
-            <span>
-              RACE<span style={{ color: '#a3e635' }}>READY</span>
-            </span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              fontSize: 36,
+              fontWeight: 900,
+              letterSpacing: '0.2em',
+            }}
+          >
+            <span>RACE</span>
+            <span style={{ color: '#a3e635' }}>READY</span>
           </div>
         </div>
 
         {/* Middle: headline */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div
             style={{
-              fontSize: 110,
+              fontSize: 112,
               fontWeight: 900,
               letterSpacing: '-0.04em',
               lineHeight: 1,
@@ -65,7 +70,15 @@ export default function OG() {
           >
             海外レースを、
           </div>
-          <div style={{ fontSize: 110, fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1 }}>
+          <div
+            style={{
+              display: 'flex',
+              fontSize: 112,
+              fontWeight: 900,
+              letterSpacing: '-0.04em',
+              lineHeight: 1,
+            }}
+          >
             <span
               style={{
                 background: 'linear-gradient(90deg, #67e8f9, #6ee7b7, #bef264)',
@@ -75,33 +88,32 @@ export default function OG() {
             >
               迷わず
             </span>
-            走れ。
+            <span>走れ。</span>
           </div>
-          <div style={{ fontSize: 28, color: '#a1a1aa', marginTop: 12 }}>
+          <div style={{ fontSize: 30, color: '#a1a1aa', marginTop: 16 }}>
             ビザ・移動・食事・天気・機材輸送・通貨。9セクションを1ページに集約。
           </div>
         </div>
 
-        {/* Bottom: sport icons row */}
+        {/* Bottom: sport tags */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 32,
-            fontSize: 22,
-            fontWeight: 700,
+            gap: 28,
+            fontSize: 24,
+            fontWeight: 800,
             color: '#71717a',
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
+            letterSpacing: '0.22em',
           }}
         >
-          <span>🏊 Triathlon</span>
-          <span style={{ color: '#3f3f46' }}>|</span>
-          <span>🏃 Marathon</span>
-          <span style={{ color: '#3f3f46' }}>|</span>
-          <span>💪 Hyrox</span>
-          <span style={{ color: '#3f3f46' }}>|</span>
-          <span>🥾 Ultra</span>
+          <span>TRIATHLON</span>
+          <span style={{ color: '#3f3f46' }}>/</span>
+          <span>MARATHON</span>
+          <span style={{ color: '#3f3f46' }}>/</span>
+          <span>HYROX</span>
+          <span style={{ color: '#3f3f46' }}>/</span>
+          <span>ULTRA</span>
         </div>
       </div>
     ),
