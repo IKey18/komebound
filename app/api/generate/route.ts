@@ -39,10 +39,38 @@ export async function POST(req: NextRequest) {
     const id = await cacheSet(input, briefing);
 
     return NextResponse.json({ status: 'success', id, briefing, fromCache: false });
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Generate API error:', error);
+
+    // Detect Anthropic API outage / rate limit and tell the user honestly
+    const status = (error as { status?: number })?.status;
+    if (status === 529 || status === 503) {
+      return NextResponse.json(
+        {
+          status: 'error',
+          error: 'Claude APIが現在混雑しています。1〜2分待ってからもう一度お試しください。',
+          retryable: true,
+        },
+        { status: 503 }
+      );
+    }
+    if (status === 429) {
+      return NextResponse.json(
+        {
+          status: 'error',
+          error: 'リクエスト制限に達しました。しばらく待ってからお試しください。',
+          retryable: true,
+        },
+        { status: 429 }
+      );
+    }
+
     return NextResponse.json(
-      { status: 'error', error: '生成中にエラーが発生しました。しばらく後でお試しください。' },
+      {
+        status: 'error',
+        error: '生成中にエラーが発生しました。時間をおいて再度お試しください。',
+        retryable: true,
+      },
       { status: 500 }
     );
   }

@@ -5,6 +5,9 @@ import { cacheGet, cacheSet } from './cache';
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
+  // Anthropic SDK auto-retries 408/429/500+ with exponential backoff.
+  // 529 (overloaded) is common during peak hours — bump retries.
+  maxRetries: 5,
 });
 
 function extractJsonFromText(text: string): string {

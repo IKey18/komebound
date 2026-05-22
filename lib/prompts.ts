@@ -21,6 +21,13 @@ export const SYSTEM_PROMPT = `あなたは海外レース遠征に特化した�
 - AIであることへの言及は不要`;
 
 const SECTION_SCHEMA = `{
+  "raceMeta": {
+    "raceDate": "YYYY-MM-DD",
+    "raceDateDisplay": "2027年5月9日(土)",
+    "registrationStatus": "open | closed | not_yet | completed | unknown",
+    "registrationDeadline": "YYYY-MM-DD or 'YYYY年MM月DD日' or omit if unknown",
+    "raceWebsite": "https://公式URL"
+  },
   "sections": {
     "visa":          { "title": "🛂 ビザ・入国",       "content": "...", "sources": ["URL"] },
     "flight":        { "title": "✈️ フライト・空港移動", "content": "...", "sources": ["URL"] },
@@ -48,6 +55,16 @@ export function buildBriefingPrompt(input: BriefingInput): string {
 - 競技: ${sportLabel}
 - パスポート: ${input.passportCountry}
 - 出発予定日: ${date}
+
+# まず最優先で web_search すること
+
+**raceMeta**: 「${input.raceName}」の **直近開催年の正確な日付** と **エントリー受付状況** を必ず公式サイト or 信頼できる情報源から確認。
+- raceDate: ISO形式 "YYYY-MM-DD"。年は必ず**現在以降の直近開催年**を選ぶ（過去日付は禁止）。
+- raceDateDisplay: 日本人が読みやすい形式 "2027年5月9日(土)" 。曜日が分からなければ括弧なし。
+- registrationStatus: **open**(受付中)/**not_yet**(まだ開始前)/**closed**(締切済・開催待ち)/**completed**(開催終了)/**unknown**(確認できず)
+- registrationDeadline: open または not_yet の場合のみ、締切日を記載
+- raceWebsite: 公式エントリーページURL（ある場合）
+- **どうしても確認できない場合のみ** registrationStatus を "unknown" にし、raceDate は省略する
 
 # 各セクションで重点的に調査すること
 
