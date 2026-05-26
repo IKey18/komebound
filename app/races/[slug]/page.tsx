@@ -13,16 +13,16 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const race = RACES.find((r) => r.slug === params.slug);
-  if (!race) return { title: 'RaceReady' };
+  if (!race) return { title: 'KomeBound' };
 
-  const title = `${race.nameJa || race.name} 遠征ガイド — RaceReady`;
+  const title = `${race.nameJa || race.name} 遠征ガイド — KomeBound`;
   const description = `${race.name}(${race.city})への海外遠征準備。ビザ・フライト・宿泊・機材輸送・食事・通貨情報を日本人アスリート向けに解説。AIが1ページに集約。`;
 
   return {
     title,
     description,
     openGraph: {
-      title: `${race.name} 日本人向け遠征ガイド | RaceReady`,
+      title: `${race.name} 日本人向け遠征ガイド | KomeBound`,
       description,
       url: `${BASE}/races/${race.slug}`,
     },

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About — RaceReady',
-  description: 'RaceReadyを作った理由と、使われている技術について。',
+  title: 'About — KomeBound',
+  description: 'KomeBoundを作った理由と、使われている技術について。',
 };
 
 const TECH_STACK = [
@@ -47,7 +47,7 @@ export default function AboutPage() {
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-green-500/30 dark:border-lime-400/30 bg-green-500/5 dark:bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-green-700 dark:text-lime-300">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 dark:bg-lime-400" />
-            Why RaceReady
+            Why KomeBound
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-black tracking-tighter leading-[1.05] mb-8 text-gray-900 dark:text-white">
@@ -70,7 +70,7 @@ export default function AboutPage() {
               そういう情報が、1ページに揃っていない。
             </p>
             <p>
-              だったら作ろうと思った。それがRaceReadyの始まり。
+              だったら作ろうと思った。それがKomeBoundの始まり。
             </p>
           </div>
         </div>

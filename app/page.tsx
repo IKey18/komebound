@@ -126,7 +126,7 @@ export default function Home() {
             </h2>
             <p className="text-gray-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
               海を渡り、未知の地で自己ベストを狙う。
-              遠征の準備で消耗するな。RaceReadyは、トレーニング外の煩雑な調査を、たった1ページで終わらせる。
+              遠征の準備で消耗するな。KomeBoundは、トレーニング外の煩雑な調査を、たった1ページで終わらせる。
             </p>
 
             <div className="mt-8 flex gap-6 sm:gap-10">
@@ -152,7 +152,7 @@ export default function Home() {
       <section className="mt-24 max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-[11px] uppercase tracking-[0.25em] text-blue-600 dark:text-cyan-300 font-semibold mb-3">
-            Why Racers Choose RaceReady
+            Why Racers Choose KomeBound
           </p>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-gray-900 dark:text-white">
             アスリート目線の遠征インテル。<br />

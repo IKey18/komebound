@@ -3,7 +3,7 @@ import RaceList from '@/components/RaceList';
 import { RACES } from '@/lib/races';
 
 export const metadata: Metadata = {
-  title: '海外レース一覧 — RaceReady',
+  title: '海外レース一覧 — KomeBound',
   description:
     'IRONMAN・World Marathon Majors・HYROX・UTMBなど厳選海外レース。検索して、あなたの次の挑戦を見つけよう。',
 };
@@ -68,7 +68,7 @@ export default function RacesPage() {
           コミュニティ提案で随時追加していきます。
         </p>
         <a
-          href="mailto:hello@raceready.app?subject=Race%20suggestion"
+          href="mailto:hello@komebound.app?subject=Race%20suggestion"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-green-500 dark:hover:border-lime-400/60 text-xs uppercase tracking-[0.18em] font-bold text-gray-500 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white transition-all shadow-sm dark:shadow-none"
         >
           <span>✉</span>

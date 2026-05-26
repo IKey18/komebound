@@ -8,7 +8,7 @@ interface ShareBarProps {
 }
 
 function buildShareText(briefing: Briefing): string {
-  return `🏁 ${briefing.raceName} の遠征プランをRaceReadyで作成。\nビザ・移動・食事・天気・機材・通貨まで1ページに集約。\n\n#RaceReady #海外レース`;
+  return `🏁 ${briefing.raceName} の遠征プランをKomeBoundで作成。\nビザ・移動・食事・天気・機材・通貨まで1ページに集約。\n\n#KomeBound #海外レース`;
 }
 
 export default function ShareBar({ briefing }: ShareBarProps) {
@@ -38,7 +38,7 @@ export default function ShareBar({ briefing }: ShareBarProps) {
     if (typeof navigator !== 'undefined' && 'share' in navigator) {
       try {
         await navigator.share({
-          title: `${briefing.raceName} — RaceReady`,
+          title: `${briefing.raceName} — KomeBound`,
           text,
           url: homeUrl,
         });

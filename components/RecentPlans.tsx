@@ -17,7 +17,7 @@ export default function RecentPlans() {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('raceready_history');
+      const raw = localStorage.getItem('komebound_history');
       if (raw) setHistory(JSON.parse(raw));
     } catch {}
   }, []);

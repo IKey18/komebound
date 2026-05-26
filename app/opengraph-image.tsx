@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'RaceReady — 海外レース遠征プラン';
+export const alt = 'KomeBound — 海外レース遠征プラン';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -53,8 +53,8 @@ export default function OG() {
               letterSpacing: '0.2em',
             }}
           >
-            <span>RACE</span>
-            <span style={{ color: '#a3e635' }}>READY</span>
+            <span>KOME</span>
+            <span style={{ color: '#a3e635' }}>BOUND</span>
           </div>
         </div>
 

@@ -8,7 +8,7 @@ import LoadingScreen from '@/components/LoadingScreen';
 
 function saveToHistory(id: string, briefing: Briefing) {
   try {
-    const raw = localStorage.getItem('raceready_history');
+    const raw = localStorage.getItem('komebound_history');
     const history: HistoryEntry[] = raw ? JSON.parse(raw) : [];
     const entry: HistoryEntry = {
       id,
@@ -17,7 +17,7 @@ function saveToHistory(id: string, briefing: Briefing) {
       viewedAt: new Date().toISOString(),
     };
     const updated = [entry, ...history.filter((h) => h.id !== id)].slice(0, 5);
-    localStorage.setItem('raceready_history', JSON.stringify(updated));
+    localStorage.setItem('komebound_history', JSON.stringify(updated));
   } catch {}
 }
 

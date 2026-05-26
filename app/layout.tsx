@@ -16,9 +16,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "RaceReady — 海外レース遠征プラン",
+  title: "KomeBound — 海外レース遠征プラン",
   description:
-    "海外レース遠征の準備プランを1ページに。ビザ・移動・食事・天気・機材輸送・通貨・現地情報を集約。",
+    "海外レース遠征の準備プランを1ページに。ビザ・移動・食事・天気・機材輸送・通貨・現地情報を集約。日本人アスリートのための遠征インテル。",
 };
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
             <Link href="/" className="flex items-center gap-2.5 group">
               <span className="text-2xl group-hover:rotate-12 transition-transform">🏁</span>
               <span className="text-lg font-black tracking-[0.18em] uppercase">
-                Race<span className="text-accent">Ready</span>
+                Kome<span className="text-accent">Bound</span>
               </span>
             </Link>
             <nav className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-widest text-zinc-400 font-medium">
