@@ -29,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className="dark">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased text-zinc-100`}>
+        <a href="#main" className="skip-to-content">メインコンテンツへスキップ</a>
         <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-zinc-950/70 border-b border-gray-200/80 dark:border-zinc-800/80">
           <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5 group">
@@ -45,7 +46,7 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main className="max-w-6xl mx-auto px-5 py-10">{children}</main>
+        <main id="main" className="max-w-6xl mx-auto px-5 py-10">{children}</main>
 
         <Analytics />
         <footer className="mt-20 border-t border-gray-200/80 dark:border-zinc-800/80 py-8">

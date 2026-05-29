@@ -5,6 +5,7 @@ import { Briefing, BRIEFING_PHASES, RegistrationStatus } from '@/lib/types';
 import SectionCard, { previewLine } from './SectionCard';
 import AppsCard from './AppsCard';
 import ShareBar from './ShareBar';
+import MobileToc from './MobileToc';
 import QuickLinks from './QuickLinks';
 import Checklist from './Checklist';
 
@@ -21,8 +22,13 @@ interface BriefingReportProps {
   briefingId: string;
 }
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=2400&q=70&auto=format&fit=crop';
+const HERO_IMAGE_BY_SPORT: Record<string, string> = {
+  triathlon: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=2400&q=70&auto=format&fit=crop',
+  marathon: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=2400&q=70&auto=format&fit=crop',
+  hyrox: 'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=2400&q=70&auto=format&fit=crop',
+  ultramarathon: 'https://images.unsplash.com/photo-1486218119243-13883505764c?w=2400&q=70&auto=format&fit=crop',
+  other: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=2400&q=70&auto=format&fit=crop',
+};
 
 const STATUS_CONFIG: Record<RegistrationStatus, { label: string; dot: string; tone: string }> = {
   open: {
@@ -87,7 +93,7 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
     <div>
       <section className="relative -mx-5 px-5 pt-10 pb-14 sm:pt-16 sm:pb-20 mb-10 overflow-hidden">
         <Image
-          src={HERO_IMAGE}
+          src={HERO_IMAGE_BY_SPORT[briefing.input?.sport ?? 'other'] ?? HERO_IMAGE_BY_SPORT.other}
           alt=""
           fill
           priority
@@ -180,6 +186,16 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
               </p>
             </div>
             <ShareBar briefing={briefing} />
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2 no-print">
+            <a
+              href={`/?race=${encodeURIComponent(briefing.raceName)}&sport=${briefing.input?.sport ?? ''}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-700 bg-zinc-900/60 backdrop-blur text-[11px] uppercase tracking-[0.18em] text-zinc-300 hover:border-lime-400/60 hover:text-white transition-all font-semibold"
+            >
+              <span>⟲</span>
+              <span>条件を変えて再生成</span>
+            </a>
           </div>
         </div>
       </section>
@@ -319,6 +335,8 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
           </section>
         </div>
       </div>
+
+      <MobileToc briefing={briefing} />
     </div>
   );
 }

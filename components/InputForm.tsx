@@ -34,6 +34,7 @@ export default function InputForm() {
   const [error, setError] = useState<string | null>(null);
   const [showSuggest, setShowSuggest] = useState(false);
   const [activeIdx, setActiveIdx] = useState(-1);
+  const [prefilled, setPrefilled] = useState(false);
   const raceWrapRef = useRef<HTMLDivElement>(null);
 
   const [form, setForm] = useState<BriefingInput>({
@@ -70,12 +71,27 @@ export default function InputForm() {
   useEffect(() => {
     const race = searchParams.get('race');
     const sport = searchParams.get('sport');
-    setForm((f) => ({
-      ...f,
-      raceName: race ? race : f.raceName,
-      sport: sport && VALID_SPORTS.includes(sport as Sport) ? (sport as Sport) : f.sport,
-    }));
+    if (race || sport) {
+      setForm((f) => ({
+        ...f,
+        raceName: race ? race : f.raceName,
+        sport: sport && VALID_SPORTS.includes(sport as Sport) ? (sport as Sport) : f.sport,
+      }));
+      setPrefilled(true);
+    }
   }, [searchParams]);
+
+  const EXAMPLES: { label: string; race: string; sport: Sport }[] = [
+    { label: '🏊 IRONMAN Texas', race: 'IRONMAN Texas', sport: 'triathlon' },
+    { label: '🏃 Berlin Marathon', race: 'Berlin Marathon', sport: 'marathon' },
+    { label: '💪 HYROX Singapore', race: 'HYROX Singapore', sport: 'hyrox' },
+  ];
+
+  const fillExample = (race: string, sport: Sport) => {
+    setForm((f) => ({ ...f, raceName: race, sport }));
+    setPrefilled(false);
+    setShowSuggest(false);
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -119,9 +135,15 @@ export default function InputForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div ref={raceWrapRef}>
+        {prefilled && (
+          <div className="mb-2 flex items-center gap-2 px-3 py-1.5 rounded-md border border-lime-400/30 bg-lime-400/5 text-[11px] text-lime-300">
+            <span>✓</span>
+            <span>大会ディレクトリから自動入力しました</span>
+          </div>
+        )}
         <div className="flex items-center justify-between mb-2">
           <label htmlFor="raceName" className={labelClass + ' mb-0'}>
-            Race / 開催地 <span className="text-lime-400">*</span>
+            レース名 <span className="text-zinc-600 normal-case tracking-normal text-[10px]">(Race)</span> <span className="text-lime-400">*</span>
           </label>
           <Link
             href="/races"
@@ -177,7 +199,9 @@ export default function InputForm() {
                     }}
                     className={
                       'w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ' +
-                      (activeIdx === i ? 'bg-zinc-800' : 'hover:bg-zinc-900')
+                      (activeIdx === i
+                        ? 'bg-zinc-800 border-l-2 border-lime-400 pl-[10px]'
+                        : 'border-l-2 border-transparent hover:bg-zinc-900')
                     }
                   >
                     <span className="text-base">{r.countryFlag}</span>
@@ -208,6 +232,24 @@ export default function InputForm() {
         <p className="mt-1.5 text-[10px] text-zinc-500">
           一覧にない大会も、自由に入力できます。
         </p>
+
+        {!form.raceName && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-600 self-center mr-1">
+              例
+            </span>
+            {EXAMPLES.map((ex) => (
+              <button
+                key={ex.race}
+                type="button"
+                onClick={() => fillExample(ex.race, ex.sport)}
+                className="text-[11px] px-2.5 py-1 rounded-md border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:border-lime-400/60 hover:text-lime-300 hover:bg-zinc-900 transition-all"
+              >
+                {ex.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div>
@@ -315,19 +357,24 @@ export default function InputForm() {
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="group relative w-full overflow-hidden rounded-lg font-black uppercase tracking-[0.18em] text-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <span className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400" />
-        <span className="absolute inset-0 bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 opacity-0 group-hover:opacity-100 transition-opacity" />
-        <span className="absolute inset-0 shadow-[0_8px_30px_-6px_rgba(163,230,53,0.5)] group-hover:shadow-[0_10px_40px_-6px_rgba(163,230,53,0.7)] transition-shadow rounded-lg" />
-        <span className="relative flex items-center justify-center gap-2 py-4 px-6 text-zinc-950">
-          {loading ? '生成中...' : '遠征プランを作成'}
-          {!loading && <span className="group-hover:translate-x-1 transition-transform">→</span>}
-        </span>
-      </button>
+      <div className="space-y-2">
+        <button
+          type="submit"
+          disabled={loading}
+          className="group relative w-full overflow-hidden rounded-lg font-black uppercase tracking-[0.18em] text-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <span className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400" />
+          <span className="absolute inset-0 bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <span className="absolute inset-0 shadow-[0_8px_30px_-6px_rgba(163,230,53,0.5)] group-hover:shadow-[0_10px_40px_-6px_rgba(163,230,53,0.7)] transition-shadow rounded-lg" />
+          <span className="relative flex items-center justify-center gap-2 py-4 px-6 text-zinc-950">
+            {loading ? '生成中...' : '遠征プランを作成'}
+            {!loading && <span className="group-hover:translate-x-1 transition-transform">→</span>}
+          </span>
+        </button>
+        <p className="text-center text-[10px] uppercase tracking-[0.18em] text-zinc-500 font-medium">
+          約60秒で生成 · 同条件2回目以降は即時表示
+        </p>
+      </div>
     </form>
   );
 }

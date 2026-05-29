@@ -70,6 +70,41 @@ html.dark ::selection {
   color: #fafafa;
 }
 
+/* Accessible focus rings — all interactive elements get a lime ring when keyboard-focused */
+*:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15);
+}
+
+/* Skip-to-content link for keyboard users (hidden until focused) */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  background: #a3e635;
+  color: #09090b;
+  padding: 8px 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  z-index: 100;
+  transition: top 0.2s;
+}
+.skip-to-content:focus {
+  top: 8px;
+}
+
 @media print {
   @page { margin: 14mm 12mm; size: A4; }
   html, body {
