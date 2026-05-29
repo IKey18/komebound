@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
+import { activeBackendName } from '@/lib/cache';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs'; // need node for fs in cache fallback
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
@@ -9,5 +10,6 @@ export async function GET() {
     service: 'komebound',
     timestamp: new Date().toISOString(),
     region: process.env.VERCEL_REGION ?? 'local',
+    cache: activeBackendName(),
   });
 }
