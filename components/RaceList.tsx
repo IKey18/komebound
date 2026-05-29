@@ -4,6 +4,9 @@ import { useMemo, useState } from 'react';
 import { RACES } from '@/lib/races';
 import { Sport, SPORT_LABELS } from '@/lib/types';
 import RaceCard from './RaceCard';
+import WorldMap from './WorldMap';
+
+type ViewMode = 'grid' | 'map';
 
 type FilterSport = Sport | 'all';
 type FilterMonth = number | 'all';
@@ -25,6 +28,7 @@ export default function RaceList() {
   const [sport, setSport] = useState<FilterSport>('all');
   const [month, setMonth] = useState<FilterMonth>('all');
   const [query, setQuery] = useState('');
+  const [view, setView] = useState<ViewMode>('grid');
 
   // Counts per month (in current sport filter) for visual cue
   const monthCounts = useMemo(() => {
@@ -63,6 +67,28 @@ export default function RaceList() {
 
   return (
     <div>
+      {/* View toggle */}
+      <div className="flex items-center gap-1 mb-5 p-1 rounded-lg bg-zinc-900/60 border border-zinc-800 w-fit">
+        {(['grid', 'map'] as ViewMode[]).map((m) => {
+          const active = view === m;
+          return (
+            <button
+              key={m}
+              onClick={() => setView(m)}
+              className={
+                'px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-[0.18em] transition-all flex items-center gap-1.5 ' +
+                (active
+                  ? 'bg-zinc-800 text-white'
+                  : 'text-zinc-500 hover:text-zinc-300')
+              }
+            >
+              <span>{m === 'grid' ? '▦' : '🌐'}</span>
+              <span>{m === 'grid' ? 'Grid' : 'Map'}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Sport + search row */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
         <div className="flex flex-wrap gap-2">
@@ -164,6 +190,8 @@ export default function RaceList() {
           <p className="text-zinc-400 mb-2">該当する大会が見つかりません</p>
           <p className="text-xs text-zinc-600">フィルター・検索条件を変えてみてください</p>
         </div>
+      ) : view === 'map' ? (
+        <WorldMap races={filtered} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((race) => (

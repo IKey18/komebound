@@ -15,6 +15,8 @@ export interface Race {
   website: string;
   tagline?: string;
   badge?: string;
+  /** [longitude, latitude] in decimal degrees (GeoJSON convention) */
+  coords?: [number, number];
 }
 
 export function defaultDistance(sport: Sport): string {
