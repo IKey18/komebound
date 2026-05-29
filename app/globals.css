@@ -88,6 +88,52 @@ textarea:focus-visible,
   box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15);
 }
 
+/* Leaflet dark theme overrides */
+.kb-leaflet .leaflet-popup-content-wrapper {
+  background: #09090b;
+  color: #fafafa;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.kb-leaflet .leaflet-popup-tip {
+  background: #09090b;
+  border: 1px solid #3f3f46;
+}
+.kb-leaflet .leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: inherit;
+}
+.kb-leaflet .leaflet-popup-close-button {
+  color: #71717a !important;
+  padding: 6px 8px !important;
+}
+.kb-leaflet .leaflet-popup-close-button:hover {
+  color: #fafafa !important;
+}
+.kb-leaflet .leaflet-control-zoom a {
+  background: rgba(9, 9, 11, 0.85);
+  color: #d4d4d8;
+  border: 1px solid #3f3f46;
+  backdrop-filter: blur(4px);
+}
+.kb-leaflet .leaflet-control-zoom a:hover {
+  background: #18181b;
+  color: #a3e635;
+}
+.kb-leaflet .leaflet-bar {
+  border: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.kb-leaflet .leaflet-control-attribution {
+  background: rgba(9, 9, 11, 0.7);
+  color: #71717a;
+  font-size: 9px;
+}
+.kb-leaflet .leaflet-control-attribution a {
+  color: #a3e635;
+}
+
 /* Skip-to-content link for keyboard users (hidden until focused) */
 .skip-to-content {
   position: absolute;
