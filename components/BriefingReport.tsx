@@ -7,6 +7,7 @@ import AppsCard from './AppsCard';
 import ShareBar from './ShareBar';
 import MobileToc from './MobileToc';
 import Countdown from './Countdown';
+import AddToCalendarButton from './AddToCalendarButton';
 import QuickLinks from './QuickLinks';
 import Checklist from './Checklist';
 
@@ -160,6 +161,7 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
                   <span className="font-semibold">公式サイト</span>
                 </a>
               )}
+              <AddToCalendarButton briefing={briefing} />
             </div>
           )}
 

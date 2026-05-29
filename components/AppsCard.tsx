@@ -54,6 +54,13 @@ function iconFor(name: string): string {
   return '📱';
 }
 
+function appStoreUrl(name: string) {
+  return `https://apps.apple.com/search?term=${encodeURIComponent(name)}`;
+}
+function playStoreUrl(name: string) {
+  return `https://play.google.com/store/search?q=${encodeURIComponent(name)}&c=apps`;
+}
+
 interface Props {
   section: BriefingSection;
 }
@@ -78,13 +85,31 @@ export default function AppsCard({ section }: Props) {
             >
               <div className="text-3xl mb-2 leading-none">{iconFor(app.name)}</div>
               <div className="text-sm font-bold text-white mb-1 leading-tight">{app.name}</div>
-              <div className="text-[10px] text-zinc-400 mb-2 leading-tight">{app.purpose}</div>
-              <div className="flex items-center gap-1 text-[9px] uppercase tracking-wider">
+              <div className="text-[10px] text-zinc-400 mb-3 leading-tight line-clamp-2 min-h-[2.4em]">
+                {app.purpose}
+              </div>
+              <div className="flex items-center gap-1 text-[9px] uppercase tracking-wider mt-auto">
                 {app.ios && (
-                  <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold">iOS</span>
+                  <a
+                    href={appStoreUrl(app.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white font-semibold transition-colors"
+                    title="App Store で検索"
+                  >
+                    iOS
+                  </a>
                 )}
                 {app.android && (
-                  <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold">And</span>
+                  <a
+                    href={playStoreUrl(app.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white font-semibold transition-colors"
+                    title="Play Store で検索"
+                  >
+                    Play
+                  </a>
                 )}
               </div>
             </div>
@@ -98,22 +123,34 @@ export default function AppsCard({ section }: Props) {
 
       {section.sources && section.sources.length > 0 && (
         <div className="mt-5 pt-4 border-t border-zinc-800">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-2">
-            Sources
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">
+            Sources · {section.sources.length}
           </p>
-          <ul className="space-y-1">
-            {section.sources.map((src, i) => (
-              <li key={i}>
-                <a
-                  href={src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-lime-400/70 hover:text-lime-300 break-all transition-colors"
-                >
-                  {src}
-                </a>
-              </li>
-            ))}
+          <ul className="flex flex-wrap gap-1.5">
+            {section.sources.map((src, i) => {
+              let host = src;
+              try {
+                host = new URL(src).hostname.replace(/^www\./, '');
+              } catch {
+                // not a URL
+              }
+              const favicon = `https://www.google.com/s2/favicons?domain=${host}&sz=32`;
+              return (
+                <li key={i}>
+                  <a
+                    href={src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-xs text-zinc-300 hover:border-lime-400/50 hover:text-white hover:bg-zinc-900 transition-all"
+                    title={src}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={favicon} alt="" width={14} height={14} className="rounded-sm" loading="lazy" />
+                    <span className="truncate max-w-[200px]">{host}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

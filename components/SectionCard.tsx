@@ -74,16 +74,36 @@ function renderContent(content: string) {
   return grouped;
 }
 
+function linkify(text: string): React.ReactNode[] {
+  const urlPattern = /(https?:\/\/[^\s,)]+)/g;
+  const parts = text.split(urlPattern);
+  return parts.map((part, i) => {
+    if (urlPattern.test(part)) {
+      return (
+        <a
+          key={i}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-lime-400 hover:text-lime-300 underline underline-offset-2 decoration-lime-400/30 hover:decoration-lime-300"
+        >
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 function renderInline(text: string): React.ReactNode {
   const parts = text.split(/\*\*(.+?)\*\*/g);
-  if (parts.length === 1) return text;
   return parts.map((part, i) =>
     i % 2 === 1 ? (
       <strong key={i} className="font-semibold text-white">
-        {part}
+        {linkify(part)}
       </strong>
     ) : (
-      part
+      <span key={i}>{linkify(part)}</span>
     ),
   );
 }
