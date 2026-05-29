@@ -6,6 +6,7 @@ import SectionCard, { previewLine } from './SectionCard';
 import AppsCard from './AppsCard';
 import ShareBar from './ShareBar';
 import MobileToc from './MobileToc';
+import Countdown from './Countdown';
 import QuickLinks from './QuickLinks';
 import Checklist from './Checklist';
 
@@ -118,17 +119,18 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
             {briefing.raceName}
           </h1>
 
+          {meta?.raceDate && days !== null && days > 0 && (
+            <div className="mb-5">
+              <Countdown raceDate={meta.raceDate} />
+            </div>
+          )}
+
           {(dateDisplay || statusCfg) && (
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6">
               {dateDisplay && (
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-zinc-700 bg-zinc-900/70 backdrop-blur">
                   <span className="text-base">🗓</span>
                   <span className="text-sm font-bold text-white">{dateDisplay}</span>
-                  {days !== null && days > 0 && (
-                    <span className="ml-2 text-[11px] uppercase tracking-[0.16em] text-lime-300 font-semibold">
-                      Race day in {days}d
-                    </span>
-                  )}
                   {days !== null && days <= 0 && (
                     <span className="ml-2 text-[11px] uppercase tracking-[0.16em] text-zinc-400 font-semibold">
                       開催済み

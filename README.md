@@ -97,12 +97,15 @@ flowchart TB
 - **判断**: 1リクエスト約 $0.02-0.05 に抑えた（Sonnet なら $0.15-0.25）
 - **トレードオフ**: 一部の文化的ニュアンスは Sonnet の方が上だが、料金差を許容できなかった
 
-### なぜ filesystem cache（Redis / Vercel KV ではなく）
+### キャッシュ戦略：Upstash Redis + filesystem フォールバック
 
 - **理由**: 大会情報は **数ヶ月単位で変化しない** → TTL 30 日で十分
-- **構造**: `SHA-256(入力) → 16文字key → .cache/briefings/<key>.json`
-- **コスト**: 依存追加ゼロ、月額ゼロ
-- **制限**: Vercel serverless では永続化されない（`/tmp`はephemeral）→ **次回 Redis 化予定**
+- **キー**: `SHA-256(レース×出発×競技×パスポート) → 16文字 hex key`
+- **多層バックエンド**:
+  1. **Upstash Redis** が `UPSTASH_REDIS_REST_URL` + `_TOKEN` env で利用可能なら最優先 → **共有URLが本当に動く**
+  2. ローカル開発時は `.cache/briefings/` ファイルシステム（restart 後も持続）
+  3. Vercel serverless で Redis 未設定時は `/tmp/race-ready/briefings/`（ephemeral だが同一インスタンス内では効く）
+- **コスト**: Upstash 無料枠 10,000 req/day で個人プロダクトには十分
 
 ### なぜ SSG（全44大会ページ）
 
