@@ -1,0 +1,35 @@
+# Changelog
+
+## v0.1.0 — Initial Public Release (2026-05)
+
+### Features
+- 9-section overseas race trip plan generation via Claude Haiku 4.5 + web_search tool
+- 44-race directory (IRONMAN Full Distance, World Marathon Majors, UTMB Mont-Blanc, HYROX Singapore) with SSG pages
+- Sport-specific checklist (45+ items, localStorage persistence)
+- PDF export via print stylesheet
+- Share bar (X / LINE / clipboard)
+- Browse history (last 5 plans)
+- Race autocomplete in input form
+- Dynamic OGP image generation (Edge runtime)
+- sitemap.xml / robots.txt for SEO
+
+### Architecture
+- SHA-256-based filesystem cache to skip duplicate API calls
+- Prompt caching for the system prompt
+- `web_search` tool capped at `max_uses: 5`
+- Automatic retry (`maxRetries: 5`) for Anthropic 529 overloaded errors
+- Robust JSON extraction with balanced-brace tracking
+- Auto-strip of `<cite>` tags injected by web search
+
+### Quality
+- Strict TypeScript across `app/`, `components/`, `lib/`
+- 30 unit tests covering cache key, race data integrity, prompt construction
+- GitHub Actions CI: typecheck + lint + build + tests
+
+### Brand
+- Originally "RaceReady" → renamed to **KomeBound**
+  - "Kome" (米) = Japanese rice + carbo-loading + JP identity
+  - "Bound" = heading toward the race
+
+### Deployed
+- https://komebound.vercel.app

@@ -37,6 +37,9 @@ yarn-error.log*
 # Claude Code local settings (per-developer)
 .claude/settings.local.json
 
+# Test coverage
+/coverage/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
