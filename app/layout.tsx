@@ -49,14 +49,83 @@ export default function RootLayout({
         <main id="main" className="max-w-6xl mx-auto px-5 py-10">{children}</main>
 
         <Analytics />
-        <footer className="mt-20 border-t border-gray-200/80 dark:border-zinc-800/80 py-8">
-          <div className="max-w-6xl mx-auto px-5 text-center">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-gray-400 dark:text-zinc-500 mb-2">
-              Race · Travel · Prepare
-            </p>
-            <p className="text-xs text-gray-400 dark:text-zinc-600">
-              本サービスの情報は参考情報です。ビザ等の重要事項は必ず公式機関でご確認ください。
-            </p>
+        <footer className="mt-20 border-t border-zinc-800/80 py-10 no-print">
+          <div className="max-w-6xl mx-auto px-5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+              <div className="col-span-2 sm:col-span-1">
+                <Link href="/" className="inline-flex items-center gap-2 mb-3">
+                  <span className="text-xl">🏁</span>
+                  <span className="text-sm font-black tracking-[0.18em] uppercase">
+                    Kome<span className="text-accent">Bound</span>
+                  </span>
+                </Link>
+                <p className="text-[11px] text-zinc-500 leading-relaxed">
+                  日本人エンデュランスアスリートの<br />
+                  海外遠征を 1 ページで。
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+                  Pages
+                </p>
+                <ul className="space-y-1.5 text-xs">
+                  <li><Link href="/" className="text-zinc-400 hover:text-white transition">ホーム</Link></li>
+                  <li><Link href="/races" className="text-zinc-400 hover:text-white transition">レース一覧</Link></li>
+                  <li><Link href="/about" className="text-zinc-400 hover:text-white transition">About</Link></li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+                  Project
+                </p>
+                <ul className="space-y-1.5 text-xs">
+                  <li>
+                    <a
+                      href="https://github.com/IKey18/komebound"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-400 hover:text-white transition"
+                    >
+                      GitHub Repo ↗
+                    </a>
+                  </li>
+                  <li>
+                    <Link href="/about" className="text-zinc-400 hover:text-white transition">
+                      開発ストーリー
+                    </Link>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/IKey18/komebound/issues"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-400 hover:text-white transition"
+                    >
+                      フィードバック ↗
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+                  Built with
+                </p>
+                <ul className="space-y-1.5 text-xs text-zinc-400">
+                  <li>Next.js 14</li>
+                  <li>Anthropic Claude</li>
+                  <li>Vercel + Upstash</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-600 font-bold">
+                Race · Travel · Prepare
+              </p>
+              <p className="text-[10px] text-zinc-600 text-center sm:text-right">
+                生成情報は参考です。ビザ等の重要事項は公式機関でご確認ください。
+              </p>
+            </div>
           </div>
         </footer>
       </body>

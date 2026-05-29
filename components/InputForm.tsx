@@ -352,8 +352,21 @@ export default function InputForm() {
       </div>
 
       {error && (
-        <div className="p-3 bg-red-950/50 border border-red-800/60 rounded-lg text-red-300 text-sm">
-          {error}
+        <div className="p-4 bg-red-950/40 border border-red-800/60 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-400 text-base leading-tight">⚠</span>
+            <div className="flex-1 min-w-0">
+              <p className="text-red-300 text-sm font-semibold mb-1">生成に失敗しました</p>
+              <p className="text-red-300/80 text-xs leading-relaxed">{error}</p>
+              <button
+                type="button"
+                onClick={() => setError(null)}
+                className="mt-3 text-[11px] uppercase tracking-[0.18em] font-bold text-red-300 hover:text-red-200 underline underline-offset-2"
+              >
+                閉じてもう一度試す
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
