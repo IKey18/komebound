@@ -1,291 +1,280 @@
-# RaceReady — CLAUDE.md
+# CLAUDE.md — KomeBound Project Handover
 
-このファイルはClaude Codeがプロジェクトを把握するための設計書。
-開発を始める前に必ず読むこと。
-
----
-
-## 1. プロジェクト概要
-
-**RaceReady** — 海外レース遠征する持久系アスリート向けの、AI統合ブリーフィングWebアプリ。
-
-レース名と出発地・パスポートを入力すると、ビザ・移動・食事・天気・機材輸送・通貨・現地情報を**1ページの統合レポート**として生成する。
-
-**ターゲットユーザー：**
-- 海外トライアスロン（70.3、IRONMAN）に出る人
-- 海外マラソン（メジャー大会・海外開催レース）に出る人
-- HYROX海外大会に出る人
-- ウルトラマラソン海外遠征する人
-
-**競合との差別化：**
-- TrainingPeaks等：練習プラン特化、遠征準備はカバーしない
-- ビザチェッカー系：ビザだけ、生活情報なし
-- Globally Based等の汎用旅行AI：観光客向け、レース特化情報なし
-- **RaceReadyは「持久系アスリートの海外遠征準備」に特化**
+> Claude (or any AI assistant) を新しいセッションで使う時のコンテキスト引継ぎ文書。
+> このプロジェクト KomeBound の現状・設計判断・ハマりどころを 1 ファイルで把握できる。
 
 ---
 
-## 2. なぜこれを作るのか（就活ストーリー用）
+## 1. このプロダクトは何か
 
-開発者自身がトライアスロン遠征（IRONMAN Vietnam Danang 2027等）を予定しており、遠征準備で「バイク輸送ルール」「カーボローディング食を探す」「時差対応」など複数サイトを行き来する必要があり非効率だった。AIで一発生成できれば自分も使うし、同じ悩みを持つアスリートにも価値がある。
+**KomeBound** — 海外レース遠征プラン生成 Webアプリ
 
----
+レース名と出発地・パスポート国を入力すると、Claude API + Web Search で **9 セクションの遠征プラン**（ビザ / フライト / 宿泊 / 食事 / 気候 / 機材輸送 / 通貨 / 注意事項 / 現地アプリ）を 1 ページに生成。観光客向け情報ではなく **持久系アスリート（トライアスロン・マラソン・HYROX・ウルトラ）特化**。
 
-## 3. MVP機能仕様
-
-### 入力フォーム
-- **レース名 or 開催地**（テキスト入力、自由記述）
-  - 例：「IRONMAN Vietnam Danang 2027」「ベルリンマラソン」「HYROX Singapore」
-- **出発国・都市**（選択 or 入力）
-- **競技種目**（選択）：トライアスロン / マラソン / HYROX / ウルトラマラソン / その他
-- **パスポート国籍**（選択）
-- **(任意) 出発予定日**
-
-### 出力：1ページの統合ブリーフィング
-
-Claude APIが以下の9セクションを生成する：
-
-1. 🛂 **ビザ・入国情報** — パスポート別の要否、申請方法、所要日数
-2. ✈️ **フライト・空港移動** — おすすめ航空会社、空港から会場までの手段
-3. 🏨 **宿泊エリア** — 会場近くで便利なエリア、価格帯
-4. 🍝 **レース前後の食事** — カーボローディング対応店、コンビニ・スーパー
-5. 🌡️ **気候・天候** — 開催時期の平均気温・湿度、対策
-6. 🚴 **機材輸送** — 種目別の機材輸送方法（バイク・ランギア等）
-7. 💰 **通貨・決済** — 現地通貨、おすすめのカード・キャッシング戦略
-8. ⚠️ **注意事項** — 法律（持ち込み禁止物等）、治安、衛生
-9. 📱 **必須現地アプリ** — 配車・地図・翻訳・決済アプリ
-
-### UI構造
-- トップページ：入力フォーム
-- 生成中画面：プログレスバー＋広告枠（後で実装）
-- 結果画面：9セクションをカード形式で表示、PDF保存・シェア可能
+- **Brand etymology**: 「Kome（米）」= 日本のカーボローディング × 「Bound」= レースへ向かう
+- **Original name**: 開発中は "RaceReady" だったが、URL 衝突回避＋識別性で改名
+- **Live**: https://komebound.vercel.app
+- **Repo**: https://github.com/IKey18/komebound
+- **Owner**: IKey18 (GitHub) / `213277443+IKey18@users.noreply.github.com`（git author email）
 
 ---
 
-## 4. 技術スタック
+## 2. プロダクトの完成度
 
-| レイヤー | 選定 | 理由 |
-|---------|------|------|
-| Frontend | **Next.js 14 (App Router)** + TypeScript + Tailwind CSS | Vercel即デプロイ、SEO対応 |
-| Backend | **Next.js API Routes** | Python不要、フルスタックTS |
-| AI | **Claude API (claude-sonnet-4-20250514)** | 文章生成と検索ツールの統合 |
-| Web検索 | **Claude API内蔵のweb_searchツール** | 最新情報取得 |
-| PDF出力 | **jsPDF** + html2canvas | クライアント側で完結 |
-| i18n | **next-intl** | 将来の多言語化対応 |
-| Hosting | **Vercel** | 無料枠、CDN自動 |
-| DB | **なし（MVP）** | 将来Supabase or Vercel Postgres |
-| 解析 | **Vercel Analytics** | 無料 |
+**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った v0.1.0。
+
+### ✅ 動いてる機能
+- 9セクション遠征プラン生成（Claude Haiku 4.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
+- 44大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM 6 + UTMB + HYROX Singapore）
+- 各レース個別ページ SSG（44 ページ、OG metadata 付き）
+- **インタラクティブ世界地図** (`/races` Map view、react-simple-maps)
+- レース日カウントダウン（Days:Hrs:Min ライブ更新）
+- スポーツ別チェックリスト（45項目以上、localStorage 永続）
+- PDF 出力（印刷用 CSS）
+- シェアバー（X / LINE / URLコピー / Native Share）
+- .ics カレンダー追加
+- レース履歴（直近5件、localStorage）
+- レース入力オートコンプリート（44大会から候補表示）
+- ホーム入力例ボタン（IRONMAN Texas / Berlin / HYROX）
+- 動的 OGP 画像（Edge runtime、X/LINE シェア時のカード）
+- カスタム 404 ページ
+- モバイル用 FAB TOC（結果ページのセクションジャンプ）
+- アクセシビリティ: focus-visible リング、skip-to-content リンク、aria-* 整備
+- ダークモード固定（zinc-950 ベース、ライム/シアン アクセント）
+
+### ⚠️ 既知の制限
+- **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
+- **streaming 表示はまだ**: LoadingScreen の ✓進行表示で代替してる（本物のリアルタイム streaming は未実装）
+- **UIコンポーネントのテストなし**: lib 層のみ単体テスト 30件
+- **世界地図はモバイルで操作やや重い**: 検討候補は LeafletJS への乗り換え
 
 ---
 
-## 5. ディレクトリ構成
+## 3. 技術スタック
+
+| Layer | Tech |
+|---|---|
+| Framework | Next.js 14 (App Router) |
+| Lang | TypeScript (strict) |
+| Style | Tailwind CSS (dark mode class strategy) |
+| AI | Anthropic Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) + web_search tool + prompt caching |
+| Cache | Upstash Redis (REST API) → filesystem fallback |
+| Map | react-simple-maps@3 + d3-geo + world-atlas TopoJSON CDN |
+| OG画像 | next/og (Edge runtime) |
+| Testing | Vitest |
+| Deploy | Vercel + Vercel Analytics |
+| CI | GitHub Actions (typecheck + lint + build + test) |
+
+---
+
+## 4. ディレクトリ構成
 
 ```
-race-ready/
-├── CLAUDE.md                       # このファイル
-├── README.md
-├── .env.local
-├── next.config.js
-├── tailwind.config.ts
-├── package.json
-│
-├── app/
-│   ├── layout.tsx                  # ルートレイアウト
-│   ├── page.tsx                    # トップ：入力フォーム
-│   ├── globals.css
-│   ├── briefing/
-│   │   └── [id]/
-│   │       └── page.tsx            # 結果ページ
-│   ├── api/
-│   │   └── generate/
-│   │       └── route.ts            # POST /api/generate
-│   ├── about/
-│   │   └── page.tsx
-│   └── terms/
-│       └── page.tsx
-│
-├── components/
-│   ├── InputForm.tsx
-│   ├── LoadingScreen.tsx
-│   ├── BriefingReport.tsx
-│   ├── SectionCard.tsx
-│   ├── ShareButtons.tsx
-│   ├── DownloadButton.tsx
-│   └── ui/
-│
-├── lib/
-│   ├── claude.ts                   # Claude APIクライアント
-│   ├── prompts.ts                  # プロンプトテンプレート
-│   ├── types.ts                    # TypeScript型定義
-│   └── utils.ts
-│
-└── public/
-    └── og-image.png
+app/
+  page.tsx                    # ホーム（ヒーロー + 入力フォーム + Why セクション）
+  layout.tsx                  # 全体レイアウト + ヘッダー + フッター
+  globals.css                 # ダークテーマ変数, print CSS, focus rings
+  not-found.tsx               # カスタム 404
+  opengraph-image.tsx         # 動的 OGP 画像 (Edge runtime)
+  sitemap.ts / robots.ts      # SEO
+  about/page.tsx              # 開発ストーリー + 技術スタック + Architecture Highlights
+  races/page.tsx              # レースディレクトリ（Grid/Map 切替 + フィルタ）
+  races/[slug]/page.tsx       # 個別レースページ (SSG)
+  briefing/[id]/page.tsx      # 生成結果ページ wrapper
+  api/generate/route.ts       # POST: プラン生成 (Anthropic SDK)
+  api/briefing/[id]/route.ts  # GET: ID指定で取得（共有URL用）
+  api/health/route.ts         # ヘルスチェック + cache backend 表示
+
+components/
+  InputForm.tsx               # 入力 + オートコンプリート + 例ボタン + prefill インジケーター
+  BriefingClient.tsx          # 結果ページ クライアント側ロジック（履歴保存 + フォールバック）
+  BriefingReport.tsx          # 結果ページ メインUI（フェーズ別構造 + TL;DR + 関連UIまとめ）
+  SectionCard.tsx             # 折りたたみ式セクション（markdown 風レンダ + linkify + favicon sources）
+  AppsCard.tsx                # 現地アプリ専用カード（アプリアイコン + Store 検索リンク）
+  RaceCard.tsx                # /races ディレクトリのカード
+  RaceList.tsx                # /races フィルタ + Grid/Map view 切替
+  WorldMap.tsx                # 世界地図ビュー（react-simple-maps）
+  Countdown.tsx               # レース日カウントダウン
+  Checklist.tsx               # スポーツ別チェックリスト
+  ShareBar.tsx                # シェア + PDF
+  AddToCalendarButton.tsx     # .ics ダウンロード
+  QuickLinks.tsx              # フライト/ホテル/eSIM アフィリ動線
+  RecentPlans.tsx             # 履歴
+  LoadingScreen.tsx           # 生成中UI（✓進行 + トリビア）
+  MobileToc.tsx               # モバイル用 FAB セクション目次
+
+lib/
+  claude.ts                   # Claude API ラッパー（maxRetries: 5 で 529 対応）
+  prompts.ts                  # プロンプト定義（raceMeta + 9 sections, sport-specific guidance）
+  cache.ts                    # 多層キャッシュ（Upstash > filesystem）
+  races.ts                    # 大会シードデータ + sport tints/icons
+  race-coords.ts              # 大会の lat/lng（地図用、別ファイルで管理）
+  types.ts                    # 型定義
+  url.ts                      # BASE URL ヘルパー
+
+lib/*.test.ts                 # Vitest 単体テスト 30件
+.github/workflows/ci.yml      # GitHub Actions CI
 ```
 
 ---
 
-## 6. API設計
+## 5. 重要な設計判断
 
-### POST `/api/generate`
+### Claude Haiku 4.5 を選んだ理由
+- Sonnet 4.6 比で出力トークン単価約 1/5
+- 9セクション構造化日本語生成は Haiku で品質十分と判断
+- 1リクエスト約 $0.02-0.05、Sonnet なら $0.15-0.25
+- トレードオフ: 文化ニュアンス劣化を受容
 
-**Request:**
-```json
-{
-  "raceName": "IRONMAN Vietnam Danang 2027",
-  "departureCountry": "Japan",
-  "departureCity": "Tokyo",
-  "sport": "triathlon",
-  "passportCountry": "Japan",
-  "travelDate": "2027-05-10"
-}
-```
+### prompt caching + max_uses で API コスト抑制
+- `cache_control: { type: 'ephemeral' }` を system prompt に → 同セッション内 90% 割引
+- web_search に `max_uses: 5` → 内部検索回数キャップ
 
-**Response:**
-```json
-{
-  "status": "success",
-  "briefing": {
-    "raceName": "IRONMAN Vietnam Danang 2027",
-    "generatedAt": "2026-05-12T08:00:00Z",
-    "sections": {
-      "visa": { "title": "ビザ・入国", "content": "...", "sources": [...] },
-      "flight": { "title": "フライト・空港移動", "content": "...", "sources": [...] },
-      "accommodation": { "title": "宿泊エリア", "content": "...", "sources": [...] },
-      "food": { "title": "レース前後の食事", "content": "...", "sources": [...] },
-      "weather": { "title": "気候・天候", "content": "...", "sources": [...] },
-      "equipment": { "title": "機材輸送", "content": "...", "sources": [...] },
-      "currency": { "title": "通貨・決済", "content": "...", "sources": [...] },
-      "safety": { "title": "注意事項", "content": "...", "sources": [...] },
-      "apps": { "title": "必須現地アプリ", "content": "...", "sources": [...] }
-    }
-  }
-}
-```
+### キャッシュ多層化
+- 大会情報は数ヶ月単位で変化しない → TTL 30 日
+- キー: `SHA-256(レース×出発×競技×パスポート) → 16文字 hex`
+- バックエンド優先順位:
+  1. **Upstash Redis** (env vars 設定時) → 共有URL本格化
+  2. **filesystem** (`.cache/briefings/` local, `/tmp/race-ready/briefings/` Vercel)
+- 切替は env var 検出だけ、コードロジックは同じ
+- `activeBackendName()` で `/api/health` から確認可能
+
+### SSG vs SSR
+- /races/[slug] は `generateStaticParams` で全44ページ事前ビルド
+- 個別レースは中身が変わらない → 静的最強
+- /briefing/[id] は動的（生成内容ごと違う）
+
+### JSON 出力の堅牢化
+- Claude が `<cite>` タグを混入 → 自動 strip
+- レスポンス内の JSON は括弧バランス追跡で抽出（コードフェンス/前後テキスト混在に強い）
+- 529 (overloaded) は SDK の自動リトライ 5 回
+
+### ダークモード固定
+- 最初は dual mode 試したが SectionCard だけ light/dark 残ってちぐはぐに
+- `<html className="dark">` 強制で dark 優先固定
+- 各コンポーネントの `dark:` クラスは生かしたまま（リファクタ余地）
 
 ---
 
-## 7. Claude API実装方針（lib/claude.ts）
+## 6. デプロイ・運用
 
-```typescript
-import Anthropic from '@anthropic-ai/sdk';
+### Vercel
+- Project: `komebound` (allen-s-projects111 team)
+- Connected GitHub: `IKey18/komebound`
+- Custom domain なし、`komebound.vercel.app` 使用
+- 環境変数 (Production + Preview):
+  - `ANTHROPIC_API_KEY` (Anthropic Console 発行)
+  - `NEXT_PUBLIC_APP_URL=https://komebound.vercel.app`
+  - `UPSTASH_REDIS_REST_URL` (Upstash)
+  - `UPSTASH_REDIS_REST_TOKEN` (Upstash)
 
-const client = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
+### Upstash Redis
+- DB name: `komebound`
+- Region: Asia-Pacific (Tokyo)
+- Free Tier (10k req/day で十分)
 
-export async function generateBriefing(input: BriefingInput) {
-  const prompt = buildBriefingPrompt(input);
-  
-  const message = await client.messages.create({
-    model: 'claude-sonnet-4-20250514',
-    max_tokens: 8000,
-    tools: [
-      {
-        type: 'web_search_20250305',
-        name: 'web_search',
-      },
-    ],
-    messages: [{ role: 'user', content: prompt }],
-  });
-  
-  return parseBriefingResponse(message);
-}
-```
+### GitHub Actions CI
+- Push / PR で `tsc --noEmit` + `next lint` + `next build` + `vitest run`
+- ANTHROPIC_API_KEY はビルド時には不要（dummy で OK）
 
-### プロンプト設計の方針
-
-- レース情報・出発地・パスポート国籍を明示
-- 9セクションをJSON形式で返すよう指示
-- 各セクションに **content（本文）** と **sources（情報源URL）** を含める
-- Web検索ツールを使って最新情報を取得させる
-- 日本語で出力（v1）、将来的に多言語化
-
----
-
-## 8. 環境変数
-
-```env
-# .env.local
-ANTHROPIC_API_KEY=your_key_here
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+### ローカル起動
+```bash
+cp .env.example .env.local
+# ANTHROPIC_API_KEY を設定
+npm install
+npm run dev          # http://localhost:3000
+npm test             # 30 tests
+npm run build        # 本番ビルド検証
 ```
 
 ---
 
-## 9. 開発フェーズ
+## 7. 過去のハマりどころ（リプレイ回避用）
 
-### Phase 1: コア動作（最初の1週間）
-- [ ] Next.jsプロジェクト初期化
-- [ ] 入力フォーム（components/InputForm.tsx）
-- [ ] Claude API連携（lib/claude.ts、API Route）
-- [ ] 9セクション生成のプロンプト調整
-- [ ] 結果画面（components/BriefingReport.tsx）
-- [ ] **動くデモを作る**
+### Claude API 401
+- Vercel に貼ったキーが古かった/間違ってた
+- → Anthropic Console で新キー発行して Vercel env 上書き → Redeploy
 
-### Phase 2: UX改善（次の1週間）
-- [ ] LoadingScreen（プログレス・広告枠）
-- [ ] PDF出力（jsPDF）
-- [ ] シェアボタン（X・LINE・URLコピー）
-- [ ] ソース表示
-- [ ] レスポンシブ対応
+### Claude API 529 (Overloaded)
+- Anthropic 側の負荷スパイク、コードは無罪
+- → SDK の `maxRetries: 5` で自動救済、それでもダメな時はユーザーに「混雑中」と明示
 
-### Phase 3: 公開準備
-- [ ] 利用規約・免責事項
-- [ ] About ページ
-- [ ] OGP画像
-- [ ] Vercel デプロイ
-- [ ] Vercel Analytics
-- [ ] Twitter/Threadsで告知
+### Vercel "Blocked" deployment
+- Hobby plan で git author が project owner と違うと稀に block
+- → git config を `IKey18 <213277443+IKey18@users.noreply.github.com>` に統一して解決
+- → 緊急時は GitHub Web UI で直接 commit すれば owner author で通る
 
-### Phase 4: マネタイズ
-- [ ] Airalo eSIM アフィリエイト
-- [ ] 旅行保険アフィリ
-- [ ] バイク輸送業者アフィリ
-- [ ] Booking.com アフィリエイト
-- [ ] Google AdSense（PV増えてから）
+### Next.js dev server CSS 不在
+- OneDrive 同期と `.next/` キャッシュ rename が衝突して CSS が 404 配信に
+- → `rm -rf .next && npm run dev` で復旧
 
-### Phase 5: 拡張（将来）
-- [ ] 多言語化（英語版）
-- [ ] レース DB（キャッシュ）
-- [ ] バイク輸送ルール特化機能
-- [ ] レース前後の食事プラン特化機能
-- [ ] ユーザーレビュー機能
+### OneDrive 同期パニック
+- `.next/` 内ファイルが大量に変動して OneDrive が削除確認ダイアログ連発
+- → `.next/` を OneDrive の「常にこのデバイスに保持」に設定 or 同期除外
+
+### Vercel project rename
+- プロジェクト名変えても auto URL (`<name>.vercel.app`) は引き継がれない
+- → Domains タブで新 URL を手動 Add 必要
+- → 旧 URL は Remove 推奨（SEO 重複回避）
+
+### Edge runtime と絵文字
+- `next/og` の ImageResponse は絵文字フォント未搭載 → 絵文字を含む OGP は **空 PNG** になる
+- → OGP 内は英字テキストのみで構成
+
+### 日本語パス + Next.js
+- `C:\Users\<user>\OneDrive\デスクトップ\rece-ready` で git や fs 系がたまにメッセージ化け
+- → 動作には影響なし、英字パスに移すと完全解決（OneDrive 制約で今は据置）
 
 ---
 
-## 10. 重要な注意事項
+## 8. 次にやるなら
 
-1. **生成内容は参考情報**であることを明記。ビザ等は必ず公式サイトで確認するよう注意書きを出力に含める。
-2. **Claude APIのコスト管理**：1リクエスト約$0.05-0.15想定。MVP段階なら問題なし。
-3. **Web検索の使用**：必ず最新情報を取得するためweb_searchツールを使う。
-4. **ユーザー入力のサニタイズ**：プロンプトインジェクション対策。
-5. **レート制限**：将来的にIP単位で制限。
-6. **エラーハンドリング**：Claude APIエラー時のフォールバック表示。
+### コスト変動なしで効くもの
+- **ストリーミング表示**: LoadingScreen の ✓進行は擬似的、本物はマーカー方式で Claude streaming → 3-4h
+- **2レース比較**: "Texas vs Cozumel どっち" UI、1日
+- **race detail に countdown 統合**: /races/[slug] にも巨大カウントダウン
+- **WorldMap を Leaflet に乗り換え**: 現状の react-simple-maps はモバイル操作性が今ひとつ
 
----
+### コスト変動あり
+- **70.3 series 追加**: IRONMAN 70.3 全80大会 → race-coords.ts 拡大
+- **マラソン追加**: ahotu.com 参考に 10,000人以上の主要 20-30 大会
+- **HYROX 全シーズン**: hyrox.com 公式から拾う
 
-## 11. 最初にやること（Claude Codeへの指示）
+### 信頼性
+- **UIコンポーネントテスト**: React Testing Library + happy-dom
+- **e2e テスト**: Playwright で main flow 1本
+- **Sentry / Logflare 連携**: 本番エラー追跡
 
-```
-CLAUDE.mdを読みました。Phase 1から開始します。
-
-まず以下を実行してください：
-1. Next.js 14 + TypeScript + Tailwind CSS でプロジェクト初期化
-2. @anthropic-ai/sdk をインストール
-3. components/InputForm.tsx を作成
-4. app/api/generate/route.ts を作成
-5. lib/prompts.ts に9セクション生成用プロンプトを書く
-6. app/briefing/[id]/page.tsx に結果表示画面を作成
-
-完了したら確認用に実際に動かしてみてください。
-```
+### 収益化（将来）
+- Booking.com / Airalo アフィリエイトコード仕込み (`QuickLinks` 既に動線あり)
+- Google AdSense (PV 増えてから)
 
 ---
 
-## 12. プロジェクトの哲学
+## 9. 開発フローのコンベンション
 
-- **「狭く・深く」**：トライアスリート/マラソンランナーの遠征準備に特化
-- **「正確さより統合性」**：個別情報は既存サービスにある。価値は「全部1ページに集約」
-- **「個人開発の現実」**：完璧を目指さない。動くものを早く出して、フィードバックで改善
-- **「就活アピール」**：技術力ではなく**思考プロセスと完成度**で評価される設計
+- ブランチ: 現状 main 直 push が多い。今後 feature branch + PR 推奨
+- コミットメッセージ: 英語、imperative mood 推奨（"Add X" / "Fix Y" / "Refactor Z"）
+- ファイル命名: PascalCase コンポーネント、kebab-case URL slug、camelCase 変数
+- import: `@/` alias で project root 起点
+- console.log: 本番コードでは原則使わない（`[cache] backend:` ログのみ意図的）
+
+---
+
+## 10. このプロジェクトの「物語」
+
+開発者自身が **IRONMAN Vietnam Danang** への遠征を計画したとき、ビザ・バイク輸送・カーボローディング店・配車アプリを別々のサイトで集めるのに 6時間で12サイトを行き来していた。
+旅行系サービスは観光客向けで、アスリート視点（「Tesco が徒歩5分」「JAL のバイク輸送 ¥20,000」みたいな粒度）が抜けていた。
+だったら作ろうと思った。それが KomeBound の始まり。
+
+就活ポートフォリオでは "なぜ作ったか" の説得力が技術力以上に評価される。この物語を About ページと README で語っている。
+
+---
+
+## 11. 連絡先・参考URL
+
+- Live: https://komebound.vercel.app
+- Repo: https://github.com/IKey18/komebound
+- Anthropic Console: https://console.anthropic.com
+- Vercel Dashboard: https://vercel.com/allen-s-projects111/komebound
+- Upstash Console: https://console.upstash.com
