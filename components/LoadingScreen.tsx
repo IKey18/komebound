@@ -74,7 +74,7 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
             <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
             {phase.badge}
           </div>
-          <span className="text-[11px] tabular-nums uppercase tracking-[0.18em] text-zinc-500">
+          <span className="text-[11px] tabular-nums uppercase tracking-[0.18em] text-zinc-400">
             {elapsed}s
           </span>
         </div>
@@ -82,7 +82,7 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
         <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-1 truncate">
           {raceName || '遠征プラン'}
         </h2>
-        <p className="text-xs text-zinc-500 mb-6">{phase.note}</p>
+        <p className="text-xs text-zinc-400 mb-6">{phase.note}</p>
 
         {/* Progress */}
         <div
@@ -96,9 +96,9 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
           <div className="flex items-end justify-between mb-2">
             <span className="text-3xl font-black tabular-nums text-white leading-none">
               {percent}
-              <span className="text-base text-zinc-500 ml-0.5">%</span>
+              <span className="text-base text-zinc-400 ml-0.5">%</span>
             </span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-500 font-medium">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400 font-medium">
               {progress.sources > 0 ? `情報源 ${progress.sources} 件を確認` : '通常 60 秒ほど'}
             </span>
           </div>
@@ -112,18 +112,18 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
 
         {/* Live research feed */}
         <div className="mb-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold mb-3">
             Live Research
           </p>
           <ul className="space-y-2 min-h-[5.5rem]" aria-live="polite">
             {recentSearches.length === 0 && (
-              <li className="flex items-center gap-2 text-xs text-zinc-500">
+              <li className="flex items-center gap-2 text-xs text-zinc-400">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
                 調査の準備をしています…
               </li>
             )}
             {hiddenSearches > 0 && (
-              <li className="text-[10px] text-zinc-600 pl-6">ほか {hiddenSearches} 件の検索</li>
+              <li className="text-[10px] text-zinc-400 pl-6">ほか {hiddenSearches} 件の検索</li>
             )}
             {recentSearches.map((query, i) => {
               const latest = i === recentSearches.length - 1 && !writing && !organizing;
@@ -161,7 +161,7 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
                     ? 'border-lime-400/70 bg-lime-400/10 text-lime-200'
                     : done
                     ? 'border-zinc-700 bg-zinc-900 text-zinc-300'
-                    : 'border-zinc-800/70 text-zinc-600')
+                    : 'border-zinc-800/70 text-zinc-400')
                 }
               >
                 <span className={started ? '' : 'opacity-40 grayscale'} aria-hidden>
@@ -180,7 +180,7 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
         </ul>
 
         <div className="border-t border-zinc-800 pt-5 text-center">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-600 font-bold mb-2">
+          <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-400 font-bold mb-2">
             Did you know
           </p>
           <p className="text-xs text-zinc-400 leading-relaxed min-h-[3rem]">{TIPS[tipIdx]}</p>

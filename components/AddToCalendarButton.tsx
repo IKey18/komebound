@@ -70,7 +70,7 @@ export default function AddToCalendarButton({ briefing }: Props) {
     <button
       onClick={handleClick}
       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-700 bg-zinc-900/70 backdrop-blur text-sm text-zinc-300 hover:border-lime-400/60 hover:text-white transition-all"
-      aria-label="カレンダーに追加（.ics ダウンロード）"
+      title="カレンダーに追加（.ics ダウンロード）"
     >
       <span>📅</span>
       <span className="font-semibold">カレンダー追加</span>

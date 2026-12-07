@@ -79,10 +79,10 @@ export default function ShareBar({ briefing }: ShareBarProps) {
           target="_blank"
           rel="noopener noreferrer"
           className={btn}
-          aria-label="Xでシェア"
         >
-          <span className="font-black">𝕏</span>
-          <span>Share</span>
+          {/* Plain text so the accessible name matches what is on screen. */}
+          <span className="font-black">X</span>
+          <span>でシェア</span>
         </a>
 
         <a

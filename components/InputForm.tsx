@@ -135,11 +135,11 @@ export default function InputForm() {
         )}
         <div className="flex items-center justify-between mb-2">
           <label htmlFor="raceName" className={labelClass + ' mb-0'}>
-            レース名 <span className="text-zinc-600 normal-case tracking-normal text-[10px]">(Race)</span> <span className="text-lime-400">*</span>
+            レース名 <span className="text-zinc-400 normal-case tracking-normal text-[10px]">(Race)</span> <span className="text-lime-400">*</span>
           </label>
           <Link
             href="/races"
-            className="text-[10px] uppercase tracking-[0.18em] font-bold text-zinc-500 hover:text-lime-300 transition-colors"
+            className="text-[10px] uppercase tracking-[0.18em] font-bold text-zinc-400 hover:text-lime-300 transition-colors"
           >
             一覧から探す →
           </Link>
@@ -221,7 +221,7 @@ export default function InputForm() {
             </ul>
           )}
         </div>
-        <p className="mt-1.5 text-[10px] text-zinc-500">
+        <p className="mt-1.5 text-[10px] text-zinc-400">
           一覧にない大会も、自由に入力できます。
         </p>
 
@@ -376,7 +376,7 @@ export default function InputForm() {
             {!loading && <span className="group-hover:translate-x-1 transition-transform">→</span>}
           </span>
         </button>
-        <p className="text-center text-[10px] uppercase tracking-[0.18em] text-zinc-500 font-medium">
+        <p className="text-center text-[10px] uppercase tracking-[0.18em] text-zinc-400 font-medium">
           約60秒で生成 · 同条件2回目以降は即時表示
         </p>
       </div>
