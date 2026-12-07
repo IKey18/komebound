@@ -138,6 +138,23 @@ test.describe('pages', () => {
     expect(sitemap).toContain('/sample');
   });
 
+  test('no page scrolls sideways', async ({ page }) => {
+    // A result page for a race with a big time difference, so the jet-lag table renders.
+    const berlin = { ...BRIEFING, raceName: 'BMW Berlin Marathon', raceMeta: { ...BRIEFING.raceMeta!, raceDate: '2027-09-26' } };
+    await seedBriefing(page, 'berlin0000000000', berlin);
+
+    for (const path of ['/', '/races', '/races/ironman-texas', '/sample', '/about', '/briefing/berlin0000000000']) {
+      await page.goto(path);
+      await expect(page.locator('main')).toBeVisible();
+      if (path.startsWith('/briefing')) await expect(page.getByRole('list', { name: '時差調整のスケジュール' })).toBeVisible();
+      const { scroll, client } = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }));
+      expect(scroll, path).toBeLessThanOrEqual(client);
+    }
+  });
+
   test('about and 404', async ({ page }) => {
     await page.goto('/about');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

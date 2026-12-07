@@ -9,6 +9,8 @@ import TravelEssentials from '@/components/TravelEssentials';
 import PrepTimeline from '@/components/PrepTimeline';
 import SectionHeading from '@/components/SectionHeading';
 import Flag from '@/components/Flag';
+import JetLagPlan from '@/components/JetLagPlan';
+import { buildJetLagPlan } from '@/lib/jetlag-plan';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,6 +51,7 @@ export default async function RaceDetailPage({ params }: Props) {
     arrivalDays: travel.arrivalDays,
     entrySummary: travel.country?.entry.action,
   });
+  const jetLagPlan = buildJetLagPlan(travel.jetLag, travel.arrivalDays);
 
   const related = RACES.filter(
     (r) => r.slug !== race.slug && (r.country === race.country || r.sport === race.sport),
@@ -125,7 +128,7 @@ export default async function RaceDetailPage({ params }: Props) {
                   <dd className="font-bold text-white text-right">
                     {travel.jetLag.offsetHours === 0
                       ? 'なし'
-                      : `${travel.jetLag.offsetHours > 0 ? '+' : ''}${travel.jetLag.offsetHours}時間`}
+                      : `${travel.jetLag.offsetHours > 0 ? '+' : '−'}${Math.abs(travel.jetLag.offsetHours)}時間`}
                   </dd>
                 </div>
               )}
@@ -174,9 +177,18 @@ export default async function RaceDetailPage({ params }: Props) {
             title="レース日から逆算した準備"
             description="遠征プランを作成すると、大会日をもとに実際の日付つきで表示されます。"
           />
-          <div className="max-w-3xl">
-            <PrepTimeline items={timeline} />
-          </div>
+          {jetLagPlan ? (
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6 items-start">
+              <PrepTimeline items={timeline} />
+              <div className="lg:sticky lg:top-24">
+                <JetLagPlan plan={jetLagPlan} arrivalDays={travel.arrivalDays} />
+              </div>
+            </div>
+          ) : (
+            <div className="max-w-3xl">
+              <PrepTimeline items={timeline} />
+            </div>
+          )}
         </section>
 
         {/* Main CTA */}

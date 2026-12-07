@@ -17,6 +17,8 @@ import { findRaceByName, raceTravel, typicalRaceDate } from '@/lib/travel';
 import { buildPrepTimeline } from '@/lib/prep-timeline';
 import TravelEssentials from './TravelEssentials';
 import PrepTimeline from './PrepTimeline';
+import JetLagPlan from './JetLagPlan';
+import { buildJetLagPlan } from '@/lib/jetlag-plan';
 
 const TLDR_KEYS = ['visa', 'weather', 'equipment'] as const;
 const TLDR_META: Record<string, { label: string; icon: string; tone: string }> = {
@@ -109,6 +111,7 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
     arrivalDays: travel?.arrivalDays ?? 3,
     entrySummary: travel?.country?.entry.action,
   });
+  const jetLagPlan = travel ? buildJetLagPlan(travel.jetLag, travel.arrivalDays) : null;
 
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -387,8 +390,9 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
             {!meta?.raceDate && (
               <p className="text-xs text-zinc-400 mb-4">大会日が確定していないため、レース日からの日数で表示しています。</p>
             )}
-            <div className="max-w-3xl">
+            <div className="max-w-3xl space-y-6">
               <PrepTimeline items={timeline} raceDate={meta?.raceDate} />
+              {jetLagPlan && travel && <JetLagPlan plan={jetLagPlan} arrivalDays={travel.arrivalDays} />}
             </div>
           </section>
 

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Race, SPORT_ICON, defaultDistance } from '@/lib/races';
 import Flag from './Flag';
+import { raceTravel, typicalRaceDate } from '@/lib/travel';
 
 interface Props {
   race: Race;
@@ -18,6 +19,8 @@ export default function RaceCard({ race }: Props) {
   const briefingHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
   const distance = race.distance ?? defaultDistance(race.sport);
   const stripeColor = SPORT_STRIPE[race.sport] || 'bg-zinc-600';
+  const travel = raceTravel(race, typicalRaceDate(race));
+  const offset = travel.jetLag?.offsetHours;
 
   return (
     <article className="group relative bg-zinc-900/60 backdrop-blur rounded-xl border border-zinc-800 hover:border-zinc-600 overflow-hidden transition-all duration-300 flex flex-col">
@@ -50,7 +53,14 @@ export default function RaceCard({ race }: Props) {
             {race.name}
           </Link>
         </h3>
-        <p className="text-xs text-zinc-400 mb-4">{race.city}</p>
+        <p className="text-xs text-zinc-400 mb-1">{race.city}</p>
+        {race.country !== 'Japan' && offset !== undefined && (
+          <p className="text-[11px] text-zinc-400 mb-4 tabular-nums">
+            時差 {offset === 0 ? 'なし' : `${offset > 0 ? '+' : '−'}${Math.abs(offset)}h`}
+            {travel.flightHours !== undefined && <> · 直行便換算 約{travel.flightHours}h</>}
+          </p>
+        )}
+        {(race.country === 'Japan' || offset === undefined) && <div className="mb-3" />}
 
         <dl className="grid grid-cols-2 gap-px bg-zinc-800 rounded-md overflow-hidden mb-4">
           <div className="bg-zinc-950/60 px-3 py-2">

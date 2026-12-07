@@ -241,7 +241,7 @@ export default function Home() {
           title="調べた結果を、使える形で。"
           description="9項目の遠征プランに加えて、一覧に載っている大会では渡航の基本情報と準備スケジュールも自動で付きます。"
         />
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-6 items-start">
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {EXTRAS.map((item) => (
               <li key={item.title} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
