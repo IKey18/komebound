@@ -23,10 +23,37 @@ function reply(stop_reason: string, text?: string) {
   } as unknown as Anthropic.Message;
 }
 
+/**
+ * Stands in for `client.messages.stream()`: when the caller awaits finalMessage(), it
+ * replays each content block (and each text block as small deltas) to the registered
+ * listeners, the way the SDK's MessageStream does, then resolves with the message.
+ */
+function fakeStream(message: Anthropic.Message) {
+  const listeners: Record<string, ((...args: unknown[]) => void)[]> = {};
+  const stream = {
+    on(event: string, listener: (...args: unknown[]) => void) {
+      (listeners[event] ??= []).push(listener);
+      return stream;
+    },
+    async finalMessage() {
+      for (const block of message.content) {
+        if (block.type === 'text') {
+          for (let i = 0; i < block.text.length; i += 7) {
+            listeners.text?.forEach((l) => l(block.text.slice(i, i + 7)));
+          }
+        }
+        listeners.contentBlock?.forEach((l) => l(block));
+      }
+      return message;
+    },
+  };
+  return stream;
+}
+
 function fakeClient(...replies: Anthropic.Message[]) {
   const create = vi.fn();
-  for (const r of replies) create.mockResolvedValueOnce(r);
-  return { client: { messages: { create } } as unknown as Pick<Anthropic, 'messages'>, create };
+  for (const r of replies) create.mockImplementationOnce(() => fakeStream(r));
+  return { client: { messages: { stream: create } } as unknown as Pick<Anthropic, 'messages'>, create };
 }
 
 const now = new Date('2026-12-07T00:00:00Z');
@@ -76,6 +103,48 @@ describe('generateBriefing', () => {
     const error = await generateBriefing(input, { client, now }).catch((e) => e);
     expect(error).toBeInstanceOf(GenerationError);
     expect(error.code).toBe(code);
+  });
+
+  it('reports searches, sources and sections as they stream', async () => {
+    const twoSections = JSON.stringify({
+      sections: {
+        visa: { content: 'ESTA が必要', sources: [] },
+        flight: { content: '直行便あり', sources: [] },
+      },
+    });
+    const message = {
+      stop_reason: 'end_turn',
+      content: [
+        { type: 'server_tool_use', id: 's1', name: 'web_search', input: { query: ' IRONMAN Texas 2027 date ' } },
+        {
+          type: 'web_search_tool_result',
+          tool_use_id: 's1',
+          content: [{ type: 'web_search_result', url: 'https://www.ironman.com/' }, { type: 'web_search_result', url: 'https://example.com/' }],
+        },
+        { type: 'text', text: twoSections },
+      ],
+    } as unknown as Anthropic.Message;
+    const { client } = fakeClient(message);
+    const onProgress = vi.fn();
+
+    await generateBriefing(input, { client, now, onProgress });
+
+    expect(onProgress.mock.calls.map(([p]) => p)).toEqual([
+      { type: 'search', query: 'IRONMAN Texas 2027 date' },
+      { type: 'sources', count: 2 },
+      { type: 'section', key: 'visa' },
+      { type: 'section', key: 'flight' },
+    ]);
+  });
+
+  it('keeps generating when the progress listener throws', async () => {
+    const { client } = fakeClient(reply('end_turn', briefingJson));
+    const onProgress = vi.fn(() => {
+      throw new Error('listener bug');
+    });
+    const briefing = await generateBriefing(input, { client, now, onProgress });
+    expect(briefing.sections.visa.content).toBe('ESTA が必要');
+    expect(onProgress).toHaveBeenCalled();
   });
 
   it('reports invalid output when the text has no briefing JSON', async () => {

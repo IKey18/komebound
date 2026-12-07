@@ -1,24 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
-interface Step {
-  label: string;
-  weight: number; // proportional time
-}
-
-const STEPS: Step[] = [
-  { label: 'ビザ・入国情報を確認', weight: 1.0 },
-  { label: 'フライトと空港アクセスを調査', weight: 1.2 },
-  { label: '宿泊エリアをピックアップ', weight: 0.8 },
-  { label: 'カーボローディング対応店を検索', weight: 0.8 },
-  { label: '気候データを取得', weight: 0.6 },
-  { label: '機材輸送ルールを確認', weight: 1.2 },
-  { label: '通貨と決済をチェック', weight: 0.6 },
-  { label: '注意事項をまとめる', weight: 0.8 },
-  { label: '現地アプリをリストアップ', weight: 0.6 },
-  { label: '遠征プランを仕上げ中', weight: 0.4 },
-];
+import { useEffect, useRef, useState } from 'react';
+import { SECTION_KEYS, SECTION_TITLES } from '@/lib/types';
+import { EMPTY_PROGRESS, LiveProgress, progressRatio } from '@/lib/generate-events';
 
 const TIPS = [
   'IRONMAN Texas のフィニッシャー平均完走時間は約 12 時間。',
@@ -33,12 +17,18 @@ const TIPS = [
   'HYROX は会場で機材提供、自分で運ぶ必要なし。シューズだけは必須。',
 ];
 
-const TOTAL_WEIGHT = STEPS.reduce((s, x) => s + x.weight, 0);
-const ESTIMATED_SECONDS = 50;
+const VISIBLE_SEARCHES = 4;
+const ORGANIZING_AFTER_SECONDS = 6;
 
-export default function LoadingScreen() {
+interface Props {
+  raceName?: string;
+  progress?: LiveProgress;
+}
+
+export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: Props) {
   const [elapsed, setElapsed] = useState(0);
   const [tipIdx, setTipIdx] = useState(() => Math.floor(Math.random() * TIPS.length));
+  const shownRatio = useRef(0);
 
   useEffect(() => {
     const t = setInterval(() => setElapsed((p) => p + 1), 1000);
@@ -50,93 +40,150 @@ export default function LoadingScreen() {
     return () => clearInterval(t);
   }, []);
 
-  // Compute which step we're on based on cumulative weight
-  const targetProgress = Math.min(elapsed / ESTIMATED_SECONDS, 0.92);
-  const totalProgressWeight = targetProgress * TOTAL_WEIGHT;
-  let cum = 0;
-  let activeIdx = 0;
-  for (let i = 0; i < STEPS.length; i++) {
-    cum += STEPS[i].weight;
-    if (totalProgressWeight < cum) {
-      activeIdx = i;
-      break;
-    }
-    activeIdx = i;
+  // The bar only ever moves forward, even when the phase switches from time-based research
+  // progress to section-based writing progress.
+  shownRatio.current = Math.max(shownRatio.current, progressRatio(progress, elapsed));
+  const percent = Math.round(shownRatio.current * 100);
+
+  // When searching has gone quiet but no section has started, the model is cross-checking
+  // what it found; say so rather than leaving the last search looking stuck.
+  const lastSearch = useRef({ count: 0, at: 0 });
+  if (progress.searches.length !== lastSearch.current.count) {
+    lastSearch.current = { count: progress.searches.length, at: elapsed };
   }
-  const progress = Math.round(targetProgress * 100);
-  const remaining = Math.max(ESTIMATED_SECONDS - elapsed, 0);
+  const writing = progress.sections.length > 0;
+  const organizing =
+    !writing && progress.searches.length > 0 && elapsed - lastSearch.current.at >= ORGANIZING_AFTER_SECONDS;
+  const phase = writing
+    ? { badge: 'Writing Your Plan', note: '集めた情報をもとに、9 つの項目をまとめています。' }
+    : organizing
+    ? { badge: 'Organizing', note: '集めた情報を照らし合わせて整理しています。' }
+    : { badge: 'Researching', note: '公式サイトや最新の情報を検索しています。' };
+  const activeSection = progress.sections[progress.sections.length - 1];
+  const recentSearches = progress.searches.slice(-VISIBLE_SEARCHES);
+  const hiddenSearches = progress.searches.length - recentSearches.length;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4 bg-zinc-950 relative">
+    <div className="flex flex-col items-center justify-center min-h-screen px-4 py-10 bg-zinc-950 relative overflow-y-auto">
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
-      <div className="relative w-full max-w-md text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 mb-7 rounded-full border border-lime-400/30 bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-lime-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
-          Building Your Plan
+      <div className="relative w-full max-w-lg">
+        {/* Phase */}
+        <div className="flex items-center justify-between mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-lime-400/30 bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-lime-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
+            {phase.badge}
+          </div>
+          <span className="text-[11px] tabular-nums uppercase tracking-[0.18em] text-zinc-500">
+            {elapsed}s
+          </span>
         </div>
 
-        <div className="relative w-20 h-20 mx-auto mb-6">
-          <div className="absolute inset-0 rounded-full border-2 border-zinc-800" />
-          <div className="absolute inset-0 rounded-full border-2 border-lime-400 border-t-transparent animate-spin" />
-          <div className="absolute inset-0 flex items-center justify-center text-3xl">🏁</div>
-        </div>
-
-        <h2 className="text-xl font-black uppercase tracking-tight text-white mb-6">
-          準備中
+        <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-1 truncate">
+          {raceName || '遠征プラン'}
         </h2>
+        <p className="text-xs text-zinc-500 mb-6">{phase.note}</p>
 
-        <ul className="text-left max-w-xs mx-auto mb-6 space-y-1.5">
-          {STEPS.map((step, i) => {
-            const isDone = i < activeIdx;
-            const isActive = i === activeIdx;
+        {/* Progress */}
+        <div
+          className="mb-6"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          aria-label="遠征プランの作成状況"
+        >
+          <div className="flex items-end justify-between mb-2">
+            <span className="text-3xl font-black tabular-nums text-white leading-none">
+              {percent}
+              <span className="text-base text-zinc-500 ml-0.5">%</span>
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-500 font-medium">
+              {progress.sources > 0 ? `情報源 ${progress.sources} 件を確認` : '通常 60 秒ほど'}
+            </span>
+          </div>
+          <div className="w-full bg-zinc-900 rounded-full h-1.5 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400 rounded-full transition-[width] duration-700 ease-out"
+              style={{ width: `${percent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Live research feed */}
+        <div className="mb-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+            Live Research
+          </p>
+          <ul className="space-y-2 min-h-[5.5rem]" aria-live="polite">
+            {recentSearches.length === 0 && (
+              <li className="flex items-center gap-2 text-xs text-zinc-500">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
+                調査の準備をしています…
+              </li>
+            )}
+            {hiddenSearches > 0 && (
+              <li className="text-[10px] text-zinc-600 pl-6">ほか {hiddenSearches} 件の検索</li>
+            )}
+            {recentSearches.map((query, i) => {
+              const latest = i === recentSearches.length - 1 && !writing && !organizing;
+              return (
+                <li
+                  key={query}
+                  className={
+                    'flex items-start gap-2 text-xs animate-[kb-fade-in_0.4s_ease-out] ' +
+                    (latest ? 'text-lime-200' : 'text-zinc-400')
+                  }
+                >
+                  <span className="w-4 flex-shrink-0 text-center" aria-hidden>
+                    {latest ? '🔎' : <span className="text-lime-400">✓</span>}
+                  </span>
+                  <span className="min-w-0 break-words">{query}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* Sections */}
+        <ul className="grid grid-cols-3 gap-1.5 mb-8">
+          {SECTION_KEYS.map((key) => {
+            const started = progress.sections.includes(key);
+            const active = key === activeSection;
+            const done = started && !active;
+            const [emoji, ...words] = SECTION_TITLES[key].split(' ');
             return (
               <li
-                key={step.label}
+                key={key}
                 className={
-                  'flex items-center gap-2 text-xs transition-all ' +
-                  (isDone
-                    ? 'text-zinc-500'
-                    : isActive
-                    ? 'text-lime-300 font-semibold'
-                    : 'text-zinc-600')
+                  'flex items-center gap-1.5 px-2 py-2 rounded-lg border text-[11px] leading-tight transition-colors ' +
+                  (active
+                    ? 'border-lime-400/70 bg-lime-400/10 text-lime-200'
+                    : done
+                    ? 'border-zinc-700 bg-zinc-900 text-zinc-300'
+                    : 'border-zinc-800/70 text-zinc-600')
                 }
               >
-                <span className="w-4 flex-shrink-0">
-                  {isDone ? (
-                    <span className="text-lime-400">✓</span>
-                  ) : isActive ? (
+                <span className={started ? '' : 'opacity-40 grayscale'} aria-hidden>
+                  {emoji}
+                </span>
+                <span className="min-w-0 truncate">{words.join(' ')}</span>
+                <span className="ml-auto flex-shrink-0">
+                  {done && <span className="text-lime-400">✓</span>}
+                  {active && (
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
-                  ) : (
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-zinc-700" />
                   )}
                 </span>
-                <span className={isDone ? 'line-through' : ''}>{step.label}</span>
               </li>
             );
           })}
         </ul>
 
-        <div className="w-full mb-8">
-          <div className="flex justify-between text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-2 font-medium">
-            <span>{progress}% complete</span>
-            <span>{remaining > 0 ? `est. ${remaining}s` : 'almost done'}</span>
-          </div>
-          <div className="w-full bg-zinc-900 rounded-full h-1.5 overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400 rounded-full transition-all duration-1000 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="border-t border-zinc-800 pt-5">
+        <div className="border-t border-zinc-800 pt-5 text-center">
           <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-600 font-bold mb-2">
             Did you know
           </p>
-          <p className="text-xs text-zinc-400 leading-relaxed min-h-[3rem]">
-            {TIPS[tipIdx]}
-          </p>
+          <p className="text-xs text-zinc-400 leading-relaxed min-h-[3rem]">{TIPS[tipIdx]}</p>
         </div>
       </div>
     </div>

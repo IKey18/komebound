@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
 import { RACES, SPORT_ICON } from '@/lib/races';
 import LoadingScreen from '@/components/LoadingScreen';
+import { requestBriefing } from '@/lib/generate-client';
+import { applyProgress, EMPTY_PROGRESS, LiveProgress } from '@/lib/generate-events';
 
 const PASSPORT_COUNTRIES = [
   '日本', 'アメリカ', 'イギリス', 'ドイツ', 'フランス',
@@ -30,6 +32,7 @@ export default function InputForm() {
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<LiveProgress>(EMPTY_PROGRESS);
   const [showSuggest, setShowSuggest] = useState(false);
   const [activeIdx, setActiveIdx] = useState(-1);
   const [prefilled, setPrefilled] = useState(false);
@@ -94,23 +97,14 @@ export default function InputForm() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setProgress(EMPTY_PROGRESS);
     setLoading(true);
 
     try {
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || data.status === 'error') {
-        throw new Error(data.error || 'エラーが発生しました');
-      }
-
-      const id = data.id as string;
-      sessionStorage.setItem(`briefing_${id}`, JSON.stringify(data.briefing));
+      const { id, briefing } = await requestBriefing(form, (event) =>
+        setProgress((p) => applyProgress(p, event)),
+      );
+      sessionStorage.setItem(`briefing_${id}`, JSON.stringify(briefing));
       router.push(`/briefing/${id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'エラーが発生しました');
@@ -125,7 +119,7 @@ export default function InputForm() {
   if (loading) {
     return (
       <div className="fixed inset-0 z-50">
-        <LoadingScreen />
+        <LoadingScreen raceName={form.raceName} progress={progress} />
       </div>
     );
   }

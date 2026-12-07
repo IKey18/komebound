@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { Briefing, BriefingInput } from './types';
 import { buildBriefingPrompt, SYSTEM_PROMPT } from './prompts';
 import { extractBriefingJson, normalizeBriefing } from './briefing-parse';
+import { GenerationProgress, SectionTracker } from './generate-events';
 
 export const MODEL = 'claude-haiku-5-5';
 
@@ -38,19 +39,31 @@ function getClient(): MessagesClient {
 interface GenerateOptions {
   client?: MessagesClient;
   now?: Date;
+  /** Called as the model searches and writes; used to drive the live progress screen. */
+  onProgress?: (progress: GenerationProgress) => void;
 }
 
 export async function generateBriefing(
   input: BriefingInput,
-  { client = getClient(), now = new Date() }: GenerateOptions = {},
+  { client = getClient(), now = new Date(), onProgress }: GenerateOptions = {},
 ): Promise<Briefing> {
   const messages: Anthropic.MessageParam[] = [
     { role: 'user', content: buildBriefingPrompt(input, now) },
   ];
+  const report = (progress: GenerationProgress) => {
+    // Progress is cosmetic: a failing listener must never break generation.
+    try {
+      onProgress?.(progress);
+    } catch {}
+  };
+  const sectionTracker = new SectionTracker();
+  let sourceCount = 0;
   let text = '';
 
   for (let turn = 0; turn <= MAX_CONTINUATIONS; turn++) {
-    const response = await client.messages.create({
+    // Streaming lets the caller show real progress, and keeps a ~60 s request from sitting
+    // silent behind proxies. The final message is identical to a non-streamed one.
+    const stream = client.messages.stream({
       model: MODEL,
       max_tokens: MAX_TOKENS,
       // Default on Haiku 5.5 is already `medium`; stated so the cost/quality choice is explicit.
@@ -60,6 +73,22 @@ export async function generateBriefing(
       tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }],
       messages,
     });
+    stream.on('contentBlock', (block) => {
+      if (block.type === 'server_tool_use' && block.name === 'web_search') {
+        const query = (block.input as { query?: unknown } | null)?.query;
+        if (typeof query === 'string' && query.trim()) {
+          report({ type: 'search', query: query.trim().slice(0, 120) });
+        }
+      } else if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) {
+        sourceCount += block.content.length;
+        report({ type: 'sources', count: sourceCount });
+      }
+    });
+    stream.on('text', (delta) => {
+      for (const key of sectionTracker.feed(delta)) report({ type: 'section', key });
+    });
+
+    const response = await stream.finalMessage();
 
     for (const block of response.content) {
       if (block.type === 'text') text += block.text;

@@ -1,14 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
-import Anthropic from '@anthropic-ai/sdk';
-import { generateBriefing, GenerationError } from '@/lib/claude';
+import { generateBriefing } from '@/lib/claude';
+import { describeGenerationError } from '@/lib/api-errors';
 import { cacheGetById, cacheSetById, makeKey } from '@/lib/cache';
 import { parseBriefingInput } from '@/lib/briefing-input';
 import { clientIdentifier, limitGeneration } from '@/lib/rate-limit';
+import { GenerateEvent, NDJSON_CONTENT_TYPE } from '@/lib/generate-events';
+
+// A generation with web search takes ~60 s; leave headroom for a slow, paused turn.
+export const maxDuration = 300;
+
+const HEARTBEAT_MS = 15_000;
 
 function errorResponse(status: number, error: string, headers?: HeadersInit) {
   return NextResponse.json({ status: 'error', error }, { status, headers });
 }
 
+/**
+ * Cache hits and request errors answer with plain JSON. A cache miss answers with an NDJSON
+ * stream: progress events while the model searches and writes, then one `done` or `error`.
+ */
 export async function POST(req: NextRequest) {
   let body: unknown;
   try {
@@ -37,24 +47,42 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  try {
-    const briefing = await generateBriefing(input);
-    await cacheSetById(id, briefing);
-    return NextResponse.json({ status: 'success', id, briefing, fromCache: false });
-  } catch (error) {
-    console.error('Generate API error:', error);
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let open = true;
+      const send = (event: GenerateEvent) => {
+        if (!open) return;
+        try {
+          controller.enqueue(encoder.encode(JSON.stringify(event) + '\n'));
+        } catch {
+          // The client went away. Generation still finishes and is cached, so a retry
+          // of the same conditions is answered instantly.
+          open = false;
+        }
+      };
+      const heartbeat = setInterval(() => send({ type: 'ping' }), HEARTBEAT_MS);
 
-    if (error instanceof GenerationError) {
-      return error.code === 'refusal'
-        ? errorResponse(422, '入力内容では遠征プランを作成できませんでした。レース名を見直してください。')
-        : errorResponse(502, '遠征プランの生成に失敗しました。もう一度お試しください。');
-    }
-    if (error instanceof Anthropic.RateLimitError) {
-      return errorResponse(429, 'リクエストが集中しています。しばらく待ってからお試しください。');
-    }
-    if (error instanceof Anthropic.APIError && (error.status === 529 || error.status === 503)) {
-      return errorResponse(503, '生成サーバーが混雑しています。1〜2分待ってからお試しください。');
-    }
-    return errorResponse(500, '生成中にエラーが発生しました。時間をおいて再度お試しください。');
-  }
+      try {
+        const briefing = await generateBriefing(input, { onProgress: send });
+        await cacheSetById(id, briefing);
+        send({ type: 'done', id, briefing });
+      } catch (error) {
+        console.error('Generate API error:', error);
+        const { status, message } = describeGenerationError(error);
+        send({ type: 'error', status, error: message });
+      } finally {
+        clearInterval(heartbeat);
+        if (open) controller.close();
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      'Content-Type': NDJSON_CONTENT_TYPE,
+      'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no',
+    },
+  });
 }
