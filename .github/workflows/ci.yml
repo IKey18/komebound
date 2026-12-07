@@ -15,11 +15,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Type check
         run: npx tsc --noEmit
@@ -30,7 +33,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Dummy key for build-time (build does not call the API)
+          # The build never calls the API; a placeholder keeps the SDK client constructible.
           ANTHROPIC_API_KEY: sk-ant-build-time-placeholder
           NEXT_PUBLIC_APP_URL: https://komebound.vercel.app
 
@@ -42,7 +45,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -50,4 +53,3 @@ jobs:
 
       - name: Run tests
         run: npm test
-        if: hashFiles('vitest.config.ts') != ''

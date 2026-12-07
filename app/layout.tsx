@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import { getBaseUrl } from "@/lib/url";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -16,6 +17,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getBaseUrl()),
   title: "KomeBound — 海外レース遠征プラン",
   description:
     "海外レース遠征の準備プランを1ページに。ビザ・移動・食事・天気・機材輸送・通貨・現地情報を集約。日本人アスリートのための遠征インテル。",
@@ -111,7 +113,7 @@ export default function RootLayout({
                   Built with
                 </p>
                 <ul className="space-y-1.5 text-xs text-zinc-400">
-                  <li>Next.js 14</li>
+                  <li>Next.js 15</li>
                   <li>Anthropic Claude</li>
                   <li>Vercel + Upstash</li>
                 </ul>

@@ -3,16 +3,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RACES, defaultDistance, SPORT_ICON } from '@/lib/races';
 import { SPORT_LABELS } from '@/lib/types';
-import { getBaseUrl } from '@/lib/url';
-
-const BASE = getBaseUrl();
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   return RACES.map((race) => ({ slug: race.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const race = RACES.find((r) => r.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const race = RACES.find((r) => r.slug === slug);
   if (!race) return { title: 'KomeBound' };
 
   const title = `${race.nameJa || race.name} 遠征ガイド — KomeBound`;
@@ -24,14 +23,15 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: {
       title: `${race.name} 日本人向け遠征ガイド | KomeBound`,
       description,
-      url: `${BASE}/races/${race.slug}`,
+      url: `/races/${race.slug}`,
     },
     twitter: { card: 'summary_large_image', title, description },
   };
 }
 
-export default function RaceDetailPage({ params }: { params: { slug: string } }) {
-  const race = RACES.find((r) => r.slug === params.slug);
+export default async function RaceDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const race = RACES.find((r) => r.slug === slug);
   if (!race) notFound();
 
   const related = RACES.filter(

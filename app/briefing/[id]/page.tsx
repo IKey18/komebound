@@ -2,13 +2,11 @@ import { Metadata } from 'next';
 import { cacheGetById } from '@/lib/cache';
 import BriefingClient from '@/components/BriefingClient';
 
-const BASE = (() => {
-  const url = process.env.NEXT_PUBLIC_APP_URL ?? '';
-  return url.startsWith('http://localhost') ? 'https://komebound.vercel.app' : (url || 'https://komebound.vercel.app');
-})();
+type Props = { params: Promise<{ id: string }> };
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const briefing = await cacheGetById(params.id);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const briefing = await cacheGetById(id);
   if (!briefing) return { title: 'KomeBound — 遠征プラン' };
 
   const title = `${briefing.raceName} 遠征プラン — KomeBound`;
@@ -18,10 +16,10 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     title,
     description,
     openGraph: {
-      title: `${briefing.raceName} — KomeBound 遠征ブリーフィング`,
+      title: `${briefing.raceName} — KomeBound 遠征プラン`,
       description,
       type: 'article',
-      url: `${BASE}/briefing/${params.id}`,
+      url: `/briefing/${id}`,
     },
     twitter: {
       card: 'summary_large_image',
@@ -31,6 +29,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-export default function BriefingPage({ params }: { params: { id: string } }) {
-  return <BriefingClient id={params.id} />;
+export default async function BriefingPage({ params }: Props) {
+  const { id } = await params;
+  return <BriefingClient id={id} />;
 }
