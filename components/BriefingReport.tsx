@@ -1,8 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import { Briefing, BRIEFING_PHASES, RegistrationStatus } from '@/lib/types';
-import SectionCard, { previewLine } from './SectionCard';
+import SectionCard from './SectionCard';
+import { previewLine } from '@/lib/text';
 import AppsCard from './AppsCard';
 import ShareBar from './ShareBar';
 import MobileToc from './MobileToc';
@@ -65,11 +67,11 @@ const STATUS_CONFIG: Record<RegistrationStatus, { label: string; dot: string; to
   },
 };
 
-function daysUntil(dateStr: string | undefined): number | null {
-  if (!dateStr) return null;
+function daysUntil(dateStr: string | undefined, now: number | null): number | null {
+  if (!dateStr || now === null) return null;
   const t = Date.parse(dateStr);
   if (Number.isNaN(t)) return null;
-  return Math.ceil((t - Date.now()) / (1000 * 60 * 60 * 24));
+  return Math.ceil((t - now) / (1000 * 60 * 60 * 24));
 }
 
 export default function BriefingReport({ briefing, briefingId }: BriefingReportProps) {
@@ -79,12 +81,19 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    // Fixed zone: the sample page is prerendered on a UTC server.
+    timeZone: 'Asia/Tokyo',
   });
+
+  // Anything that depends on the current time is computed after mount, so prerendered
+  // HTML (the sample page) never disagrees with the browser.
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => setNow(Date.now()), []);
 
   const meta = briefing.raceMeta;
   const status = meta?.registrationStatus || 'unknown';
   const statusCfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.unknown;
-  const days = daysUntil(meta?.raceDate);
+  const days = daysUntil(meta?.raceDate, now);
   const dateDisplay = meta?.raceDateDisplay || meta?.raceDate;
   const raceWebsite = safeHttpUrl(meta?.raceWebsite);
 

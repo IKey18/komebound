@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Race, SPORT_ICON, defaultDistance } from '@/lib/races';
+import Flag from './Flag';
 
 interface Props {
   race: Race;
@@ -25,7 +26,7 @@ export default function RaceCard({ race }: Props) {
       <div className="p-5 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xl flex-shrink-0" aria-hidden>{race.countryFlag}</span>
+            <Flag country={race.country} size={14} />
             <span className="text-[10px] uppercase tracking-[0.18em] font-bold text-zinc-400 truncate">
               {race.country}
             </span>

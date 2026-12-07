@@ -6,6 +6,7 @@ import L from 'leaflet';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { Race, SPORT_ICON } from '@/lib/races';
+import Flag from './Flag';
 import { RACE_COORDS } from '@/lib/race-coords';
 import { Sport, SPORT_LABELS } from '@/lib/types';
 
@@ -93,7 +94,7 @@ export default function WorldMapInner({ races }: Props) {
                 <Popup className="kb-popup" maxWidth={280} minWidth={240}>
                   <div className="text-xs">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-base">{race.countryFlag}</span>
+                      <Flag country={race.country} size={12} />
                       <span className="text-[10px] uppercase tracking-[0.16em] font-bold text-zinc-500">
                         {race.country} · {race.monthLabel}
                       </span>

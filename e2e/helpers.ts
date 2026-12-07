@@ -22,7 +22,7 @@ export { expect };
 
 /** A real generation (Gold Coast Marathon, from Tokyo), saved as a fixture. */
 export const BRIEFING: Briefing = JSON.parse(
-  readFileSync(path.join(__dirname, 'fixtures', 'briefing.json'), 'utf8'),
+  readFileSync(path.join(__dirname, '..', 'data', 'sample-briefing.json'), 'utf8'),
 );
 export const BRIEFING_ID = 'd453941d3d0a648f';
 

@@ -32,17 +32,21 @@ export default function RootLayout({
     <html lang="ja" className="dark">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased text-zinc-100`}>
         <a href="#main" className="skip-to-content">メインコンテンツへスキップ</a>
-        <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-zinc-950/70 border-b border-gray-200/80 dark:border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <span className="text-2xl group-hover:rotate-12 transition-transform">🏁</span>
-              <span className="text-lg font-black tracking-[0.18em] uppercase">
+        <header className="no-print sticky top-0 z-40 backdrop-blur-md bg-zinc-950/70 border-b border-zinc-800/80">
+          <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+              <span className="text-xl sm:text-2xl group-hover:rotate-12 transition-transform" aria-hidden>🏁</span>
+              <span className="text-base sm:text-lg font-black tracking-[0.14em] sm:tracking-[0.18em] uppercase">
                 Kome<span className="text-accent">Bound</span>
               </span>
             </Link>
-            <nav className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-widest text-zinc-400 font-medium">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <nav
+              aria-label="メイン"
+              className="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-widest text-zinc-400 font-medium"
+            >
+              <Link href="/" className="hidden sm:inline hover:text-white transition-colors">Home</Link>
               <Link href="/races" className="hover:text-white transition-colors">Races</Link>
+              <Link href="/sample" className="hover:text-white transition-colors">Sample</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
             </nav>
           </div>
@@ -61,23 +65,24 @@ export default function RootLayout({
                     Kome<span className="text-accent">Bound</span>
                   </span>
                 </Link>
-                <p className="text-[11px] text-zinc-500 leading-relaxed">
+                <p className="text-[11px] text-zinc-400 leading-relaxed">
                   日本人エンデュランスアスリートの<br />
                   海外遠征を 1 ページで。
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold mb-3">
                   Pages
                 </p>
                 <ul className="space-y-1.5 text-xs">
                   <li><Link href="/" className="text-zinc-400 hover:text-white transition">ホーム</Link></li>
                   <li><Link href="/races" className="text-zinc-400 hover:text-white transition">レース一覧</Link></li>
+                  <li><Link href="/sample" className="text-zinc-400 hover:text-white transition">サンプルプラン</Link></li>
                   <li><Link href="/about" className="text-zinc-400 hover:text-white transition">About</Link></li>
                 </ul>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold mb-3">
                   Project
                 </p>
                 <ul className="space-y-1.5 text-xs">
@@ -109,7 +114,7 @@ export default function RootLayout({
                 </ul>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-3">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold mb-3">
                   Built with
                 </p>
                 <ul className="space-y-1.5 text-xs text-zinc-400">
@@ -121,10 +126,10 @@ export default function RootLayout({
             </div>
 
             <div className="pt-6 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-600 font-bold">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold">
                 Race · Travel · Prepare
               </p>
-              <p className="text-[10px] text-zinc-600 text-center sm:text-right">
+              <p className="text-[10px] text-zinc-400 text-center sm:text-right">
                 生成情報は参考です。ビザ等の重要事項は公式機関でご確認ください。
               </p>
             </div>

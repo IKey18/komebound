@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
 import { RACES, SPORT_ICON } from '@/lib/races';
+import Flag from '@/components/Flag';
 import LoadingScreen from '@/components/LoadingScreen';
 import { requestBriefing } from '@/lib/generate-client';
 import { applyProgress, EMPTY_PROGRESS, LiveProgress } from '@/lib/generate-events';
@@ -196,7 +197,7 @@ export default function InputForm() {
                         : 'border-l-2 border-transparent hover:bg-zinc-900')
                     }
                   >
-                    <span className="text-base">{r.countryFlag}</span>
+                    <Flag country={r.country} size={14} />
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-semibold text-white truncate">
                         {r.name}

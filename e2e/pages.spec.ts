@@ -28,6 +28,47 @@ test.describe('pages', () => {
     await expect(page.getByLabel(/レース名/)).toHaveValue(/Berlin/);
   });
 
+  test('home: upcoming races, sample preview and FAQ', async ({ page }) => {
+    await page.goto('/');
+    const upcoming = page.locator('section[aria-labelledby="upcoming-heading"] li a');
+    await expect(upcoming).toHaveCount(8);
+    await expect(upcoming.first()).toHaveAttribute('href', /^\/races\/[a-z0-9-]+$/);
+
+    const faq = page.locator('details').first();
+    await faq.locator('summary').click();
+    await expect(faq.locator('p')).toBeVisible();
+
+    await page.getByRole('link', { name: 'サンプルを見る →' }).click();
+    await expect(page).toHaveURL(/\/sample$/);
+  });
+
+  test('sample: renders the full plan without generating', async ({ page }) => {
+    const errors = trackConsoleErrors(page);
+    let generated = false;
+    await page.route('**/api/generate', (route) => {
+      generated = true;
+      return route.abort();
+    });
+    await page.goto('/sample');
+    await expect(page.getByRole('note')).toContainText('実際の出力例');
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
+    await expect(page.locator('#travel')).toContainText('AUD');
+    await expect(page.locator('#timeline')).toContainText('7/4(日)');
+    expect(generated).toBe(false);
+    expect(errors).toEqual([]);
+  });
+
+  test.describe('sample in another time zone', () => {
+    // The page is prerendered; a browser in a different zone must not hit a hydration mismatch.
+    test.use({ timezoneId: 'America/New_York' });
+    test('hydrates cleanly', async ({ page }) => {
+      const errors = trackConsoleErrors(page);
+      await page.goto('/sample');
+      await expect(page.getByText(/Race Day in|開催済み/).first()).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  });
+
   test('races: filter and search the directory', async ({ page }) => {
     await page.goto('/races');
     const counter = page.getByText(/^\d+ races?/);
@@ -110,6 +151,12 @@ test.describe('accessibility (axe, WCAG 2.1 AA, serious + critical)', () => {
   test('race detail', async ({ page }) => {
     await page.goto('/races/ironman-texas');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test('sample', async ({ page }) => {
+    await page.goto('/sample');
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
     await expectNoA11yViolations(page);
   });
 

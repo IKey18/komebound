@@ -8,6 +8,7 @@ import { buildPrepTimeline } from '@/lib/prep-timeline';
 import TravelEssentials from '@/components/TravelEssentials';
 import PrepTimeline from '@/components/PrepTimeline';
 import SectionHeading from '@/components/SectionHeading';
+import Flag from '@/components/Flag';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -76,7 +77,7 @@ export default async function RaceDetailPage({ params }: Props) {
         <div className="relative grid lg:grid-cols-[1fr_320px] gap-10 items-end">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-5">
-              <span className="text-5xl" aria-hidden>{race.countryFlag}</span>
+              <Flag country={race.country} size={36} className="rounded" />
               {race.badge && (
                 <span className="px-2.5 py-1 rounded bg-lime-400/15 border border-lime-400/30 text-lime-300 text-[11px] font-black uppercase tracking-[0.2em]">
                   {race.badge}
@@ -187,7 +188,7 @@ export default async function RaceDetailPage({ params }: Props) {
                 Personalized Race Trip Plan
               </p>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3">
-                🇯🇵 日本からの遠征プランを<br className="sm:hidden" />今すぐ作成
+                日本からの遠征プランを<br className="sm:hidden" />今すぐ作成
               </h2>
               <p className="text-zinc-400 text-sm mb-8 max-w-lg mx-auto leading-relaxed">
                 ビザ・フライト・宿泊・機材輸送・食事・天気・通貨・現地アプリまで。
@@ -258,7 +259,7 @@ export default async function RaceDetailPage({ params }: Props) {
                   href={`/races/${r.slug}`}
                   className="group flex items-start gap-3 p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 hover:border-lime-400/40 hover:bg-zinc-900 transition-all"
                 >
-                  <span className="text-2xl" aria-hidden>{r.countryFlag}</span>
+                  <Flag country={r.country} size={18} className="mt-0.5" />
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-white group-hover:text-lime-300 transition-colors leading-snug">
                       {r.name}

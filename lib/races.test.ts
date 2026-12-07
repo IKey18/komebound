@@ -69,3 +69,15 @@ describe('BRIEFING_PHASES configuration', () => {
     expect(BRIEFING_PHASES.map((p) => p.id)).toEqual(['pre', 'travel', 'local']);
   });
 });
+
+describe('flags', () => {
+  it('every race country has an SVG flag in public/flags', async () => {
+    const { existsSync } = await import('node:fs');
+    const iso: Record<string, string> = (await import('@/data/country-iso.json')).default;
+    for (const race of RACES) {
+      const code = iso[race.country];
+      expect(code, race.country).toMatch(/^[A-Z]{2}$/);
+      expect(existsSync(`public/flags/${code.toLowerCase()}.svg`), race.country).toBe(true);
+    }
+  });
+});
