@@ -21,15 +21,18 @@ function upstashBackend(): StorageBackend | null {
     async get(key) {
       try {
         return (await redis.get<Briefing>(`briefing:${key}`)) ?? null;
-      } catch {
+      } catch (error) {
+        // Reads fail soft (a miss), but say so: a silent miss looks like a working cache.
+        console.error('cache read failed:', error);
         return null;
       }
     },
     async set(key, value) {
       try {
         await redis.set(`briefing:${key}`, value, { ex: TTL_SECONDS });
-      } catch {
-        // a failed cache write must not fail the request
+      } catch (error) {
+        // A failed cache write must not fail the request, but it must be visible in the logs.
+        console.error('cache write failed:', error);
       }
     },
   };
@@ -96,4 +99,16 @@ export async function cacheSetById(id: string, briefing: Briefing): Promise<void
 
 export function activeBackendName(): StorageBackend['name'] {
   return getBackend().name;
+}
+
+/** Round-trips the shared store, so the health check reports reachability, not just config. */
+export async function checkCacheReachable(): Promise<boolean> {
+  const redis = getRedis();
+  if (!redis) return true; // filesystem backend
+  try {
+    return (await redis.ping()) === 'PONG';
+  } catch (error) {
+    console.error('cache ping failed:', error);
+    return false;
+  }
 }
