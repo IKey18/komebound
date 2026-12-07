@@ -85,6 +85,12 @@ test.describe('accessibility (axe, WCAG 2.1 AA, serious + critical)', () => {
     await expectNoA11yViolations(page);
   });
 
+  test('race detail', async ({ page }) => {
+    await page.goto('/races/ironman-texas');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
   test('result page', async ({ page }) => {
     await seedBriefing(page, BRIEFING_ID, BRIEFING);
     await page.goto(`/briefing/${BRIEFING_ID}`);

@@ -148,7 +148,7 @@ export default async function RaceDetailPage({ params }: Props) {
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
 
-            <p className="mt-4 text-[11px] text-gray-400 dark:text-zinc-600 uppercase tracking-widest">
+            <p className="mt-4 text-[11px] text-zinc-400 uppercase tracking-widest">
               出発地・パスポートは後でカスタマイズできます
             </p>
           </div>
