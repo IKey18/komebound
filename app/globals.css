@@ -89,6 +89,11 @@ textarea:focus-visible,
 }
 
 /* Leaflet dark theme overrides */
+/* Turns OSM's light tiles into a muted dark map; markers and popups sit outside this pane. */
+.kb-dark-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.95) saturate(0.35);
+}
+
 .kb-leaflet .leaflet-popup-content-wrapper {
   background: #09090b;
   color: #fafafa;

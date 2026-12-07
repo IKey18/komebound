@@ -76,11 +76,13 @@ export default function WorldMapInner({ races }: Props) {
           scrollWheelZoom
           style={{ height: '100%', width: '100%', background: '#0a0a0b' }}
         >
+          {/* CARTO's free dark tiles now require an API key; OSM's standard tiles don't, so
+              they are darkened with a CSS filter (.kb-dark-tiles in globals.css). */}
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            subdomains="abcd"
-            maxZoom={20}
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            maxZoom={19}
+            className="kb-dark-tiles"
           />
           <FitBounds races={placed} />
 
