@@ -54,6 +54,7 @@ test.describe('desktop', () => {
 });
 
 test.describe('mobile', () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- dropped: not allowed inside a describe
   const { defaultBrowserType: _ignored, ...pixel7 } = devices['Pixel 7'];
   test.use({ ...pixel7, deviceScaleFactor: 2 });
 

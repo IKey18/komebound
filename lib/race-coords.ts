@@ -54,4 +54,16 @@ export const RACE_COORDS: Record<string, [number, number]> = {
 
   // HYROX
   'hyrox-singapore': [103.82, 1.35],
+  // Added in v0.4.0
+  'sydney-marathon': [151.21, -33.87],                      // Sydney
+  'gold-coast-marathon': [153.43, -28.00],                  // Gold Coast, QLD
+  'valencia-marathon': [-0.38, 39.47],                      // Valencia
+  'amsterdam-marathon': [4.86, 52.34],                      // Olympic Stadium, Amsterdam
+  'seoul-marathon': [126.98, 37.57],                        // Gwanghwamun, Seoul
+  'taipei-marathon': [121.56, 25.04],                       // Taipei City Hall
+  'singapore-marathon': [103.86, 1.29],                     // Marina Bay
+  'hong-kong-marathon': [114.17, 22.30],                    // Tsim Sha Tsui
+  'comrades-marathon': [30.38, -29.60],                     // Pietermaritzburg
+  'western-states-100': [-120.24, 39.20],                   // Olympic Valley, CA
+  'lavaredo-ultra-trail': [12.14, 46.54],                   // Cortina d'Ampezzo
 };

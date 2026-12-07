@@ -60,6 +60,28 @@ test.describe('pages', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
+  test('race detail: travel essentials and prep timeline', async ({ page }) => {
+    const errors = trackConsoleErrors(page);
+    await page.goto('/races/gold-coast-marathon');
+    await expect(page.getByRole('heading', { name: '渡航の基本' })).toBeVisible();
+    // Brisbane has no DST, so the July time difference is always +1h.
+    await expect(page.getByText('日本より1時間進んでいる')).toBeVisible();
+    await expect(page.getByText(/AUD/).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'レース日から逆算した準備' })).toBeVisible();
+    await expect(page.getByText('RACE DAY')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('result page: dated prep timeline for a directory race', async ({ page }) => {
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    const travel = page.locator('#travel');
+    await expect(travel).toContainText('日本より1時間進んでいる');
+    await expect(travel).toContainText('ETA');
+    // Race date 2027-07-04 is a Sunday.
+    await expect(page.locator('#timeline')).toContainText('7/4(日)');
+  });
+
   test('about and 404', async ({ page }) => {
     await page.goto('/about');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -11,6 +11,10 @@ import AddToCalendarButton from './AddToCalendarButton';
 import QuickLinks from './QuickLinks';
 import Checklist from './Checklist';
 import { safeHttpUrl } from '@/lib/safe-url';
+import { findRaceByName, raceTravel, typicalRaceDate } from '@/lib/travel';
+import { buildPrepTimeline } from '@/lib/prep-timeline';
+import TravelEssentials from './TravelEssentials';
+import PrepTimeline from './PrepTimeline';
 
 const TLDR_KEYS = ['visa', 'weather', 'equipment'] as const;
 const TLDR_META: Record<string, { label: string; icon: string; tone: string }> = {
@@ -83,6 +87,19 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
   const days = daysUntil(meta?.raceDate);
   const dateDisplay = meta?.raceDateDisplay || meta?.raceDate;
   const raceWebsite = safeHttpUrl(meta?.raceWebsite);
+
+  // Static travel facts when the race is in the directory; the timeline works for any race.
+  const directoryRace = findRaceByName(briefing.raceName);
+  const raceDay = meta?.raceDate ? new Date(meta.raceDate + 'T12:00:00Z') : undefined;
+  const travel = directoryRace
+    ? raceTravel(directoryRace, raceDay ?? typicalRaceDate(directoryRace))
+    : undefined;
+  const timeline = buildPrepTimeline({
+    sport: briefing.input?.sport ?? directoryRace?.sport ?? 'other',
+    jetLag: travel?.jetLag,
+    arrivalDays: travel?.arrivalDays ?? 3,
+    entrySummary: travel?.country?.entry.action,
+  });
 
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -213,6 +230,15 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
               Contents
             </p>
             <nav className="space-y-1">
+              {travel && (
+                <a
+                  href="#travel"
+                  onClick={(e) => handleAnchor(e, 'travel')}
+                  className="block py-1.5 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-lime-300"
+                >
+                  渡航の基本
+                </a>
+              )}
               {BRIEFING_PHASES.map((phase) => (
                 <div key={phase.id}>
                   <a
@@ -291,6 +317,18 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
             </div>
           </section>
 
+          {travel && (
+            <section id="travel" className="scroll-mt-24">
+              <div className="flex items-center gap-3 mb-4">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-lime-400 font-bold">
+                  Travel Essentials · 渡航の基本
+                </p>
+                <span className="flex-1 h-px bg-gradient-to-r from-zinc-800 to-transparent" />
+              </div>
+              <TravelEssentials travel={travel} whenLabel={raceDay ? 'レース当日' : `${travel.race.month}月の開催時期`} />
+            </section>
+          )}
+
           {BRIEFING_PHASES.map((phase, phaseIdx) => (
             <section key={phase.id} id={`phase-${phase.id}`} className="scroll-mt-24">
               <div className="flex items-center gap-4 mb-6">
@@ -329,6 +367,21 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
               </div>
             </section>
           ))}
+
+          <section id="timeline" className="scroll-mt-24">
+            <div className="flex items-center gap-3 mb-4">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-lime-400 font-bold">
+                Prep Timeline · 準備タイムライン
+              </p>
+              <span className="flex-1 h-px bg-gradient-to-r from-zinc-800 to-transparent" />
+            </div>
+            {!meta?.raceDate && (
+              <p className="text-xs text-zinc-400 mb-4">大会日が確定していないため、レース日からの日数で表示しています。</p>
+            )}
+            <div className="max-w-3xl">
+              <PrepTimeline items={timeline} raceDate={meta?.raceDate} />
+            </div>
+          </section>
 
           <section className="scroll-mt-24">
             <div className="flex items-center gap-3 mb-4">
