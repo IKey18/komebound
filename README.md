@@ -13,6 +13,14 @@
 **Live:** https://komebound.vercel.app  
 **Brand:** 「Kome（米）」= 日本のカーボローディング × 「Bound」= レースへ向かう
 
+| 入力 | 生成中（実際の検索と執筆をライブ表示） |
+|---|---|
+| ![ホーム](docs/screenshots/home.png) | ![生成中](docs/screenshots/progress.png) |
+| **遠征プラン** | **世界地図から大会を探す** |
+| ![遠征プラン](docs/screenshots/briefing.png) | ![世界地図](docs/screenshots/races-map.png) |
+
+<sub>スクリーンショットは `npm run screenshots`（Playwright）で再生成できる。</sub>
+
 ---
 
 ## なぜ作ったか
@@ -34,6 +42,7 @@
 ## 機能
 
 - 🛂 **9セクション統合プラン** — ビザ / フライト / 宿泊 / 食事 / 気候 / 機材輸送 / 通貨 / 注意事項 / 現地アプリ
+- 📡 **ライブ進捗** — 待ち時間の約60秒、実際に走っている検索クエリと書き終えたセクションをリアルタイム表示
 - 🏁 **44大会 Race Directory** — IRONMAN Full Distance 全大会、World Marathon Majors、UTMB、HYROX
 - ✅ **遠征チェックリスト** — スポーツ別 45項目以上、ローカル永続化
 - 📄 **PDF 出力** — 印刷用 CSS で綺麗な PDF をブラウザだけで生成
@@ -59,10 +68,12 @@ flowchart TB
     Cache -->|MISS| Limit[Rate limit<br/>5 / IP / hour]
     Limit --> Claude
 
-    Claude[Claude Haiku 5.5<br/>+ web_search<br/>pause_turn resume] -->|text| Parse[Extract + validate JSON<br/>http-only URLs, enums]
+    Claude[Claude Haiku 5.5 streaming<br/>+ web_search<br/>pause_turn resume] -->|text| Parse[Extract + validate JSON<br/>http-only URLs, enums]
+    Claude -.->|searches / sections| Progress
     Parse -->|raceMeta + 9 sections| API
     API -->|write| Cache
-    API -->|JSON| Result[BriefingReport<br/>phase-grouped UI]
+    API -->|NDJSON stream| Progress[LoadingScreen<br/>live research + section grid]
+    Progress -->|done| Result[BriefingReport<br/>phase-grouped UI]
 
     Result --> Share[ShareBar<br/>X / LINE / PDF]
 
@@ -89,7 +100,7 @@ flowchart TB
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
 | Rendering | SSG (44 race pages) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (80 tests) / ESLint / GitHub Actions CI |
+| Quality | Vitest (99 unit) / Playwright (34 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -131,6 +142,36 @@ flowchart TB
   - 一部セクションが欠けても画面は落とさず「取得できませんでした」で埋める
 - **なぜ Structured Outputs を使わないか**: Web 検索の引用（citations）と JSON 出力形式は併用できないため、検証は自前で行う
 
+### 待ち時間60秒を「本物の進捗」で見せる（NDJSON ストリーミング）
+
+以前の生成画面は経過時間で進むだけの擬似プログレスバーだった。今はサーバーが Claude の
+ストリーミング API を使い、実際に起きたことだけを送る：
+
+- `server_tool_use` ブロック → **モデルが実行した検索クエリ**
+- `web_search_tool_result` → **取得した情報源の件数**
+- テキスト差分の中に `"visa": {` などのキーが現れた瞬間 → **そのセクションの執筆開始**
+  （`SectionTracker` が差分の境界をまたいだキーも検出）
+
+画面は Researching → Organizing（検索が止まって整理中）→ Writing の3段階と、9項目のグリッドで表示する。
+
+- **なぜ SSE ではなく NDJSON か**：入力を POST body で送りたい（EventSource は GET のみ）。`fetch` + `ReadableStream` で1行1イベントを読むだけで済み、依存も不要
+- **キャッシュヒットは従来どおり JSON**：クライアントは `Content-Type` で分岐。即時表示の経路を複雑にしない
+- **15秒ごとの heartbeat**：プロキシのアイドルタイムアウト対策
+- **途中で切断されても生成は完走してキャッシュされる**：同条件で再試行すれば即時表示
+- **ストリーム途中のエラー**：SDK は HTTP ステータスなしの `APIError`（`type: overloaded_error`）を投げるため、ステータスと `type` の両方で判定（`lib/api-errors.ts`）
+
+### テスト戦略
+
+| 層 | ツール | 何を保証するか |
+|---|---|---|
+| ロジック | Vitest 99件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化 |
+| E2E | Playwright 34件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図 |
+| アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.1 AA の serious / critical 違反ゼロ |
+
+生成 API はブラウザ内でスタブするので、**CI は API キー不要・コストゼロ**。
+E2E を入れた時点で、カードから大会詳細ページへのリンク欠落、低コントラストの文字（/races だけで88箇所）、
+ボタンのアクセシブルネーム不一致などが見つかり、修正した。
+
 ## セキュリティ
 
 公開エンドポイントが API 料金を使い、AI の出力をそのまま画面に出す構成なので、次の点を設計で塞いでいる。
@@ -161,6 +202,10 @@ cp .env.example .env.local
 npm install
 npm run dev      # http://localhost:3000
 npm test         # 単体テスト（ネットワーク・API 不要）
+
+npx playwright install chromium   # 初回のみ
+npm run build && npm run test:e2e # E2E + アクセシビリティ（API 不要）
+npm run screenshots               # README 用スクリーンショットを再生成
 ```
 
 ---
@@ -194,10 +239,13 @@ components/
   ShareBar.tsx              # シェア + PDF
   QuickLinks.tsx            # アフィリ動線
   RecentPlans.tsx           # 履歴
-  LoadingScreen.tsx         # 生成中UI
+  LoadingScreen.tsx         # 生成中UI（実際の検索・執筆進捗を表示）
 
 lib/
-  claude.ts                 # Claude 呼び出し（pause_turn 再開・停止理由の処理）
+  claude.ts                 # Claude 呼び出し（ストリーミング・pause_turn 再開・停止理由の処理）
+  generate-events.ts        # 進捗イベント型・SectionTracker・進捗率・NDJSON リーダー
+  generate-client.ts        # クライアント側: JSON / NDJSON の両方を処理
+  api-errors.ts             # エラー → 利用者向けメッセージ（内部情報を出さない）
   prompts.ts                # プロンプト定義 + 競技別指示
   briefing-parse.ts         # モデル出力の JSON 抽出・検証・正規化
   briefing-input.ts         # リクエスト入力の検証・サニタイズ
@@ -209,6 +257,12 @@ lib/
   types.ts                  # 型定義
   url.ts                    # BASE URL ヘルパー
   *.test.ts                 # Vitest（生成ループは偽クライアントで検証）
+
+e2e/
+  generate.spec.ts          # 生成フロー・ライブ進捗・エラー・XSS 防御
+  pages.spec.ts             # 各ページ + axe アクセシビリティ
+  screenshots.spec.ts       # README 用スクリーンショット
+  fixtures/briefing.json    # 実際の生成結果（Gold Coast Marathon）
 ```
 
 ---
@@ -218,14 +272,15 @@ lib/
 完成度を上げるために、自覚している課題と次のステップ：
 
 ### Known Limitations
-- **生成に約60秒かかる**：Web 検索を含む1回の呼び出しで、進捗は擬似表示
+- **生成に約60秒かかる**：Web 検索を含むため。待ち時間は実際の進捗をストリーミング表示して緩和
 - **生成内容の正確性**：AI の要約なので誤りがあり得る。出典リンクと「公式で要確認」の明示で補っている
-- **テストカバレッジ**：lib 層（生成ループ・検証・キャッシュ）はテスト済み、UI コンポーネントは未テスト
+- **品質の回帰検知**：形式（JSON・URL・列挙値）はテストで保証しているが、内容の正しさを測る評価セットはまだない
 - **多言語化**：日本語のみ
 - **Race Directory**：44大会のみ（HYROX 全シリーズ、70.3 系列、ウルトラ追加余地）
 
 ### Future Work
-- [ ] ストリーミング表示で 60秒の待ち時間 UX を改善
+- [x] ストリーミング表示で 60秒の待ち時間 UX を改善（v0.3.0）
+- [x] E2E + アクセシビリティテスト（v0.3.0）
 - [ ] 生成品質の評価セット（代表的な大会 × パスポートで回帰チェック）
 - [ ] レースごとの動的 OGP 画像（大会名 + 国旗）
 - [ ] 主要マラソン・ウルトラ追加（Tokyo, Comrades, Western States 等）

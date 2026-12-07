@@ -21,7 +21,7 @@
 
 ## 2. プロダクトの完成度
 
-**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った。現在 v0.2.0（セキュリティ・基盤更新、CHANGELOG.md 参照）。
+**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った。現在 v0.3.0（ライブ進捗ストリーミング・E2E/アクセシビリティテスト、CHANGELOG.md 参照）。
 
 ### ✅ 動いてる機能
 - 9セクション遠征プラン生成（Claude Haiku 5.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
@@ -46,9 +46,8 @@
 
 ### ⚠️ 既知の制限
 - **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
-- **streaming 表示はまだ**: LoadingScreen の ✓進行表示で代替してる（本物のリアルタイム streaming は未実装）
-- **UIコンポーネントのテストなし**: lib 層のみ単体テスト 80件
-- **light mode の残骸クラス**: ダーク固定だが各コンポーネントに `bg-white dark:bg-zinc-900` 型のペアが残る（表示には影響なし、整理余地）
+- **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
+- **light mode の残骸クラス**: ダーク固定だが一部コンポーネントに `bg-white dark:bg-zinc-900` 型のペアが残る（RaceCard は整理済み、表示には影響なし）
 
 ---
 
@@ -103,7 +102,7 @@ components/
   AddToCalendarButton.tsx     # .ics ダウンロード
   QuickLinks.tsx              # フライト/ホテル/eSIM アフィリ動線
   RecentPlans.tsx             # 履歴
-  LoadingScreen.tsx           # 生成中UI（✓進行 + トリビア）
+  LoadingScreen.tsx           # 生成中UI（NDJSON の実イベントで Researching/Organizing/Writing + 9項目グリッド）
   MobileToc.tsx               # モバイル用 FAB セクション目次
 
 lib/
@@ -120,7 +119,8 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 80件（生成ループは偽クライアントで検証）
+lib/*.test.ts                 # Vitest 単体テスト 99件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 34件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -191,7 +191,7 @@ lib/*.test.ts                 # Vitest 単体テスト 80件（生成ループ�
 - Free Tier (10k req/day で十分)
 
 ### GitHub Actions CI
-- Push / PR で `tsc --noEmit` + `next lint` + `next build` + `vitest run`
+- Push / PR で `npm audit` + `tsc --noEmit` + `eslint .`（ESLint 9 flat config）+ `next build` + `vitest run` + Playwright E2E（別ジョブ、失敗時はレポートを artifact 保存）
 - ANTHROPIC_API_KEY はビルド時には不要（dummy で OK）
 
 ### ローカル起動
@@ -200,7 +200,9 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 80 tests（ネットワーク不要）
+npm test             # 99 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。34 E2E（API 不要）
+npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```
 
@@ -238,6 +240,15 @@ npm run build        # 本番ビルド検証
 - `next/og` の ImageResponse は絵文字フォント未搭載 → 絵文字を含む OGP は **空 PNG** になる
 - → OGP 内は英字テキストのみで構成
 
+### OneDrive 上の .next
+- `next build` が `EINVAL: readlink ...edge-runtime-webpack.js` で落ちる → `rm -rf .next` して再ビルド
+- `next start` を止めても node が残ってポートを握ることがある → 古いビルドのチャンクを返して CSS/JS が 404 になる。ポートの持ち主を止める
+
+### ストリーミング（v0.3.0）
+- ストリーム途中のエラーは HTTP ステータスなしの APIError（`type` のみ）→ `lib/api-errors.ts` で両方見る
+- `route.fulfill` はストリームできないので、進捗画面の E2E はページ内で fetch を差し替える（`stubSlowGeneration`）
+- Playwright の fixture 引数 `use` は react-hooks lint が誤検知 → `provide` に改名
+
 ### 日本語パス + Next.js
 - `C:\Users\<user>\OneDrive\デスクトップ\rece-ready` で git や fs 系がたまにメッセージ化け
 - → 動作には影響なし、英字パスに移すと完全解決（OneDrive 制約で今は据置）
@@ -247,7 +258,6 @@ npm run build        # 本番ビルド検証
 ## 8. 次にやるなら
 
 ### コスト変動なしで効くもの
-- **ストリーミング表示**: LoadingScreen の ✓進行は擬似的、本物はマーカー方式で Claude streaming → 3-4h
 - **2レース比較**: "Texas vs Cozumel どっち" UI、1日
 - **race detail に countdown 統合**: /races/[slug] にも巨大カウントダウン
 - **light mode 残骸クラスの整理**: `X dark:Y` ペアを `Y` だけに（見た目は不変、差分は大きい）
@@ -259,8 +269,6 @@ npm run build        # 本番ビルド検証
 - **HYROX 全シーズン**: hyrox.com 公式から拾う
 
 ### 信頼性
-- **UIコンポーネントテスト**: React Testing Library + happy-dom
-- **e2e テスト**: Playwright で main flow 1本
 - **Sentry / Logflare 連携**: 本番エラー追跡
 
 ### 収益化（将来）

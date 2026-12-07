@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.3.0 — Live Progress & E2E (2026-12)
+
+### Product
+- Generation progress is real: `/api/generate` streams NDJSON on a cache miss — the web
+  searches the model runs, sources found, and each section as it starts — replacing the
+  timer-driven progress bar. Researching → Organizing → Writing phases, 15 s heartbeat
+  (cache hits still answer with plain JSON)
+- Race cards link to their detail page (previously only reachable from the map)
+- Contrast and accessible-name fixes found by axe; disabled map zoom button styled for dark
+
+### Quality
+- Playwright E2E: 34 tests on desktop + Pixel 7 against a production build, generation
+  stubbed in the browser (no API key, no cost); axe WCAG 2.1 AA scan on every page
+- Unit tests 80 → 99 (stream progress, NDJSON reader, client, error mapping)
+- ESLint 8 (EOL) → 9 flat config, replacing the deprecated `next lint`; vitest 4.1.12;
+  full `npm audit` (dev included) reports 0 vulnerabilities
+- `npm run screenshots` regenerates the README images; CI gains an E2E job
+
 ## v0.2.0 — Security & Platform Update (2026-12)
 
 ### Security

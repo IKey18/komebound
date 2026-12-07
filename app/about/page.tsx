@@ -17,7 +17,11 @@ const TECH_STACK = [
   },
   {
     category: 'Backend',
-    items: ['Next.js Route Handlers', 'Upstash Redis', 'Rate Limiting', 'SSG'],
+    items: ['Next.js Route Handlers', 'NDJSON Streaming', 'Upstash Redis', 'Rate Limiting', 'SSG'],
+  },
+  {
+    category: 'Quality',
+    items: ['Vitest', 'Playwright E2E', 'axe-core (WCAG 2.1 AA)', 'GitHub Actions'],
   },
   {
     category: 'Infrastructure',
@@ -116,7 +120,7 @@ export default function AboutPage() {
         <h2 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-6">
           使用技術
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {TECH_STACK.map((layer) => (
             <div key={layer.category}>
               <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-zinc-500 font-bold mb-2">
@@ -144,10 +148,12 @@ export default function AboutPage() {
           <ul className="space-y-2.5">
             {[
               'リアルタイムweb検索 + 構造化JSON生成で、9セクションを1回のリクエストで取得',
+              '生成中は実際の検索クエリと執筆中のセクションをストリーミング表示（擬似プログレスバーを廃止）',
               'モデル出力を検証・正規化してから保存。出典URLは http(s) のみ通し、不正なリンクを画面に出さない',
               'SHA-256キー × Upstash Redis のキャッシュで同一条件のAPI再呼び出しを排除し、共有URLを実現',
               'キャッシュミス時だけIP単位のレート制限をかけ、公開エンドポイントのAPI費用を保護',
               'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応',
+              'Playwright E2E（デスクトップ + モバイル）とaxeのアクセシビリティ検査をCIで実行。生成APIはスタブするのでコストゼロ',
             ].map((point) => (
               <li key={point} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-zinc-300">
                 <span className="text-green-500 dark:text-lime-400 flex-shrink-0 mt-0.5">→</span>
