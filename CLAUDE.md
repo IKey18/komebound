@@ -21,13 +21,15 @@
 
 ## 2. プロダクトの完成度
 
-**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った v0.1.0。
+**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った。現在 v0.2.0（セキュリティ・基盤更新、CHANGELOG.md 参照）。
 
 ### ✅ 動いてる機能
-- 9セクション遠征プラン生成（Claude Haiku 4.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
+- 9セクション遠征プラン生成（Claude Haiku 5.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
+- 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
+- 生成のレート制限（キャッシュミス時のみ IP ごと 5回/時）
 - 44大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM 6 + UTMB + HYROX Singapore）
 - 各レース個別ページ SSG（44 ページ、OG metadata 付き）
-- **インタラクティブ世界地図** (`/races` Map view、react-simple-maps)
+- **インタラクティブ世界地図** (`/races` Map view、react-leaflet + CARTO dark tiles)
 - レース日カウントダウン（Days:Hrs:Min ライブ更新）
 - スポーツ別チェックリスト（45項目以上、localStorage 永続）
 - PDF 出力（印刷用 CSS）
@@ -45,8 +47,8 @@
 ### ⚠️ 既知の制限
 - **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
 - **streaming 表示はまだ**: LoadingScreen の ✓進行表示で代替してる（本物のリアルタイム streaming は未実装）
-- **UIコンポーネントのテストなし**: lib 層のみ単体テスト 30件
-- **世界地図はモバイルで操作やや重い**: 検討候補は LeafletJS への乗り換え
+- **UIコンポーネントのテストなし**: lib 層のみ単体テスト 80件
+- **light mode の残骸クラス**: ダーク固定だが各コンポーネントに `bg-white dark:bg-zinc-900` 型のペアが残る（表示には影響なし、整理余地）
 
 ---
 
@@ -54,12 +56,12 @@
 
 | Layer | Tech |
 |---|---|
-| Framework | Next.js 14 (App Router) |
+| Framework | Next.js 15 (App Router) + React 19 |
 | Lang | TypeScript (strict) |
 | Style | Tailwind CSS (dark mode class strategy) |
-| AI | Anthropic Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) + web_search tool + prompt caching |
-| Cache | Upstash Redis (REST API) → filesystem fallback |
-| Map | react-simple-maps@3 + d3-geo + world-atlas TopoJSON CDN |
+| AI | Anthropic Claude Haiku 5.5 (`claude-haiku-5-5`) + `web_search_20250305` + prompt caching, `@anthropic-ai/sdk` 0.95 |
+| Cache / Rate limit | Upstash Redis (REST API) → filesystem fallback / `@upstash/ratelimit` |
+| Map | react-leaflet 5 + Leaflet, CARTO dark tiles (API key 不要) |
 | OG画像 | next/og (Edge runtime) |
 | Testing | Vitest |
 | Deploy | Vercel + Vercel Analytics |
@@ -89,11 +91,12 @@ components/
   InputForm.tsx               # 入力 + オートコンプリート + 例ボタン + prefill インジケーター
   BriefingClient.tsx          # 結果ページ クライアント側ロジック（履歴保存 + フォールバック）
   BriefingReport.tsx          # 結果ページ メインUI（フェーズ別構造 + TL;DR + 関連UIまとめ）
-  SectionCard.tsx             # 折りたたみ式セクション（markdown 風レンダ + linkify + favicon sources）
+  SectionCard.tsx             # 折りたたみ式セクション（markdown 風レンダ + linkify）
+  SourceChips.tsx             # 出典リンク（safeHttpUrl を通ったものだけ表示）
   AppsCard.tsx                # 現地アプリ専用カード（アプリアイコン + Store 検索リンク）
   RaceCard.tsx                # /races ディレクトリのカード
   RaceList.tsx                # /races フィルタ + Grid/Map view 切替
-  WorldMap.tsx                # 世界地図ビュー（react-simple-maps）
+  WorldMap.tsx / WorldMapInner.tsx  # 地図（Leaflet は window 必須なので dynamic ssr:false）
   Countdown.tsx               # レース日カウントダウン
   Checklist.tsx               # スポーツ別チェックリスト
   ShareBar.tsx                # シェア + PDF
@@ -104,15 +107,20 @@ components/
   MobileToc.tsx               # モバイル用 FAB セクション目次
 
 lib/
-  claude.ts                   # Claude API ラッパー（maxRetries: 5 で 529 対応）
-  prompts.ts                  # プロンプト定義（raceMeta + 9 sections, sport-specific guidance）
-  cache.ts                    # 多層キャッシュ（Upstash > filesystem）
+  claude.ts                   # Claude 呼び出し（pause_turn 再開, refusal/max_tokens → GenerationError, client 注入可）
+  prompts.ts                  # プロンプト定義（今日の日付, raceMeta + 9 sections + apps.items, 競技別指示）
+  briefing-parse.ts           # 出力テキストから JSON 抽出 → 検証・正規化（URL/enum/日付/欠損セクション）
+  briefing-input.ts           # リクエスト body の検証とサニタイズ（ルートで1回だけ）
+  safe-url.ts                 # http(s) 以外の URL を落とす
+  cache.ts                    # SHA-256 キー + Upstash > filesystem, ID 形式検証
+  rate-limit.ts               # 生成のレート制限（Redis 無しなら素通し）
+  redis.ts                    # Upstash クライアント（cache と rate-limit で共用）
   races.ts                    # 大会シードデータ + sport tints/icons
   race-coords.ts              # 大会の lat/lng（地図用、別ファイルで管理）
-  types.ts                    # 型定義
-  url.ts                      # BASE URL ヘルパー
+  types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
+  url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 30件
+lib/*.test.ts                 # Vitest 単体テスト 80件（生成ループは偽クライアントで検証）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -120,22 +128,28 @@ lib/*.test.ts                 # Vitest 単体テスト 30件
 
 ## 5. 重要な設計判断
 
-### Claude Haiku 4.5 を選んだ理由
-- Sonnet 4.6 比で出力トークン単価約 1/5
-- 9セクション構造化日本語生成は Haiku で品質十分と判断
-- 1リクエスト約 $0.02-0.05、Sonnet なら $0.15-0.25
-- トレードオフ: 文化ニュアンス劣化を受容
+### Claude Haiku を選んだ理由（現在 Haiku 5.5）
+- 調べた内容を構造化日本語にまとめる作業で、深い推論は要らない。ユーザーはコストに敏感
+- Haiku 5.5 はトークン単価が 4.5 の約1/10。費用の大半は Web 検索料（最大5回）
+- Haiku 5.5 移行で変わった点: adaptive thinking がデフォルトONで max_tokens を消費（16000 に）、`effort` を明示（medium）、temperature/prefill は 400、`refusal` 停止がある（Haiku はサーバー側 fallback なし）
+- dynamic filtering 付きの `web_search_20260209` は Haiku では使えない → `web_search_20250305` のまま
 
 ### prompt caching + max_uses で API コスト抑制
-- `cache_control: { type: 'ephemeral' }` を system prompt に → 同セッション内 90% 割引
+- `cache_control: { type: 'ephemeral' }` を system prompt に。Haiku 4.5 は最小 4096 トークンで実は効いていなかった、5.5 は 512 で有効
+- 今日の日付はシステムプロンプトではなくユーザーメッセージ側に置く（キャッシュの prefix を壊さないため）
 - web_search に `max_uses: 5` → 内部検索回数キャップ
+
+### セキュリティ
+- AI 出力の URL は `safeHttpUrl` で http(s) のみ（生成時 `briefing-parse.ts` + 表示時 `SourceChips` / `BriefingReport` の二重）。React 18 は `javascript:` href を描画するので、共有 URL 経由の保存型 XSS 対策
+- `/api/generate` はキャッシュミス時だけ IP 単位でレート制限。Redis 障害時は通す（Anthropic の利用上限が最後の砦）
+- 共有 URL の ID は `/^[0-9a-f]{16}$/` 以外はストレージに渡さない（filesystem backend のパストラバーサル対策）
 
 ### キャッシュ多層化
 - 大会情報は数ヶ月単位で変化しない → TTL 30 日
 - キー: `SHA-256(レース×出発×競技×パスポート) → 16文字 hex`
 - バックエンド優先順位:
   1. **Upstash Redis** (env vars 設定時) → 共有URL本格化
-  2. **filesystem** (`.cache/briefings/` local, `/tmp/race-ready/briefings/` Vercel)
+  2. **filesystem** (`.cache/briefings/` local, `/tmp/komebound/briefings/` Vercel)
 - 切替は env var 検出だけ、コードロジックは同じ
 - `activeBackendName()` で `/api/health` から確認可能
 
@@ -146,8 +160,11 @@ lib/*.test.ts                 # Vitest 単体テスト 30件
 
 ### JSON 出力の堅牢化
 - Claude が `<cite>` タグを混入 → 自動 strip
-- レスポンス内の JSON は括弧バランス追跡で抽出（コードフェンス/前後テキスト混在に強い）
-- 529 (overloaded) は SDK の自動リトライ 5 回
+- 出力テキストから `sections` を持つ最初の JSON を抽出（検索中の前置き文や別の `{}` を飛ばす）
+- `normalizeBriefing` で検証・正規化。欠けたセクションはプレースホルダ、全部空なら拒否してキャッシュしない
+- `pause_turn` は assistant の content をそのまま積んで再送（最大3回）
+- Structured Outputs（`output_config.format`）は web search の citations と併用不可（400）なので使わない
+- 529 (overloaded) は SDK の自動リトライ 5 回。エラーは SDK の型付き例外で判定
 
 ### ダークモード固定
 - 最初は dual mode 試したが SectionCard だけ light/dark 残ってちぐはぐに
@@ -183,7 +200,7 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 30 tests
+npm test             # 80 tests（ネットワーク不要）
 npm run build        # 本番ビルド検証
 ```
 
@@ -233,7 +250,8 @@ npm run build        # 本番ビルド検証
 - **ストリーミング表示**: LoadingScreen の ✓進行は擬似的、本物はマーカー方式で Claude streaming → 3-4h
 - **2レース比較**: "Texas vs Cozumel どっち" UI、1日
 - **race detail に countdown 統合**: /races/[slug] にも巨大カウントダウン
-- **WorldMap を Leaflet に乗り換え**: 現状の react-simple-maps はモバイル操作性が今ひとつ
+- **light mode 残骸クラスの整理**: `X dark:Y` ペアを `Y` だけに（見た目は不変、差分は大きい）
+- **生成品質の評価セット**: 代表的な大会 × パスポートの組で、モデル・プロンプト変更時の回帰チェック
 
 ### コスト変動あり
 - **70.3 series 追加**: IRONMAN 70.3 全80大会 → race-coords.ts 拡大

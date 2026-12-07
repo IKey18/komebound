@@ -9,15 +9,15 @@ export const metadata: Metadata = {
 const TECH_STACK = [
   {
     category: 'Frontend',
-    items: ['Next.js 14 (App Router)', 'TypeScript', 'Tailwind CSS'],
+    items: ['Next.js 15 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS'],
   },
   {
     category: 'Intelligence',
-    items: ['Anthropic Claude (Haiku 4.5)', 'Web Search Tool', 'Prompt Caching'],
+    items: ['Anthropic Claude (Haiku 5.5)', 'Web Search Tool', 'Prompt Caching'],
   },
   {
     category: 'Backend',
-    items: ['Next.js API Routes', 'Server-Side Cache', 'SSG + ISR'],
+    items: ['Next.js Route Handlers', 'Upstash Redis', 'Rate Limiting', 'SSG'],
   },
   {
     category: 'Infrastructure',
@@ -144,10 +144,10 @@ export default function AboutPage() {
           <ul className="space-y-2.5">
             {[
               'リアルタイムweb検索 + 構造化JSON生成で、9セクションを1回のリクエストで取得',
-              'SHA-256ハッシュベースのサーバーサイドキャッシュで同一条件のAPI再呼び出しを排除',
+              'モデル出力を検証・正規化してから保存。出典URLは http(s) のみ通し、不正なリンクを画面に出さない',
+              'SHA-256キー × Upstash Redis のキャッシュで同一条件のAPI再呼び出しを排除し、共有URLを実現',
+              'キャッシュミス時だけIP単位のレート制限をかけ、公開エンドポイントのAPI費用を保護',
               'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応',
-              'sessionStorage + サーバーAPIのフォールバックでURL共有・ページリロードに対応',
-              'Prompt CachingでシステムプロンプトをキャッシュしてAPIコストを削減',
             ].map((point) => (
               <li key={point} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-zinc-300">
                 <span className="text-green-500 dark:text-lime-400 flex-shrink-0 mt-0.5">→</span>

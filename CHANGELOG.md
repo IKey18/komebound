@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.2.0 — Security & Platform Update (2026-12)
+
+### Security
+- Model-generated URLs (sources, race website) are restricted to http(s) at generation and
+  at render time, closing a stored-XSS path through prompt-injected `javascript:` links
+- Per-IP rate limit (5/hour) on uncached generations via `@upstash/ratelimit`
+- Briefing IDs validated before reaching storage (path traversal on the filesystem backend)
+- User input marked as data in the prompt; request body validated at the route boundary
+- Next.js 14.2 → 15.5.29 and React 18 → 19, clearing 25 Next.js advisories (3 critical)
+
+### Generation
+- Claude Haiku 4.5 → Haiku 5.5 (about 1/10 the token price), with explicit `effort`
+- `pause_turn` from long web-search turns is resumed instead of failing as broken JSON
+- `refusal` and `max_tokens` surface as typed errors and are never cached
+- Today's date is passed to the model, so "next upcoming race date" resolves to the right year
+- Output JSON is validated and normalized; one bad field no longer breaks the page
+- App cards now render: the prompt requests `apps.items`
+
+### Quality
+- Tests 30 → 80, including the generation loop against a fake Anthropic client
+- Shared `SourceChips` component replaces two copies of the source-link markup
+- Map refits its bounds when the filtered set changes, not only its size
+- World map migrated from react-simple-maps to Leaflet (zoom controls, pinch zoom)
+
 ## v0.1.0 — Initial Public Release (2026-05)
 
 ### Features
