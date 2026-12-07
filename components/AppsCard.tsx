@@ -1,4 +1,5 @@
 import { BriefingSection } from '@/lib/types';
+import SourceChips from './SourceChips';
 
 const APP_ICON_MAP: Record<string, string> = {
   grab: '🚖',
@@ -121,39 +122,7 @@ export default function AppsCard({ section }: Props) {
         </div>
       )}
 
-      {section.sources && section.sources.length > 0 && (
-        <div className="mt-5 pt-4 border-t border-zinc-800">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">
-            Sources · {section.sources.length}
-          </p>
-          <ul className="flex flex-wrap gap-1.5">
-            {section.sources.map((src, i) => {
-              let host = src;
-              try {
-                host = new URL(src).hostname.replace(/^www\./, '');
-              } catch {
-                // not a URL
-              }
-              const favicon = `https://www.google.com/s2/favicons?domain=${host}&sz=32`;
-              return (
-                <li key={i}>
-                  <a
-                    href={src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-xs text-zinc-300 hover:border-lime-400/50 hover:text-white hover:bg-zinc-900 transition-all"
-                    title={src}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={favicon} alt="" width={14} height={14} className="rounded-sm" loading="lazy" />
-                    <span className="truncate max-w-[200px]">{host}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      <SourceChips sources={section.sources} />
     </div>
   );
 }

@@ -10,6 +10,7 @@ import Countdown from './Countdown';
 import AddToCalendarButton from './AddToCalendarButton';
 import QuickLinks from './QuickLinks';
 import Checklist from './Checklist';
+import { safeHttpUrl } from '@/lib/safe-url';
 
 const TLDR_KEYS = ['visa', 'weather', 'equipment'] as const;
 const TLDR_META: Record<string, { label: string; icon: string; tone: string }> = {
@@ -78,9 +79,10 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
 
   const meta = briefing.raceMeta;
   const status = meta?.registrationStatus || 'unknown';
-  const statusCfg = STATUS_CONFIG[status];
+  const statusCfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.unknown;
   const days = daysUntil(meta?.raceDate);
   const dateDisplay = meta?.raceDateDisplay || meta?.raceDate;
+  const raceWebsite = safeHttpUrl(meta?.raceWebsite);
 
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -150,9 +152,9 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
                   </span>
                 )}
               </div>
-              {meta?.raceWebsite && (
+              {raceWebsite && (
                 <a
-                  href={meta.raceWebsite}
+                  href={raceWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-700 bg-zinc-900/70 backdrop-blur text-sm text-zinc-300 hover:border-lime-400/60 hover:text-white transition-all"

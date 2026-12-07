@@ -1,77 +1,60 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateBriefing } from '@/lib/claude';
-import { cacheGet, cacheSet } from '@/lib/cache';
-import { BriefingInput, Sport } from '@/lib/types';
+import Anthropic from '@anthropic-ai/sdk';
+import { generateBriefing, GenerationError } from '@/lib/claude';
+import { cacheGetById, cacheSetById, makeKey } from '@/lib/cache';
+import { parseBriefingInput } from '@/lib/briefing-input';
+import { clientIdentifier, limitGeneration } from '@/lib/rate-limit';
 
-const VALID_SPORTS: Sport[] = ['triathlon', 'marathon', 'hyrox', 'ultramarathon', 'other'];
+function errorResponse(status: number, error: string, headers?: HeadersInit) {
+  return NextResponse.json({ status: 'error', error }, { status, headers });
+}
 
 export async function POST(req: NextRequest) {
+  let body: unknown;
   try {
-    const body = await req.json();
-    const { raceName, departureCountry, departureCity, sport, passportCountry, travelDate } = body;
+    body = await req.json();
+  } catch {
+    return errorResponse(400, 'リクエスト形式が不正です');
+  }
 
-    if (!raceName || !departureCountry || !departureCity || !sport || !passportCountry) {
-      return NextResponse.json({ status: 'error', error: '必須項目が不足しています' }, { status: 400 });
-    }
-    if (!VALID_SPORTS.includes(sport)) {
-      return NextResponse.json({ status: 'error', error: '無効な競技種目です' }, { status: 400 });
-    }
+  const parsed = parseBriefingInput(body);
+  if (!parsed.ok) return errorResponse(400, parsed.error);
+  const { input } = parsed;
 
-    const input: BriefingInput = {
-      raceName: String(raceName),
-      departureCountry: String(departureCountry),
-      departureCity: String(departureCity),
-      sport: sport as Sport,
-      passportCountry: String(passportCountry),
-      travelDate: travelDate ? String(travelDate) : undefined,
-    };
+  const id = makeKey(input);
+  const cached = await cacheGetById(id);
+  if (cached) {
+    return NextResponse.json({ status: 'success', id, briefing: cached, fromCache: true });
+  }
 
-    // キャッシュヒット → APIコールなし
-    const cached = await cacheGet(input);
-    if (cached) {
-      const { makeKey } = await import('@/lib/cache');
-      const id = makeKey(input);
-      return NextResponse.json({ status: 'success', id, briefing: cached, fromCache: true });
-    }
+  // Only uncached generations spend API credits, so only they count against the limit.
+  const limit = await limitGeneration(clientIdentifier(req.headers));
+  if (!limit.allowed) {
+    return errorResponse(
+      429,
+      `生成回数の上限に達しました。約${Math.ceil(limit.retryAfterSeconds / 60)}分後にお試しください。`,
+      { 'Retry-After': String(limit.retryAfterSeconds) },
+    );
+  }
 
-    // 生成 → キャッシュ保存
+  try {
     const briefing = await generateBriefing(input);
-    const id = await cacheSet(input, briefing);
-
+    await cacheSetById(id, briefing);
     return NextResponse.json({ status: 'success', id, briefing, fromCache: false });
-  } catch (error: unknown) {
+  } catch (error) {
     console.error('Generate API error:', error);
 
-    // Detect upstream outage / rate limit and tell the user honestly
-    const status = (error as { status?: number })?.status;
-    if (status === 529 || status === 503) {
-      return NextResponse.json(
-        {
-          status: 'error',
-          error: '生成サーバーが現在混雑しています。1〜2分待ってからもう一度お試しください。',
-          retryable: true,
-        },
-        { status: 503 }
-      );
+    if (error instanceof GenerationError) {
+      return error.code === 'refusal'
+        ? errorResponse(422, '入力内容では遠征プランを作成できませんでした。レース名を見直してください。')
+        : errorResponse(502, '遠征プランの生成に失敗しました。もう一度お試しください。');
     }
-    if (status === 429) {
-      return NextResponse.json(
-        {
-          status: 'error',
-          error: 'リクエストが集中しています。しばらく待ってからお試しください。',
-          retryable: true,
-        },
-        { status: 429 }
-      );
+    if (error instanceof Anthropic.RateLimitError) {
+      return errorResponse(429, 'リクエストが集中しています。しばらく待ってからお試しください。');
     }
-
-    return NextResponse.json(
-      {
-        status: 'error',
-        error: '生成中にエラーが発生しました。時間をおいて再度お試しください。',
-        retryable: true,
-      },
-      { status: 500 }
-    );
+    if (error instanceof Anthropic.APIError && (error.status === 529 || error.status === 503)) {
+      return errorResponse(503, '生成サーバーが混雑しています。1〜2分待ってからお試しください。');
+    }
+    return errorResponse(500, '生成中にエラーが発生しました。時間をおいて再度お試しください。');
   }
 }

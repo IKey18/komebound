@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { makeKey } from './cache';
+import { cacheGetById, isValidBriefingId, makeKey } from './cache';
 import type { BriefingInput } from './types';
 
 const baseInput: BriefingInput = {
@@ -44,5 +44,22 @@ describe('cache.makeKey', () => {
   it('ignores travelDate (not part of cache key)', () => {
     const withDate = { ...baseInput, travelDate: '2027-05-09' };
     expect(makeKey(baseInput)).toBe(makeKey(withDate));
+  });
+
+  it('emits IDs that pass isValidBriefingId', () => {
+    expect(isValidBriefingId(makeKey(baseInput))).toBe(true);
+  });
+});
+
+describe('cache ID validation', () => {
+  it.each(['../../package', '..%2F..%2Fpackage', 'ABCDEF0123456789', 'abc', 'a'.repeat(17), ''])(
+    'rejects %s',
+    (id) => {
+      expect(isValidBriefingId(id)).toBe(false);
+    },
+  );
+
+  it('never reads storage for an invalid ID', async () => {
+    await expect(cacheGetById('../../package')).resolves.toBeNull();
   });
 });

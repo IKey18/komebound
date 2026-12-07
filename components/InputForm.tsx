@@ -3,11 +3,9 @@
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { BriefingInput, Sport, SPORT_LABELS } from '@/lib/types';
+import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
 import { RACES, SPORT_ICON } from '@/lib/races';
 import LoadingScreen from '@/components/LoadingScreen';
-
-const VALID_SPORTS: Sport[] = ['triathlon', 'marathon', 'hyrox', 'ultramarathon', 'other'];
 
 const PASSPORT_COUNTRIES = [
   '日本', 'アメリカ', 'イギリス', 'ドイツ', 'フランス',
@@ -75,7 +73,7 @@ export default function InputForm() {
       setForm((f) => ({
         ...f,
         raceName: race ? race : f.raceName,
-        sport: sport && VALID_SPORTS.includes(sport as Sport) ? (sport as Sport) : f.sport,
+        sport: isSport(sport) ? sport : f.sport,
       }));
       setPrefilled(true);
     }

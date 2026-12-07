@@ -1,134 +1,96 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { BriefingInput, Briefing, BriefingSections, RaceMeta } from './types';
+import { Briefing, BriefingInput } from './types';
 import { buildBriefingPrompt, SYSTEM_PROMPT } from './prompts';
-import { cacheGet, cacheSet } from './cache';
+import { extractBriefingJson, normalizeBriefing } from './briefing-parse';
 
-const client = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-  // Anthropic SDK auto-retries 408/429/500+ with exponential backoff.
-  // 529 (overloaded) is common during peak hours — bump retries.
-  maxRetries: 5,
-});
+export const MODEL = 'claude-haiku-5-5';
 
-function extractJsonFromText(text: string): string {
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
-  if (fenced) return fenced[1];
+// Thinking is adaptive by default on Haiku 5.5 and counts toward max_tokens, so leave
+// room for it on top of nine sections of Japanese JSON.
+const MAX_TOKENS = 16000;
 
-  const start = text.indexOf('{');
-  if (start === -1) throw new Error('JSONが見つかりませんでした');
-  let depth = 0;
-  let inString = false;
-  let escape = false;
-  for (let i = start; i < text.length; i++) {
-    const c = text[i];
-    if (escape) { escape = false; continue; }
-    if (c === '\\') { escape = true; continue; }
-    if (c === '"') { inString = !inString; continue; }
-    if (inString) continue;
-    if (c === '{') depth++;
-    else if (c === '}') {
-      depth--;
-      if (depth === 0) return text.slice(start, i + 1);
+// A long web-search turn can stop with `pause_turn`; it resumes when the paused content is
+// sent back. Bounded so a misbehaving turn cannot loop forever.
+const MAX_CONTINUATIONS = 3;
+
+export type GenerationErrorCode = 'refusal' | 'truncated' | 'invalid_output';
+
+export class GenerationError extends Error {
+  constructor(
+    message: string,
+    readonly code: GenerationErrorCode,
+  ) {
+    super(message);
+    this.name = 'GenerationError';
+  }
+}
+
+type MessagesClient = Pick<Anthropic, 'messages'>;
+
+let defaultClient: Anthropic | undefined;
+function getClient(): MessagesClient {
+  // Reads ANTHROPIC_API_KEY from the environment. The SDK already retries 429/5xx with
+  // backoff; 529 (overloaded) is common at peak, so allow a few more attempts.
+  defaultClient ??= new Anthropic({ maxRetries: 5 });
+  return defaultClient;
+}
+
+interface GenerateOptions {
+  client?: MessagesClient;
+  now?: Date;
+}
+
+export async function generateBriefing(
+  input: BriefingInput,
+  { client = getClient(), now = new Date() }: GenerateOptions = {},
+): Promise<Briefing> {
+  const messages: Anthropic.MessageParam[] = [
+    { role: 'user', content: buildBriefingPrompt(input, now) },
+  ];
+  let text = '';
+
+  for (let turn = 0; turn <= MAX_CONTINUATIONS; turn++) {
+    const response = await client.messages.create({
+      model: MODEL,
+      max_tokens: MAX_TOKENS,
+      // Default on Haiku 5.5 is already `medium`; stated so the cost/quality choice is explicit.
+      output_config: { effort: 'medium' },
+      system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
+      // Dynamic-filtering web search (_20260209) is not offered on Haiku; the basic tool is.
+      tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 5 }],
+      messages,
+    });
+
+    for (const block of response.content) {
+      if (block.type === 'text') text += block.text;
     }
-  }
-  throw new Error('JSONの終端が見つかりませんでした');
-}
 
-function sanitizeInput(value: string): string {
-  return value
-    .replace(/[<>`]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 120);
-}
+    if (response.stop_reason === 'pause_turn') {
+      messages.push({ role: 'assistant', content: response.content });
+      continue;
+    }
+    if (response.stop_reason === 'refusal') {
+      throw new GenerationError('この内容では遠征プランを作成できませんでした', 'refusal');
+    }
+    if (response.stop_reason === 'max_tokens') {
+      throw new GenerationError('出力が上限に達して途中で切れました', 'truncated');
+    }
 
-function cleanContent(text: string): string {
-  return text
-    .replace(/<cite[^>]*>|<\/cite>/gi, '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
-
-export async function generateBriefing(input: BriefingInput): Promise<Briefing> {
-  const sanitized: BriefingInput = {
-    raceName: sanitizeInput(input.raceName),
-    departureCountry: sanitizeInput(input.departureCountry),
-    departureCity: sanitizeInput(input.departureCity),
-    sport: input.sport,
-    passportCountry: sanitizeInput(input.passportCountry),
-    travelDate: input.travelDate ? sanitizeInput(input.travelDate) : undefined,
-  };
-
-  // 1. Cache lookup (race info doesn't change daily → save tokens)
-  const cached = await cacheGet(sanitized);
-  if (cached) {
-    return { ...cached, generatedAt: cached.generatedAt };
+    let parsed;
+    try {
+      parsed = normalizeBriefing(extractBriefingJson(text));
+    } catch (error) {
+      throw new GenerationError((error as Error).message, 'invalid_output');
+    }
+    const { raceMeta, sections } = parsed;
+    return {
+      raceName: input.raceName,
+      generatedAt: now.toISOString(),
+      raceMeta,
+      sections,
+      input,
+    };
   }
 
-  // 2. Call Claude
-  const userPrompt = buildBriefingPrompt(sanitized);
-
-  const message = await client.messages.create({
-    model: 'claude-haiku-4-5-20251001',
-    max_tokens: 6000,
-    system: [
-      {
-        type: 'text',
-        text: SYSTEM_PROMPT,
-        cache_control: { type: 'ephemeral' },
-      },
-    ],
-    tools: [
-      {
-        type: 'web_search_20250305',
-        name: 'web_search',
-        max_uses: 5,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } as any,
-    ],
-    messages: [{ role: 'user', content: userPrompt }],
-  });
-
-  let responseText = '';
-  for (const block of message.content) {
-    if (block.type === 'text') responseText += block.text;
-  }
-
-  const jsonStr = extractJsonFromText(responseText);
-  const parsed = JSON.parse(jsonStr);
-
-  const sections = parsed.sections as BriefingSections;
-  if (!sections || typeof sections !== 'object') {
-    throw new Error('セクションデータが不正です');
-  }
-
-  // Strip <cite> tags inserted by web_search
-  for (const key of Object.keys(sections) as (keyof BriefingSections)[]) {
-    const sec = sections[key];
-    if (sec?.content) sec.content = cleanContent(sec.content);
-  }
-
-  // raceMeta with defaults
-  const rawMeta = (parsed.raceMeta || {}) as Partial<RaceMeta>;
-  const raceMeta: RaceMeta = {
-    raceDate: rawMeta.raceDate || undefined,
-    raceDateDisplay: rawMeta.raceDateDisplay || undefined,
-    registrationStatus: rawMeta.registrationStatus || 'unknown',
-    registrationDeadline: rawMeta.registrationDeadline || undefined,
-    raceWebsite: rawMeta.raceWebsite || undefined,
-  };
-
-  const briefing: Briefing = {
-    raceName: sanitized.raceName,
-    generatedAt: new Date().toISOString(),
-    raceMeta,
-    sections,
-    input: sanitized,
-  };
-
-  // 3. Cache for next time
-  await cacheSet(sanitized, briefing);
-
-  return briefing;
+  throw new GenerationError('検索が長引いて生成を完了できませんでした', 'truncated');
 }

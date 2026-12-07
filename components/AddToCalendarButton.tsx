@@ -1,6 +1,7 @@
 'use client';
 
 import { Briefing } from '@/lib/types';
+import { safeHttpUrl } from '@/lib/safe-url';
 
 interface Props {
   briefing: Briefing;
@@ -27,7 +28,7 @@ function buildIcs(briefing: Briefing): string {
   const uid = `${date}-${briefing.raceName.replace(/[^\w]/g, '')}@komebound`;
   const summary = briefing.raceName;
   const description = `Race day! KomeBound plan: ${typeof window !== 'undefined' ? window.location.href : ''}`;
-  const url = meta.raceWebsite || (typeof window !== 'undefined' ? window.location.href : '');
+  const url = safeHttpUrl(meta.raceWebsite) || (typeof window !== 'undefined' ? window.location.href : '');
 
   // VEVENT all-day
   return [

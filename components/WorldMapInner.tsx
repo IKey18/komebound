@@ -43,16 +43,17 @@ function iconFor(sport: Sport): L.DivIcon {
 // Auto-fit bounds to all races on mount
 function FitBounds({ races }: { races: Race[] }) {
   const map = useMap();
+  const slugKey = races.map((r) => r.slug).join(',');
   useEffect(() => {
-    const points = races
-      .map((r) => RACE_COORDS[r.slug])
+    const points = slugKey
+      .split(',')
+      .map((slug) => RACE_COORDS[slug])
       .filter(Boolean)
       .map(([lng, lat]) => [lat, lng] as [number, number]);
     if (points.length > 0) {
       map.fitBounds(points, { padding: [40, 40], maxZoom: 4 });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [races.length]);
+  }, [map, slugKey]);
   return null;
 }
 

@@ -1,4 +1,9 @@
-export type Sport = 'triathlon' | 'marathon' | 'hyrox' | 'ultramarathon' | 'other';
+export const SPORTS = ['triathlon', 'marathon', 'hyrox', 'ultramarathon', 'other'] as const;
+export type Sport = (typeof SPORTS)[number];
+
+export function isSport(value: unknown): value is Sport {
+  return typeof value === 'string' && (SPORTS as readonly string[]).includes(value);
+}
 
 export interface BriefingInput {
   raceName: string;
@@ -9,12 +14,8 @@ export interface BriefingInput {
   travelDate?: string;
 }
 
-export type RegistrationStatus =
-  | 'open'
-  | 'closed'
-  | 'not_yet'
-  | 'completed'
-  | 'unknown';
+export const REGISTRATION_STATUSES = ['open', 'closed', 'not_yet', 'completed', 'unknown'] as const;
+export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];
 
 export interface RaceMeta {
   raceDate?: string;            // "2027-05-09" or descriptive fallback
@@ -92,6 +93,18 @@ export const SECTION_KEYS = [
 ] as const;
 
 export type SectionKey = typeof SECTION_KEYS[number];
+
+export const SECTION_TITLES: Record<SectionKey, string> = {
+  visa: '🛂 ビザ・入国',
+  flight: '✈️ フライト・空港移動',
+  accommodation: '🏨 宿泊エリア',
+  food: '🍝 レース前後の食事',
+  weather: '🌡️ 気候・天候',
+  equipment: '🚴 機材輸送',
+  currency: '💰 通貨・決済',
+  safety: '⚠️ 注意事項',
+  apps: '📱 必須現地アプリ',
+};
 
 export const BRIEFING_PHASES: {
   id: string;

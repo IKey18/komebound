@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { cacheGetById } from '@/lib/cache';
+import { cacheGetById, isValidBriefingId } from '@/lib/cache';
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const { id } = params;
 
-  if (!id || !/^[0-9a-f]{16}$/.test(id)) {
+  if (!isValidBriefingId(id)) {
     return NextResponse.json({ status: 'error', error: 'Invalid ID' }, { status: 400 });
   }
 

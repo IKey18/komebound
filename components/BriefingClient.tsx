@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Briefing, HistoryEntry } from '@/lib/types';
 import BriefingReport from '@/components/BriefingReport';
-import LoadingScreen from '@/components/LoadingScreen';
 
 function saveToHistory(id: string, briefing: Briefing) {
   try {
@@ -21,6 +20,15 @@ function saveToHistory(id: string, briefing: Briefing) {
   } catch {}
 }
 
+function readStoredBriefing(id: string): Briefing | null {
+  try {
+    const raw = sessionStorage.getItem(`briefing_${id}`);
+    return raw ? (JSON.parse(raw) as Briefing) : null;
+  } catch {
+    return null; // storage blocked or corrupted — fall back to the server copy
+  }
+}
+
 interface BriefingClientProps {
   id: string;
 }
@@ -32,16 +40,15 @@ export default function BriefingClient({ id }: BriefingClientProps) {
   const [fetching, setFetching] = useState(false);
 
   useEffect(() => {
-    const stored = sessionStorage.getItem(`briefing_${id}`);
+    const stored = readStoredBriefing(id);
     if (stored) {
-      const b = JSON.parse(stored) as Briefing;
-      setBriefing(b);
-      saveToHistory(id, b);
+      setBriefing(stored);
+      saveToHistory(id, stored);
       return;
     }
 
     setFetching(true);
-    fetch(`/api/briefing/${id}`)
+    fetch(`/api/briefing/${encodeURIComponent(id)}`)
       .then((r) => r.json())
       .then((data) => {
         if (data.status === 'success') {
@@ -70,7 +77,11 @@ export default function BriefingClient({ id }: BriefingClientProps) {
   }
 
   if (!briefing || fetching) {
-    return <LoadingScreen />;
+    return (
+      <div className="flex items-center justify-center min-h-[60vh]" role="status" aria-label="読み込み中">
+        <div className="w-10 h-10 border-2 border-lime-400 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
   }
 
   return (
