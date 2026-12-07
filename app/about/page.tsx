@@ -49,19 +49,19 @@ export default function AboutPage() {
       <section className="relative pt-6 pb-14 -mx-5 px-5 overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
         <div className="relative">
-          <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-green-500/30 dark:border-lime-400/30 bg-green-500/5 dark:bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-green-700 dark:text-lime-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 dark:bg-lime-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-lime-400/30 bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-lime-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-lime-400" />
             Why KomeBound
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter leading-[1.05] mb-8 text-gray-900 dark:text-white">
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter leading-[1.05] mb-8 text-white">
             遠征準備に、<br />
-            <span className="bg-gradient-to-r from-blue-600 via-green-500 to-green-600 dark:from-cyan-300 dark:via-emerald-300 dark:to-lime-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 bg-clip-text text-transparent">
               もっといいものが必要だった。
             </span>
           </h1>
 
-          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-5 text-gray-600 dark:text-zinc-300 leading-relaxed">
+          <div className="prose prose-zinc prose-invert max-w-none space-y-5 text-zinc-300 leading-relaxed">
             <p>
               海外トライアスロンへの遠征を計画したとき、準備の煩雑さに気づいた。
               ビザの要否、バイクを航空輸送するときの追加料金、レース前日のカーボローディングができる店、
@@ -81,17 +81,17 @@ export default function AboutPage() {
       </section>
 
       {/* Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-zinc-800 to-transparent my-12" />
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent my-12" />
 
       {/* What it does */}
       <section className="mb-16">
-        <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-3">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-lime-400 font-bold mb-3">
           What it does
         </p>
-        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-6">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-6">
           レース名を入力するだけで、<br />9セクションが1ページに。
         </h2>
-        <p className="text-gray-500 dark:text-zinc-400 text-sm leading-relaxed mb-8">
+        <p className="text-zinc-400 text-sm leading-relaxed mb-8">
           最新の現地情報を自動で検索・整理。
           一般旅行者向けの情報ではなく、アスリートが遠征で実際に失敗・困惑するポイントに絞って生成します。
         </p>
@@ -99,40 +99,40 @@ export default function AboutPage() {
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="p-4 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40"
+              className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40"
             >
               <span className="text-xl mb-2 block">{f.icon}</span>
-              <p className="text-sm font-bold text-gray-900 dark:text-white mb-1">{f.title}</p>
-              <p className="text-xs text-gray-500 dark:text-zinc-500 leading-relaxed">{f.desc}</p>
+              <p className="text-sm font-bold text-white mb-1">{f.title}</p>
+              <p className="text-xs text-zinc-400 leading-relaxed">{f.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-zinc-800 to-transparent mb-12" />
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-12" />
 
       {/* Tech stack */}
       <section className="mb-16">
-        <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-3">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-lime-400 font-bold mb-3">
           Tech Stack
         </p>
-        <h2 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-6">
+        <h2 className="text-2xl font-black tracking-tight text-white mb-6">
           使用技術
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {TECH_STACK.map((layer) => (
             <div key={layer.category}>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-zinc-500 font-bold mb-2">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-bold mb-2">
                 {layer.category}
               </p>
               <ul className="space-y-1.5">
                 {layer.items.map((item) => (
                   <li
                     key={item}
-                    className="text-xs text-gray-700 dark:text-zinc-300 flex items-center gap-1.5"
+                    className="text-xs text-zinc-300 flex items-center gap-1.5"
                   >
-                    <span className="w-1 h-1 rounded-full bg-green-500 dark:bg-lime-400 flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-lime-400 flex-shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -141,8 +141,8 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-8 p-5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900/40">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 dark:text-zinc-500 font-bold mb-3">
+        <div className="mt-8 p-5 rounded-xl border border-zinc-800 bg-zinc-900/40">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-bold mb-3">
             Architecture Highlights
           </p>
           <ul className="space-y-2.5">
@@ -155,8 +155,8 @@ export default function AboutPage() {
               'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応',
               'Playwright E2E（デスクトップ + モバイル）とaxeのアクセシビリティ検査をCIで実行。生成APIはスタブするのでコストゼロ',
             ].map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-zinc-300">
-                <span className="text-green-500 dark:text-lime-400 flex-shrink-0 mt-0.5">→</span>
+              <li key={point} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                <span className="text-lime-400 flex-shrink-0 mt-0.5">→</span>
                 {point}
               </li>
             ))}
@@ -165,17 +165,17 @@ export default function AboutPage() {
       </section>
 
       {/* Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-zinc-800 to-transparent mb-12" />
+      <div className="h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent mb-12" />
 
       {/* Links */}
       <section className="mb-16">
-        <p className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold mb-5">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-lime-400 font-bold mb-5">
           Links
         </p>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-green-500/60 dark:hover:border-lime-400/60 text-sm font-semibold text-gray-700 dark:text-zinc-200 hover:text-green-600 dark:hover:text-lime-300 transition-all shadow-sm dark:shadow-none"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:border-lime-400/60 text-sm font-semibold text-zinc-200 hover:text-lime-300 transition-all"
           >
             <span>🏁</span>
             アプリを使ってみる

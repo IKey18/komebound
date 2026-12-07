@@ -114,8 +114,8 @@ export default function InputForm() {
   };
 
   const inputClass =
-    'w-full px-4 py-3 rounded-lg bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700 text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-green-500 dark:focus:border-lime-400 focus:ring-2 focus:ring-green-500/20 dark:focus:ring-lime-400/20 transition';
-  const labelClass = 'block text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-zinc-400 mb-2';
+    'w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-lime-400 focus:ring-2 focus:ring-lime-400/20 transition';
+  const labelClass = 'block text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400 mb-2';
 
   if (loading) {
     return (

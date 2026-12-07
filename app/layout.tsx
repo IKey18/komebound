@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   title: "KomeBound — 海外レース遠征プラン",
   description:
     "海外レース遠征の準備プランを1ページに。ビザ・移動・食事・天気・機材輸送・通貨・現地情報を集約。日本人アスリートのための遠征インテル。",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({

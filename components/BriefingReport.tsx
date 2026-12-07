@@ -130,21 +130,21 @@ export default function BriefingReport({ briefing, briefingId }: BriefingReportP
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-50/40 via-gray-50/85 to-gray-50 dark:from-zinc-950/40 dark:via-zinc-950/80 dark:to-zinc-950" />
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-zinc-950/80 to-zinc-950" />
         <div className="absolute inset-0 grid-bg opacity-30" />
 
         <div className="relative max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-5">
-            <span className="text-[11px] uppercase tracking-[0.25em] text-green-600 dark:text-lime-400 font-bold">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-lime-400 font-bold">
               Race Trip Plan
             </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-green-500/40 dark:from-lime-400/40 to-transparent" />
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-500 dark:text-zinc-400">
+            <span className="h-px flex-1 bg-gradient-to-r from-lime-400/40 to-transparent" />
+            <span className="text-[11px] uppercase tracking-[0.18em] text-zinc-400">
               Generated {generatedDate}
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter text-gray-900 dark:text-white mb-5 leading-[1.05] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter text-white mb-5 leading-[1.05] drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
             {briefing.raceName}
           </h1>
 

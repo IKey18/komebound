@@ -123,6 +123,21 @@ test.describe('pages', () => {
     await expect(page.locator('#timeline')).toContainText('7/4(日)');
   });
 
+  test('metadata routes: manifest, icons, per-race OG image', async ({ request }) => {
+    const manifest = await request.get('/manifest.webmanifest');
+    expect(manifest.ok()).toBe(true);
+    expect((await manifest.json()).short_name).toBe('KomeBound');
+
+    for (const path of ['/icon', '/apple-icon', '/races/ironman-texas/opengraph-image']) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()['content-type'], path).toBe('image/png');
+    }
+
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain('/sample');
+  });
+
   test('about and 404', async ({ page }) => {
     await page.goto('/about');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -65,10 +65,10 @@ export default function BriefingClient({ id }: BriefingClientProps) {
   if (error) {
     return (
       <div className="text-center py-24">
-        <p className="text-gray-400 dark:text-zinc-400 mb-6">{error}</p>
+        <p className="text-zinc-400 mb-6">{error}</p>
         <button
           onClick={() => router.push('/')}
-          className="px-6 py-3 bg-green-600 dark:bg-lime-400 hover:bg-green-500 dark:hover:bg-lime-300 text-white dark:text-zinc-950 font-bold uppercase text-sm tracking-[0.18em] rounded-lg transition"
+          className="px-6 py-3 bg-lime-400 hover:bg-lime-300 text-zinc-950 font-bold uppercase text-sm tracking-[0.18em] rounded-lg transition"
         >
           トップへ戻る
         </button>
@@ -88,7 +88,7 @@ export default function BriefingClient({ id }: BriefingClientProps) {
     <div className="relative">
       <button
         onClick={() => router.push('/')}
-        className="no-print absolute top-0 right-0 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/70 dark:bg-zinc-900/70 backdrop-blur border border-gray-200 dark:border-zinc-800 hover:border-green-500/60 dark:hover:border-lime-400/60 text-[11px] uppercase tracking-[0.18em] text-gray-500 dark:text-zinc-400 hover:text-green-600 dark:hover:text-lime-300 font-semibold transition-all shadow-sm dark:shadow-none"
+        className="no-print absolute top-0 right-0 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900/70 backdrop-blur border border-zinc-800 hover:border-lime-400/60 text-[11px] uppercase tracking-[0.18em] text-zinc-400 hover:text-lime-300 font-semibold transition-all"
       >
         <span>+</span>
         <span>New Plan</span>
