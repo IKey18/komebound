@@ -5,9 +5,19 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Briefing } from '../lib/types';
 import type { GenerateEvent } from '../lib/generate-events';
 
+/** 1×1 dark PNG. */
+const PIXEL = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64',
+);
+
 /**
- * Vercel Web Analytics loads /_vercel/insights/script.js, which only exists on Vercel. Off
- * Vercel it 404s, so every test answers it with an empty script.
+ * Every test gets a page with two outside dependencies answered locally:
+ * - Vercel Web Analytics loads /_vercel/insights/script.js, which only exists on Vercel.
+ * - Hero photos go through next/image, which fetches them from Unsplash and resizes them on
+ *   the test server. With several workers that made `page.goto` wait 20 s+ for the load
+ *   event and time out; the photos are decoration, so a pixel stands in (except for
+ *   `npm run screenshots`, which sets E2E_REAL_IMAGES).
  */
 export const test = base.extend({
   // Named `provide` (not `use`) so the React hooks lint rule does not mistake it for a hook.
@@ -15,6 +25,11 @@ export const test = base.extend({
     await page.route('**/_vercel/insights/**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
     );
+    if (!process.env.E2E_REAL_IMAGES) {
+      await page.route('**/_next/image?url=https*', (route) =>
+        route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }),
+      );
+    }
     await provide(page);
   },
 });

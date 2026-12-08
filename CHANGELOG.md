@@ -1,5 +1,40 @@
 # Changelog
 
+## v0.4.0 — Travel Intelligence & Redesign (2026-12)
+
+### Product
+- **Travel essentials** on race guides and result pages: time difference at race time
+  (DST-aware), distance and direct-flight hours from Narita, entry rules for Japanese
+  passports with official links, currency, plugs and voltage, emergency number, driving
+  side, tipping — static data for 25 countries, shown with an "as of" date
+- **Prep timeline** counted back from race day (stay, flights, insurance, entry, gear,
+  carbo-loading, check-in, recovery); with a known race date each step gets a calendar date,
+  past steps are dimmed and the next one is highlighted
+- **Jet-lag plan**: direction (east = advance, west = delay), pre-departure bedtimes for up
+  to three days, light exposure on arrival, and how far off the body clock still is at a
+  06:00 start
+- **Sample plan** at `/sample`: a real generated plan, viewable without spending a generation
+- **Home redesign**: how it works, what you get with a live sample preview, upcoming races
+  with time difference and flight hours, FAQ (+ FAQPage structured data)
+- **Race guide redesign**: hero with an at-a-glance panel; race cards show time difference
+- 11 races added (55 total): Sydney, Gold Coast, Valencia, Amsterdam, Seoul, Taipei,
+  Singapore and Hong Kong marathons, Comrades, Western States 100, Lavaredo Ultra Trail
+- SVG country flags (emoji flags render as two letters on Windows)
+- Per-race OG images; web app manifest, app icons, dark theme-color
+- Navigation visible on mobile, with a Sample link
+
+### Quality
+- Prerendered result page is hydration-safe: fixed time zone for the generated date,
+  time-dependent parts computed after mount; E2E runs it with the browser in another zone
+- E2E 34 → 50: home, sample, metadata routes, travel sections, no horizontal overflow on any
+  page (caught a mobile overflow from implicit grid columns)
+- Unit tests 99 → 124 (time zones and DST, distance, jet lag, timeline, flags)
+- E2E no longer depends on Unsplash or the server's image optimizer: hero photos are
+  answered with a pixel (they made `page.goto` wait 20 s+ under memory pressure);
+  `npm run screenshots` keeps the real photos
+- Flight-time estimate rounds up to the half hour (Seoul showed 2 h against a real ~2.5 h)
+- Remaining light-mode class pairs removed (the site is dark-only); low-contrast labels raised
+
 ## v0.3.0 — Live Progress & E2E (2026-12)
 
 ### Product

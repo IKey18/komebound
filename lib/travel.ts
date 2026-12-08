@@ -55,11 +55,12 @@ export function greatCircleKm([lon1, lat1]: [number, number], [lon2, lat2]: [num
 
 /**
  * Rough non-stop flight time from Tokyo: cruise ~800 km/h plus ~40 min for taxi, climb
- * and approach, rounded to the half hour. Real itineraries with a connection take longer;
- * the UI labels this as a direct-flight equivalent.
+ * and approach, rounded up to the half hour (rounding to nearest made Seoul 2 h against a
+ * real ~2.5 h). Real itineraries with a connection take longer; the UI labels this as a
+ * direct-flight equivalent.
  */
 export function estimateFlightHours(km: number): number {
-  return Math.max(1, Math.round((km / 800 + 0.7) * 2) / 2);
+  return Math.max(1, Math.ceil((km / 800 + 0.7) * 2) / 2);
 }
 
 export interface JetLag {

@@ -54,6 +54,11 @@ describe('distance and flight time', () => {
     expect(km).toBeLessThan(6300);
     expect(estimateFlightHours(km)).toBe(8.5);
   });
+
+  it('rounds short hops up: Tokyo to Seoul is about 2.5 h', () => {
+    const km = greatCircleKm([140.39, 35.77], [126.98, 37.57]);
+    expect(estimateFlightHours(km)).toBe(2.5);
+  });
 });
 
 describe('jetLag', () => {

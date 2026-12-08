@@ -41,6 +41,35 @@ test.describe('desktop', () => {
     await page.screenshot({ path: `${OUT}/briefing.png` });
     await page.locator('#section-apps').scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${OUT}/briefing-apps.png` });
+    await page.evaluate(() => {
+      document.getElementById('travel')!.scrollIntoView();
+      window.scrollBy(0, -90);
+    });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${OUT}/briefing-travel.png` });
+  });
+
+  test('race guide', async ({ page }) => {
+    await page.goto('/races/ironman-texas');
+    await page.waitForLoadState('networkidle');
+    await page.screenshot({ path: `${OUT}/race-guide.png` });
+    await page.evaluate(() => {
+      document.getElementById('timeline-heading')!.scrollIntoView();
+      window.scrollBy(0, -90);
+    });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${OUT}/race-jetlag.png` });
+  });
+
+  test('home sections', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      document.getElementById('get-heading')!.scrollIntoView();
+      window.scrollBy(0, -90);
+    });
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${OUT}/home-sample.png` });
   });
 
   test('race map', async ({ page }) => {

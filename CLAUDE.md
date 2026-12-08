@@ -21,14 +21,21 @@
 
 ## 2. プロダクトの完成度
 
-**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った。現在 v0.3.0（ライブ進捗ストリーミング・E2E/アクセシビリティテスト、CHANGELOG.md 参照）。
+**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った。現在 v0.4.0（渡航の基本・準備タイムライン・時差調整プラン・サンプルページ・デザイン刷新、CHANGELOG.md 参照）。
 
 ### ✅ 動いてる機能
 - 9セクション遠征プラン生成（Claude Haiku 5.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
 - 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
 - 生成のレート制限（キャッシュミス時のみ IP ごと 5回/時）
-- 44大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM 6 + UTMB + HYROX Singapore）
-- 各レース個別ページ SSG（44 ページ、OG metadata 付き）
+- 55大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
+- 各レース個別ページ SSG（55 ページ）= 大会ガイド: At a glance、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
+- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。25か国
+- **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
+- **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
+- `/sample`: 実際の生成結果（`data/sample-briefing.json`、E2E と共用）をプリレンダー。生成コストゼロで出力例を見せる
+- ホーム: 使い方 / サンプルプレビュー / 直近開催の大会（月で判定、ISR 1日）/ FAQ（FAQPage JSON-LD）
+- SVG 国旗（`components/Flag.tsx`、`public/flags`、`npm run flags` で country-flag-icons から必要分だけコピー）
+- Web App Manifest + アプリアイコン（`app/icon.tsx` / `apple-icon.tsx`）
 - **インタラクティブ世界地図** (`/races` Map view、react-leaflet + CARTO dark tiles)
 - レース日カウントダウン（Days:Hrs:Min ライブ更新）
 - スポーツ別チェックリスト（45項目以上、localStorage 永続）
@@ -36,7 +43,7 @@
 - シェアバー（X / LINE / URLコピー / Native Share）
 - .ics カレンダー追加
 - レース履歴（直近5件、localStorage）
-- レース入力オートコンプリート（44大会から候補表示）
+- レース入力オートコンプリート（全大会から候補表示）
 - ホーム入力例ボタン（IRONMAN Texas / Berlin / HYROX）
 - 動的 OGP 画像（Edge runtime、X/LINE シェア時のカード）
 - カスタム 404 ページ
@@ -47,7 +54,8 @@
 ### ⚠️ 既知の制限
 - **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
 - **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
-- **light mode の残骸クラス**: ダーク固定だが一部コンポーネントに `bg-white dark:bg-zinc-900` 型のペアが残る（RaceCard は整理済み、表示には影響なし）
+- **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
+- **本番 Upstash に届かない状態が続いている**（2026-12 時点、`/api/health` の `cacheReachable:false`）: 共有URL 404・キャッシュなし・レート制限なし（fail-open）。Upstash コンソールと Vercel の env を要確認。fail-open/closed の方針はユーザー判断待ち
 
 ---
 
@@ -104,6 +112,10 @@ components/
   RecentPlans.tsx             # 履歴
   LoadingScreen.tsx           # 生成中UI（NDJSON の実イベントで Researching/Organizing/Writing + 9項目グリッド）
   MobileToc.tsx               # モバイル用 FAB セクション目次
+  TravelEssentials.tsx        # 渡航の基本タイル（サーバーでも描画可）
+  PrepTimeline.tsx            # 準備タイムライン（'use client'、今日はマウント後）
+  JetLagPlan.tsx              # 時差調整プラン
+  SectionHeading.tsx / Flag.tsx
 
 lib/
   claude.ts                   # Claude 呼び出し（pause_turn 再開, refusal/max_tokens → GenerationError, client 注入可）
@@ -116,11 +128,15 @@ lib/
   redis.ts                    # Upstash クライアント（cache と rate-limit で共用）
   races.ts                    # 大会シードデータ + sport tints/icons
   race-coords.ts              # 大会の lat/lng（地図用、別ファイルで管理）
+  countries.ts                # 国別の静的渡航情報（日本国籍向け）
+  travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
+  prep-timeline.ts / jetlag-plan.ts
+  sample.ts / text.ts         # サンプルプラン / previewLine（server でも使えるよう client ファイルから分離）
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 99件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 34件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ）
+lib/*.test.ts                 # Vitest 単体テスト 124件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 50件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -154,7 +170,7 @@ e2e/*.spec.ts                 # Playwright E2E 34件（desktop + Pixel 7、axe W
 - `activeBackendName()` で `/api/health` から確認可能
 
 ### SSG vs SSR
-- /races/[slug] は `generateStaticParams` で全44ページ事前ビルド
+- /races/[slug] は `generateStaticParams` で全55ページ事前ビルド
 - 個別レースは中身が変わらない → 静的最強
 - /briefing/[id] は動的（生成内容ごと違う）
 
@@ -200,8 +216,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 99 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。34 E2E（API 不要）
+npm test             # 124 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。50 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```
@@ -237,8 +253,13 @@ npm run build        # 本番ビルド検証
 - → 旧 URL は Remove 推奨（SEO 重複回避）
 
 ### Edge runtime と絵文字
-- `next/og` の ImageResponse は絵文字フォント未搭載 → 絵文字を含む OGP は **空 PNG** になる
-- → OGP 内は英字テキストのみで構成
+- 以前は絵文字入り OGP が空 PNG になった。v0.4.0 の大会別 OG では国旗絵文字・日本語とも描画されることを確認済み（本番 /opengraph-image も日本語表示）
+- 画面側の国旗絵文字は Windows で2文字表示になるので SVG（Flag コンポーネント）を使う
+
+### プリレンダーとハイドレーション（v0.4.0）
+- `/sample` はビルド時に静的化される。BriefingReport で現在時刻やローカルTZに依存する値を描画すると本番（UTC）でハイドレーションエラー
+- → 作成日時は `timeZone: 'Asia/Tokyo'` 固定、カウントダウン/残日数はマウント後に計算
+- `npm run build` を dev サーバー起動中に走らせると `.next` が上書きされて dev が壊れる（main-app.js 404）→ dev を止めてからビルド
 
 ### OneDrive 上の .next
 - `next build` が `EINVAL: readlink ...edge-runtime-webpack.js` で落ちる → `rm -rf .next` して再ビルド
@@ -260,7 +281,8 @@ npm run build        # 本番ビルド検証
 ### コスト変動なしで効くもの
 - **2レース比較**: "Texas vs Cozumel どっち" UI、1日
 - **race detail に countdown 統合**: /races/[slug] にも巨大カウントダウン
-- **light mode 残骸クラスの整理**: `X dark:Y` ペアを `Y` だけに（見た目は不変、差分は大きい）
+- **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
+- **国情報の追加**: ベトナム（開発者の IRONMAN Danang）などディレクトリ外の国
 - **生成品質の評価セット**: 代表的な大会 × パスポートの組で、モデル・プロンプト変更時の回帰チェック
 
 ### コスト変動あり

@@ -41,6 +41,12 @@ const FEATURES = [
   { icon: '📱', title: '必須現地アプリ', desc: '配車・地図・翻訳・決済アプリ' },
 ];
 
+const EXTRAS = [
+  { icon: '🕐', title: '時差と現地入り日', desc: 'レース当日の夏時間まで反映した時差と、時差ボケから逆算した到着日' },
+  { icon: '🗓', title: '準備タイムライン', desc: '宿・航空券・保険・入国手続き・機材を、大会日から逆算して日付で' },
+  { icon: '🌙', title: '時差調整プラン', desc: '出発前の就寝・起床時刻と、現地での光の浴び方' },
+];
+
 export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto">
@@ -107,6 +113,20 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
+
+        <h3 className="mt-10 text-lg font-black text-white mb-2">一覧の大会なら、渡航の基本も</h3>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-5">
+          変わりにくく、間違えると困る情報は検索に任せず、検証済みのデータから計算して表示します。
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {EXTRAS.map((f) => (
+            <div key={f.title} className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40">
+              <span className="text-xl mb-2 block">{f.icon}</span>
+              <p className="text-sm font-bold text-white mb-1">{f.title}</p>
+              <p className="text-xs text-zinc-400 leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Divider */}
@@ -152,7 +172,9 @@ export default function AboutPage() {
               'モデル出力を検証・正規化してから保存。出典URLは http(s) のみ通し、不正なリンクを画面に出さない',
               'SHA-256キー × Upstash Redis のキャッシュで同一条件のAPI再呼び出しを排除し、共有URLを実現',
               'キャッシュミス時だけIP単位のレート制限をかけ、公開エンドポイントのAPI費用を保護',
-              'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応',
+              'generateStaticParamsによる全レースページのSSGとsitemap.ts自動生成でSEO対応。大会ごとにOG画像も生成',
+              '時差・入国条件・電源などは生成させず静的データから計算。Intl APIで開催日の夏時間を反映し、単体テストで固定',
+              'プリレンダーしたページは、サーバー（UTC）と閲覧者のタイムゾーンが違ってもハイドレーションが崩れないよう設計',
               'Playwright E2E（デスクトップ + モバイル）とaxeのアクセシビリティ検査をCIで実行。生成APIはスタブするのでコストゼロ',
             ].map((point) => (
               <li key={point} className="flex items-start gap-2.5 text-sm text-zinc-300">

@@ -16,8 +16,12 @@
 | 入力 | 生成中（実際の検索と執筆をライブ表示） |
 |---|---|
 | ![ホーム](docs/screenshots/home.png) | ![生成中](docs/screenshots/progress.png) |
-| **遠征プラン** | **世界地図から大会を探す** |
-| ![遠征プラン](docs/screenshots/briefing.png) | ![世界地図](docs/screenshots/races-map.png) |
+| **遠征プラン** | **渡航の基本（時差・入国・電源・通貨）** |
+| ![遠征プラン](docs/screenshots/briefing.png) | ![渡航の基本](docs/screenshots/briefing-travel.png) |
+| **大会ガイド** | **準備タイムライン + 時差調整プラン** |
+| ![大会ガイド](docs/screenshots/race-guide.png) | ![時差調整](docs/screenshots/race-jetlag.png) |
+| **サンプルプラン（生成せずに出力例を確認）** | **世界地図から大会を探す** |
+| ![サンプル](docs/screenshots/home-sample.png) | ![世界地図](docs/screenshots/races-map.png) |
 
 <sub>スクリーンショットは `npm run screenshots`（Playwright）で再生成できる。</sub>
 
@@ -43,16 +47,21 @@
 
 - 🛂 **9セクション統合プラン** — ビザ / フライト / 宿泊 / 食事 / 気候 / 機材輸送 / 通貨 / 注意事項 / 現地アプリ
 - 📡 **ライブ進捗** — 待ち時間の約60秒、実際に走っている検索クエリと書き終えたセクションをリアルタイム表示
-- 🏁 **44大会 Race Directory** — IRONMAN Full Distance 全大会、World Marathon Majors、UTMB、HYROX
+- 🏁 **55大会 Race Directory** — IRONMAN Full Distance 全大会、World Marathon Majors、アジア・オセアニアの人気マラソン、Comrades / Western States / UTMB / Lavaredo、HYROX
+- 🧭 **渡航の基本** — 時差（開催時期の夏時間を反映）、成田からの距離と直行便換算時間、日本国籍での入国条件（公式リンク付き）、通貨、プラグ形状、緊急番号、通行方向、チップ。25か国分を静的データで保持
+- 🗓 **準備タイムライン** — 宿・航空券・保険・入国手続き・機材・カーボローディングをレース日から逆算。大会日が分かれば実際の日付で表示し、次にやることを強調
+- 🌙 **時差調整プラン** — 東回り/西回りを判定し、出発前3日間の就寝・起床時刻、現地での光の浴び方、レース当日に残るずれ（「6:00スタートは体感4:00」）まで提示
+- 👀 **サンプルプラン** — 実際の出力例を生成なし（コストゼロ）で閲覧できる `/sample`
 - ✅ **遠征チェックリスト** — スポーツ別 45項目以上、ローカル永続化
 - 📄 **PDF 出力** — 印刷用 CSS で綺麗な PDF をブラウザだけで生成
 - 🔗 **Quick Links** — フライト・ホテル・eSIM 検索を1クリック導線
 - 📱 **シェアバー** — X / LINE / クリップボード対応
 - 🗂️ **履歴** — 直近5件のプランを再アクセス
 - 🔗 **共有URL** — 生成したプランは URL で他の人も開ける（Upstash Redis に30日保存）
-- 🗺️ **世界地図ビュー** — 44大会を地図上で探せる（Leaflet、ズーム・ピンチ対応）
+- 🗺️ **世界地図ビュー** — 全大会を地図上で探せる（Leaflet、ズーム・ピンチ対応）
 - ⏳ **レース日カウントダウン** / 📅 **カレンダー追加（.ics）**
-- 🌐 **OGP動的生成** — シェア時のカード画像
+- 🌐 **OGP動的生成** — トップと大会ごとのカード画像（大会名・時差・飛行時間・通貨）
+- 📲 **Web App Manifest** — ホーム画面に追加できるアイコン・テーマカラー
 
 ---
 
@@ -77,15 +86,19 @@ flowchart TB
 
     Result --> Share[ShareBar<br/>X / LINE / PDF]
 
-    Directory[Race Directory<br/>SSG 44 races] -.->|prefill| Form
-    Directory --> Detail[/races/slug<br/>SSG + OG metadata/]
+    Directory[Race Directory<br/>SSG 55 races] -.->|prefill| Form
+    Directory --> Detail[/races/slug<br/>SSG + per-race OG image/]
     Detail --> Form
+
+    Static[(Static travel data<br/>countries / time zones / coords)] --> Travel[Travel model<br/>DST-aware offset, distance,<br/>jet lag, prep timeline]
+    Travel --> Detail
+    Travel --> Result
 
     classDef ai fill:#1e3a5f,stroke:#67e8f9,color:#fff
     classDef cache fill:#3a2d1e,stroke:#bef264,color:#fff
     classDef user fill:#1a3a1a,stroke:#a3e635,color:#fff
     class Claude ai
-    class Cache cache
+    class Cache,Static cache
     class User,Form,Result user
 ```
 
@@ -98,9 +111,9 @@ flowchart TB
 | Frontend | Next.js 15 (App Router) / React 19 / TypeScript (strict) / Tailwind CSS |
 | Intelligence | Anthropic Claude Haiku 5.5 / Web Search Tool / Prompt Caching |
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
-| Rendering | SSG (44 race pages) + Dynamic API + Client state |
+| Rendering | SSG (55 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (99 unit) / Playwright (34 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
+| Quality | Vitest (124 unit) / Playwright (50 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -125,7 +138,7 @@ flowchart TB
   3. Vercel serverless で Redis 未設定時は `/tmp/komebound/briefings/`（ephemeral だが同一インスタンス内では効く）
 - **コスト**: Upstash 無料枠 10,000 req/day で個人プロダクトには十分
 
-### なぜ SSG（全44大会ページ）
+### なぜ SSG（全55大会ページ）
 
 - **SEO**: 各大会で個別の indexable URL & OG metadata
 - **速度**: 静的HTML→1st Paint 即座
@@ -160,12 +173,23 @@ flowchart TB
 - **途中で切断されても生成は完走してキャッシュされる**：同条件で再試行すれば即時表示
 - **ストリーム途中のエラー**：SDK は HTTP ステータスなしの `APIError`（`type: overloaded_error`）を投げるため、ステータスと `type` の両方で判定（`lib/api-errors.ts`）
 
+### 生成する情報と、計算する情報を分ける
+
+遠征プランの9項目は Web 検索で毎回調べるが、**時差・距離・入国条件・電源・通貨は生成させない**。
+
+- **理由**: これらは数年単位でしか変わらず、間違えると致命的（時差を1時間間違えるとスタートに遅れる）。毎回モデルに調べさせるのはトークンの無駄で、答えも揺れる
+- **時差**: `Intl.DateTimeFormat` の `longOffset` で、レース当日（未定なら開催月の15日）の UTC オフセットを取る → 夏時間が自動で反映される。米国・豪州のように複数タイムゾーンを持つ国は大会ごとに IANA ゾーンを上書き（`lib/travel.ts`）
+- **時差ボケの向き**: 日本から東へ飛ぶ（米大陸・ハワイ・豪東部・NZ）と体内時計を前倒し、西へ飛ぶ（欧州・アフリカ・東南アジア）と後ろ倒し。経度で判定し、12時間を超えるずれは逆回りに換算
+- **時差調整プラン**: 出発前に1日1時間ずつ最大3時間動かし、現地では1日約1時間順応する、という一般的な目安から当日の残りずれを計算。医療的な助言ではない旨を画面に明記
+- **入国条件**: 国ごとに要点・やること・公式URLを保持し、「2026年12月時点」と表示。準備タイムラインの「30日前」にそのまま入る
+- **結果**: 一覧にある大会では、生成結果（検索した最新情報）と静的データ（検証済みの基本情報）が1ページに並ぶ。どちらも単体テストで固定（夏時間の切り替え、日付変更線、全大会に国データと国旗があること）
+
 ### テスト戦略
 
 | 層 | ツール | 何を保証するか |
 |---|---|---|
-| ロジック | Vitest 99件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化 |
-| E2E | Playwright 34件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図 |
+| ロジック | Vitest 124件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン |
+| E2E | Playwright 50件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
 | アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.1 AA の serious / critical 違反ゼロ |
 
 生成 API はブラウザ内でスタブするので、**CI は API キー不要・コストゼロ**。
@@ -186,9 +210,16 @@ E2E を入れた時点で、カードから大会詳細ページへのリンク�
 
 ### なぜ Edge runtime で OGP 生成
 
-- **理由**: 静的画像だと全ページ同じになる、レース別カスタムしたい時に拡張可能
-- **実装**: `app/opengraph-image.tsx` で `next/og` ImageResponse
-- **学び**: Edge runtime には絵文字フォントがない → 絵文字使用不可、`KOMEBOUND` 文字のみで実装
+- **理由**: 静的画像だと全ページ同じになる。大会ページはシェアされた時点で時差や飛行時間まで伝わるカードにしたい
+- **実装**: `app/opengraph-image.tsx`（トップ）と `app/races/[slug]/opengraph-image.tsx`（大会別）で `next/og` ImageResponse。大会別は `lib/travel.ts` の計算結果をそのまま描画
+- **国旗**: 画面では絵文字の国旗が Windows で「DE」のような2文字になるため、`country-flag-icons`（MIT）から必要な25枚だけ SVG を `public/flags` にコピー（`npm run flags`）。OG 画像の中では絵文字のままで描画される
+
+### プリレンダーとハイドレーション
+
+`/sample` は実際の生成結果をビルド時に静的 HTML にしている。サーバー（Vercel は UTC）とブラウザ（日本時間）で
+「作成日時」や「レースまで何日」が食い違うとハイドレーションエラーになるため、作成日時は `Asia/Tokyo` 固定で整形し、
+現在時刻に依存する表示（カウントダウン、準備タイムラインの「次にやること」）はマウント後に計算する。
+E2E ではブラウザを `America/New_York` にして、この不一致が起きないことを確認している。
 
 ---
 
@@ -214,15 +245,18 @@ npm run screenshots               # README 用スクリーンショットを再�
 
 ```
 app/
-  page.tsx                  # ホーム（入力フォーム + ヒーロー）
+  page.tsx                  # ホーム（入力・使い方・サンプル・直近の大会・FAQ）
+  sample/page.tsx           # サンプルプラン（実際の出力をプリレンダー）
   about/page.tsx            # 開発ストーリー + 技術詳細
   races/page.tsx            # レースディレクトリ（検索・フィルタ・地図）
-  races/[slug]/page.tsx     # 個別レースページ（SSG + OG metadata）
+  races/[slug]/page.tsx     # 大会ガイド（渡航の基本・準備タイムライン・時差調整）
+  races/[slug]/opengraph-image.tsx # 大会別 OG 画像
   briefing/[id]/page.tsx    # 生成結果
   api/generate/             # POST: 遠征プラン生成
   api/briefing/[id]/        # GET: ID指定で取得（共有URL対応）
   api/health/               # GET: ヘルスチェック
   opengraph-image.tsx       # 動的OGP画像生成 (Edge runtime)
+  icon.tsx / apple-icon.tsx / manifest.ts # アプリアイコン・Web App Manifest
   sitemap.ts / robots.ts    # SEO
 
 components/
@@ -240,6 +274,10 @@ components/
   QuickLinks.tsx            # アフィリ動線
   RecentPlans.tsx           # 履歴
   LoadingScreen.tsx         # 生成中UI（実際の検索・執筆進捗を表示）
+  TravelEssentials.tsx      # 渡航の基本（時差・距離・入国・電源・通貨…）
+  PrepTimeline.tsx          # レース日から逆算した準備（日付つき・次の項目を強調）
+  JetLagPlan.tsx            # 時差調整プラン
+  Flag.tsx                  # SVG 国旗
 
 lib/
   claude.ts                 # Claude 呼び出し（ストリーミング・pause_turn 再開・停止理由の処理）
@@ -254,6 +292,11 @@ lib/
   rate-limit.ts             # 生成のレート制限
   redis.ts                  # Upstash クライアント（キャッシュと共用）
   races.ts / race-coords.ts # 大会シードデータ / 地図用座標
+  countries.ts              # 国ごとの入国条件・通貨・電源・緊急番号（日本国籍向け）
+  travel.ts                 # 時差（夏時間対応）・距離・時差ボケの向き・現地入り日数
+  prep-timeline.ts          # 準備タイムライン
+  jetlag-plan.ts            # 時差調整プラン
+  sample.ts / text.ts       # サンプルプラン / 本文の要約行
   types.ts                  # 型定義
   url.ts                    # BASE URL ヘルパー
   *.test.ts                 # Vitest（生成ループは偽クライアントで検証）
@@ -262,7 +305,10 @@ e2e/
   generate.spec.ts          # 生成フロー・ライブ進捗・エラー・XSS 防御
   pages.spec.ts             # 各ページ + axe アクセシビリティ
   screenshots.spec.ts       # README 用スクリーンショット
-  fixtures/briefing.json    # 実際の生成結果（Gold Coast Marathon）
+
+data/
+  sample-briefing.json      # 実際の生成結果（Gold Coast Marathon）: /sample と E2E で共用
+  country-iso.json          # 国名 → ISO コード（国旗）
 ```
 
 ---
@@ -276,16 +322,20 @@ e2e/
 - **生成内容の正確性**：AI の要約なので誤りがあり得る。出典リンクと「公式で要確認」の明示で補っている
 - **品質の回帰検知**：形式（JSON・URL・列挙値）はテストで保証しているが、内容の正しさを測る評価セットはまだない
 - **多言語化**：日本語のみ
-- **Race Directory**：44大会のみ（HYROX 全シリーズ、70.3 系列、ウルトラ追加余地）
+- **Race Directory**：55大会（HYROX 全シリーズ、70.3 系列は未収録）
+- **静的な国情報の鮮度**：入国条件などは2026年12月時点。変更の検知は手動（画面に時点と公式リンクを表示）
+- **時差調整プランは一般的な目安**：個人差（クロノタイプ・フライト時刻）は考慮していない
 
 ### Future Work
 - [x] ストリーミング表示で 60秒の待ち時間 UX を改善（v0.3.0）
 - [x] E2E + アクセシビリティテスト（v0.3.0）
 - [ ] 生成品質の評価セット（代表的な大会 × パスポートで回帰チェック）
-- [ ] レースごとの動的 OGP 画像（大会名 + 国旗）
-- [ ] 主要マラソン・ウルトラ追加（Tokyo, Comrades, Western States 等）
+- [x] レースごとの動的 OGP 画像（v0.4.0）
+- [x] 主要マラソン・ウルトラ追加（Sydney, Valencia, Comrades, Western States 等、v0.4.0）
+- [x] 時差・入国・準備タイムラインを静的データで提供（v0.4.0）
+- [ ] フライト時刻を入れた時差調整（出発・到着時刻から機内で寝るべき時間を出す）
 - [ ] Race Directory への投稿フォーム（手動承認）
-- [ ] PWA 対応（オフラインでもプラン閲覧可）
+- [ ] オフラインでもプラン閲覧（Service Worker。manifest とアイコンは v0.4.0 で対応）
 - [ ] 英語版（海外アスリート向け）
 
 ---
