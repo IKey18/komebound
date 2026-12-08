@@ -112,4 +112,47 @@ test.describe('result page safety', () => {
     await page.goto('/briefing/0123456789abcdef');
     await expect(page.getByText('遠征プランが見つかりませんでした')).toBeVisible();
   });
+
+  test('says "try again later", not "not found", while storage is down', async ({ page }) => {
+    await page.route('**/api/briefing/**', (route) =>
+      route.fulfill({ status: 503, json: { status: 'error', error: 'Storage unavailable' } }),
+    );
+    await page.goto('/briefing/0123456789abcdef');
+    await expect(page.getByRole('heading', { name: '共有プランを一時的に開けません' })).toBeVisible();
+    await expect(page.getByText('遠征プランが見つかりませんでした')).toHaveCount(0);
+  });
+});
+
+test.describe('recent plans', () => {
+  test('open from this device while storage is down', async ({ page }) => {
+    await page.addInitScript(
+      ({ id, briefing }) => {
+        const entry = { id, raceName: briefing.raceName, sport: 'marathon', viewedAt: '2026-12-01T00:00:00Z' };
+        localStorage.setItem('komebound_history', JSON.stringify([entry]));
+        localStorage.setItem(`komebound_plan_${id}`, JSON.stringify(briefing));
+      },
+      { id: BRIEFING_ID, briefing: BRIEFING },
+    );
+    let serverReads = 0;
+    await page.route('**/api/briefing/**', (route) => {
+      serverReads++;
+      return route.fulfill({ status: 503, json: { status: 'error' } });
+    });
+
+    await page.goto('/');
+    await page.getByRole('link', { name: new RegExp(BRIEFING.raceName) }).first().click();
+
+    await expect(page).toHaveURL(new RegExp(`/briefing/${BRIEFING_ID}$`));
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
+    expect(serverReads).toBe(0);
+  });
+
+  test('a freshly generated plan is kept for later', async ({ page }) => {
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
+
+    const kept = await page.evaluate((id) => localStorage.getItem(`komebound_plan_${id}`), BRIEFING_ID);
+    expect(JSON.parse(kept!).raceName).toBe(BRIEFING.raceName);
+  });
 });

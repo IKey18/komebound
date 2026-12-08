@@ -113,7 +113,7 @@ flowchart TB
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
 | Rendering | SSG (55 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (124 unit) / Playwright (50 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
+| Quality | Vitest (135 unit) / Playwright (56 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -137,6 +137,10 @@ flowchart TB
   2. ローカル開発時は `.cache/briefings/` ファイルシステム（restart 後も持続）
   3. Vercel serverless で Redis 未設定時は `/tmp/komebound/briefings/`（ephemeral だが同一インスタンス内では効く）
 - **コスト**: Upstash 無料枠 10,000 req/day で個人プロダクトには十分
+- **保存先が落ちたとき**（本番で実際に起きた: Upstash 側でデータベースが削除され、DNS から消えた）:
+  - 共有URLは「見つかりません」ではなく **「一時的に開けません」**（API は 404 と 503 を区別。読み取り失敗を「無い」と同じに扱うと、障害がユーザーには「URLが間違っている」に見える）
+  - 自分が最近開いたプラン（最大5件）はブラウザの localStorage に本体ごと残すので、**サーバーに聞かずに開ける**
+  - Vercel Cron が毎日 `/api/health` を叩き、Redis に ping。止まっていればログに `cache ping failed` が1日以内に出る
 
 ### なぜ SSG（全55大会ページ）
 
@@ -188,7 +192,7 @@ flowchart TB
 
 | 層 | ツール | 何を保証するか |
 |---|---|---|
-| ロジック | Vitest 124件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン |
+| ロジック | Vitest 135件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存 |
 | E2E | Playwright 50件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
 | アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.1 AA の serious / critical 違反ゼロ |
 
@@ -254,7 +258,7 @@ app/
   briefing/[id]/page.tsx    # 生成結果
   api/generate/             # POST: 遠征プラン生成
   api/briefing/[id]/        # GET: ID指定で取得（共有URL対応）
-  api/health/               # GET: ヘルスチェック
+  api/health/               # GET: ヘルスチェック（Vercel Cron で毎日実行）
   opengraph-image.tsx       # 動的OGP画像生成 (Edge runtime)
   icon.tsx / apple-icon.tsx / manifest.ts # アプリアイコン・Web App Manifest
   sitemap.ts / robots.ts    # SEO

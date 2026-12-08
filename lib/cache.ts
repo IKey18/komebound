@@ -9,6 +9,7 @@ const TTL_SECONDS = 30 * 24 * 60 * 60; // race info changes on the scale of mont
 
 interface StorageBackend {
   name: 'upstash' | 'filesystem';
+  /** Resolves null for a miss; rejects when the store cannot be reached. */
   get(key: string): Promise<Briefing | null>;
   set(key: string, value: Briefing): Promise<void>;
 }
@@ -19,13 +20,7 @@ function upstashBackend(): StorageBackend | null {
   return {
     name: 'upstash',
     async get(key) {
-      try {
-        return (await redis.get<Briefing>(`briefing:${key}`)) ?? null;
-      } catch (error) {
-        // Reads fail soft (a miss), but say so: a silent miss looks like a working cache.
-        console.error('cache read failed:', error);
-        return null;
-      }
+      return (await redis.get<Briefing>(`briefing:${key}`)) ?? null;
     },
     async set(key, value) {
       try {
@@ -87,9 +82,31 @@ export function makeKey(input: BriefingInput): string {
   return createHash('sha256').update(JSON.stringify(norm)).digest('hex').slice(0, 16);
 }
 
+export type CacheLookup =
+  | { status: 'found'; briefing: Briefing }
+  | { status: 'missing' }
+  | { status: 'unavailable' };
+
+/**
+ * Tells a plan that does not exist apart from a store that cannot be reached, so a shared
+ * link can say "try again later" instead of "not found" while the store is down.
+ */
+export async function cacheLookupById(id: string): Promise<CacheLookup> {
+  if (!isValidBriefingId(id)) return { status: 'missing' };
+  try {
+    const briefing = await getBackend().get(id);
+    return briefing ? { status: 'found', briefing } : { status: 'missing' };
+  } catch (error) {
+    // Say so in the logs: a silent miss looks like a working cache.
+    console.error('cache read failed:', error);
+    return { status: 'unavailable' };
+  }
+}
+
+/** Reads fail soft: an unreachable store is treated as a miss. */
 export async function cacheGetById(id: string): Promise<Briefing | null> {
-  if (!isValidBriefingId(id)) return null;
-  return getBackend().get(id);
+  const lookup = await cacheLookupById(id);
+  return lookup.status === 'found' ? lookup.briefing : null;
 }
 
 export async function cacheSetById(id: string, briefing: Briefing): Promise<void> {

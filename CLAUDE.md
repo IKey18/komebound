@@ -55,7 +55,7 @@
 - **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
 - **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
 - **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
-- **本番 Upstash に届かない状態が続いている**（2026-12 時点、`/api/health` の `cacheReachable:false`）: 共有URL 404・キャッシュなし・レート制限なし（fail-open）。Upstash コンソールと Vercel の env を要確認。fail-open/closed の方針はユーザー判断待ち
+- **本番 Upstash に届かない状態が続いている**（2026-12 時点、`/api/health` の `cacheReachable:false`）: 原因は Upstash 側で DB `komebound`（sincere-gnu）が DELETED になったこと（ログは `getaddrinfo ENOTFOUND`）。Restore は不可だったので、東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて Redeploy する必要がある（ユーザーの作業）。それまで共有URLは 503「一時的に開けません」、キャッシュなし、レート制限なし（fail-open）。fail-open/closed の方針はユーザー判断待ち
 
 ---
 
@@ -135,8 +135,8 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 124件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 50件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts                 # Vitest 単体テスト 135件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 56件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -168,6 +168,9 @@ e2e/*.spec.ts                 # Playwright E2E 50件（desktop + Pixel 7、axe W
   2. **filesystem** (`.cache/briefings/` local, `/tmp/komebound/briefings/` Vercel)
 - 切替は env var 検出だけ、コードロジックは同じ
 - `activeBackendName()` で `/api/health` から確認可能
+- 読み取りは `cacheLookupById` が found / missing / unavailable を返す。`/api/briefing/[id]` は unavailable を 503 にし、結果ページは「一時的に開けません」を出す（404 と混ぜない）
+- ブラウザ側: 開いたプランは `lib/plan-store.ts` が localStorage に本体ごと最大5件保存（`komebound_history` + `komebound_plan_<id>`）。結果ページは sessionStorage → localStorage → API の順に探す
+- `vercel.json` の Cron が毎日 03:00 JST に `/api/health` を叩く（Redis に ping）
 
 ### SSG vs SSR
 - /races/[slug] は `generateStaticParams` で全55ページ事前ビルド
@@ -216,8 +219,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 124 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。50 E2E（API 不要）
+npm test             # 135 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。56 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```

@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.1 — Storage outage handling (2026-12)
+
+The production Redis database was deleted on the Upstash side, and every shared link
+answered "not found". This release makes that kind of outage visible and survivable.
+
+- Shared links tell "the store cannot be reached" (503, "try again later") apart from
+  "this plan does not exist" (404); a failed read used to look exactly like a wrong URL
+- Recent plans keep a full copy on the device (up to 5, in localStorage), so they open
+  without the server; copies that fall off the list are deleted
+- Vercel Cron calls `/api/health` daily, which pings Redis: regular traffic for the database,
+  and an outage shows up in the logs within a day
+- Unit tests 124 → 135, E2E 50 → 56
+
 ## v0.4.0 — Travel Intelligence & Redesign (2026-12)
 
 ### Product

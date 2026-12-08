@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { HistoryEntry } from '@/lib/types';
+import { readHistory } from '@/lib/plan-store';
 
 const SPORT_ICON: Record<string, string> = {
   triathlon: '🏊',
@@ -17,8 +18,7 @@ export default function RecentPlans() {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('komebound_history');
-      if (raw) setHistory(JSON.parse(raw));
+      setHistory(readHistory(localStorage));
     } catch {}
   }, []);
 
