@@ -2,6 +2,9 @@
   "name": "komebound",
   "version": "0.4.3",
   "private": true,
+  "homepage": "https://komebound.vercel.app",
+  "repository": "github:IKey18/komebound",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
