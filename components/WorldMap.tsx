@@ -7,10 +7,10 @@ import { Race } from '@/lib/races';
 const WorldMapInner = dynamic(() => import('./WorldMapInner'), {
   ssr: false,
   loading: () => (
-    <div className="h-[420px] sm:h-[520px] rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-center">
-      <div className="flex items-center gap-3 text-zinc-500 text-xs uppercase tracking-[0.18em] font-bold">
-        <span className="inline-block w-3 h-3 rounded-full border-2 border-lime-400 border-t-transparent animate-spin" />
-        <span>Loading world map…</span>
+    <div className="h-[420px] sm:h-[520px] rounded-lg bg-surface border border-line flex items-center justify-center">
+      <div className="flex items-center gap-3 text-muted text-xs font-bold">
+        <span className="inline-block w-3 h-3 rounded-full border-2 border-ink border-t-transparent animate-spin" />
+        <span>地図を読み込んでいます…</span>
       </div>
     </div>
   ),

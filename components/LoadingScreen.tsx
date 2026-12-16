@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { SECTION_KEYS, SECTION_TITLES } from '@/lib/types';
 import { EMPTY_PROGRESS, LiveProgress, progressRatio } from '@/lib/generate-events';
+import { plainTitle } from '@/lib/text';
+import Icon, { SECTION_ICONS } from './ui/Icon';
+import { badge, card } from './ui/styles';
 
 const TIPS = [
   'IRONMAN Texas のフィニッシャー平均完走時間は約 12 時間。',
@@ -55,34 +58,31 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
   const organizing =
     !writing && progress.searches.length > 0 && elapsed - lastSearch.current.at >= ORGANIZING_AFTER_SECONDS;
   const phase = writing
-    ? { badge: 'Writing Your Plan', note: '集めた情報をもとに、9 つの項目をまとめています。' }
+    ? { badge: 'プランを作成中', note: '集めた情報をもとに、9 つの項目をまとめています。' }
     : organizing
-    ? { badge: 'Organizing', note: '集めた情報を照らし合わせて整理しています。' }
-    : { badge: 'Researching', note: '公式サイトや最新の情報を検索しています。' };
+    ? { badge: '情報を整理中', note: '集めた情報を照らし合わせて整理しています。' }
+    : { badge: '情報を検索中', note: '公式サイトや最新の情報を検索しています。' };
   const activeSection = progress.sections[progress.sections.length - 1];
   const recentSearches = progress.searches.slice(-VISIBLE_SEARCHES);
   const hiddenSearches = progress.searches.length - recentSearches.length;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4 py-10 bg-zinc-950 relative overflow-y-auto">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-
+    <div className="flex flex-col items-center justify-center min-h-screen px-4 py-10 bg-paper relative overflow-y-auto">
       <div className="relative w-full max-w-lg">
         {/* Phase */}
         <div className="flex items-center justify-between mb-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-lime-400/30 bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-lime-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
+          <div className={badge('accent')}>
             {phase.badge}
           </div>
-          <span className="text-[11px] tabular-nums uppercase tracking-[0.18em] text-zinc-400">
+          <span className="text-xs tabular-nums text-muted">
             {elapsed}s
           </span>
         </div>
 
-        <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-1 truncate">
+        <h2 className="font-display text-3xl font-bold text-ink mb-1 truncate">
           {raceName || '遠征プラン'}
         </h2>
-        <p className="text-xs text-zinc-400 mb-6">{phase.note}</p>
+        <p className="text-sm text-muted mb-6">{phase.note}</p>
 
         {/* Progress */}
         <div
@@ -94,36 +94,36 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
           aria-label="遠征プランの作成状況"
         >
           <div className="flex items-end justify-between mb-2">
-            <span className="text-3xl font-black tabular-nums text-white leading-none">
+            <span className="text-3xl font-bold tabular-nums text-ink leading-none">
               {percent}
-              <span className="text-base text-zinc-400 ml-0.5">%</span>
+              <span className="text-base text-muted ml-0.5">%</span>
             </span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400 font-medium">
+            <span className="text-xs text-muted font-medium">
               {progress.sources > 0 ? `情報源 ${progress.sources} 件を確認` : '通常 60 秒ほど'}
             </span>
           </div>
-          <div className="w-full bg-zinc-900 rounded-full h-1.5 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-sunken overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400 rounded-full transition-[width] duration-700 ease-out"
+              className="h-full bg-moss rounded-full transition-[width] duration-700 ease-out"
               style={{ width: `${percent}%` }}
             />
           </div>
         </div>
 
         {/* Live research feed */}
-        <div className="mb-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold mb-3">
-            Live Research
+        <div className={`mb-4 ${card} p-4`}>
+          <p className="text-xs text-muted font-bold mb-3">
+            調べていること
           </p>
           <ul className="space-y-2 min-h-[5.5rem]" aria-live="polite">
             {recentSearches.length === 0 && (
-              <li className="flex items-center gap-2 text-xs text-zinc-400">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
+              <li className="flex items-center gap-2 text-xs text-muted">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-moss animate-pulse" />
                 調査の準備をしています…
               </li>
             )}
             {hiddenSearches > 0 && (
-              <li className="text-[10px] text-zinc-400 pl-6">ほか {hiddenSearches} 件の検索</li>
+              <li className="text-xs text-muted pl-6">ほか {hiddenSearches} 件の検索</li>
             )}
             {recentSearches.map((query, i) => {
               const latest = i === recentSearches.length - 1 && !writing && !organizing;
@@ -132,11 +132,11 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
                   key={query}
                   className={
                     'flex items-start gap-2 text-xs animate-[kb-fade-in_0.4s_ease-out] ' +
-                    (latest ? 'text-lime-200' : 'text-zinc-400')
+                    (latest ? 'font-bold text-ink' : 'text-muted')
                   }
                 >
                   <span className="w-4 flex-shrink-0 text-center" aria-hidden>
-                    {latest ? '🔎' : <span className="text-lime-400">✓</span>}
+                    <Icon name={latest ? 'search' : 'check'} size={14} />
                   </span>
                   <span className="min-w-0 break-words">{query}</span>
                 </li>
@@ -151,27 +151,24 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
             const started = progress.sections.includes(key);
             const active = key === activeSection;
             const done = started && !active;
-            const [emoji, ...words] = SECTION_TITLES[key].split(' ');
             return (
               <li
                 key={key}
                 className={
-                  'flex items-center gap-1.5 px-2 py-2 rounded-lg border text-[11px] leading-tight transition-colors ' +
+                  'flex items-center gap-1.5 px-2 py-2 rounded-lg border text-xs leading-tight transition-colors ' +
                   (active
-                    ? 'border-lime-400/70 bg-lime-400/10 text-lime-200'
+                    ? 'border-ink bg-lime-soft font-bold text-ink'
                     : done
-                    ? 'border-zinc-700 bg-zinc-900 text-zinc-300'
-                    : 'border-zinc-800/70 text-zinc-400')
+                    ? 'border-line bg-surface text-ink'
+                    : 'border-line text-muted')
                 }
               >
-                <span className={started ? '' : 'opacity-40 grayscale'} aria-hidden>
-                  {emoji}
-                </span>
-                <span className="min-w-0 truncate">{words.join(' ')}</span>
+                <Icon name={SECTION_ICONS[key]} size={16} />
+                <span className="min-w-0 truncate">{plainTitle(SECTION_TITLES[key])}</span>
                 <span className="ml-auto flex-shrink-0">
-                  {done && <span className="text-lime-400">✓</span>}
+                  {done && <Icon name="check" size={14} />}
                   {active && (
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-moss animate-pulse" />
                   )}
                 </span>
               </li>
@@ -179,11 +176,11 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
           })}
         </ul>
 
-        <div className="border-t border-zinc-800 pt-5 text-center">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-400 font-bold mb-2">
-            Did you know
+        <div className="border-t border-line pt-5 text-center">
+          <p className="text-xs text-muted font-bold mb-2">
+            遠征のヒント
           </p>
-          <p className="text-xs text-zinc-400 leading-relaxed min-h-[3rem]">{TIPS[tipIdx]}</p>
+          <p className="min-h-[3rem] text-sm leading-relaxed text-muted">{TIPS[tipIdx]}</p>
         </div>
       </div>
     </div>

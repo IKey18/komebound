@@ -30,36 +30,23 @@ export default function Countdown({ raceDate }: Props) {
   if (Number.isNaN(target)) return null;
 
   if (r.past) {
-    return (
-      <div className="inline-flex items-center gap-3 px-4 py-2 rounded-md border border-zinc-700 bg-zinc-900/60">
-        <span className="text-xs uppercase tracking-[0.2em] text-zinc-500 font-bold">Status</span>
-        <span className="text-sm font-bold text-zinc-300">開催終了</span>
-      </div>
-    );
+    return <p className="text-sm font-bold">開催終了</p>;
   }
 
   const Cell = ({ value, label }: { value: number; label: string }) => (
-    <div className="flex flex-col items-center">
-      <span className="text-2xl sm:text-3xl font-black tabular-nums bg-gradient-to-r from-cyan-300 to-lime-300 bg-clip-text text-transparent leading-none">
-        {value}
-      </span>
-      <span className="text-[9px] uppercase tracking-[0.2em] text-zinc-500 font-bold mt-1">
-        {label}
-      </span>
+    <div className="flex items-baseline gap-1">
+      <span className="font-display text-3xl font-bold leading-none tabular-nums">{value}</span>
+      <span className="text-xs font-bold">{label}</span>
     </div>
   );
 
   return (
-    <div className="inline-flex items-center gap-4 sm:gap-5 px-4 py-2.5 rounded-md border border-lime-400/30 bg-lime-400/5 backdrop-blur">
-      <span className="text-[10px] uppercase tracking-[0.22em] text-lime-300 font-bold whitespace-nowrap">
-        Race Day in
-      </span>
-      <div className="flex items-baseline gap-3 sm:gap-4">
-        <Cell value={r.days} label="Days" />
-        <span className="text-zinc-700 text-xl">:</span>
-        <Cell value={r.hours} label="Hrs" />
-        <span className="text-zinc-700 text-xl">:</span>
-        <Cell value={r.minutes} label="Min" />
+    <div className="inline-flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <span className="text-sm font-bold">レースまで</span>
+      <div className="flex items-baseline gap-3">
+        <Cell value={r.days} label="日" />
+        <Cell value={r.hours} label="時間" />
+        <Cell value={r.minutes} label="分" />
       </div>
     </div>
   );

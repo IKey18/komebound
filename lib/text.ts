@@ -10,3 +10,11 @@ export function previewLine(content: string): string {
   }
   return (lines[0] || '').replace(/\*\*(.+?)\*\*/g, '$1');
 }
+
+/**
+ * A section title without its leading emoji. Plans (including ones already saved or shared)
+ * carry titles such as "🛂 ビザ・入国"; the UI shows its own icon instead.
+ */
+export function plainTitle(title: string): string {
+  return title.replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\s]+/u, '') || title;
+}

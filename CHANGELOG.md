@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — Redesign
+
+### Phase 1: design system
+
+- `DESIGN.md` sets the rules; tokens live in `globals.css` and replace Tailwind's default
+  palette, so an off-system class produces no CSS and fails a test
+- Dark-only interface becomes light-only: forest, lime and off-white, Barlow Condensed for
+  race names; no gradients, glow or glass
+- One hand-drawn SVG icon set instead of emoji, shared button / field / toggle / card styles,
+  new header, navigation and footer
+- Smallest text 9px → 12px; filters expose their pressed state and the race search has a label
+- The "suggest a race" link pointed to a mail address nobody owns; it now opens a GitHub issue
+- Unit tests 135 → 158 (contrast of every text/background pair), axe raised to WCAG 2.2 AA
+
 ## v0.4.3 — IRONMAN Vietnam (2026-12)
 
 - IRONMAN Vietnam (Da Nang, first held in 2026) added, with entry rules and travel data for

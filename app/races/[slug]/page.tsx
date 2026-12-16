@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { RACES, defaultDistance, SPORT_ICON } from '@/lib/races';
+import { RACES, defaultDistance } from '@/lib/races';
 import { SPORT_LABELS } from '@/lib/types';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
 import { buildPrepTimeline } from '@/lib/prep-timeline';
@@ -11,6 +11,17 @@ import SectionHeading from '@/components/SectionHeading';
 import Flag from '@/components/Flag';
 import JetLagPlan from '@/components/JetLagPlan';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
+import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
+import { badge, button, card, cardLink, link } from '@/components/ui/styles';
+
+const CTA_ITEMS = [
+  { key: 'visa', label: 'ビザ' },
+  { key: 'flight', label: 'フライト' },
+  { key: 'equipment', label: '機材輸送' },
+  { key: 'accommodation', label: '宿泊' },
+  { key: 'food', label: '食事' },
+  { key: 'currency', label: '通貨' },
+] as const;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -65,67 +76,62 @@ export default async function RaceDetailPage({ params }: Props) {
 
   return (
     <div>
-      <nav aria-label="パンくずリスト" className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-zinc-400 mb-8 flex-wrap">
-        <Link href="/" className="hover:text-white transition-colors">Home</Link>
+      <nav aria-label="パンくずリスト" className="flex items-center gap-2 text-sm text-muted mb-8 flex-wrap">
+        <Link href="/" className="hover:text-ink hover:underline underline-offset-4">ホーム</Link>
         <span aria-hidden>/</span>
-        <Link href="/races" className="hover:text-white transition-colors">Races</Link>
+        <Link href="/races" className="hover:text-ink hover:underline underline-offset-4">大会一覧</Link>
         <span aria-hidden>/</span>
-        <span className="text-zinc-300 truncate max-w-[200px]">{race.name}</span>
+        <span className="text-ink truncate max-w-[200px]">{race.name}</span>
       </nav>
 
       {/* Hero */}
-      <section className="relative -mx-5 px-5 pt-6 pb-12 sm:pt-10 sm:pb-14 mb-6 overflow-hidden">
-        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-zinc-950" />
-        <div className="relative grid lg:grid-cols-[1fr_320px] gap-10 items-end">
+      <section className="mb-14">
+        <div className="grid lg:grid-cols-[1fr_320px] gap-10 items-end">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-5">
-              <Flag country={race.country} size={36} className="rounded" />
+              <Flag country={race.country} size={36} className="rounded-sm" />
               {race.badge && (
-                <span className="px-2.5 py-1 rounded bg-lime-400/15 border border-lime-400/30 text-lime-300 text-[11px] font-black uppercase tracking-[0.2em]">
+                <span className={badge()}>
                   {race.badge}
                 </span>
               )}
             </div>
 
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tighter text-white mb-3 leading-[1.05]">
+            <h1 className="mb-3 font-display text-5xl font-bold leading-none text-ink sm:text-7xl">
               {race.name}
             </h1>
             {race.nameJa && race.nameJa !== race.name && (
-              <p className="text-xl text-zinc-400 font-bold mb-5">{race.nameJa}</p>
+              <p className="mb-5 text-lg font-bold text-muted">{race.nameJa}</p>
             )}
 
-            <div className="flex flex-wrap items-center gap-2 mb-6">
-              {[
-                { icon: '📍', text: `${race.city}, ${travel.country?.nameJa ?? race.country}` },
-                { icon: '🗓', text: `${race.month}月開催` },
-                { icon: SPORT_ICON[race.sport], text: sportLabel },
-                ...(distance ? [{ icon: '📏', text: distance }] : []),
-              ].map((tag) => (
-                <span
-                  key={tag.text}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-900/80 border border-zinc-700 text-zinc-200 text-sm"
-                >
-                  <span aria-hidden>{tag.icon}</span>
+            <ul className="mb-6 flex flex-wrap gap-x-5 gap-y-2">
+              {([
+                { icon: 'pin', text: `${race.city}, ${travel.country?.nameJa ?? race.country}` },
+                { icon: 'calendar', text: `${race.month}月開催` },
+                { icon: SPORT_ICONS[race.sport], text: sportLabel },
+                ...(distance ? [{ icon: 'ruler', text: distance }] : []),
+              ] as { icon: IconName; text: string }[]).map((tag) => (
+                <li key={tag.text} className="flex items-center gap-2 text-sm font-bold text-ink">
+                  <Icon name={tag.icon} />
                   {tag.text}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <p className="text-base text-zinc-300 leading-relaxed max-w-2xl">{race.description}</p>
+            <p className="text-base text-ink leading-relaxed max-w-2xl">{race.description}</p>
             {race.tagline && (
-              <p className="mt-3 text-sm font-bold text-lime-400 uppercase tracking-widest">— {race.tagline}</p>
+              <p className="mt-3 text-sm font-bold text-muted">{race.tagline}</p>
             )}
           </div>
 
           {/* At a glance */}
-          <aside className="rounded-2xl border border-zinc-800 bg-zinc-950/80 backdrop-blur p-5">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-400 font-bold mb-4">At a glance</p>
+          <aside className={`${card} p-5`}>
+            <h2 className="mb-4 text-base font-bold text-ink">遠征の目安</h2>
             <dl className="space-y-3 text-sm">
               {travel.jetLag && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-zinc-400">時差</dt>
-                  <dd className="font-bold text-white text-right">
+                  <dt className="text-muted">時差</dt>
+                  <dd className="font-bold text-ink text-right">
                     {travel.jetLag.offsetHours === 0
                       ? 'なし'
                       : `${travel.jetLag.offsetHours > 0 ? '+' : '−'}${Math.abs(travel.jetLag.offsetHours)}時間`}
@@ -134,26 +140,27 @@ export default async function RaceDetailPage({ params }: Props) {
               )}
               {travel.flightHours !== undefined && race.country !== 'Japan' && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-zinc-400">直行便換算</dt>
-                  <dd className="font-bold text-white">約{travel.flightHours}時間</dd>
+                  <dt className="text-muted">直行便換算</dt>
+                  <dd className="font-bold text-ink">約{travel.flightHours}時間</dd>
                 </div>
               )}
               {travel.country && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-zinc-400">通貨</dt>
-                  <dd className="font-bold text-white">{travel.country.currency.code}</dd>
+                  <dt className="text-muted">通貨</dt>
+                  <dd className="font-bold text-ink">{travel.country.currency.code}</dd>
                 </div>
               )}
               <div className="flex justify-between gap-4">
-                <dt className="text-zinc-400">現地入り</dt>
-                <dd className="font-bold text-white">{travel.arrivalDays}日前</dd>
+                <dt className="text-muted">現地入り</dt>
+                <dd className="font-bold text-ink">{travel.arrivalDays}日前</dd>
               </div>
             </dl>
             <Link
               href={ctaHref}
-              className="mt-5 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-lime-400 hover:bg-lime-300 text-zinc-950 text-xs font-black uppercase tracking-[0.18em] transition-colors"
+              className={`${button('primary')} mt-5 w-full`}
             >
-              遠征プランを作る →
+              遠征プランを作る
+              <Icon name="arrowRight" />
             </Link>
           </aside>
         </div>
@@ -163,7 +170,6 @@ export default async function RaceDetailPage({ params }: Props) {
         <section aria-labelledby="travel-heading">
           <SectionHeading
             id="travel-heading"
-            eyebrow="Travel Essentials"
             title="渡航の基本"
             description={`日本から${race.month}月に行く場合の目安。時差はその時期の夏時間を反映しています。`}
           />
@@ -173,7 +179,6 @@ export default async function RaceDetailPage({ params }: Props) {
         <section aria-labelledby="timeline-heading">
           <SectionHeading
             id="timeline-heading"
-            eyebrow="Prep Timeline"
             title="レース日から逆算した準備"
             description="遠征プランを作成すると、大会日をもとに実際の日付つきで表示されます。"
           />
@@ -192,92 +197,53 @@ export default async function RaceDetailPage({ params }: Props) {
         </section>
 
         {/* Main CTA */}
-        <section className="max-w-3xl mx-auto">
-          <div className="relative">
-            <div className="absolute -inset-px bg-gradient-to-r from-cyan-400/30 via-emerald-400/20 to-lime-400/30 rounded-2xl blur-sm" />
-            <div className="relative bg-zinc-950 border border-zinc-800 rounded-2xl p-8 text-center">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-lime-400 font-bold mb-3">
-                Personalized Race Trip Plan
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3">
-                日本からの遠征プランを<br className="sm:hidden" />今すぐ作成
-              </h2>
-              <p className="text-zinc-400 text-sm mb-8 max-w-lg mx-auto leading-relaxed">
-                ビザ・フライト・宿泊・機材輸送・食事・天気・通貨・現地アプリまで。
-                <br />
-                最新の情報を検索して、約60秒で1ページにまとめます。
-              </p>
-
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-8 max-w-sm sm:max-w-none mx-auto">
-                {[
-                  { icon: '🛂', label: 'ビザ' },
-                  { icon: '✈️', label: 'フライト' },
-                  { icon: '🚴', label: '機材輸送' },
-                  { icon: '🏨', label: '宿泊' },
-                  { icon: '🍝', label: '食事' },
-                  { icon: '💰', label: '通貨' },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex flex-col items-center gap-1 p-2 rounded-lg bg-zinc-900/60 border border-zinc-800"
-                  >
-                    <span className="text-lg" aria-hidden>{item.icon}</span>
-                    <span className="text-[10px] text-zinc-400 uppercase tracking-widest">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <Link
-                href={ctaHref}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl font-black uppercase tracking-[0.18em] text-sm text-zinc-950 bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400 hover:from-cyan-300 hover:via-emerald-300 hover:to-lime-300 transition-all shadow-[0_8px_30px_-6px_rgba(163,230,53,0.5)]"
-              >
-                <span>{race.name} の遠征プランを作成</span>
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-
-              <p className="mt-4 text-[11px] text-zinc-400 uppercase tracking-widest">
-                出発地・パスポートは後でカスタマイズできます
-              </p>
-            </div>
-          </div>
+        <section className="on-dark rounded-lg bg-forest px-5 py-10 text-white sm:px-10">
+          <h2 className="mb-3 text-2xl font-bold leading-snug sm:text-3xl">日本からの遠征プランを作成</h2>
+          <p className="mb-6 max-w-xl text-sm leading-relaxed">
+            最新の情報を検索して、約60秒で1ページにまとめます。
+          </p>
+          <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
+            {CTA_ITEMS.map((item) => (
+              <li key={item.key} className="flex items-center gap-2 text-sm font-bold">
+                <Icon name={SECTION_ICONS[item.key]} />
+                {item.label}
+              </li>
+            ))}
+          </ul>
+          <Link href={ctaHref} className={button('primary', 'lg')}>
+            この大会の遠征プランを作る
+            <Icon name="arrowRight" size={20} />
+          </Link>
+          <p className="mt-4 text-sm text-muted-on-dark">出発地とパスポートは次の画面で選べます。</p>
         </section>
 
         {race.website && (
-          <section className="max-w-3xl mx-auto">
-            <div className="flex items-center gap-3 p-4 rounded-xl border border-zinc-800 bg-zinc-900/40">
-              <span className="text-xl" aria-hidden>🔗</span>
-              <div className="flex-1 min-w-0">
-                <p className="text-[10px] text-zinc-400 uppercase tracking-widest mb-0.5">公式サイト</p>
-                <a
-                  href={race.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-zinc-200 hover:text-lime-300 transition-colors break-all"
-                >
-                  {race.website}
-                </a>
-              </div>
-            </div>
+          <section aria-labelledby="official-heading">
+            <SectionHeading id="official-heading" title="公式サイト" />
+            <a href={race.website} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-2 break-all text-sm`}>
+              {race.website}
+              <Icon name="external" size={16} />
+            </a>
           </section>
         )}
 
         {related.length > 0 && (
-          <section className="max-w-4xl mx-auto">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-zinc-400 font-bold mb-5">Related Races</p>
+          <section aria-labelledby="related-heading">
+            <SectionHeading id="related-heading" title="近い条件の大会" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {related.map((r) => (
                 <Link
                   key={r.slug}
                   href={`/races/${r.slug}`}
-                  className="group flex items-start gap-3 p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 hover:border-lime-400/40 hover:bg-zinc-900 transition-all"
+                  className={`${cardLink} flex items-start gap-3 p-4`}
                 >
                   <Flag country={r.country} size={18} className="mt-0.5" />
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-white group-hover:text-lime-300 transition-colors leading-snug">
+                    <p className="font-display text-lg font-bold leading-tight text-ink">
                       {r.name}
                     </p>
-                    <p className="text-[10px] uppercase tracking-widest text-zinc-400 mt-1">
-                      {r.city} · {r.monthLabel}
+                    <p className="text-xs text-muted mt-1">
+                      {r.city} · {r.month}月
                     </p>
                   </div>
                 </Link>

@@ -5,17 +5,20 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { Race, SPORT_ICON } from '@/lib/races';
+import { Race } from '@/lib/races';
 import Flag from './Flag';
 import { RACE_COORDS } from '@/lib/race-coords';
 import { Sport, SPORT_LABELS } from '@/lib/types';
+import Icon, { SPORT_ICONS } from './ui/Icon';
+import { button, card } from './ui/styles';
 
+/** Dark enough to read on the light map. The legend and the popup name the sport as well. */
 const SPORT_COLOR: Record<Sport, string> = {
-  triathlon: '#22d3ee',
-  marathon: '#a3e635',
-  hyrox: '#fbbf24',
-  ultramarathon: '#c084fc',
-  other: '#a1a1aa',
+  triathlon: '#1d5fa6',
+  marathon: '#4f7a12',
+  hyrox: '#c2560c',
+  ultramarathon: '#7a2e6e',
+  other: '#555c57',
 };
 
 function createIcon(color: string): L.DivIcon {
@@ -24,8 +27,8 @@ function createIcon(color: string): L.DivIcon {
     html: `<span style="
       display:block;width:14px;height:14px;border-radius:50%;
       background:${color};
-      border:2px solid #09090b;
-      box-shadow:0 0 0 1px ${color}66, 0 0 12px ${color}99;
+      border:2px solid #ffffff;
+      box-shadow:0 0 0 1px #202421;
     "></span>`,
     iconSize: [14, 14],
     iconAnchor: [7, 7],
@@ -66,7 +69,7 @@ export default function WorldMapInner({ races }: Props) {
   const placed = races.filter((r) => RACE_COORDS[r.slug]);
 
   return (
-    <div className="relative bg-zinc-900/60 border border-zinc-800 rounded-xl overflow-hidden">
+    <div className={`${card} relative overflow-hidden`}>
       <div className="h-[420px] sm:h-[520px] w-full kb-leaflet">
         <MapContainer
           center={[20, 0]}
@@ -75,15 +78,14 @@ export default function WorldMapInner({ races }: Props) {
           maxZoom={10}
           worldCopyJump
           scrollWheelZoom
-          style={{ height: '100%', width: '100%', background: '#0a0a0b' }}
+          style={{ height: '100%', width: '100%' }}
         >
-          {/* CARTO's free dark tiles now require an API key; OSM's standard tiles don't, so
-              they are darkened with a CSS filter (.kb-dark-tiles in globals.css). */}
+          {/* OSM's standard tiles need no API key; .kb-tiles in globals.css mutes them. */}
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
             maxZoom={19}
-            className="kb-dark-tiles"
+            className="kb-tiles"
           />
           <FitBounds races={placed} />
 
@@ -95,30 +97,30 @@ export default function WorldMapInner({ races }: Props) {
                   <div className="text-xs">
                     <div className="flex items-center gap-2 mb-2">
                       <Flag country={race.country} size={12} />
-                      <span className="text-[10px] uppercase tracking-[0.16em] font-bold text-zinc-500">
-                        {race.country} · {race.monthLabel}
+                      <span className="text-xs font-bold text-muted">
+                        {race.country} · {race.month}月
                       </span>
-                      <span className="text-sm ml-auto">{SPORT_ICON[race.sport]}</span>
+                      <Icon name={SPORT_ICONS[race.sport]} size={16} className="ml-auto" />
                     </div>
-                    <div className="text-sm font-black text-white leading-tight mb-1">
+                    <div className="mb-1 font-display text-xl font-bold leading-tight text-ink">
                       {race.name}
                     </div>
-                    <div className="text-[11px] text-zinc-500 mb-2">{race.city}</div>
-                    <p className="text-[11px] text-zinc-300 leading-relaxed mb-3 line-clamp-3">
+                    <div className="text-xs text-muted mb-2">{race.city}</div>
+                    <p className="!my-0 !mb-3 text-xs leading-relaxed text-ink line-clamp-3">
                       {race.description}
                     </p>
                     <div className="flex gap-1.5">
                       <Link
                         href={`/races/${race.slug}`}
-                        className="flex-1 text-center px-2 py-1.5 rounded bg-lime-400 hover:bg-lime-300 text-zinc-950 text-[10px] uppercase tracking-[0.16em] font-black"
+                        className={`${button('primary', 'sm')} flex-1 !text-ink`}
                       >
-                        詳細 →
+                        詳細を見る
                       </Link>
                       <Link
                         href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
-                        className="flex-1 text-center px-2 py-1.5 rounded border border-zinc-700 text-[10px] uppercase tracking-[0.16em] font-bold text-zinc-300 hover:border-lime-400/60 hover:text-white"
+                        className={`${button('secondary', 'sm')} flex-1 !text-ink`}
                       >
-                        プラン
+                        プランを作る
                       </Link>
                     </div>
                   </div>
@@ -130,11 +132,11 @@ export default function WorldMapInner({ races }: Props) {
       </div>
 
       {/* Legend */}
-      <div className="absolute top-3 right-3 z-[400] flex flex-col gap-1.5">
+      <div className="absolute right-3 top-3 z-[400] space-y-1 rounded-md border border-line bg-surface px-3 py-2">
         {(['triathlon', 'marathon', 'hyrox', 'ultramarathon'] as Sport[]).map((s) => (
           <div
             key={s}
-            className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-zinc-950/85 backdrop-blur border border-zinc-800 text-[10px] uppercase tracking-[0.16em] font-bold text-zinc-400"
+            className="flex items-center gap-2 text-xs font-bold text-ink"
           >
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: SPORT_COLOR[s] }} />
             <span>{SPORT_LABELS[s]}</span>

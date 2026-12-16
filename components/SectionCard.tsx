@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { previewLine } from '@/lib/text';
-import { BriefingSection } from '@/lib/types';
+import { plainTitle, previewLine } from '@/lib/text';
+import { BriefingSection, SectionKey } from '@/lib/types';
 import SourceChips from './SourceChips';
+import Icon, { SECTION_ICONS } from './ui/Icon';
+import { card } from './ui/styles';
 
 interface SectionCardProps {
-  sectionKey: string;
+  sectionKey: SectionKey;
   section: BriefingSection;
   defaultOpen?: boolean;
 }
@@ -21,8 +23,8 @@ function renderContent(content: string) {
     const bulletMatch = trimmed.match(/^[・\-\*•]\s*(.+)/) || trimmed.match(/^\d+[.．]\s*(.+)/);
     if (bulletMatch) {
       elements.push(
-        <li key={i} className="flex gap-2 text-sm text-zinc-300 leading-relaxed">
-          <span className="mt-1.5 w-1 h-1 rounded-full bg-lime-400 flex-shrink-0" />
+        <li key={i} className="flex gap-2 text-sm text-ink leading-relaxed">
+          <span className="mt-1.5 w-1 h-1 rounded-full bg-moss flex-shrink-0" />
           <span>{renderInline(bulletMatch[1])}</span>
         </li>,
       );
@@ -32,7 +34,7 @@ function renderContent(content: string) {
     const headingMatch = trimmed.match(/^\*\*(.+)\*\*$/) || trimmed.match(/^##\s*(.+)/);
     if (headingMatch) {
       elements.push(
-        <p key={i} className="text-xs font-bold uppercase tracking-widest text-zinc-400 mt-3 mb-1">
+        <p key={i} className="text-xs font-bold text-muted mt-3 mb-1">
           {headingMatch[1]}
         </p>,
       );
@@ -40,7 +42,7 @@ function renderContent(content: string) {
     }
 
     elements.push(
-      <p key={i} className="text-sm text-zinc-300 leading-relaxed">
+      <p key={i} className="text-sm text-ink leading-relaxed">
         {renderInline(trimmed)}
       </p>,
     );
@@ -87,7 +89,7 @@ function linkify(text: string): React.ReactNode[] {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-lime-400 hover:text-lime-300 underline underline-offset-2 decoration-lime-400/30 hover:decoration-lime-300"
+          className="text-moss hover:text-moss underline underline-offset-2  "
         >
           {part}
         </a>
@@ -101,7 +103,7 @@ function renderInline(text: string): React.ReactNode {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="font-semibold text-white">
+      <strong key={i} className="font-bold text-ink">
         {linkify(part)}
       </strong>
     ) : (
@@ -110,37 +112,33 @@ function renderInline(text: string): React.ReactNode {
   );
 }
 
-export default function SectionCard({ section, defaultOpen = true }: SectionCardProps) {
+export default function SectionCard({ sectionKey, section, defaultOpen = true }: SectionCardProps) {
   const [open, setOpen] = useState(defaultOpen);
   const summary = previewLine(section.content);
 
   return (
-    <div className="group relative bg-zinc-900/60 backdrop-blur rounded-xl border border-zinc-800 hover:border-lime-400/40 overflow-hidden transition-all duration-300">
-      <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-lime-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+    <div className={`group ${card}`}>
 
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-start justify-between gap-3 p-5 text-left hover:bg-zinc-900/40 transition-colors"
+        className="w-full flex items-start justify-between gap-3 p-5 text-left rounded-lg hover:bg-sunken transition-colors"
         aria-expanded={open}
       >
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-bold text-white tracking-tight mb-1">
-            {section.title}
+          <h2 className="flex items-center gap-2 text-base font-bold text-ink">
+            <Icon name={SECTION_ICONS[sectionKey]} size={20} />
+            {plainTitle(section.title)}
           </h2>
           {!open && summary && (
-            <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed">{summary}</p>
+            <p className="mt-1.5 text-sm text-muted line-clamp-2 leading-relaxed">{summary}</p>
           )}
         </div>
-        <span
-          className={
-            'flex-shrink-0 mt-0.5 w-6 h-6 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400 text-xs transition-transform ' +
-            (open ? 'rotate-45 border-lime-400/60 text-lime-400' : '')
-          }
-          aria-hidden
-        >
-          +
-        </span>
+        <Icon
+          name="plus"
+          size={20}
+          className={`mt-0.5 transition-transform ${open ? 'rotate-45' : ''}`}
+        />
       </button>
 
       {open && (

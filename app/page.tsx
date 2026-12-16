@@ -5,11 +5,13 @@ import InputForm from '@/components/InputForm';
 import RecentPlans from '@/components/RecentPlans';
 import Flag from '@/components/Flag';
 import SectionHeading from '@/components/SectionHeading';
-import { RACES, SPORT_ICON } from '@/lib/races';
+import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
+import { badge, card, cardLink, link } from '@/components/ui/styles';
+import { RACES } from '@/lib/races';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
 import { SAMPLE_BRIEFING } from '@/lib/sample';
 import { SECTION_KEYS } from '@/lib/types';
-import { previewLine } from '@/lib/text';
+import { plainTitle, previewLine } from '@/lib/text';
 
 // "Upcoming races" depends on today's month.
 export const revalidate = 86400;
@@ -37,32 +39,32 @@ const STEPS = [
   },
 ];
 
-const EXTRAS = [
-  { icon: '🕐', title: '時差と現地入り日', desc: '開催時期の夏時間まで反映した時差と、時差ボケから逆算した到着日の目安' },
-  { icon: '🗓', title: '準備タイムライン', desc: '宿・航空券・保険・入国手続き・機材をレース日から逆算して日付で表示' },
-  { icon: '✅', title: '種目別チェックリスト', desc: 'バイクケースからジェルまで。チェック状態はブラウザに保存' },
-  { icon: '🔌', title: '入国・電源・通貨', desc: '日本国籍での入国条件、プラグ形状、緊急番号、チップ文化を国別に' },
+const EXTRAS: { icon: IconName; title: string; desc: string }[] = [
+  { icon: 'clock', title: '時差と現地入り日', desc: '開催時期の夏時間まで反映した時差と、時差ボケから逆算した到着日の目安' },
+  { icon: 'calendar', title: '準備タイムライン', desc: '宿・航空券・保険・入国手続き・機材をレース日から逆算して日付で表示' },
+  { icon: 'check', title: '種目別チェックリスト', desc: 'バイクケースからジェルまで。チェック状態はブラウザに保存' },
+  { icon: 'plug', title: '入国・電源・通貨', desc: '日本国籍での入国条件、プラグ形状、緊急番号、チップ文化を国別に' },
 ];
 
-const VALUE_PROPS = [
+const VALUE_PROPS: { icon: IconName; title: string; desc: string }[] = [
   {
-    icon: '👟',
-    title: 'Built by Athletes',
+    icon: 'run',
+    title: '競技者が設計',
     desc: 'アスリート自身が遠征準備で困った経験から設計。本当に必要な情報だけを残しました。',
   },
   {
-    icon: '🔗',
-    title: 'Sources Attached',
+    icon: 'link',
+    title: '参照元のリンク付き',
     desc: '各項目に参照元のリンク付き。気になる情報はその場で一次情報を確かめられます。',
   },
   {
-    icon: '🌐',
-    title: 'Everything in One Page',
+    icon: 'list',
+    title: '必要なことを1ページに',
     desc: 'ビザ・移動・食事・天気・機材・通貨・治安・アプリ。9項目を1ページに集約。',
   },
   {
-    icon: '⚡',
-    title: 'More Focus, Less Stress',
+    icon: 'clock',
+    title: '調べる時間を練習へ',
     desc: '何時間もの調査を1分に。練習とレース本番に集中する時間を取り戻します。',
   },
 ];
@@ -134,77 +136,38 @@ export default function Home() {
   return (
     <div className="relative">
       {/* Hero */}
-      <section className="relative pt-6 pb-16 sm:pt-10 sm:pb-20 -mx-5 px-5">
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src={HERO_IMAGE}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-30 scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/85 to-zinc-950" />
-          <div className="absolute inset-0 grid-bg opacity-30" />
-        </div>
+      <section className="on-dark relative -mx-5 overflow-hidden bg-forest px-5 pb-20 pt-14 text-center text-white sm:mx-0 sm:rounded-lg sm:pb-24 sm:pt-20">
+        <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover object-center opacity-30" />
 
-        <div className="relative max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-lime-400/30 bg-lime-400/5 backdrop-blur text-[11px] uppercase tracking-[0.2em] text-lime-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
-            Race Trip Plan · {RACES.length} races
-          </div>
-
-          <h1 className="text-5xl sm:text-7xl font-black tracking-tighter leading-[0.95] mb-6">
-            <span className="block text-white">海外レースを、</span>
-            <span className="block">
-              <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 bg-clip-text text-transparent">
-                迷わず
-              </span>
-              <span className="text-white">走れ。</span>
-            </span>
+        <div className="relative mx-auto max-w-3xl">
+          <h1 className="mb-6 text-4xl font-bold leading-tight min-[400px]:text-5xl sm:text-7xl">
+            海外レースを、
+            <br />
+            迷わず走れ。
           </h1>
 
-          <p className="text-zinc-300 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="mx-auto max-w-xl text-base leading-relaxed sm:text-lg">
             レース名を入れるだけで、ビザ・移動・食事・天気・機材輸送まで。
             <br className="hidden sm:inline" />
             あなたの遠征準備が、1ページに揃う。
           </p>
-
-          <div className="mt-6 flex items-center justify-center gap-4 sm:gap-6 text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium flex-wrap">
-            <span>🏊 Triathlon</span>
-            <span className="hidden sm:inline text-zinc-700" aria-hidden>|</span>
-            <span>🏃 Marathon</span>
-            <span className="hidden sm:inline text-zinc-700" aria-hidden>|</span>
-            <span>💪 Hyrox</span>
-            <span className="hidden sm:inline text-zinc-700" aria-hidden>|</span>
-            <span>🥾 Ultra</span>
-          </div>
         </div>
       </section>
 
       {/* Form */}
-      <section className="max-w-2xl mx-auto -mt-4" aria-labelledby="form-heading">
-        <div className="relative">
-          <div className="absolute -inset-px bg-gradient-to-r from-cyan-400/30 via-emerald-400/20 to-lime-400/30 rounded-2xl blur-sm" />
-          <div className="relative bg-zinc-950 border border-zinc-800 rounded-2xl p-6 sm:p-8">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-lime-400 font-semibold">Step 01</p>
-                <h2 id="form-heading" className="text-xl font-bold mt-0.5 text-white">
-                  遠征条件を入力
-                </h2>
-              </div>
-              <span className="text-3xl" aria-hidden>🏁</span>
-            </div>
-            <Suspense fallback={<div className="h-96 animate-pulse bg-zinc-900/40 rounded" />}>
-              <InputForm />
-            </Suspense>
-          </div>
+      <section className="relative mx-auto -mt-10 max-w-2xl" aria-labelledby="form-heading">
+        <div className={`${card} p-5 sm:p-8`}>
+          <h2 id="form-heading" className="mb-6 text-xl font-bold text-ink">
+            遠征条件を入力
+          </h2>
+          <Suspense fallback={<div className="h-96 animate-pulse rounded bg-sunken" />}>
+            <InputForm />
+          </Suspense>
         </div>
-        <p className="mt-4 text-center text-sm text-zinc-400">
+        <p className="mt-4 text-center text-sm text-muted">
           どんなプランができるか先に見たい方は{' '}
-          <Link href="/sample" className="font-bold text-lime-300 hover:text-lime-200 underline underline-offset-4">
-            サンプルを見る →
+          <Link href="/sample" className={link}>
+            サンプルを見る
           </Link>
         </p>
       </section>
@@ -213,21 +176,15 @@ export default function Home() {
 
       {/* How it works */}
       <section className="mt-24 max-w-5xl mx-auto" aria-labelledby="how-heading">
-        <SectionHeading id="how-heading" eyebrow="How it works" title="60秒で、遠征の全体像を。" />
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <SectionHeading id="how-heading" title="60秒で、遠征の全体像を。" />
+        <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {STEPS.map((step) => (
-            <li key={step.no} className="relative rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 overflow-hidden">
-              <span
-                className="absolute -top-3 -right-1 text-7xl font-black text-zinc-800/60 select-none tabular-nums"
-                aria-hidden
-              >
-                {step.no}
-              </span>
-              <p className="relative text-[11px] font-black uppercase tracking-[0.2em] text-lime-400 mb-2">
-                Step {step.no}
+            <li key={step.no} className="border-t-2 border-ink pt-4">
+              <p className="mb-2 font-display text-3xl font-bold leading-none text-ink" aria-hidden>
+                {Number(step.no)}
               </p>
-              <h3 className="relative text-lg font-black text-white mb-2">{step.title}</h3>
-              <p className="relative text-sm text-zinc-400 leading-relaxed">{step.desc}</p>
+              <h3 className="mb-2 text-lg font-bold text-ink">{step.title}</h3>
+              <p className="text-sm text-muted leading-relaxed">{step.desc}</p>
             </li>
           ))}
         </ol>
@@ -237,47 +194,47 @@ export default function Home() {
       <section className="mt-24 max-w-5xl mx-auto" aria-labelledby="get-heading">
         <SectionHeading
           id="get-heading"
-          eyebrow="What you get"
           title="調べた結果を、使える形で。"
           description="9項目の遠征プランに加えて、一覧に載っている大会では渡航の基本情報と準備スケジュールも自動で付きます。"
         />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-6 items-start">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {EXTRAS.map((item) => (
-              <li key={item.title} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+              <li key={item.title} className="border-t border-line pt-4">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span aria-hidden>{item.icon}</span>
-                  <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                  <Icon name={item.icon} />
+                  <h3 className="text-sm font-bold text-ink">{item.title}</h3>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
               </li>
             ))}
           </ul>
 
           <Link
             href="/sample"
-            className="group block rounded-2xl border border-zinc-800 bg-zinc-950 hover:border-lime-400/50 transition-colors overflow-hidden"
+            className={`${cardLink} block overflow-hidden`}
           >
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-zinc-800 bg-zinc-900/50">
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-line">
               <Flag country="Australia" size={14} />
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-bold">Sample plan</p>
-                <p className="text-sm font-black text-white truncate">{SAMPLE_BRIEFING.raceName}</p>
+                <p className="text-xs text-muted font-bold">サンプルプラン</p>
+                <p className="text-sm font-bold text-ink truncate">{SAMPLE_BRIEFING.raceName}</p>
               </div>
-              <span className="text-[10px] uppercase tracking-[0.18em] font-black text-lime-300 group-hover:translate-x-0.5 transition-transform">
-                全部見る →
-              </span>
+              <span className="text-sm font-bold text-moss underline underline-offset-4">全部見る</span>
             </div>
-            <ul className="divide-y divide-zinc-800/70">
+            <ul className="divide-y divide-line">
               {sampleRows.map((row) => (
                 <li key={row.key} className="px-5 py-3">
-                  <p className="text-[11px] font-bold text-zinc-300 mb-0.5">{row.title}</p>
-                  <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">{row.line}</p>
+                  <p className="mb-1 flex items-center gap-2 text-sm font-bold text-ink">
+                    <Icon name={SECTION_ICONS[row.key]} size={16} />
+                    {plainTitle(row.title)}
+                  </p>
+                  <p className="line-clamp-2 text-sm leading-relaxed text-muted">{row.line}</p>
                 </li>
               ))}
             </ul>
-            <p className="px-5 py-3 text-[11px] text-zinc-400 bg-gradient-to-t from-zinc-900/60 to-transparent">
-              …ほか 機材輸送・通貨・注意事項・現地アプリ
+            <p className="border-t border-line px-5 py-3 text-sm text-muted">
+              ほか 機材輸送・通貨・注意事項・現地アプリ
             </p>
           </Link>
         </div>
@@ -286,12 +243,12 @@ export default function Home() {
       {/* Upcoming races */}
       <section className="mt-24 max-w-6xl mx-auto" aria-labelledby="upcoming-heading">
         <div className="flex items-end justify-between gap-4">
-          <SectionHeading id="upcoming-heading" eyebrow="Upcoming" title="これから開催の海外レース" />
+          <SectionHeading id="upcoming-heading" title="これから開催の海外レース" />
           <Link
             href="/races"
-            className="shrink-0 mb-5 text-[11px] uppercase tracking-[0.18em] font-bold text-zinc-300 hover:text-lime-300 transition-colors"
+            className={`${link} mb-5 shrink-0 text-sm`}
           >
-            全{RACES.length}大会 →
+            全{RACES.length}大会を見る
           </Link>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -299,22 +256,20 @@ export default function Home() {
             <li key={race.slug}>
               <Link
                 href={`/races/${race.slug}`}
-                className="group flex flex-col h-full rounded-xl border border-zinc-800 bg-zinc-900/40 hover:border-lime-400/40 hover:bg-zinc-900 p-4 transition-all"
+                className={`${cardLink} flex h-full flex-col p-4`}
               >
                 <div className="flex items-center gap-2 mb-2">
                   <Flag country={race.country} size={12} />
-                  <span className="text-[10px] uppercase tracking-[0.16em] font-bold text-zinc-400 truncate">
+                  <span className="text-xs font-bold text-muted truncate">
                     {race.city}
                   </span>
-                  <span className="ml-auto text-sm" aria-hidden>
-                    {SPORT_ICON[race.sport]}
-                  </span>
+                  <Icon name={SPORT_ICONS[race.sport]} className="ml-auto" />
                 </div>
-                <p className="text-sm font-bold text-white group-hover:text-lime-300 transition-colors leading-snug mb-3">
+                <p className="mb-3 font-display text-xl font-bold leading-tight text-ink">
                   {race.name}
                 </p>
-                <div className="mt-auto flex items-center gap-2 text-[11px] text-zinc-400 tabular-nums">
-                  <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-bold">{race.monthLabel}</span>
+                <div className="mt-auto flex items-center gap-2 text-xs text-muted tabular-nums">
+                  <span className={badge()}>{race.month}月</span>
                   <span>{formatOffset(travel.jetLag?.offsetHours)}</span>
                   {travel.flightHours !== undefined && race.country !== 'Japan' && (
                     <span>· 約{travel.flightHours}h</span>
@@ -327,38 +282,31 @@ export default function Home() {
       </section>
 
       {/* Manifesto */}
-      <section className="mt-24 relative -mx-5 px-5 py-20 overflow-hidden">
-        <Image src={ACTION_IMAGE} alt="" fill sizes="100vw" className="object-cover object-center opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/70 to-zinc-950/30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-transparent to-zinc-950/40" />
+      <section className="on-dark relative -mx-5 mt-24 overflow-hidden bg-forest px-5 py-20 text-white sm:mx-0 sm:rounded-lg sm:px-12">
+        <Image src={ACTION_IMAGE} alt="" fill sizes="100vw" className="object-cover object-center opacity-30" />
 
         <div className="relative max-w-5xl mx-auto">
           <div className="max-w-xl">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-lime-400 font-semibold mb-3">
-              For Every Endurance Athlete
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tighter leading-[1.05] mb-5 text-white">
+            <h2 className="text-3xl sm:text-5xl font-bold leading-[1.05] mb-5">
               限界に挑む、
               <br />
-              <span className="bg-gradient-to-r from-cyan-300 to-lime-300 bg-clip-text text-transparent">
-                すべてのアスリートへ。
-              </span>
+              すべてのアスリートへ。
             </h2>
-            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-sm sm:text-base leading-relaxed">
               海を渡り、未知の地で自己ベストを狙う。 遠征の準備で消耗するな。KomeBoundは、トレーニング外の煩雑な調査を、たった1ページで終わらせる。
             </p>
 
             <div className="mt-8 flex gap-6 sm:gap-10">
               {[
-                { num: String(RACES.length), label: 'Races' },
-                { num: '9', label: 'Sections' },
-                { num: '60s', label: 'To Generate' },
+                { num: String(RACES.length), label: '掲載大会' },
+                { num: '9', label: '調べる項目' },
+                { num: '60秒', label: '作成時間の目安' },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-cyan-300 to-lime-300 bg-clip-text text-transparent">
+                  <div className="font-display text-4xl font-bold">
                     {stat.num}
                   </div>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-semibold mt-1">
+                  <div className="text-xs text-muted-on-dark font-bold mt-1">
                     {stat.label}
                   </div>
                 </div>
@@ -370,31 +318,17 @@ export default function Home() {
 
       {/* Why */}
       <section className="mt-24 max-w-5xl mx-auto" aria-labelledby="why-heading">
-        <div className="text-center mb-12">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-cyan-300 font-semibold mb-3">
-            Why Racers Choose KomeBound
-          </p>
-          <h2 id="why-heading" className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-white">
-            アスリート目線の遠征インテル。
-            <br />
-            <span className="bg-gradient-to-r from-cyan-300 to-lime-300 bg-clip-text text-transparent">
-              ただのビザチェッカーじゃない。
-            </span>
-          </h2>
-        </div>
+        <SectionHeading id="why-heading" title="ビザの確認だけで終わらない、競技者のための準備" />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {VALUE_PROPS.map((item) => (
             <div
               key={item.title}
-              className="group relative bg-zinc-900/50 backdrop-blur rounded-xl border border-zinc-800 hover:border-lime-400/40 p-5 transition-all duration-300"
+              className="border-t border-line pt-4"
             >
-              <div className="absolute top-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-lime-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="text-2xl mb-3" aria-hidden>
-                {item.icon}
-              </div>
-              <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+              <Icon name={item.icon} size={24} className="mb-3" />
+              <h3 className="text-base font-bold text-ink mb-2">{item.title}</h3>
+              <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -402,20 +336,15 @@ export default function Home() {
 
       {/* FAQ */}
       <section className="mt-24 max-w-3xl mx-auto" aria-labelledby="faq-heading">
-        <SectionHeading id="faq-heading" eyebrow="FAQ" title="よくある質問" />
-        <div className="divide-y divide-zinc-800 rounded-2xl border border-zinc-800 bg-zinc-900/30">
+        <SectionHeading id="faq-heading" title="よくある質問" />
+        <div className="divide-y divide-line border-y border-line">
           {FAQ.map((item) => (
-            <details key={item.q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-bold text-white">
+            <details key={item.q} className="group py-4 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-base font-bold text-ink">
                 {item.q}
-                <span
-                  className="shrink-0 w-6 h-6 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 group-open:rotate-45 transition-transform"
-                  aria-hidden
-                >
-                  +
-                </span>
+                <Icon name="plus" size={20} className="transition-transform group-open:rotate-45" />
               </summary>
-              <p className="mt-3 text-sm text-zinc-400 leading-relaxed">{item.a}</p>
+              <p className="mt-3 text-sm text-muted leading-relaxed">{item.a}</p>
             </details>
           ))}
         </div>

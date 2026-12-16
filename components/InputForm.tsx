@@ -4,9 +4,11 @@ import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
-import { RACES, SPORT_ICON } from '@/lib/races';
+import { RACES } from '@/lib/races';
 import Flag from '@/components/Flag';
 import LoadingScreen from '@/components/LoadingScreen';
+import Icon, { SPORT_ICONS } from '@/components/ui/Icon';
+import { button, field, label as labelClass, link } from '@/components/ui/styles';
 import { requestBriefing } from '@/lib/generate-client';
 import { applyProgress, EMPTY_PROGRESS, LiveProgress } from '@/lib/generate-events';
 
@@ -20,12 +22,12 @@ const DEPARTURE_COUNTRIES = [
   'オーストラリア', 'カナダ', '韓国', 'シンガポール',
 ];
 
-const SPORT_OPTIONS: { value: Sport; icon: string; label: string }[] = [
-  { value: 'triathlon', icon: '🏊', label: 'Triathlon' },
-  { value: 'marathon', icon: '🏃', label: 'Marathon' },
-  { value: 'hyrox', icon: '💪', label: 'HYROX' },
-  { value: 'ultramarathon', icon: '🥾', label: 'Ultra' },
-  { value: 'other', icon: '⚡', label: 'Other' },
+const SPORT_OPTIONS: { value: Sport; label: string }[] = [
+  { value: 'triathlon', label: 'トライアスロン' },
+  { value: 'marathon', label: 'マラソン' },
+  { value: 'hyrox', label: 'HYROX' },
+  { value: 'ultramarathon', label: 'ウルトラ' },
+  { value: 'other', label: 'その他' },
 ];
 
 export default function InputForm() {
@@ -84,9 +86,9 @@ export default function InputForm() {
   }, [searchParams]);
 
   const EXAMPLES: { label: string; race: string; sport: Sport }[] = [
-    { label: '🏊 IRONMAN Texas', race: 'IRONMAN Texas', sport: 'triathlon' },
-    { label: '🏃 Berlin Marathon', race: 'Berlin Marathon', sport: 'marathon' },
-    { label: '💪 HYROX Singapore', race: 'HYROX Singapore', sport: 'hyrox' },
+    { label: 'IRONMAN Texas', race: 'IRONMAN Texas', sport: 'triathlon' },
+    { label: 'Berlin Marathon', race: 'Berlin Marathon', sport: 'marathon' },
+    { label: 'HYROX Singapore', race: 'HYROX Singapore', sport: 'hyrox' },
   ];
 
   const fillExample = (race: string, sport: Sport) => {
@@ -113,9 +115,6 @@ export default function InputForm() {
     }
   };
 
-  const inputClass =
-    'w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-lime-400 focus:ring-2 focus:ring-lime-400/20 transition';
-  const labelClass = 'block text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400 mb-2';
 
   if (loading) {
     return (
@@ -129,20 +128,20 @@ export default function InputForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div ref={raceWrapRef}>
         {prefilled && (
-          <div className="mb-2 flex items-center gap-2 px-3 py-1.5 rounded-md border border-lime-400/30 bg-lime-400/5 text-[11px] text-lime-300">
-            <span>✓</span>
-            <span>大会ディレクトリから自動入力しました</span>
-          </div>
+          <p className="mb-3 flex items-center gap-2 text-sm font-bold text-moss">
+            <Icon name="check" size={16} />
+            大会一覧から自動入力しました
+          </p>
         )}
         <div className="flex items-center justify-between mb-2">
-          <label htmlFor="raceName" className={labelClass + ' mb-0'}>
-            レース名 <span className="text-zinc-400 normal-case tracking-normal text-[10px]">(Race)</span> <span className="text-lime-400">*</span>
+          <label htmlFor="raceName" className={`${labelClass} !mb-0`}>
+            レース名 <span className="ml-1 text-xs font-normal text-muted">必須</span>
           </label>
           <Link
             href="/races"
-            className="text-[10px] uppercase tracking-[0.18em] font-bold text-zinc-400 hover:text-lime-300 transition-colors"
+            className={`${link} text-sm`}
           >
-            一覧から探す →
+            一覧から探す
           </Link>
         </div>
         <div className="relative">
@@ -152,7 +151,7 @@ export default function InputForm() {
             required
             autoComplete="off"
             placeholder="例: IRONMAN Texas / Berlin Marathon"
-            className={inputClass}
+            className={field}
             value={form.raceName}
             onChange={(e) => {
               setForm({ ...form, raceName: e.target.value });
@@ -180,7 +179,7 @@ export default function InputForm() {
           />
 
           {showSuggest && suggestions.length > 0 && (
-            <ul className="absolute z-30 left-0 right-0 mt-1 max-h-72 overflow-auto rounded-lg border border-zinc-700 bg-zinc-950 shadow-xl shadow-black/40">
+            <ul className="absolute z-30 left-0 right-0 mt-1 max-h-72 overflow-auto rounded-lg border border-control bg-surface shadow-overlay">
               {suggestions.map((r, i) => (
                 <li key={r.slug}>
                   <button
@@ -193,42 +192,42 @@ export default function InputForm() {
                     className={
                       'w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ' +
                       (activeIdx === i
-                        ? 'bg-zinc-800 border-l-2 border-lime-400 pl-[10px]'
-                        : 'border-l-2 border-transparent hover:bg-zinc-900')
+                        ? 'bg-sunken'
+                        : 'hover:bg-sunken')
                     }
                   >
                     <Flag country={r.country} size={14} />
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-white truncate">
+                      <span className="block text-sm font-bold text-ink truncate">
                         {r.name}
                       </span>
-                      <span className="block text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                        {r.city} · {r.monthLabel}
+                      <span className="block text-xs text-muted">
+                        {r.city} · {r.month}月
                       </span>
                     </span>
-                    <span className="text-xs opacity-70 flex-shrink-0">{SPORT_ICON[r.sport]}</span>
+                    <Icon name={SPORT_ICONS[r.sport]} />
                   </button>
                 </li>
               ))}
-              <li className="border-t border-zinc-800">
+              <li className="border-t border-line">
                 <Link
                   href="/races"
-                  className="flex items-center justify-between px-3 py-2 text-[11px] uppercase tracking-[0.18em] font-bold text-zinc-400 hover:text-lime-300 transition-colors"
+                  className="flex min-h-[44px] items-center justify-between px-3 text-sm font-bold text-ink hover:bg-sunken"
                 >
-                  <span>大会一覧をすべて見る</span>
-                  <span>→</span>
+                  大会一覧をすべて見る
+                  <Icon name="arrowRight" />
                 </Link>
               </li>
             </ul>
           )}
         </div>
-        <p className="mt-1.5 text-[10px] text-zinc-400">
+        <p className="mt-1.5 text-sm text-muted">
           一覧にない大会も、自由に入力できます。
         </p>
 
         {!form.raceName && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-600 self-center mr-1">
+            <span className="text-xs text-muted self-center mr-1">
               例
             </span>
             {EXAMPLES.map((ex) => (
@@ -236,7 +235,7 @@ export default function InputForm() {
                 key={ex.race}
                 type="button"
                 onClick={() => fillExample(ex.race, ex.sport)}
-                className="text-[11px] px-2.5 py-1 rounded-md border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:border-lime-400/60 hover:text-lime-300 hover:bg-zinc-900 transition-all"
+                className="inline-flex min-h-[32px] items-center rounded border border-line bg-surface px-2.5 text-sm text-ink hover:border-ink"
               >
                 {ex.label}
               </button>
@@ -246,10 +245,10 @@ export default function InputForm() {
       </div>
 
       <div>
-        <label className={labelClass}>
-          Sport <span className="text-lime-400">*</span>
-        </label>
-        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+        <p id="sport-label" className={labelClass}>
+          種目<span className="ml-1 text-xs font-normal text-muted">必須</span>
+        </p>
+        <div role="group" aria-labelledby="sport-label" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {SPORT_OPTIONS.map((opt) => {
             const active = form.sport === opt.value;
             return (
@@ -258,18 +257,14 @@ export default function InputForm() {
                 type="button"
                 onClick={() => setForm({ ...form, sport: opt.value })}
                 className={
-                  'group relative flex flex-col items-center justify-center py-3 px-2 rounded-lg border text-xs font-semibold transition-all ' +
-                  (active
-                    ? 'bg-gradient-to-br from-cyan-400/15 to-lime-400/15 border-lime-400 text-white shadow-[0_0_0_1px_rgba(163,230,53,0.5),0_8px_24px_-8px_rgba(163,230,53,0.4)]'
-                    : 'bg-zinc-900 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200')
+                  'flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-md border px-3 py-2 text-xs font-bold transition-colors min-[400px]:text-sm ' +
+                  'sm:flex-col sm:justify-center sm:gap-1 sm:px-1 sm:!text-xs ' +
+                  (active ? 'border-ink bg-lime text-ink' : 'border-control bg-surface text-ink hover:border-ink')
                 }
                 aria-pressed={active}
               >
-                <span className="text-lg mb-1">{opt.icon}</span>
-                <span className="tracking-wide">{opt.label}</span>
-                {active && (
-                  <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-lime-400" />
-                )}
+                <Icon name={SPORT_ICONS[opt.value]} size={22} />
+                {opt.label}
               </button>
             );
           })}
@@ -283,30 +278,30 @@ export default function InputForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="departureCountry" className={labelClass}>
-            出発国 <span className="text-lime-400">*</span>
+            出発国 <span className="ml-1 text-xs font-normal text-muted">必須</span>
           </label>
           <select
             id="departureCountry"
             required
-            className={inputClass}
+            className={field}
             value={form.departureCountry}
             onChange={(e) => setForm({ ...form, departureCountry: e.target.value })}
           >
             {DEPARTURE_COUNTRIES.map((c) => (
-              <option key={c} value={c} className="bg-zinc-900">{c}</option>
+              <option key={c} value={c}>{c}</option>
             ))}
           </select>
         </div>
         <div>
           <label htmlFor="departureCity" className={labelClass}>
-            出発都市 <span className="text-lime-400">*</span>
+            出発都市 <span className="ml-1 text-xs font-normal text-muted">必須</span>
           </label>
           <input
             id="departureCity"
             type="text"
             required
             placeholder="例: 東京, 大阪"
-            className={inputClass}
+            className={field}
             value={form.departureCity}
             onChange={(e) => setForm({ ...form, departureCity: e.target.value })}
           />
@@ -316,17 +311,17 @@ export default function InputForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="passportCountry" className={labelClass}>
-            パスポート <span className="text-lime-400">*</span>
+            パスポート <span className="ml-1 text-xs font-normal text-muted">必須</span>
           </label>
           <select
             id="passportCountry"
             required
-            className={inputClass}
+            className={field}
             value={form.passportCountry}
             onChange={(e) => setForm({ ...form, passportCountry: e.target.value })}
           >
             {PASSPORT_COUNTRIES.map((c) => (
-              <option key={c} value={c} className="bg-zinc-900">{c}</option>
+              <option key={c} value={c}>{c}</option>
             ))}
           </select>
         </div>
@@ -337,7 +332,7 @@ export default function InputForm() {
           <input
             id="travelDate"
             type="date"
-            className={inputClass}
+            className={field}
             value={form.travelDate}
             onChange={(e) => setForm({ ...form, travelDate: e.target.value })}
           />
@@ -345,41 +340,28 @@ export default function InputForm() {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-950/40 border border-red-800/60 rounded-lg">
-          <div className="flex items-start gap-3">
-            <span className="text-red-400 text-base leading-tight">⚠</span>
-            <div className="flex-1 min-w-0">
-              <p className="text-red-300 text-sm font-semibold mb-1">生成に失敗しました</p>
-              <p className="text-red-300/80 text-xs leading-relaxed">{error}</p>
-              <button
-                type="button"
-                onClick={() => setError(null)}
-                className="mt-3 text-[11px] uppercase tracking-[0.18em] font-bold text-red-300 hover:text-red-200 underline underline-offset-2"
-              >
-                閉じてもう一度試す
-              </button>
-            </div>
+        <div role="alert" className="flex items-start gap-3 rounded-md border border-danger bg-danger-soft p-4 text-danger">
+          <Icon name="alert" size={20} className="mt-0.5" />
+          <div className="min-w-0 flex-1">
+            <p className="mb-1 text-sm font-bold">プランを作成できませんでした</p>
+            <p className="text-sm leading-relaxed text-ink">{error}</p>
+            <button
+              type="button"
+              onClick={() => setError(null)}
+              className="mt-3 text-sm font-bold underline underline-offset-4"
+            >
+              閉じる
+            </button>
           </div>
         </div>
       )}
 
-      <div className="space-y-2">
-        <button
-          type="submit"
-          disabled={loading}
-          className="group relative w-full overflow-hidden rounded-lg font-black uppercase tracking-[0.18em] text-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <span className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-emerald-400 to-lime-400" />
-          <span className="absolute inset-0 bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 opacity-0 group-hover:opacity-100 transition-opacity" />
-          <span className="absolute inset-0 shadow-[0_8px_30px_-6px_rgba(163,230,53,0.5)] group-hover:shadow-[0_10px_40px_-6px_rgba(163,230,53,0.7)] transition-shadow rounded-lg" />
-          <span className="relative flex items-center justify-center gap-2 py-4 px-6 text-zinc-950">
-            {loading ? '生成中...' : '遠征プランを作成'}
-            {!loading && <span className="group-hover:translate-x-1 transition-transform">→</span>}
-          </span>
+      <div>
+        <button type="submit" disabled={loading} className={`${button('primary', 'lg')} w-full`}>
+          {loading ? '作成中…' : '遠征プランを作成'}
+          {!loading && <Icon name="arrowRight" size={20} />}
         </button>
-        <p className="text-center text-[10px] uppercase tracking-[0.18em] text-zinc-400 font-medium">
-          約60秒で生成 · 同条件2回目以降は即時表示
-        </p>
+        <p className="mt-2 text-center text-sm text-muted">約60秒で完成。同じ条件なら2回目はすぐに表示します。</p>
       </div>
     </form>
   );

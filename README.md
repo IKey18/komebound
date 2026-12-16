@@ -133,7 +133,7 @@ flowchart TB
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
 | Rendering | SSG (56 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (135 unit) / Playwright (60 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
+| Quality | Vitest (158 unit) / Playwright (60 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -212,9 +212,9 @@ flowchart TB
 
 | 層 | ツール | 何を保証するか |
 |---|---|---|
-| ロジック | Vitest 135件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存 |
+| ロジック | Vitest 158件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
 | E2E | Playwright 60件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
-| アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.1 AA の serious / critical 違反ゼロ |
+| アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.2 AA の serious / critical 違反ゼロ |
 
 生成 API はブラウザ内でスタブするので、**CI は API キー不要・コストゼロ**。
 E2E を入れた時点で、カードから大会詳細ページへのリンク欠落、低コントラストの文字（/races だけで88箇所）、

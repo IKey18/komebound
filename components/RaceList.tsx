@@ -5,6 +5,8 @@ import { RACES } from '@/lib/races';
 import { Sport, SPORT_LABELS } from '@/lib/types';
 import RaceCard from './RaceCard';
 import WorldMap from './WorldMap';
+import Icon from './ui/Icon';
+import { button, field, toggle } from './ui/styles';
 
 type ViewMode = 'grid' | 'map';
 
@@ -12,17 +14,14 @@ type FilterSport = Sport | 'all';
 type FilterMonth = number | 'all';
 
 const SPORT_FILTERS: { value: FilterSport; label: string }[] = [
-  { value: 'all', label: 'All' },
+  { value: 'all', label: 'すべて' },
   { value: 'triathlon', label: SPORT_LABELS.triathlon },
   { value: 'marathon', label: SPORT_LABELS.marathon },
   { value: 'hyrox', label: SPORT_LABELS.hyrox },
   { value: 'ultramarathon', label: SPORT_LABELS.ultramarathon },
 ];
 
-const MONTH_LABELS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default function RaceList() {
   const [sport, setSport] = useState<FilterSport>('all');
@@ -68,22 +67,19 @@ export default function RaceList() {
   return (
     <div>
       {/* View toggle */}
-      <div className="flex items-center gap-1 mb-5 p-1 rounded-lg bg-zinc-900/60 border border-zinc-800 w-fit">
+      <div className="mb-5 flex gap-2" role="group" aria-label="表示の切り替え">
         {(['grid', 'map'] as ViewMode[]).map((m) => {
           const active = view === m;
           return (
             <button
+              type="button"
               key={m}
               onClick={() => setView(m)}
-              className={
-                'px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-[0.18em] transition-all flex items-center gap-1.5 ' +
-                (active
-                  ? 'bg-zinc-800 text-white'
-                  : 'text-zinc-500 hover:text-zinc-300')
-              }
+              aria-pressed={active}
+              className={toggle(active)}
             >
-              <span>{m === 'grid' ? '▦' : '🌐'}</span>
-              <span>{m === 'grid' ? 'Grid' : 'Map'}</span>
+              <Icon name={m === 'grid' ? 'grid' : 'globe'} size={16} />
+              {m === 'grid' ? '一覧' : '地図'}
             </button>
           );
         })}
@@ -91,19 +87,16 @@ export default function RaceList() {
 
       {/* Sport + search row */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="種目">
           {SPORT_FILTERS.map((f) => {
             const active = sport === f.value;
             return (
               <button
+                type="button"
                 key={f.value}
                 onClick={() => setSport(f.value)}
-                className={
-                  'px-3 py-1.5 rounded-full border text-xs font-bold uppercase tracking-[0.18em] transition-all ' +
-                  (active
-                    ? 'bg-lime-400 border-lime-400 text-zinc-950 shadow-[0_4px_16px_-4px_rgba(163,230,53,0.5)]'
-                    : 'bg-zinc-900 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200')
-                }
+                aria-pressed={active}
+                className={toggle(active)}
               >
                 {f.label}
               </button>
@@ -111,57 +104,50 @@ export default function RaceList() {
           })}
         </div>
 
-        <div className="relative md:w-64">
+        <div className="relative md:w-72">
+          <Icon
+            name="search"
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+          />
           <input
-            type="text"
+            type="search"
+            aria-label="大会を検索"
             placeholder="大会名・都市・国で検索"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-lime-400 focus:ring-2 focus:ring-lime-400/20 transition"
+            className={`${field} !pl-10`}
           />
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">🔍</span>
         </div>
       </div>
 
       {/* Month chips */}
       <div className="mb-6">
-        <p className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-2">
-          Race month
-        </p>
-        <div className="flex flex-wrap gap-1.5">
+        <p className="mb-2 text-sm font-bold text-ink" id="month-label">開催月</p>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby="month-label">
           <button
+            type="button"
             onClick={() => setMonth('all')}
-            className={
-              'px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-widest transition-all ' +
-              (month === 'all'
-                ? 'bg-zinc-800 text-white border border-zinc-600'
-                : 'bg-zinc-900/40 text-zinc-500 border border-transparent hover:text-zinc-300')
-            }
+            aria-pressed={month === 'all'}
+            className={toggle(month === 'all')}
           >
-            All
+            すべて
           </button>
-          {MONTH_LABELS.map((m, idx) => {
-            const monthNum = idx + 1;
+          {MONTHS.map((monthNum) => {
             const count = monthCounts[monthNum];
             const disabled = count === 0;
             const active = month === monthNum;
             return (
               <button
-                key={m}
+                type="button"
+                key={monthNum}
                 onClick={() => !disabled && setMonth(monthNum)}
                 disabled={disabled}
-                className={
-                  'px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-widest transition-all ' +
-                  (active
-                    ? 'bg-lime-400 text-zinc-950 shadow-[0_4px_12px_-4px_rgba(163,230,53,0.5)]'
-                    : disabled
-                    ? 'text-zinc-700 cursor-not-allowed'
-                    : 'bg-zinc-900/40 text-zinc-400 border border-transparent hover:text-white hover:bg-zinc-900')
-                }
+                aria-pressed={active}
+                className={toggle(active)}
               >
-                {m}
+                {monthNum}月
                 {!disabled && !active && (
-                  <span className="ml-1 text-[9px] text-zinc-600">{count}</span>
+                  <span className="text-xs font-normal text-muted">{count}</span>
                 )}
               </button>
             );
@@ -171,24 +157,28 @@ export default function RaceList() {
 
       {/* Result counter */}
       <div className="flex items-baseline justify-between mb-4">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-semibold">
-          {filtered.length} {filtered.length === 1 ? 'race' : 'races'}
+        <p className="text-xs text-muted font-bold">
+          {filtered.length}大会
           {hasFilter && (
             <button
+              type="button"
               onClick={resetAll}
-              className="ml-3 text-lime-400 hover:text-lime-300 normal-case tracking-normal font-medium text-[11px]"
+              className="ml-3 text-sm font-bold text-moss underline underline-offset-4 hover:text-ink"
             >
-              フィルタをリセット →
+              条件をリセット
             </button>
           )}
         </p>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600">sorted by month</p>
+        <p className="text-xs text-muted">開催月順</p>
       </div>
 
       {filtered.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="text-zinc-400 mb-2">該当する大会が見つかりません</p>
-          <p className="text-xs text-zinc-600">フィルター・検索条件を変えてみてください</p>
+          <p className="mb-2 font-bold text-ink">該当する大会が見つかりません</p>
+          <p className="mb-5 text-sm text-muted">条件を減らすか、別の言葉で検索してください。</p>
+          <button type="button" onClick={resetAll} className={button('secondary')}>
+            条件をリセット
+          </button>
         </div>
       ) : view === 'map' ? (
         <WorldMap races={filtered} />

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Sport } from '@/lib/types';
+import { card, checkbox } from './ui/styles';
 
 interface ChecklistItem {
   id: string;
@@ -93,71 +94,57 @@ export default function Checklist({ sport, briefingId }: ChecklistProps) {
   if (!mounted) return null;
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 overflow-hidden">
-      <div className="px-5 pt-5 pb-4 border-b border-zinc-800">
+    <div className={card}>
+      <div className="px-5 pt-5 pb-4 border-b border-line">
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">✅</span>
-            <h3 className="text-base font-black tracking-tight text-white">遠征チェックリスト</h3>
-          </div>
-          <span className="text-sm font-bold text-lime-400">{done} / {total}</span>
+          <h2 className="text-base font-bold text-ink">遠征チェックリスト</h2>
+          <span className="text-sm font-bold tabular-nums text-ink">{done} / {total} 完了</span>
         </div>
-        <div className="w-full bg-zinc-800 rounded-full h-1.5">
+        <div className="w-full bg-sunken rounded-full h-1.5">
           <div
-            className="h-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-lime-400 transition-all duration-500"
+            className="h-1.5 rounded-full bg-moss transition-all duration-500"
             style={{ width: `${pct}%` }}
           />
         </div>
         {pct === 100 && (
-          <p className="mt-2 text-xs text-lime-400 font-bold">準備完了！ 行ってらっしゃい！</p>
+          <p className="mt-2 text-sm font-bold text-moss">準備完了！ 行ってらっしゃい！</p>
         )}
       </div>
 
       <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <CheckSection title="事前タスク" icon="📋" items={tasks} checked={checked} toggle={toggle} />
-        <CheckSection title="パッキング" icon="🎒" items={packs} checked={checked} toggle={toggle} />
+        <CheckSection title="事前タスク" items={tasks} checked={checked} toggle={toggle} />
+        <CheckSection title="パッキング" items={packs} checked={checked} toggle={toggle} />
       </div>
     </div>
   );
 }
 
 function CheckSection({
-  title, icon, items, checked, toggle,
+  title, items, checked, toggle,
 }: {
   title: string;
-  icon: string;
   items: ChecklistItem[];
   checked: Set<string>;
   toggle: (id: string) => void;
 }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 font-bold mb-3 flex items-center gap-1.5">
-        <span>{icon}</span>
-        {title}
-      </p>
-      <ul className="space-y-2">
+      <h3 className="mb-2 text-sm font-bold text-muted">{title}</h3>
+      <ul>
         {items.map((item) => {
           const isDone = checked.has(item.id);
           return (
             <li key={item.id}>
-              <label className="flex items-start gap-3 cursor-pointer group">
+              <label className="flex min-h-[36px] cursor-pointer items-center gap-3">
                 <input
                   type="checkbox"
                   checked={isDone}
                   onChange={() => toggle(item.id)}
-                  className="sr-only"
+                  className={checkbox}
                 />
                 <span
-                  className={`flex-shrink-0 mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
-                    isDone ? 'bg-lime-400 border-lime-400' : 'border-zinc-600 group-hover:border-zinc-400'
-                  }`}
-                >
-                  {isDone && <span className="text-zinc-950 text-[10px] font-black leading-none">✓</span>}
-                </span>
-                <span
                   className={`text-sm leading-snug transition-colors ${
-                    isDone ? 'text-zinc-500 line-through' : 'text-zinc-200 group-hover:text-white'
+                    isDone ? 'text-muted line-through' : 'text-ink'
                   }`}
                 >
                   {item.label}

@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { Briefing } from '@/lib/types';
 import { readSavedPlan, rememberPlan } from '@/lib/plan-store';
 import BriefingReport from '@/components/BriefingReport';
+import Icon from '@/components/ui/Icon';
+import { button } from '@/components/ui/styles';
 
 /** The copy a generation just left in this tab (see InputForm). */
 function readSessionBriefing(id: string): Briefing | null {
@@ -40,7 +42,7 @@ const ERROR_TEXT: Record<LoadError, { title: string; body: string }> = {
   },
   unavailable: {
     title: '共有プランを一時的に開けません',
-    body: 'プランの保存先に接続できませんでした。しばらくしてから開き直してください。この端末で最近見たプランは、トップページの Recent Plans から開けます。',
+    body: 'プランの保存先に接続できませんでした。しばらくしてから開き直してください。この端末で最近見たプランは、トップページの「最近のプラン」から開けます。',
   },
   network: {
     title: '読み込みに失敗しました',
@@ -86,18 +88,18 @@ export default function BriefingClient({ id }: BriefingClientProps) {
     const text = ERROR_TEXT[error];
     return (
       <div role="alert" className="max-w-md mx-auto text-center py-24 px-4">
-        <h1 className="text-lg font-bold text-zinc-100 mb-3">{text.title}</h1>
-        <p className="text-sm text-zinc-400 leading-relaxed mb-8">{text.body}</p>
+        <h1 className="text-lg font-bold text-ink mb-3">{text.title}</h1>
+        <p className="text-sm text-muted leading-relaxed mb-8">{text.body}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="px-6 py-3 bg-lime-400 hover:bg-lime-300 text-zinc-950 font-bold uppercase text-sm tracking-[0.18em] rounded-lg transition"
+            className={button('primary')}
           >
             トップへ戻る
           </Link>
           <Link
             href="/sample"
-            className="px-6 py-3 border border-zinc-700 hover:border-lime-400/60 text-zinc-300 hover:text-lime-300 font-bold text-sm rounded-lg transition"
+            className={button('secondary')}
           >
             サンプルを見る
           </Link>
@@ -109,7 +111,7 @@ export default function BriefingClient({ id }: BriefingClientProps) {
   if (!briefing || fetching) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]" role="status" aria-label="読み込み中">
-        <div className="w-10 h-10 border-2 border-lime-400 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-2 border-ink border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -118,10 +120,10 @@ export default function BriefingClient({ id }: BriefingClientProps) {
     <div className="relative">
       <button
         onClick={() => router.push('/')}
-        className="no-print absolute top-0 right-0 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900/70 backdrop-blur border border-zinc-800 hover:border-lime-400/60 text-[11px] uppercase tracking-[0.18em] text-zinc-400 hover:text-lime-300 font-semibold transition-all"
+        className={`no-print absolute right-0 top-0 z-20 ${button('onDark', 'sm')}`}
       >
-        <span>+</span>
-        <span>New Plan</span>
+        <Icon name="plus" size={16} />
+        新しいプラン
       </button>
       <BriefingReport briefing={briefing} briefingId={id} />
     </div>

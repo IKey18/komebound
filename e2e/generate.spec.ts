@@ -42,10 +42,10 @@ test.describe('plan generation', () => {
 
     const progressbar = page.getByRole('progressbar');
     await expect(progressbar).toBeVisible();
-    await expect(page.getByText('Researching')).toBeVisible();
+    await expect(page.getByText('情報を検索中')).toBeVisible();
     await expect(page.getByText('Gold Coast Marathon 2027 date registration')).toBeVisible();
     await expect(page.getByText('情報源 29 件を確認')).toBeVisible();
-    await expect(page.getByText('Writing Your Plan')).toBeVisible();
+    await expect(page.getByText('プランを作成中')).toBeVisible();
 
     // The bar follows real events: it is further along once sections are being written.
     await expect

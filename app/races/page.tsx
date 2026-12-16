@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import RaceList from '@/components/RaceList';
+import Icon from '@/components/ui/Icon';
+import { button } from '@/components/ui/styles';
 import { RACES } from '@/lib/races';
 
 export const metadata: Metadata = {
@@ -10,69 +12,34 @@ export const metadata: Metadata = {
 
 export default function RacesPage() {
   const total = RACES.length;
-  const sports = new Set(RACES.map((r) => r.sport)).size;
   const countries = new Set(RACES.map((r) => r.country)).size;
 
   return (
     <div>
-      <section className="relative pt-6 pb-10 sm:pt-10 sm:pb-12 -mx-5 px-5 overflow-hidden">
-        <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-        <div className="relative max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-lime-400/30 bg-lime-400/5 text-[11px] uppercase tracking-[0.2em] text-lime-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime-400" />
-            Race Directory
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tighter leading-[0.95] mb-5 text-white">
-            次の挑戦を、<br />
-            <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 bg-clip-text text-transparent">
-              ここから探す。
-            </span>
-          </h1>
-
-          <p className="text-zinc-400 text-base max-w-2xl leading-relaxed mb-6">
-            世界のレースから厳選。気になる大会を見つけたら、ワンクリックで遠征プランを生成できます。
-          </p>
-
-          <div className="flex gap-8">
-            {[
-              { num: total, label: 'Races' },
-              { num: sports, label: 'Sports' },
-              { num: countries, label: 'Countries' },
-            ].map((s) => (
-              <div key={s.label}>
-                <div className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-cyan-300 to-lime-300 bg-clip-text text-transparent">
-                  {s.num}
-                </div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-semibold mt-1">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section className="mb-10">
+        <h1 className="mb-4 text-4xl font-bold leading-tight text-ink sm:text-5xl">
+          次の挑戦を、ここから探す。
+        </h1>
+        <p className="max-w-2xl text-base leading-relaxed text-muted">
+          {countries}の国と地域から{total}大会を掲載しています。大会を選ぶと、遠征プランの作成へ進めます。
+        </p>
       </section>
 
-      <div className="max-w-6xl mx-auto pt-4">
-        <RaceList />
-      </div>
+      <RaceList />
 
-      <section className="mt-20 max-w-3xl mx-auto text-center">
-        <p className="text-[11px] uppercase tracking-[0.25em] text-zinc-400 font-semibold mb-3">
-          Missing your race?
-        </p>
-        <h2 className="text-2xl font-black tracking-tight mb-3 text-white">
-          載っていない大会があれば教えてください
-        </h2>
-        <p className="text-sm text-zinc-400 mb-5">
-          コミュニティ提案で随時追加していきます。
+      <section className="mt-20 border-t border-line pt-10">
+        <h2 className="mb-2 text-xl font-bold text-ink">載っていない大会があれば教えてください</h2>
+        <p className="mb-5 text-sm text-muted">
+          GitHubで受け付けています（アカウントが必要です）。一覧にない大会でも、遠征プランは作成できます。
         </p>
         <a
-          href="mailto:hello@komebound.app?subject=Race%20suggestion"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 bg-zinc-900 hover:border-lime-400/60 text-xs uppercase tracking-[0.18em] font-bold text-zinc-300 hover:text-white transition-all"
+          href="https://github.com/IKey18/komebound/issues/new?title=%E5%A4%A7%E4%BC%9A%E3%81%AE%E8%BF%BD%E5%8A%A0%EF%BC%9A"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={button('secondary')}
         >
-          <span>✉</span>
-          <span>Submit a Race</span>
+          大会の追加を提案する
+          <Icon name="external" size={16} />
         </a>
       </section>
     </div>

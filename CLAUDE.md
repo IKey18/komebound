@@ -36,7 +36,7 @@
 - ホーム: 使い方 / サンプルプレビュー / 直近開催の大会（月で判定、ISR 1日）/ FAQ（FAQPage JSON-LD）
 - SVG 国旗（`components/Flag.tsx`、`public/flags`、`npm run flags` で country-flag-icons から必要分だけコピー）
 - Web App Manifest + アプリアイコン（`app/icon.tsx` / `apple-icon.tsx`）
-- **インタラクティブ世界地図** (`/races` Map view、react-leaflet + CARTO dark tiles)
+- **インタラクティブ世界地図** (`/races` Map view、react-leaflet + OpenStreetMap タイル)
 - レース日カウントダウン（Days:Hrs:Min ライブ更新）
 - スポーツ別チェックリスト（45項目以上、localStorage 永続）
 - PDF 出力（印刷用 CSS）
@@ -49,7 +49,7 @@
 - カスタム 404 ページ
 - モバイル用 FAB TOC（結果ページのセクションジャンプ）
 - アクセシビリティ: focus-visible リング、skip-to-content リンク、aria-* 整備
-- ダークモード固定（zinc-950 ベース、ライム/シアン アクセント）
+- ライト固定のデザインシステム（`DESIGN.md`、フォレスト＋ライム）
 
 ### ⚠️ 既知の制限
 - **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
@@ -64,10 +64,10 @@
 |---|---|
 | Framework | Next.js 15 (App Router) + React 19 |
 | Lang | TypeScript (strict) |
-| Style | Tailwind CSS (dark mode class strategy) |
+| Style | Tailwind CSS（標準色を無効化し、`globals.css` のトークンだけを使う。`DESIGN.md`） |
 | AI | Anthropic Claude Haiku 5.5 (`claude-haiku-5-5`) + `web_search_20250305` + prompt caching, `@anthropic-ai/sdk` 0.95 |
 | Cache / Rate limit | Upstash Redis (REST API) → filesystem fallback / `@upstash/ratelimit` |
-| Map | react-leaflet 5 + Leaflet, CARTO dark tiles (API key 不要) |
+| Map | react-leaflet 5 + Leaflet, OpenStreetMap タイル (API key 不要) |
 | OG画像 | next/og (Edge runtime) |
 | Testing | Vitest |
 | Deploy | Vercel + Vercel Analytics |
@@ -81,7 +81,7 @@
 app/
   page.tsx                    # ホーム（ヒーロー + 入力フォーム + Why セクション）
   layout.tsx                  # 全体レイアウト + ヘッダー + フッター
-  globals.css                 # ダークテーマ変数, print CSS, focus rings
+  globals.css                 # デザイントークン, 地図, print CSS, focus ring
   not-found.tsx               # カスタム 404
   opengraph-image.tsx         # 動的 OGP 画像 (Edge runtime)
   sitemap.ts / robots.ts      # SEO
@@ -109,12 +109,14 @@ components/
   AddToCalendarButton.tsx     # .ics ダウンロード
   QuickLinks.tsx              # フライト/ホテル/eSIM アフィリ動線
   RecentPlans.tsx             # 履歴
-  LoadingScreen.tsx           # 生成中UI（NDJSON の実イベントで Researching/Organizing/Writing + 9項目グリッド）
+  LoadingScreen.tsx           # 生成中UI（NDJSON の実イベントで 検索中/整理中/作成中 + 9項目グリッド）
   MobileToc.tsx               # モバイル用 FAB セクション目次
   TravelEssentials.tsx        # 渡航の基本タイル（サーバーでも描画可）
   PrepTimeline.tsx            # 準備タイムライン（'use client'、今日はマウント後）
   JetLagPlan.tsx              # 時差調整プラン
   SectionHeading.tsx / Flag.tsx
+  SiteNav.tsx / SiteFooter.tsx  # 共通ヘッダーのナビ・フッター
+  ui/                         # Icon（自作SVG）, Logo, styles.ts（button / field / toggle / card などのクラス定義）
 
 lib/
   claude.ts                   # Claude 呼び出し（pause_turn 再開, refusal/max_tokens → GenerationError, client 注入可）
@@ -130,12 +132,12 @@ lib/
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
-  sample.ts / text.ts         # サンプルプラン / previewLine（server でも使えるよう client ファイルから分離）
+  sample.ts / text.ts         # サンプルプラン / previewLine / plainTitle（server でも使えるよう client ファイルから分離）
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 135件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts                 # Vitest 単体テスト 158件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -184,10 +186,10 @@ e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe W
 - Structured Outputs（`output_config.format`）は web search の citations と併用不可（400）なので使わない
 - 529 (overloaded) は SDK の自動リトライ 5 回。エラーは SDK の型付き例外で判定
 
-### ダークモード固定
-- 最初は dual mode 試したが SectionCard だけ light/dark 残ってちぐはぐに
-- `<html className="dark">` 強制で dark 優先固定
-- 各コンポーネントの `dark:` クラスは生かしたまま（リファクタ余地）
+### デザイン
+- 見た目のルールは `DESIGN.md`。画面を変える前に読む
+- Tailwind の標準色・`rounded-xl` などは無効（書いても CSS が出ない）。`lib/design-tokens.test.ts` が検出する
+- 画面に絵文字を使わない。保存済みプランの見出しの絵文字は `plainTitle()` で表示時に外す（プロンプト側の `SECTION_TITLES` は変えない）
 
 ---
 
@@ -218,7 +220,7 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 135 tests（ネットワーク不要）
+npm test             # 158 tests（ネットワーク不要）
 npm run test:e2e     # 要 npm run build。60 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証

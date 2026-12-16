@@ -38,7 +38,7 @@ test.describe('pages', () => {
     await faq.locator('summary').click();
     await expect(faq.locator('p')).toBeVisible();
 
-    await page.getByRole('link', { name: 'サンプルを見る →' }).click();
+    await page.getByRole('link', { name: 'サンプルを見る' }).click();
     await expect(page).toHaveURL(/\/sample$/);
   });
 
@@ -64,34 +64,34 @@ test.describe('pages', () => {
     test('hydrates cleanly', async ({ page }) => {
       const errors = trackConsoleErrors(page);
       await page.goto('/sample');
-      await expect(page.getByText(/Race Day in|開催済み/).first()).toBeVisible();
+      await expect(page.getByText(/レースまで|開催済み/).first()).toBeVisible();
       expect(errors).toEqual([]);
     });
   });
 
   test('races: filter and search the directory', async ({ page }) => {
     await page.goto('/races');
-    const counter = page.getByText(/^\d+ races?/);
+    const counter = page.getByText(/^\d+大会/);
     const total = Number((await counter.textContent())!.match(/\d+/)![0]);
     expect(total).toBeGreaterThanOrEqual(40);
 
     await page.getByPlaceholder('大会名・都市・国で検索').fill('Kona');
-    await expect(counter).not.toHaveText(`${total} races`);
-    await page.getByRole('button', { name: /フィルタをリセット/ }).click();
-    await expect(counter).toHaveText(`${total} races`);
+    await expect(counter).not.toHaveText(new RegExp(`^${total}大会`));
+    await page.getByRole('button', { name: '条件をリセット' }).click();
+    await expect(counter).toHaveText(new RegExp(`^${total}大会`));
   });
 
   test('races: world map shows a marker per race', async ({ page }) => {
     await blockMapTiles(page);
     await page.goto('/races');
-    await page.getByRole('button', { name: /Map/ }).click();
+    await page.getByRole('button', { name: '地図' }).click();
 
     const markers = page.locator('.leaflet-marker-icon');
     await expect(markers.first()).toBeVisible();
     expect(await markers.count()).toBeGreaterThanOrEqual(40);
 
     await markers.first().click();
-    await expect(page.locator('.leaflet-popup').getByRole('link', { name: /詳細/ })).toBeVisible();
+    await expect(page.locator('.leaflet-popup').getByRole('link', { name: '詳細を見る' })).toBeVisible();
   });
 
   test('race detail links into the planner', async ({ page }) => {
@@ -164,7 +164,7 @@ test.describe('pages', () => {
   });
 });
 
-test.describe('accessibility (axe, WCAG 2.1 AA, serious + critical)', () => {
+test.describe('accessibility (axe, WCAG 2.2 AA, serious + critical)', () => {
   test('home', async ({ page }) => {
     await page.goto('/');
     await expectNoA11yViolations(page);

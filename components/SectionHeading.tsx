@@ -1,22 +1,18 @@
 interface Props {
-  eyebrow: string;
   title: string;
   description?: string;
   id?: string;
 }
 
-/** The lime eyebrow + bold title used to open each section of a page. */
-export default function SectionHeading({ eyebrow, title, description, id }: Props) {
+/** Opens a section of a page. The lime stroke marks the level; it is never used inside cards. */
+export default function SectionHeading({ title, description, id }: Props) {
   return (
     <div className="mb-5">
-      <div className="flex items-center gap-3 mb-1.5">
-        <p className="text-[10px] uppercase tracking-[0.25em] text-lime-400 font-bold">{eyebrow}</p>
-        <span className="flex-1 h-px bg-gradient-to-r from-zinc-800 to-transparent" />
-      </div>
-      <h2 id={id} className="text-xl sm:text-2xl font-black tracking-tight text-white">
+      <h2 id={id} className="flex items-center gap-3 text-xl font-bold leading-snug text-ink sm:text-2xl">
+        <span className="h-6 w-1.5 shrink-0 -skew-x-12 bg-lime-strong" aria-hidden />
         {title}
       </h2>
-      {description && <p className="mt-1.5 text-sm text-zinc-400 leading-relaxed max-w-2xl">{description}</p>}
+      {description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>}
     </div>
   );
 }

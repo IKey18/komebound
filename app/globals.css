@@ -2,141 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens as RGB channels, so Tailwind can apply opacity. Roles and rules: DESIGN.md. */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --accent: #16a34a;
-  --accent-glow: rgba(22, 163, 74, 0.25);
+  --forest: 24 38 32; /* #182620 */
+  --forest-line: 58 74 66; /* #3A4A42 */
+  --lime: 188 227 109; /* #BCE36D */
+  --lime-strong: 168 210 83; /* #A8D253 */
+  --lime-soft: 237 245 219; /* #EDF5DB */
+  --paper: 245 244 239; /* #F5F4EF */
+  --surface: 255 255 255; /* #FFFFFF */
+  --sunken: 236 234 226; /* #ECEAE2 */
+  --ink: 32 36 33; /* #202421 */
+  --muted: 85 92 87; /* #555C57 */
+  --muted-on-dark: 178 190 183; /* #B2BEB7 */
+  --line: 217 215 205; /* #D9D7CD, decorative only */
+  --control: 122 129 123; /* #7A817B, edges of inputs and checkboxes (3:1) */
+  --moss: 70 101 17; /* #466511, lime's readable counterpart for text */
+  --danger: 163 38 27; /* #A3261B */
+  --danger-soft: 251 236 233; /* #FBECE9 */
+  --caution: 115 71 0; /* #734700 */
+  --caution-soft: 251 242 220; /* #FBF2DC */
+  --font-jp: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
 }
 
-html.dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --accent: #a3e635;
-  --accent-glow: rgba(163, 230, 53, 0.35);
+html {
+  color-scheme: light;
+  scroll-padding-top: 5rem;
 }
 
-html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-body {
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-image:
-    radial-gradient(ellipse at top, rgba(22, 163, 74, 0.04), transparent 55%),
-    radial-gradient(ellipse at bottom, rgba(16, 185, 129, 0.03), transparent 60%);
-  background-attachment: fixed;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: var(--font-geist-sans), var(--font-jp);
   min-height: 100vh;
+  /* Break Japanese at phrase boundaries where supported, never overflow on long names. */
+  line-break: strict;
+  overflow-wrap: anywhere;
 }
 
-html.dark body {
-  background-image:
-    radial-gradient(ellipse at top, rgba(163, 230, 53, 0.08), transparent 55%),
-    radial-gradient(ellipse at bottom, rgba(16, 185, 129, 0.06), transparent 60%);
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .glow-accent {
-    box-shadow: 0 0 0 1px var(--accent-glow), 0 10px 40px -10px var(--accent-glow);
-  }
-  .text-accent {
-    color: var(--accent);
-  }
-  .grid-bg {
-    background-image:
-      linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-  html.dark .grid-bg {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 
 ::selection {
-  background: rgba(22, 163, 74, 0.25);
-  color: #111827;
+  background: rgb(var(--lime));
+  color: rgb(var(--ink));
 }
 
-html.dark ::selection {
-  background: rgba(163, 230, 53, 0.35);
-  color: #fafafa;
-}
-
-/* Accessible focus rings — all interactive elements get a lime ring when keyboard-focused */
-*:focus-visible {
-  outline: 2px solid #a3e635;
+/* Keyboard focus: an ink ring on light surfaces, a lime one inside .on-dark. */
+:focus-visible {
+  outline: 2px solid rgb(var(--ink));
   outline-offset: 2px;
-  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: rgb(var(--lime));
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[role='button']:focus-visible {
-  outline: 2px solid #a3e635;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15);
+/* World map. OSM's tiles are muted so the markers carry the colour. */
+.kb-tiles {
+  filter: saturate(0.45) contrast(0.95);
 }
-
-/* Leaflet dark theme overrides */
-/* Turns OSM's light tiles into a muted dark map; markers and popups sit outside this pane. */
-.kb-dark-tiles {
-  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.95) saturate(0.35);
-}
-
-.kb-leaflet .leaflet-popup-content-wrapper {
-  background: #09090b;
-  color: #fafafa;
-  border: 1px solid #3f3f46;
-  border-radius: 10px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-}
-.kb-leaflet .leaflet-popup-tip {
-  background: #09090b;
-  border: 1px solid #3f3f46;
-}
-.kb-leaflet .leaflet-popup-content {
-  margin: 12px 14px;
+.kb-leaflet .leaflet-container {
+  background: rgb(var(--sunken));
   font-family: inherit;
 }
-.kb-leaflet .leaflet-popup-close-button {
-  color: #71717a !important;
-  padding: 6px 8px !important;
+.kb-leaflet .leaflet-popup-content-wrapper {
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  border-radius: 8px;
+  box-shadow: 0 12px 32px -8px rgb(24 38 32 / 0.28);
 }
-.kb-leaflet .leaflet-popup-close-button:hover {
-  color: #fafafa !important;
+.kb-leaflet .leaflet-popup-content {
+  margin: 14px 16px;
 }
-.kb-leaflet .leaflet-control-zoom a {
-  background: rgba(9, 9, 11, 0.85);
-  color: #d4d4d8;
-  border: 1px solid #3f3f46;
-  backdrop-filter: blur(4px);
-}
-.kb-leaflet .leaflet-control-zoom a:hover {
-  background: #18181b;
-  color: #a3e635;
+.kb-leaflet .leaflet-container a.leaflet-popup-close-button {
+  color: rgb(var(--muted));
 }
 .kb-leaflet .leaflet-bar {
-  border: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgb(var(--line));
+  box-shadow: none;
+}
+.kb-leaflet .leaflet-control-zoom a {
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+}
+.kb-leaflet .leaflet-control-zoom a:hover {
+  background: rgb(var(--sunken));
+}
+.kb-leaflet .leaflet-control-zoom a.leaflet-disabled {
+  background: rgb(var(--sunken));
+  color: rgb(var(--control));
+  cursor: not-allowed;
 }
 .kb-leaflet .leaflet-control-attribution {
-  background: rgba(9, 9, 11, 0.7);
-  color: #71717a;
-  font-size: 9px;
+  background: rgb(var(--surface) / 0.85);
+  color: rgb(var(--muted));
+  font-size: 10px;
 }
 .kb-leaflet .leaflet-control-attribution a {
-  color: #a3e635;
+  color: rgb(var(--moss));
 }
 
 @keyframes kb-fade-in {
@@ -155,15 +122,14 @@ textarea:focus-visible,
 /* Skip-to-content link for keyboard users (hidden until focused) */
 .skip-to-content {
   position: absolute;
-  top: -40px;
+  top: -60px;
   left: 8px;
-  background: #a3e635;
-  color: #09090b;
-  padding: 8px 16px;
+  background: rgb(var(--forest));
+  color: rgb(var(--paper));
+  padding: 10px 16px;
   font-weight: 700;
   border-radius: 6px;
   z-index: 100;
-  transition: top 0.2s;
 }
 .skip-to-content:focus {
   top: 8px;
@@ -179,21 +145,14 @@ textarea:focus-visible,
   header, footer, aside, .no-print { display: none !important; }
   main { max-width: 100% !important; padding: 0 !important; }
   section:first-of-type { padding: 0 !important; margin: 0 0 8mm 0 !important; overflow: visible !important; }
-  section:first-of-type img, section:first-of-type .grid-bg, section:first-of-type [class*='bg-gradient'] { display: none !important; }
+  section:first-of-type img { display: none !important; }
   h1, h2, h3, h4, p, span, li, a { color: #111827 !important; text-shadow: none !important; background: transparent !important; -webkit-text-fill-color: #111827 !important; }
   h1 { font-size: 22pt !important; line-height: 1.2 !important; margin-bottom: 4mm !important; }
   h2 { font-size: 13pt !important; margin-top: 4mm !important; }
   .group { break-inside: avoid; page-break-inside: avoid; background: #f9fafb !important; border: 1px solid #d1d5db !important; box-shadow: none !important; border-radius: 6pt !important; padding: 4mm !important; margin-bottom: 3mm !important; }
+  .on-dark { background: #ffffff !important; color: #111827 !important; border-radius: 0 !important; }
+  .on-dark button, .on-dark nav { display: none !important; }
   .grid { display: block !important; }
   a { color: #1d4ed8 !important; text-decoration: underline !important; }
-  .bg-lime-400, .dark\:bg-lime-400 { background: #111827 !important; }
   body::after { content: 'Generated by KomeBound'; display: block; margin-top: 8mm; font-size: 8pt; color: #6b7280 !important; text-align: center; }
-}
-
-/* Leaflet greys out a zoom button at the zoom limit with a white background by default. */
-.kb-leaflet .leaflet-control-zoom a.leaflet-disabled,
-.kb-leaflet .leaflet-control-zoom a.leaflet-disabled:hover {
-  background: rgba(9, 9, 11, 0.85);
-  color: #52525b;
-  cursor: not-allowed;
 }

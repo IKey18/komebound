@@ -10,9 +10,9 @@ export default function SourceChips({ sources }: Props) {
   if (urls.length === 0) return null;
 
   return (
-    <div className="mt-5 pt-4 border-t border-zinc-800">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">
-        Sources · {urls.length}
+    <div className="mt-5 pt-4 border-t border-line">
+      <p className="mb-3 text-xs font-bold text-muted">
+        参照元 {urls.length}件
       </p>
       <ul className="flex flex-wrap gap-1.5">
         {urls.map((url) => {
@@ -23,7 +23,7 @@ export default function SourceChips({ sources }: Props) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-xs text-zinc-300 hover:border-lime-400/50 hover:text-white hover:bg-zinc-900 transition-all"
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-line bg-surface text-xs text-ink hover:border-ink hover:text-ink hover:bg-sunken transition-all"
                 title={url}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

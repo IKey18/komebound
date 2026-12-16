@@ -28,7 +28,7 @@ test.describe('desktop', () => {
     await page.goto('/');
     await fillForm(page, 'Gold Coast Marathon');
     await page.getByRole('button', { name: /遠征プランを作成/ }).click();
-    await expect(page.getByText('Writing Your Plan')).toBeVisible();
+    await expect(page.getByText('プランを作成中')).toBeVisible();
     await page.waitForTimeout(1200);
     await page.screenshot({ path: `${OUT}/progress.png` });
   });
@@ -74,7 +74,7 @@ test.describe('desktop', () => {
 
   test('race map', async ({ page }) => {
     await page.goto('/races');
-    await page.getByRole('button', { name: /Map/ }).click();
+    await page.getByRole('button', { name: '地図' }).click();
     await page.locator('.leaflet-marker-icon').first().waitFor();
     await page.locator('.leaflet-container').scrollIntoViewIfNeeded();
     await page.waitForLoadState('networkidle');
