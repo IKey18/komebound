@@ -156,3 +156,41 @@ test.describe('recent plans', () => {
     expect(JSON.parse(kept!).raceName).toBe(BRIEFING.raceName);
   });
 });
+
+test.describe('copying the shared URL', () => {
+  const copyButton = { name: 'URLをコピー' };
+
+  test('confirms the copy and shows the URL', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async (text: string) => void ((window as Window & { copied?: string }).copied = text) },
+      });
+    });
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await page.getByRole('button', copyButton).click();
+
+    await expect(page.getByText('URLをコピーしました')).toBeVisible();
+    await expect(page.getByLabel('共有URL')).toHaveValue(page.url());
+    expect(await page.evaluate(() => (window as Window & { copied?: string }).copied)).toBe(page.url());
+  });
+
+  test('shows the URL to copy by hand when the browser refuses', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: () => Promise.reject(new DOMException('denied', 'NotAllowedError')) },
+      });
+      document.execCommand = () => false;
+    });
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await page.getByRole('button', copyButton).click();
+
+    await expect(page.getByText('自動でコピーできませんでした')).toBeVisible();
+    const field = page.getByLabel('共有URL');
+    await expect(field).toHaveValue(page.url());
+    await field.focus();
+    expect(await field.evaluate((el: HTMLInputElement) => el.selectionEnd)).toBe(page.url().length);
+    await expectNoA11yViolations(page);
+  });
+});

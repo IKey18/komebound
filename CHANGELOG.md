@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.2 — URL copy that reports its result (2026-12)
+
+- The copy button did nothing visible when the browser refused clipboard access (embedded
+  browsers do). It now falls back to a selection-based copy, says whether it worked, and
+  shows the URL in a field so it can be copied by hand
+- E2E 56 → 60
+
 ## v0.4.1 — Storage outage handling (2026-12)
 
 The production Redis database was deleted on the Upstash side, and every shared link

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Briefing } from '@/lib/types';
+import { copyText } from '@/lib/copy-text';
 
 interface ShareBarProps {
   briefing: Briefing;
@@ -12,7 +13,7 @@ function buildShareText(briefing: Briefing): string {
 }
 
 export default function ShareBar({ briefing }: ShareBarProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyResult, setCopyResult] = useState<'copied' | 'failed' | null>(null);
   const [canNativeShare, setCanNativeShare] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
 
@@ -26,13 +27,7 @@ export default function ShareBar({ briefing }: ShareBarProps) {
   const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`;
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // clipboard API unavailable
-    }
+    setCopyResult((await copyText(shareUrl)) ? 'copied' : 'failed');
   };
 
   const handlePrint = () => window.print();
@@ -54,7 +49,7 @@ export default function ShareBar({ briefing }: ShareBarProps) {
     'flex items-center gap-1.5 px-3 py-2 rounded-full border border-zinc-700 bg-zinc-900/70 backdrop-blur text-[11px] uppercase tracking-[0.16em] text-zinc-300 hover:border-lime-400/60 hover:text-white hover:bg-zinc-900 transition-all font-semibold';
 
   return (
-    <div className="no-print flex flex-col sm:flex-row gap-2 sm:items-center">
+    <div className="no-print flex flex-col gap-2">
       {/* Mobile: native share = primary lime CTA */}
       {canNativeShare && (
         <button
@@ -69,9 +64,9 @@ export default function ShareBar({ briefing }: ShareBarProps) {
 
       {/* Secondary buttons (visible on both, but role differs) */}
       <div className="flex flex-wrap items-center gap-2">
-        <button onClick={handleCopy} className={btn} aria-label="URLをコピー">
-          <span>{copied ? '✓' : '🔗'}</span>
-          <span>{copied ? 'Copied' : 'URL'}</span>
+        <button onClick={handleCopy} className={btn}>
+          <span aria-hidden="true">{copyResult === 'copied' ? '✓' : '🔗'}</span>
+          <span>URLをコピー</span>
         </button>
 
         <a
@@ -100,6 +95,27 @@ export default function ShareBar({ briefing }: ShareBarProps) {
           <span>📄</span>
           <span>PDF</span>
         </button>
+      </div>
+
+      {/* The URL itself is always shown after a press, so it can be taken by hand when the
+          browser refuses the copy. */}
+      <div role="status" className={copyResult ? 'w-full sm:max-w-md' : 'sr-only'}>
+        {copyResult && (
+          <>
+            <p className={`text-xs mb-1.5 ${copyResult === 'copied' ? 'text-lime-300' : 'text-amber-300'}`}>
+              {copyResult === 'copied'
+                ? 'URLをコピーしました'
+                : '自動でコピーできませんでした。下のURLを選択してコピーしてください。'}
+            </p>
+            <input
+              readOnly
+              value={shareUrl}
+              aria-label="共有URL"
+              onFocus={(e) => e.currentTarget.select()}
+              className="w-full px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-950/80 text-xs text-zinc-200 focus:outline-none focus:border-lime-400"
+            />
+          </>
+        )}
       </div>
     </div>
   );

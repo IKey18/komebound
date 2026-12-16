@@ -55,7 +55,7 @@
 - **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
 - **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
 - **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
-- **本番 Upstash に届かない状態が続いている**（2026-12 時点、`/api/health` の `cacheReachable:false`）: 原因は Upstash 側で DB `komebound`（sincere-gnu）が DELETED になったこと（ログは `getaddrinfo ENOTFOUND`）。Restore は不可だったので、東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて Redeploy する必要がある（ユーザーの作業）。それまで共有URLは 503「一時的に開けません」、キャッシュなし、レート制限なし（fail-open）。fail-open/closed の方針はユーザー判断待ち
+- **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時の fail-open/closed の方針はユーザー判断待ち
 
 ---
 
@@ -136,7 +136,7 @@ lib/
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
 lib/*.test.ts                 # Vitest 単体テスト 135件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 56件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe WCAG 2.1 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -205,7 +205,7 @@ e2e/*.spec.ts                 # Playwright E2E 56件（desktop + Pixel 7、axe W
   - `UPSTASH_REDIS_REST_TOKEN` (Upstash)
 
 ### Upstash Redis
-- DB name: `komebound`
+- DB: 2026-12-17 に作り直し（旧 `komebound` は削除済み）
 - Region: Asia-Pacific (Tokyo)
 - Free Tier (10k req/day で十分)
 
@@ -220,7 +220,7 @@ cp .env.example .env.local
 npm install
 npm run dev          # http://localhost:3000
 npm test             # 135 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。56 E2E（API 不要）
+npm run test:e2e     # 要 npm run build。60 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```
