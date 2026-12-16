@@ -140,7 +140,8 @@ test.describe('recent plans', () => {
     });
 
     await page.goto('/');
-    await page.getByRole('link', { name: new RegExp(BRIEFING.raceName) }).first().click();
+    // By href: the sample card on the home page names the same race.
+    await page.locator(`a[href="/briefing/${BRIEFING_ID}"]`).click();
 
     await expect(page).toHaveURL(new RegExp(`/briefing/${BRIEFING_ID}$`));
     await expect(page.locator('[id^="section-"]')).toHaveCount(9);
