@@ -15,21 +15,21 @@
 - **Original name**: 開発中は "RaceReady" だったが、URL 衝突回避＋識別性で改名
 - **Live**: https://komebound.vercel.app
 - **Repo**: https://github.com/IKey18/komebound
-- **Owner**: IKey18 (GitHub) / `213277443+IKey18@users.noreply.github.com`（git author email）
+- **Owner**: IKey18 (GitHub)。コミットは GitHub の noreply アドレスで行う（`git config user.email` に設定済み）
 
 ---
 
 ## 2. プロダクトの完成度
 
-**就活ポートフォリオとして "ちゃんとしたもの" と評価されるレベル**を目指して作った。現在 v0.4.0（渡航の基本・準備タイムライン・時差調整プラン・サンプルページ・デザイン刷新、CHANGELOG.md 参照）。
+現在 v0.4.3。変更点は CHANGELOG.md を参照。
 
 ### ✅ 動いてる機能
 - 9セクション遠征プラン生成（Claude Haiku 5.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
 - 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
 - 生成のレート制限（キャッシュミス時のみ IP ごと 5回/時）
-- 55大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
-- 各レース個別ページ SSG（55 ページ）= 大会ガイド: At a glance、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
-- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。25か国
+- 56大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
+- 各レース個別ページ SSG（56 ページ）= 大会ガイド: At a glance、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
+- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。26か国
 - **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
 - **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
 - `/sample`: 実際の生成結果（`data/sample-briefing.json`、E2E と共用）をプリレンダー。生成コストゼロで出力例を見せる
@@ -52,10 +52,9 @@
 - ダークモード固定（zinc-950 ベース、ライム/シアン アクセント）
 
 ### ⚠️ 既知の制限
-- **Vercel Hobby 制限**: 同一プロジェクトで author 違う commit が稀にブロックされることがある → 解決済（git config を IKey18 メールに統一）
 - **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
 - **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
-- **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時の fail-open/closed の方針はユーザー判断待ち
+- **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時のレート制限は通す（fail-open）。費用の上限は Anthropic の利用上限で守る
 
 ---
 
@@ -173,7 +172,7 @@ e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe W
 - `vercel.json` の Cron が毎日 03:00 JST に `/api/health` を叩く（Redis に ping）
 
 ### SSG vs SSR
-- /races/[slug] は `generateStaticParams` で全55ページ事前ビルド
+- /races/[slug] は `generateStaticParams` で全56ページ事前ビルド
 - 個別レースは中身が変わらない → 静的最強
 - /briefing/[id] は動的（生成内容ごと違う）
 
@@ -195,7 +194,7 @@ e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe W
 ## 6. デプロイ・運用
 
 ### Vercel
-- Project: `komebound` (allen-s-projects111 team)
+- Project: `komebound`
 - Connected GitHub: `IKey18/komebound`
 - Custom domain なし、`komebound.vercel.app` 使用
 - 環境変数 (Production + Preview):
@@ -239,7 +238,7 @@ npm run build        # 本番ビルド検証
 
 ### Vercel "Blocked" deployment
 - Hobby plan で git author が project owner と違うと稀に block
-- → git config を `IKey18 <213277443+IKey18@users.noreply.github.com>` に統一して解決
+- → git config を repo owner（IKey18 の noreply アドレス）に統一して解決
 - → 緊急時は GitHub Web UI で直接 commit すれば owner author で通る
 
 ### Next.js dev server CSS 不在
@@ -274,7 +273,7 @@ npm run build        # 本番ビルド検証
 - Playwright の fixture 引数 `use` は react-hooks lint が誤検知 → `provide` に改名
 
 ### 日本語パス + Next.js
-- `C:\Users\<user>\OneDrive\デスクトップ\rece-ready` で git や fs 系がたまにメッセージ化け
+- 日本語を含むフォルダでは git や fs 系がたまにメッセージ化け
 - → 動作には影響なし、英字パスに移すと完全解決（OneDrive 制約で今は据置）
 
 ---
@@ -285,7 +284,6 @@ npm run build        # 本番ビルド検証
 - **2レース比較**: "Texas vs Cozumel どっち" UI、1日
 - **race detail に countdown 統合**: /races/[slug] にも巨大カウントダウン
 - **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
-- **国情報の追加**: ベトナム（開発者の IRONMAN Danang）などディレクトリ外の国
 - **生成品質の評価セット**: 代表的な大会 × パスポートの組で、モデル・プロンプト変更時の回帰チェック
 
 ### コスト変動あり
@@ -295,10 +293,6 @@ npm run build        # 本番ビルド検証
 
 ### 信頼性
 - **Sentry / Logflare 連携**: 本番エラー追跡
-
-### 収益化（将来）
-- Booking.com / Airalo アフィリエイトコード仕込み (`QuickLinks` 既に動線あり)
-- Google AdSense (PV 増えてから)
 
 ---
 
@@ -312,13 +306,13 @@ npm run build        # 本番ビルド検証
 
 ---
 
-## 10. このプロジェクトの「物語」
+## 10. 背景
 
-開発者自身が **IRONMAN Vietnam Danang** への遠征を計画したとき、ビザ・バイク輸送・カーボローディング店・配車アプリを別々のサイトで集めるのに 6時間で12サイトを行き来していた。
+開発者自身が **IRONMAN Vietnam Danang** への遠征を計画したとき、ビザ・バイク輸送・カーボローディング店・配車アプリの情報を、いくつもの別々のサイトから集めていた。
 旅行系サービスは観光客向けで、アスリート視点（「Tesco が徒歩5分」「JAL のバイク輸送 ¥20,000」みたいな粒度）が抜けていた。
 だったら作ろうと思った。それが KomeBound の始まり。
 
-就活ポートフォリオでは "なぜ作ったか" の説得力が技術力以上に評価される。この物語を About ページと README で語っている。
+この背景は About ページと README にも書いている。
 
 ---
 
@@ -327,5 +321,4 @@ npm run build        # 本番ビルド検証
 - Live: https://komebound.vercel.app
 - Repo: https://github.com/IKey18/komebound
 - Anthropic Console: https://console.anthropic.com
-- Vercel Dashboard: https://vercel.com/allen-s-projects111/komebound
 - Upstash Console: https://console.upstash.com

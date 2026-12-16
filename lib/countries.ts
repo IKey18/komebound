@@ -296,6 +296,23 @@ export const COUNTRIES: Record<string, CountryInfo> = {
     tipping: '不要（サービス料込みが多い）',
     drivesOnLeft: true,
   },
+  Vietnam: {
+    nameJa: 'ベトナム',
+    timeZone: 'Asia/Ho_Chi_Minh',
+    currency: { code: 'VND', nameJa: 'ベトナム・ドン' },
+    plugs: ['A', 'C'],
+    voltage: '220V',
+    japanesePlugFits: true,
+    entry: {
+      summary:
+        '45日以内はビザ不要。到着前のオンライン入国申告は対象空港が広がっており、必須かどうかは時期で変わるため、登録しておくと安全',
+      action: '入国申告（Pre-Arrival）を到着3日前から登録',
+      url: 'https://prearrival.immigration.gov.vn/',
+    },
+    emergency: '113（警察） / 115（救急）',
+    tipping: '不要（高級店はサービス料込みが多い）',
+    drivesOnLeft: false,
+  },
   Philippines: {
     nameJa: 'フィリピン',
     timeZone: 'Asia/Manila',

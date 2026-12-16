@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.3 — IRONMAN Vietnam (2026-12)
+
+- IRONMAN Vietnam (Da Nang, first held in 2026) added, with entry rules and travel data for
+  Vietnam: the race this project started from was missing from its own directory (56 races,
+  26 countries)
+- README: highlights, how the project is developed, corrected test counts
+
 ## v0.4.2 — URL copy that reports its result (2026-12)
 
 - The copy button did nothing visible when the browser refused clipboard access (embedded

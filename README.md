@@ -13,6 +13,14 @@
 **Live:** https://komebound.vercel.app  
 **Brand:** 「Kome（米）」= 日本のカーボローディング × 「Bound」= レースへ向かう
 
+**待たずに見るなら →** [サンプルプラン](https://komebound.vercel.app/sample)（実際の生成結果）・[IRONMAN Vietnam の大会ガイド](https://komebound.vercel.app/races/ironman-vietnam)
+
+## 見どころ
+
+1. **待ち時間を本物の進捗に変えた** — 約60秒の生成中、モデルが実際に走らせた検索と書き始めた項目を NDJSON でライブ表示する。→ [詳細](#待ち時間60秒を本物の進捗で見せるndjson-ストリーミング)
+2. **AI に任せる情報と、任せない情報を分けた** — 時差や入国条件は間違えると致命的なので、生成させずに検証済みデータと計算で出す。→ [詳細](#生成する情報と計算する情報を分ける)
+3. **本番障害から直した** — 共有データの保存先が消えたとき、「URLが間違っている」と見える表示だった。障害と「存在しない」を区別し、自分のプランは端末から開けるようにした。→ [詳細](#キャッシュ戦略upstash-redis--filesystem-フォールバック)
+
 | 入力 | 生成中（実際の検索と執筆をライブ表示） |
 |---|---|
 | ![ホーム](docs/screenshots/home.png) | ![生成中](docs/screenshots/progress.png) |
@@ -36,7 +44,7 @@
 - ダナンでカーボローディングできる店
 - 現地で使える配車アプリ (Grab)
 
-これらを別々のサイトで集めるのに **6時間で12サイト** を行き来していた。
+これらを、いくつもの別々のサイトを行き来しながら集めていた。
 旅行系サービスは観光客向けで、アスリート視点の情報が抜けていた。「大手スーパーで補給食が買える」ではなく「Tesco が徒歩5分」、「追加料金がかかる」ではなく「JAL でバイク輸送は ¥20,000 前後」。**そういう粒度が1ページに揃っていなかった**。
 
 だったら作ろうと思った。それが KomeBound の始まり。
@@ -47,8 +55,8 @@
 
 - 🛂 **9セクション統合プラン** — ビザ / フライト / 宿泊 / 食事 / 気候 / 機材輸送 / 通貨 / 注意事項 / 現地アプリ
 - 📡 **ライブ進捗** — 待ち時間の約60秒、実際に走っている検索クエリと書き終えたセクションをリアルタイム表示
-- 🏁 **55大会 Race Directory** — IRONMAN Full Distance 全大会、World Marathon Majors、アジア・オセアニアの人気マラソン、Comrades / Western States / UTMB / Lavaredo、HYROX
-- 🧭 **渡航の基本** — 時差（開催時期の夏時間を反映）、成田からの距離と直行便換算時間、日本国籍での入国条件（公式リンク付き）、通貨、プラグ形状、緊急番号、通行方向、チップ。25か国分を静的データで保持
+- 🏁 **56大会 Race Directory** — IRONMAN Full Distance 全大会、World Marathon Majors、アジア・オセアニアの人気マラソン、Comrades / Western States / UTMB / Lavaredo、HYROX
+- 🧭 **渡航の基本** — 時差（開催時期の夏時間を反映）、成田からの距離と直行便換算時間、日本国籍での入国条件（公式リンク付き）、通貨、プラグ形状、緊急番号、通行方向、チップ。26か国分を静的データで保持
 - 🗓 **準備タイムライン** — 宿・航空券・保険・入国手続き・機材・カーボローディングをレース日から逆算。大会日が分かれば実際の日付で表示し、次にやることを強調
 - 🌙 **時差調整プラン** — 東回り/西回りを判定し、出発前3日間の就寝・起床時刻、現地での光の浴び方、レース当日に残るずれ（「6:00スタートは体感4:00」）まで提示
 - 👀 **サンプルプラン** — 実際の出力例を生成なし（コストゼロ）で閲覧できる `/sample`
@@ -62,6 +70,18 @@
 - ⏳ **レース日カウントダウン** / 📅 **カレンダー追加（.ics）**
 - 🌐 **OGP動的生成** — トップと大会ごとのカード画像（大会名・時差・飛行時間・通貨）
 - 📲 **Web App Manifest** — ホーム画面に追加できるアイコン・テーマカラー
+
+---
+
+## 開発の進め方
+
+[Claude Code](https://claude.com/claude-code) を使って開発している。実装・テスト・ドキュメントの多くは AI と共同で書いたもので、該当するコミットには `Co-Authored-By` を残している。
+
+自分が担ったのは、自分の遠征から出てきた課題の設定、何を作るかと優先順位、そして出来たものを使って確かめること。開発では次の条件を置いた。
+
+- **実装したら毎回、実際のアプリで動作を確認してから終える** — テストが通るだけでは完了にしない
+- **費用を抑える** — テストと CI では生成 API を呼ばず、結果は30日使い回す
+- **利用者の画面に技術名を並べない** — 「AI」や API 名ではなく、遠征準備の言葉で書く
 
 ---
 
@@ -86,7 +106,7 @@ flowchart TB
 
     Result --> Share[ShareBar<br/>X / LINE / PDF]
 
-    Directory[Race Directory<br/>SSG 55 races] -.->|prefill| Form
+    Directory[Race Directory<br/>SSG 56 races] -.->|prefill| Form
     Directory --> Detail[/races/slug<br/>SSG + per-race OG image/]
     Detail --> Form
 
@@ -111,7 +131,7 @@ flowchart TB
 | Frontend | Next.js 15 (App Router) / React 19 / TypeScript (strict) / Tailwind CSS |
 | Intelligence | Anthropic Claude Haiku 5.5 / Web Search Tool / Prompt Caching |
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
-| Rendering | SSG (55 race pages + sample plan) + Dynamic API + Client state |
+| Rendering | SSG (56 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
 | Quality | Vitest (135 unit) / Playwright (60 E2E, desktop + mobile) / axe-core (WCAG 2.1 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
@@ -142,7 +162,7 @@ flowchart TB
   - 自分が最近開いたプラン（最大5件）はブラウザの localStorage に本体ごと残すので、**サーバーに聞かずに開ける**
   - Vercel Cron が毎日 `/api/health` を叩き、Redis に ping。止まっていればログに `cache ping failed` が1日以内に出る
 
-### なぜ SSG（全55大会ページ）
+### なぜ SSG（全56大会ページ）
 
 - **SEO**: 各大会で個別の indexable URL & OG metadata
 - **速度**: 静的HTML→1st Paint 即座
@@ -193,7 +213,7 @@ flowchart TB
 | 層 | ツール | 何を保証するか |
 |---|---|---|
 | ロジック | Vitest 135件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存 |
-| E2E | Playwright 50件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
+| E2E | Playwright 60件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
 | アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.1 AA の serious / critical 違反ゼロ |
 
 生成 API はブラウザ内でスタブするので、**CI は API キー不要・コストゼロ**。
@@ -216,7 +236,7 @@ E2E を入れた時点で、カードから大会詳細ページへのリンク�
 
 - **理由**: 静的画像だと全ページ同じになる。大会ページはシェアされた時点で時差や飛行時間まで伝わるカードにしたい
 - **実装**: `app/opengraph-image.tsx`（トップ）と `app/races/[slug]/opengraph-image.tsx`（大会別）で `next/og` ImageResponse。大会別は `lib/travel.ts` の計算結果をそのまま描画
-- **国旗**: 画面では絵文字の国旗が Windows で「DE」のような2文字になるため、`country-flag-icons`（MIT）から必要な25枚だけ SVG を `public/flags` にコピー（`npm run flags`）。OG 画像の中では絵文字のままで描画される
+- **国旗**: 画面では絵文字の国旗が Windows で「DE」のような2文字になるため、`country-flag-icons`（MIT）から必要な26枚だけ SVG を `public/flags` にコピー（`npm run flags`）。OG 画像の中では絵文字のままで描画される
 
 ### プリレンダーとハイドレーション
 
@@ -326,7 +346,7 @@ data/
 - **生成内容の正確性**：AI の要約なので誤りがあり得る。出典リンクと「公式で要確認」の明示で補っている
 - **品質の回帰検知**：形式（JSON・URL・列挙値）はテストで保証しているが、内容の正しさを測る評価セットはまだない
 - **多言語化**：日本語のみ
-- **Race Directory**：55大会（HYROX 全シリーズ、70.3 系列は未収録）
+- **Race Directory**：56大会（HYROX 全シリーズ、70.3 系列は未収録）
 - **静的な国情報の鮮度**：入国条件などは2026年12月時点。変更の検知は手動（画面に時点と公式リンクを表示）
 - **時差調整プランは一般的な目安**：個人差（クロノタイプ・フライト時刻）は考慮していない
 

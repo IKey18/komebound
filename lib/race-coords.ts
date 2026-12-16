@@ -36,6 +36,7 @@ export const RACE_COORDS: Record<string, [number, number]> = {
   'ironman-western-australia': [115.34, -33.66],             // Busselton, AU
   'ironman-new-zealand': [176.08, -38.69],                   // Taupo, NZ
   'ironman-south-hokkaido': [140.74, 41.79],                 // South Hokkaido, JP
+  'ironman-vietnam': [108.25, 16.07],                        // Da Nang
   'ironman-malaysia': [99.81, 6.35],                         // Langkawi
   'ironman-philippines': [120.27, 14.79],                    // Subic Bay
   'ironman-brazil': [-48.55, -27.59],                        // Florianopolis
