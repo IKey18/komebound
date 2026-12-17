@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { countryInfo } from '@/lib/countries';
 import { Photo, photoUrl } from '@/lib/photos';
+import { placeLabel } from '@/lib/race-places';
 import { Race } from '@/lib/races';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
 import { SPORT_LABELS } from '@/lib/types';
@@ -54,7 +54,7 @@ export default function RaceFeature({ race, photo, lead = false }: Props) {
       </div>
       <div className="min-w-0">
         <p className="text-sm text-muted">
-          {countryInfo(race.country)?.nameJa ?? race.country} / {race.city}
+          {placeLabel(race)}
         </p>
         <h3
           className={

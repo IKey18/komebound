@@ -19,6 +19,7 @@ const PATHS = {
   dumbbell: 'M8 12h8M5.5 7.5H8v9H5.5zM16 7.5h2.5v9H16zM3 10v4M21 10v4',
   external: 'M9 5H5v14h14v-4M13 4.5h6.5V11M19 5l-8 8',
   file: 'M6 3.5h8l4.5 4.5v12.5H6zM13.5 3.5v5h5M9 13h6M9 16.5h6',
+  filter: 'M4 7h16M7 12h10M10 17h4',
   flag: 'M5.5 21V4M5.5 4.5h13l-2.8 4 2.8 4h-13',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.3 9.5h17.4M3.3 14.5h17.4M12 3c-5 5.5-5 12.5 0 18M12 3c5 5.5 5 12.5 0 18',
   grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',

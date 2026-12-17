@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
-import RaceList from '@/components/RaceList';
+import { Suspense } from 'react';
+import RaceList, { RaceBrowser } from '@/components/RaceList';
 import Icon from '@/components/ui/Icon';
 import { button } from '@/components/ui/styles';
 import { RACES } from '@/lib/races';
 
+// The default order is "soonest first", so the prerendered list follows the calendar.
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
+  // Filtered views share one page for search engines.
+  alternates: { canonical: '/races' },
   title: '海外レース一覧 — KomeBound',
   description:
     'IRONMAN・World Marathon Majors・HYROX・UTMBなど厳選海外レース。検索して、あなたの次の挑戦を見つけよう。',
@@ -16,16 +22,17 @@ export default function RacesPage() {
 
   return (
     <div>
-      <section className="mb-10">
-        <h1 className="mb-4 text-4xl font-bold leading-tight text-ink sm:text-5xl">
-          次の挑戦を、ここから探す。
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-muted">
-          {countries}の国と地域から{total}大会を掲載しています。大会を選ぶと、遠征プランの作成へ進めます。
+      <section className="mb-6">
+        <h1 className="mb-2 text-3xl font-bold leading-tight text-ink sm:text-4xl">大会を探す</h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          {countries}の国と地域の{total}大会を、日本からの時差や移動時間といっしょに見比べられます。
         </p>
       </section>
 
-      <RaceList />
+      {/* The whole list is in the HTML; conditions from the URL are applied in the browser. */}
+      <Suspense fallback={<RaceBrowser />}>
+        <RaceList />
+      </Suspense>
 
       <section className="mt-20 border-t border-line pt-10">
         <h2 className="mb-2 text-xl font-bold text-ink">載っていない大会があれば教えてください</h2>

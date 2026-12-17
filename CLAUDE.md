@@ -86,7 +86,7 @@ app/
   opengraph-image.tsx         # 動的 OGP 画像 (Edge runtime)
   sitemap.ts / robots.ts      # SEO
   about/page.tsx              # 開発ストーリー + 技術スタック + Architecture Highlights
-  races/page.tsx              # レースディレクトリ（Grid/Map 切替 + フィルタ）
+  races/page.tsx              # レースディレクトリ（一覧/地図 + 絞り込み）
   races/[slug]/page.tsx       # 個別レースページ (SSG)
   briefing/[id]/page.tsx      # 生成結果ページ wrapper
   api/generate/route.ts       # POST: プラン生成 (Anthropic SDK)
@@ -101,8 +101,10 @@ components/
   SourceChips.tsx             # 出典リンク（safeHttpUrl を通ったものだけ表示）
   AppsCard.tsx                # 現地アプリ専用カード（アプリアイコン + Store 検索リンク）
   RaceFeature.tsx             # ホームの写真付き大会
-  RaceCard.tsx                # /races ディレクトリのカード
-  RaceList.tsx                # /races フィルタ + Grid/Map view 切替
+  RaceList.tsx                # /races 検索・並び順・一覧/地図。条件は URL に保存
+  RaceFilters.tsx             # 種目・地域・開催月（PC の左欄とスマホのシートで共用）
+  RaceRow.tsx                 # /races の1行
+  RacesLink.tsx               # 直前の条件つきで /races に戻るリンク
   WorldMap.tsx / WorldMapInner.tsx  # 地図（Leaflet は window 必須なので dynamic ssr:false）
   Countdown.tsx               # レース日カウントダウン
   Checklist.tsx               # スポーツ別チェックリスト
@@ -133,13 +135,15 @@ lib/
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
+  race-filter.ts              # 検索・絞り込み・並び替え・URL の読み書き（React なし）
+  race-places.ts              # 開催地の日本語名
   photos.ts                   # 写真（Unsplash）と出典。撮影地を確認できたものだけ
   upcoming.ts                 # ホームに出す「次の大会」の選び方
   sample.ts / text.ts         # サンプルプラン / previewLine / plainTitle（server でも使えるよう client ファイルから分離）
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 162件（生成ループは偽クライアントで検証）
+lib/*.test.ts                 # Vitest 単体テスト 176件（生成ループは偽クライアントで検証）
 e2e/*.spec.ts                 # Playwright E2E 64件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
@@ -177,6 +181,8 @@ e2e/*.spec.ts                 # Playwright E2E 64件（desktop + Pixel 7、axe W
 - `vercel.json` の Cron が毎日 03:00 JST に `/api/health` を叩く（Redis に ping）
 
 ### SSG vs SSR
+- /races は全大会を静的 HTML に含む（Suspense の fallback が無条件の `RaceBrowser`）。URL の条件はブラウザで反映
+- 大会を足すときは `races.ts` に加えて `race-coords.ts` と `race-places.ts` も（テストが漏れを検出）
 - /races/[slug] は `generateStaticParams` で全56ページ事前ビルド
 - 個別レースは中身が変わらない → 静的最強
 - /briefing/[id] は動的（生成内容ごと違う）
@@ -223,8 +229,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 162 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。64 E2E（API 不要）
+npm test             # 176 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。74 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```

@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
 import { RACES } from '@/lib/races';
+import { matchesText } from '@/lib/race-filter';
+import { placeLabel } from '@/lib/race-places';
 import Flag from '@/components/Flag';
 import LoadingScreen from '@/components/LoadingScreen';
 import Icon, { SPORT_ICONS } from '@/components/ui/Icon';
@@ -61,15 +63,8 @@ export default function InputForm() {
   }, []);
 
   const suggestions = (() => {
-    const q = form.raceName.trim().toLowerCase();
-    if (!q) return [];
-    return RACES.filter(
-      (r) =>
-        r.name.toLowerCase().includes(q) ||
-        r.nameJa.toLowerCase().includes(q) ||
-        r.country.toLowerCase().includes(q) ||
-        r.city.toLowerCase().includes(q),
-    ).slice(0, 6);
+    if (!form.raceName.trim()) return [];
+    return RACES.filter((r) => matchesText(r, form.raceName)).slice(0, 6);
   })();
 
   useEffect(() => {
@@ -131,7 +126,7 @@ export default function InputForm() {
         {prefilled && (
           <p className="mb-3 flex items-center gap-2 text-sm font-bold text-moss">
             <Icon name="check" size={16} />
-            大会一覧から自動入力しました
+            大会名を自動で入力しました
           </p>
         )}
         <div className="mb-1.5 flex items-center justify-between">
@@ -203,7 +198,7 @@ export default function InputForm() {
                         {r.name}
                       </span>
                       <span className="block text-xs text-muted">
-                        {r.city} · {r.month}月
+                        {placeLabel(r)} · {r.month}月
                       </span>
                     </span>
                     <Icon name={SPORT_ICONS[r.sport]} />

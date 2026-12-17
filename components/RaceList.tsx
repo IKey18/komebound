@@ -1,192 +1,376 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { RACES } from '@/lib/races';
-import { Sport, SPORT_LABELS } from '@/lib/types';
-import RaceCard from './RaceCard';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { Race, RACES } from '@/lib/races';
+import {
+  activeFilters,
+  EMPTY_QUERY,
+  matchesText,
+  parseQuery,
+  RaceQuery,
+  relaxations,
+  searchRaces,
+  Sort,
+  SORTS,
+  toQueryString,
+} from '@/lib/race-filter';
+import RaceFilters from './RaceFilters';
+import RaceRow, { cachedTravel, ROW_COLUMNS } from './RaceRow';
+import { rememberRaceQuery } from './RacesLink';
 import WorldMap from './WorldMap';
 import Icon from './ui/Icon';
-import { button, field, toggle } from './ui/styles';
+import { button, field, link, toggle } from './ui/styles';
 
-type ViewMode = 'grid' | 'map';
+const flightHours = (race: Race) => cachedTravel(race).flightHours ?? Infinity;
 
-type FilterSport = Sport | 'all';
-type FilterMonth = number | 'all';
-
-const SPORT_FILTERS: { value: FilterSport; label: string }[] = [
-  { value: 'all', label: 'すべて' },
-  { value: 'triathlon', label: SPORT_LABELS.triathlon },
-  { value: 'marathon', label: SPORT_LABELS.marathon },
-  { value: 'hyrox', label: SPORT_LABELS.hyrox },
-  { value: 'ultramarathon', label: SPORT_LABELS.ultramarathon },
-];
-
-const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
-
+/** The directory with its conditions read from the URL, so "back" and shared links keep them. */
 export default function RaceList() {
-  const [sport, setSport] = useState<FilterSport>('all');
-  const [month, setMonth] = useState<FilterMonth>('all');
-  const [query, setQuery] = useState('');
-  const [view, setView] = useState<ViewMode>('grid');
+  const params = useSearchParams();
+  return <RaceBrowser initial={parseQuery(params)} urlKey={params.toString()} />;
+}
 
-  // Counts per month (in current sport filter) for visual cue
-  const monthCounts = useMemo(() => {
-    const counts = new Array(13).fill(0);
-    for (const r of RACES) {
-      if (sport !== 'all' && r.sport !== sport) continue;
-      counts[r.month] += 1;
+interface Props {
+  initial?: RaceQuery;
+  urlKey?: string;
+}
+
+/** Without props this is also the prerendered version: every race, no conditions. */
+export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
+  const [query, setQuery] = useState(initial);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const resultsRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const written = useRef(toQueryString(initial));
+
+  // State → URL. Typing is debounced: Safari rejects too many history calls.
+  const queryString = toQueryString(query);
+  useEffect(() => {
+    rememberRaceQuery(queryString);
+    if (queryString === written.current) return;
+    const write = () => {
+      written.current = queryString;
+      window.history.replaceState(null, '', queryString ? `/races?${queryString}` : '/races');
+    };
+    const typing = parseQuery(new URLSearchParams(written.current)).q !== query.q.trim();
+    if (!typing) return write();
+    const timer = setTimeout(write, 250);
+    // A later replaceState would cancel a navigation that has started, so write before it.
+    // Links only: a write during a checkbox's click can make React miss the change.
+    const flush = (e: MouseEvent) => {
+      if (!(e.target as Element).closest('a')) return;
+      clearTimeout(timer);
+      if (queryString !== written.current) write();
+    };
+    document.addEventListener('click', flush, true);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('click', flush, true);
+    };
+  }, [queryString, query.q]);
+
+  // URL → state, when something else changed it (the header link, a browser button). Reads
+  // the address bar because `urlKey` can lag behind our own writes.
+  useEffect(() => {
+    const current = parseQuery(new URLSearchParams(window.location.search));
+    const currentString = toQueryString(current);
+    if (currentString !== written.current) {
+      written.current = currentString;
+      setQuery(current);
     }
-    return counts;
-  }, [sport]);
+  }, [urlKey]);
 
-  const filtered = useMemo(() => {
-    return RACES.filter((r) => {
-      if (sport !== 'all' && r.sport !== sport) return false;
-      if (month !== 'all' && r.month !== month) return false;
-      if (query.trim()) {
-        const q = query.toLowerCase();
-        return (
-          r.name.toLowerCase().includes(q) ||
-          r.nameJa.toLowerCase().includes(q) ||
-          r.country.toLowerCase().includes(q) ||
-          r.city.toLowerCase().includes(q)
-        );
-      }
-      return true;
-    }).sort((a, b) => a.month - b.month);
-  }, [sport, month, query]);
+  // The list may render a moment later than the input, so typing never waits for it.
+  const settled = useDeferredValue(query);
+  const races = useMemo(() => searchRaces(settled, new Date(), flightHours), [settled]);
+  const rows = useMemo(() => races.map((race) => <RaceRow key={race.slug} race={race} />), [races]);
+  const chips = activeFilters(query);
+  const filterCount = query.sports.length + query.regions.length + query.months.length;
 
-  const resetAll = () => {
-    setSport('all');
-    setMonth('all');
-    setQuery('');
+  /** Change conditions; if the top of the results has scrolled away, go back to it. */
+  const change = (next: RaceQuery) => {
+    setQuery(next);
+    const results = resultsRef.current;
+    if (results && results.getBoundingClientRect().top < 0) results.scrollIntoView();
   };
-
-  const hasFilter = sport !== 'all' || month !== 'all' || query.trim();
+  /** For buttons that disappear when pressed: keep keyboard focus at the results. */
+  const changeAndFocus = (next: RaceQuery) => {
+    change(next);
+    headingRef.current?.focus({ preventScroll: true });
+  };
+  const cleared: RaceQuery = { ...EMPTY_QUERY, sort: query.sort, view: query.view };
 
   return (
     <div>
-      {/* View toggle */}
-      <div className="mb-5 flex gap-2" role="group" aria-label="表示の切り替え">
-        {(['grid', 'map'] as ViewMode[]).map((m) => {
-          const active = view === m;
-          return (
-            <button
-              type="button"
-              key={m}
-              onClick={() => setView(m)}
-              aria-pressed={active}
-              className={toggle(active)}
-            >
-              <Icon name={m === 'grid' ? 'grid' : 'globe'} size={16} />
-              {m === 'grid' ? '一覧' : '地図'}
+      <div className="relative mb-4 lg:mb-8">
+        <label htmlFor="race-search" className="sr-only">
+          大会を検索
+        </label>
+        <Icon
+          name="search"
+          size={20}
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink"
+        />
+        <input
+          id="race-search"
+          type="search"
+          enterKeyHint="search"
+          placeholder="大会名・国・都市で検索"
+          value={query.q}
+          onChange={(e) => setQuery({ ...query, q: e.target.value })}
+          className={`${field} min-h-[56px] !pl-12`}
+        />
+      </div>
+
+      <div className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-x-10">
+        <aside aria-label="絞り込み" className="hidden lg:block">
+          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-2 pl-0.5 pr-1">
+            <RaceFilters query={query} onChange={change} />
+          </div>
+        </aside>
+
+        <section ref={resultsRef} aria-labelledby="results-heading" className="scroll-mt-20">
+          <div className="sticky top-[61px] z-30 -mx-5 flex items-center justify-between gap-3 border-b border-line bg-paper px-5 py-2 lg:static lg:mx-0 lg:hidden">
+            <button type="button" onClick={() => setSheetOpen(true)} className={`${button('secondary')} !px-4`}>
+              <Icon name="filter" />
+              絞り込み
+              {filterCount > 0 && (
+                <span className="rounded bg-lime px-1.5 text-sm tabular-nums">
+                  {filterCount}
+                  <span className="sr-only">件適用中</span>
+                </span>
+              )}
             </button>
-          );
-        })}
+            <ViewToggle query={query} onChange={setQuery} />
+          </div>
+
+          <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4 lg:pt-0">
+            <h2 id="results-heading" ref={headingRef} tabIndex={-1} className="text-sm text-muted focus:outline-none">
+              <span role="status">
+                <span className="font-display text-3xl font-bold tabular-nums text-ink">{races.length}</span>
+                <span className="ml-1 font-bold text-ink">大会</span>
+                {chips.length > 0 && <span className="ml-2">全{RACES.length}大会中</span>}
+              </span>
+            </h2>
+            <div className="flex items-center gap-4">
+              {query.view === 'list' && (
+                <label>
+                  <span className="sr-only">並び順</span>
+                  <select
+                    value={query.sort}
+                    onChange={(e) => setQuery({ ...query, sort: e.target.value as Sort })}
+                    className="min-h-[44px] rounded-md border border-control bg-surface px-3 text-base text-ink hover:border-ink lg:min-h-[36px]"
+                  >
+                    {(Object.keys(SORTS) as Sort[]).map((s) => (
+                      <option key={s} value={s}>
+                        {SORTS[s]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <div className="hidden lg:block">
+                <ViewToggle query={query} onChange={setQuery} />
+              </div>
+            </div>
+          </div>
+
+          {chips.length > 0 && (
+            <ul aria-label="適用中の条件" className="mt-3 flex flex-wrap items-center gap-2">
+              {chips.map((chip) => (
+                <li key={chip.key}>
+                  <button
+                    type="button"
+                    onClick={() => changeAndFocus(chip.without)}
+                    aria-label={`${chip.label}を外す`}
+                    className="inline-flex min-h-[36px] max-w-full items-center gap-1.5 rounded border border-ink bg-surface px-2.5 text-left text-sm font-bold text-ink hover:bg-sunken"
+                  >
+                    {chip.label}
+                    <Icon name="close" size={14} />
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => changeAndFocus(cleared)}
+                  className={`${link} min-h-[36px] px-2 text-sm`}
+                >
+                  すべて解除
+                </button>
+              </li>
+            </ul>
+          )}
+
+          {races.length === 0 ? (
+            <NoResults query={settled} cleared={cleared} onChange={changeAndFocus} />
+          ) : query.view === 'map' ? (
+            <div className="mt-5">
+              <WorldMap races={races} />
+            </div>
+          ) : (
+            <>
+              <p className="mt-3 text-pretty text-xs leading-relaxed text-muted">
+                開催月は例年の月です。日程は公式サイトで確認してください。直行便換算は、東京からの距離で計算した目安です。
+              </p>
+              <div aria-hidden className={`mt-5 hidden pb-2 text-xs font-bold text-muted ${ROW_COLUMNS}`}>
+                <span>開催月</span>
+                <span>大会・開催地</span>
+                <span>種目・距離</span>
+                <span>日本から</span>
+              </div>
+              <ul className="mt-4 border-b border-line md:mt-0">{rows}</ul>
+            </>
+          )}
+        </section>
       </div>
 
-      {/* Sport + search row */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="種目">
-          {SPORT_FILTERS.map((f) => {
-            const active = sport === f.value;
-            return (
-              <button
-                type="button"
-                key={f.value}
-                onClick={() => setSport(f.value)}
-                aria-pressed={active}
-                className={toggle(active)}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
+      {sheetOpen && (
+        <FilterSheet
+          query={query}
+          count={races.length}
+          onChange={setQuery}
+          onClear={() => setQuery({ ...query, sports: [], regions: [], months: [] })}
+          onClose={() => {
+            setSheetOpen(false);
+            change(query);
+          }}
+        />
+      )}
+    </div>
+  );
+}
 
-        <div className="relative md:w-72">
-          <Icon
-            name="search"
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-          />
-          <input
-            type="search"
-            aria-label="大会を検索"
-            placeholder="大会名・都市・国で検索"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className={`${field} !pl-10`}
-          />
-        </div>
-      </div>
+function ViewToggle({ query, onChange }: { query: RaceQuery; onChange: (next: RaceQuery) => void }) {
+  return (
+    <div className="flex gap-1.5" role="group" aria-label="表示の切り替え">
+      {(['list', 'map'] as const).map((view) => (
+        <button
+          type="button"
+          key={view}
+          onClick={() => onChange({ ...query, view })}
+          aria-pressed={query.view === view}
+          className={`${toggle(query.view === view)} min-h-[44px] lg:min-h-[36px]`}
+        >
+          <Icon name={view === 'list' ? 'list' : 'globe'} size={16} />
+          {view === 'list' ? '一覧' : '地図'}
+        </button>
+      ))}
+    </div>
+  );
+}
 
-      {/* Month chips */}
-      <div className="mb-6">
-        <p className="mb-2 text-sm font-bold text-ink" id="month-label">開催月</p>
-        <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby="month-label">
+interface SheetProps {
+  query: RaceQuery;
+  count: number;
+  onChange: (next: RaceQuery) => void;
+  onClear: () => void;
+  onClose: () => void;
+}
+
+/** Filters on small screens. A native modal dialog: focus trap, Esc and focus return built in. */
+function FilterSheet({ query, count, onChange, onClear, onClose }: SheetProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    const root = document.documentElement;
+    dialog?.showModal();
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = '';
+    };
+  }, []);
+
+  const close = () => ref.current?.close();
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="filter-sheet-title"
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && close()}
+      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto w-full max-w-lg rounded-t-lg bg-paper p-0 text-ink shadow-overlay backdrop:bg-forest/60"
+    >
+      <div className="flex max-h-[85dvh] flex-col">
+        <div className="flex items-center justify-between border-b border-line py-2 pl-5 pr-3">
+          <h2 id="filter-sheet-title" className="text-base font-bold">
+            絞り込み
+          </h2>
           <button
             type="button"
-            onClick={() => setMonth('all')}
-            aria-pressed={month === 'all'}
-            className={toggle(month === 'all')}
+            onClick={close}
+            aria-label="閉じる"
+            className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-sunken"
           >
-            すべて
-          </button>
-          {MONTHS.map((monthNum) => {
-            const count = monthCounts[monthNum];
-            const disabled = count === 0;
-            const active = month === monthNum;
-            return (
-              <button
-                type="button"
-                key={monthNum}
-                onClick={() => !disabled && setMonth(monthNum)}
-                disabled={disabled}
-                aria-pressed={active}
-                className={toggle(active)}
-              >
-                {monthNum}月
-                {!disabled && !active && (
-                  <span className="text-xs font-normal text-muted">{count}</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Result counter */}
-      <div className="flex items-baseline justify-between mb-4">
-        <p className="text-xs text-muted font-bold">
-          {filtered.length}大会
-          {hasFilter && (
-            <button
-              type="button"
-              onClick={resetAll}
-              className="ml-3 text-sm font-bold text-moss underline underline-offset-4 hover:text-ink"
-            >
-              条件をリセット
-            </button>
-          )}
-        </p>
-        <p className="text-xs text-muted">開催月順</p>
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="py-16 text-center">
-          <p className="mb-2 font-bold text-ink">該当する大会が見つかりません</p>
-          <p className="mb-5 text-sm text-muted">条件を減らすか、別の言葉で検索してください。</p>
-          <button type="button" onClick={resetAll} className={button('secondary')}>
-            条件をリセット
+            <Icon name="close" size={20} />
           </button>
         </div>
-      ) : view === 'map' ? (
-        <WorldMap races={filtered} />
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((race) => (
-            <RaceCard key={race.slug} race={race} />
-          ))}
+        <div className="overflow-y-auto overscroll-contain px-5 py-5">
+          <RaceFilters query={query} onChange={onChange} />
+        </div>
+        <div className="flex items-center gap-3 border-t border-line px-5 py-3">
+          <button type="button" onClick={onClear} className={`${button('secondary')} shrink-0`}>
+            解除
+          </button>
+          <button type="button" onClick={close} className={`${button('primary')} flex-1`}>
+            {count}大会を表示
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+interface NoResultsProps {
+  query: RaceQuery;
+  cleared: RaceQuery;
+  onChange: (next: RaceQuery) => void;
+}
+
+/** Says which condition to drop and what that finds, and offers a plan for an unlisted race. */
+function NoResults({ query, cleared, onChange }: NoResultsProps) {
+  const options = relaxations(query);
+  const q = query.q.trim();
+  const unlisted = q !== '' && !RACES.some((race) => matchesText(race, q));
+  const sport = query.sports.length === 1 ? `&sport=${query.sports[0]}` : '';
+
+  return (
+    <div className="mt-6 border-t border-line py-10">
+      <p className="text-lg font-bold text-ink">条件に合う大会がありません</p>
+      {options.length > 0 && (
+        <>
+          <p className="mt-2 text-sm text-muted">条件をひとつ外すと見つかります。</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {options.map((o) => (
+              <li key={o.key}>
+                <button type="button" onClick={() => onChange(o.query)} className={button('secondary')}>
+                  {o.label}を外す
+                  <span className="font-normal text-muted">{o.count}大会</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <button type="button" onClick={() => onChange(cleared)} className={`${link} mt-4 min-h-[44px] text-sm`}>
+        すべて解除して{RACES.length}大会を見る
+      </button>
+
+      {unlisted && (
+        <div className="mt-8 border-t border-line pt-8">
+          <p className="font-bold text-ink">一覧にない大会でも、プランは作れます</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+            入力した名前のまま、遠征プランの作成に進めます。
+          </p>
+          <Link
+            href={`/?race=${encodeURIComponent(q)}${sport}`}
+            className={`${button('secondary')} mt-4 max-w-full text-left`}
+          >
+            「{q}」でプランを作る
+            <Icon name="arrowRight" />
+          </Link>
         </div>
       )}
     </div>

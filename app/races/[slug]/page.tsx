@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { RACES, defaultDistance } from '@/lib/races';
+import { RACES } from '@/lib/races';
+import { BADGE_LABELS, distanceLabel } from '@/lib/race-filter';
+import { placeLabel } from '@/lib/race-places';
 import { SPORT_LABELS } from '@/lib/types';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
 import { buildPrepTimeline } from '@/lib/prep-timeline';
@@ -9,6 +11,7 @@ import TravelEssentials from '@/components/TravelEssentials';
 import PrepTimeline from '@/components/PrepTimeline';
 import SectionHeading from '@/components/SectionHeading';
 import Flag from '@/components/Flag';
+import RacesLink from '@/components/RacesLink';
 import JetLagPlan from '@/components/JetLagPlan';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
 import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
@@ -71,7 +74,7 @@ export default async function RaceDetailPage({ params }: Props) {
     .slice(0, 3);
 
   const ctaHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
-  const distance = race.distance || defaultDistance(race.sport);
+  const distance = distanceLabel(race);
   const sportLabel = SPORT_LABELS[race.sport];
 
   return (
@@ -79,7 +82,7 @@ export default async function RaceDetailPage({ params }: Props) {
       <nav aria-label="パンくずリスト" className="flex items-center gap-2 text-sm text-muted mb-8 flex-wrap">
         <Link href="/" className="hover:text-ink hover:underline underline-offset-4">ホーム</Link>
         <span aria-hidden>/</span>
-        <Link href="/races" className="hover:text-ink hover:underline underline-offset-4">大会一覧</Link>
+        <RacesLink className="hover:text-ink hover:underline underline-offset-4">大会一覧</RacesLink>
         <span aria-hidden>/</span>
         <span className="text-ink truncate max-w-[200px]">{race.name}</span>
       </nav>
@@ -92,7 +95,7 @@ export default async function RaceDetailPage({ params }: Props) {
               <Flag country={race.country} size={36} className="rounded-sm" />
               {race.badge && (
                 <span className={badge()}>
-                  {race.badge}
+                  {BADGE_LABELS[race.badge] ?? race.badge}
                 </span>
               )}
             </div>
@@ -106,7 +109,7 @@ export default async function RaceDetailPage({ params }: Props) {
 
             <ul className="mb-6 flex flex-wrap gap-x-5 gap-y-2">
               {([
-                { icon: 'pin', text: `${race.city}, ${travel.country?.nameJa ?? race.country}` },
+                { icon: 'pin', text: placeLabel(race) },
                 { icon: 'calendar', text: `${race.month}月開催` },
                 { icon: SPORT_ICONS[race.sport], text: sportLabel },
                 ...(distance ? [{ icon: 'ruler', text: distance }] : []),
@@ -243,7 +246,7 @@ export default async function RaceDetailPage({ params }: Props) {
                       {r.name}
                     </p>
                     <p className="text-xs text-muted mt-1">
-                      {r.city} · {r.month}月
+                      {placeLabel(r)} / {r.month}月
                     </p>
                   </div>
                 </Link>

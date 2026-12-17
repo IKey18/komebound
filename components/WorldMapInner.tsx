@@ -1,13 +1,15 @@
 'use client';
 
 import 'leaflet/dist/leaflet.css';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap, ZoomControl } from 'react-leaflet';
 import L from 'leaflet';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { Race } from '@/lib/races';
 import Flag from './Flag';
 import { RACE_COORDS } from '@/lib/race-coords';
+import { distanceLabel } from '@/lib/race-filter';
+import { placeLabel } from '@/lib/race-places';
 import { Sport, SPORT_LABELS } from '@/lib/types';
 import Icon, { SPORT_ICONS } from './ui/Icon';
 import { button, card } from './ui/styles';
@@ -44,6 +46,21 @@ function iconFor(sport: Sport): L.DivIcon {
   return iconCache.get(sport)!;
 }
 
+/** Several races in one city, possibly of different sports: a neutral pin with the number. */
+function countIcon(count: number): L.DivIcon {
+  return L.divIcon({
+    className: 'kb-marker',
+    html: `<span style="
+      display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;
+      background:#202421;color:#ffffff;font:700 12px/1 var(--font-geist-sans),sans-serif;
+      border:2px solid #ffffff;box-shadow:0 0 0 1px #202421;
+    ">${count}</span>`,
+    iconSize: [20, 20],
+    iconAnchor: [10, 10],
+    popupAnchor: [0, -10],
+  });
+}
+
 // Auto-fit bounds to all races on mount
 function FitBounds({ races }: { races: Race[] }) {
   const map = useMap();
@@ -67,16 +84,29 @@ interface Props {
 
 export default function WorldMapInner({ races }: Props) {
   const placed = races.filter((r) => RACE_COORDS[r.slug]);
+  // Races in the same city share one marker; stacked markers would hide all but the top one.
+  const cities: Race[][] = [];
+  for (const race of placed) {
+    const [lng, lat] = RACE_COORDS[race.slug];
+    const city = cities.find(([first]) => {
+      const [lng0, lat0] = RACE_COORDS[first.slug];
+      return Math.abs(lng - lng0) < 0.2 && Math.abs(lat - lat0) < 0.2;
+    });
+    if (city) city.push(race);
+    else cities.push([race]);
+  }
 
   return (
-    <div className={`${card} relative overflow-hidden`}>
+    <div className={`${card} relative isolate overflow-hidden`}>
       <div className="h-[420px] sm:h-[520px] w-full kb-leaflet">
         <MapContainer
           center={[20, 0]}
           zoom={2}
-          minZoom={2}
+          // One step further out on phones, so Japan and the US are on the first view.
+          minZoom={window.innerWidth < 640 ? 1 : 2}
           maxZoom={10}
           worldCopyJump
+          zoomControl={false}
           scrollWheelZoom
           style={{ height: '100%', width: '100%' }}
         >
@@ -87,42 +117,24 @@ export default function WorldMapInner({ races }: Props) {
             maxZoom={19}
             className="kb-tiles"
           />
+          {/* Popups open upwards, so the bottom corner stays clear of them. */}
+          <ZoomControl position="bottomleft" />
           <FitBounds races={placed} />
 
-          {placed.map((race) => {
-            const [lng, lat] = RACE_COORDS[race.slug];
+          {cities.map((group) => {
+            const [lng, lat] = RACE_COORDS[group[0].slug];
             return (
-              <Marker key={race.slug} position={[lat, lng]} icon={iconFor(race.sport)}>
+              <Marker
+                key={group.map((r) => r.slug).join(',')}
+                position={[lat, lng]}
+                icon={group.length > 1 ? countIcon(group.length) : iconFor(group[0].sport)}
+                title={group.map((r) => r.name).join(' / ')}
+              >
                 <Popup className="kb-popup" maxWidth={280} minWidth={240}>
-                  <div className="text-xs">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Flag country={race.country} size={12} />
-                      <span className="text-xs font-bold text-muted">
-                        {race.country} · {race.month}月
-                      </span>
-                      <Icon name={SPORT_ICONS[race.sport]} size={16} className="ml-auto" />
-                    </div>
-                    <div className="mb-1 font-display text-xl font-bold leading-tight text-ink">
-                      {race.name}
-                    </div>
-                    <div className="text-xs text-muted mb-2">{race.city}</div>
-                    <p className="!my-0 !mb-3 text-xs leading-relaxed text-ink line-clamp-3">
-                      {race.description}
-                    </p>
-                    <div className="flex gap-1.5">
-                      <Link
-                        href={`/races/${race.slug}`}
-                        className={`${button('primary', 'sm')} flex-1 !text-ink`}
-                      >
-                        詳細を見る
-                      </Link>
-                      <Link
-                        href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
-                        className={`${button('secondary', 'sm')} flex-1 !text-ink`}
-                      >
-                        プランを作る
-                      </Link>
-                    </div>
+                  <div className="space-y-4 text-sm">
+                    {group.map((race) => (
+                      <MapRace key={race.slug} race={race} />
+                    ))}
                   </div>
                 </Popup>
               </Marker>
@@ -131,8 +143,8 @@ export default function WorldMapInner({ races }: Props) {
         </MapContainer>
       </div>
 
-      {/* Legend */}
-      <div className="absolute right-3 top-3 z-[400] space-y-1 rounded-md border border-line bg-surface px-3 py-2">
+      {/* Legend: below the map, where it cannot cover a popup's buttons. */}
+      <div className="flex flex-wrap gap-x-5 gap-y-1.5 border-t border-line px-4 py-3">
         {(['triathlon', 'marathon', 'hyrox', 'ultramarathon'] as Sport[]).map((s) => (
           <div
             key={s}
@@ -142,6 +154,43 @@ export default function WorldMapInner({ races }: Props) {
             <span>{SPORT_LABELS[s]}</span>
           </div>
         ))}
+        {cities.some((c) => c.length > 1) && (
+          <div className="flex items-center gap-2 text-xs font-bold text-ink">
+            <span className="h-2 w-2 rounded-full bg-ink" />
+            <span>同じ街で複数</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function MapRace({ race }: { race: Race }) {
+  return (
+    <div>
+      <div className="pr-4 font-display text-xl font-bold leading-tight text-ink">{race.name}</div>
+      <div className="mt-1 flex items-center gap-2 font-bold text-ink">
+        <Flag country={race.country} size={12} />
+        {placeLabel(race)}
+      </div>
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-muted">
+        <span>{race.month}月</span>
+        <span className="inline-flex items-center gap-1.5">
+          <Icon name={SPORT_ICONS[race.sport]} size={16} />
+          {SPORT_LABELS[race.sport]}
+        </span>
+        <span>{distanceLabel(race)}</span>
+      </div>
+      <div className="mt-3 flex gap-1.5">
+        <Link href={`/races/${race.slug}`} className={`${button('primary', 'sm')} flex-1 !px-2 !text-ink`}>
+          詳細を見る
+        </Link>
+        <Link
+          href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
+          className={`${button('secondary', 'sm')} flex-1 !px-2 !text-ink`}
+        >
+          プランを作る
+        </Link>
       </div>
     </div>
   );

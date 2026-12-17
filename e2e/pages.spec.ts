@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+import { RACES } from '../lib/races';
 import {
   expect,
   test,
@@ -32,7 +34,7 @@ test.describe('pages', () => {
     await page.goto('/?race=Berlin%20Marathon&sport=marathon');
     await expect(page.getByLabel(/レース名/)).toHaveValue('Berlin Marathon');
     await expect(page.getByRole('button', { name: 'マラソン', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('大会一覧から自動入力しました')).toBeVisible();
+    await expect(page.getByText('大会名を自動で入力しました')).toBeVisible();
   });
 
   test('home: race name suggestions come from the directory', async ({ page }) => {
@@ -85,36 +87,112 @@ test.describe('pages', () => {
     });
   });
 
-  test('races: filter and search the directory', async ({ page }) => {
-    await page.goto('/races');
-    const counter = page.getByText(/^\d+大会/);
-    const total = Number((await counter.textContent())!.match(/\d+/)![0]);
-    expect(total).toBeGreaterThanOrEqual(40);
+  /** Filters sit beside the list on desktop and in a sheet on phones. */
+  async function openFilters(page: Page, isMobile: boolean) {
+    if (!isMobile) return page.getByRole('complementary', { name: '絞り込み' });
+    await page.getByRole('button', { name: /^絞り込み/ }).click();
+    return page.getByRole('dialog', { name: '絞り込み' });
+  }
+  const rows = (page: Page) => page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /^プランを作る/ }) });
 
-    await page.getByPlaceholder('大会名・都市・国で検索').fill('Kona');
-    await expect(counter).not.toHaveText(new RegExp(`^${total}大会`));
-    await page.getByRole('button', { name: '条件をリセット' }).click();
-    await expect(counter).toHaveText(new RegExp(`^${total}大会`));
+  test('races: search in Japanese and clear one condition at a time', async ({ page, isMobile }) => {
+    const errors = trackConsoleErrors(page);
+    await page.goto('/races');
+    await expect(rows(page)).toHaveCount(RACES.length);
+
+    // Country names in Japanese used to find nothing.
+    await page.getByLabel('大会を検索').fill('ドイツ');
+    await expect(rows(page)).toHaveCount(3);
+
+    const filters = await openFilters(page, isMobile);
+    await filters.getByLabel('マラソン', { exact: false }).first().check();
+    if (isMobile) await filters.getByRole('button', { name: '1大会を表示' }).click();
+    await expect(rows(page)).toHaveCount(1);
+    await expect(rows(page)).toContainText('Berlin Marathon');
+
+    await page.getByRole('button', { name: '「ドイツ」を外す' }).click();
+    await expect(rows(page)).toHaveCount(RACES.filter((r) => r.sport === 'marathon').length);
+    // The pressed button is gone; focus must not fall back to the top of the page.
+    await expect(page.locator('#results-heading')).toBeFocused();
+    await page.getByRole('button', { name: 'すべて解除' }).click();
+    await expect(rows(page)).toHaveCount(RACES.length);
+    expect(errors).toEqual([]);
   });
 
-  test('races: world map shows a marker per race', async ({ page }) => {
+  test('races: conditions survive a visit to a race page', async ({ page, isMobile }) => {
+    await page.goto('/races');
+    const filters = await openFilters(page, isMobile);
+    await filters.getByRole('button', { name: /^10月/ }).click();
+    await filters.getByRole('button', { name: /^11月/ }).click();
+    if (isMobile) await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/month=10,11$/);
+    const count = RACES.filter((r) => r.month === 10 || r.month === 11).length;
+    await expect(rows(page)).toHaveCount(count);
+
+    await rows(page).first().getByRole('heading').getByRole('link').click();
+    await expect(page).toHaveURL(/\/races\/[a-z0-9-]+$/);
+    await page.goBack();
+    await expect(rows(page)).toHaveCount(count);
+
+    // The breadcrumb leads back to the same list, the header link to the full one.
+    await rows(page).first().getByRole('heading').getByRole('link').click();
+    await page.getByRole('navigation', { name: 'パンくずリスト' }).getByRole('link', { name: '大会一覧' }).click();
+    await expect(rows(page)).toHaveCount(count);
+    await page.getByRole('navigation', { name: 'メイン' }).getByRole('link', { name: '大会を探す' }).click();
+    await expect(rows(page)).toHaveCount(RACES.length);
+    await expect(page).toHaveURL(/\/races$/);
+  });
+
+  test('races: a link with conditions opens filtered and sorted', async ({ page }) => {
+    await page.goto('/races?sport=marathon&region=asia&sort=near');
+    await expect(rows(page).first()).toContainText('Seoul Marathon');
+    await expect(page.getByRole('button', { name: 'アジアを外す' })).toBeVisible();
+    await page.getByLabel('並び順').selectOption({ label: '1月から順' });
+    await expect(rows(page).first()).toContainText('Hong Kong');
+  });
+
+  test('races: an empty result offers a way out', async ({ page }) => {
+    await page.goto('/races?q=ソウル&month=9');
+    await expect(page.getByText('条件に合う大会がありません')).toBeVisible();
+    await page.getByRole('button', { name: /^開催月を外す/ }).click();
+    await expect(rows(page)).toHaveCount(1);
+
+    await page.getByLabel('大会を検索').fill('パリマラソン');
+    await page.getByRole('link', { name: '「パリマラソン」でプランを作る' }).click();
+    await expect(page.getByLabel(/レース名/)).toHaveValue('パリマラソン');
+  });
+
+  test('races: every race is in the HTML without JavaScript', async ({ request }) => {
+    const html = await (await request.get('/races')).text();
+    for (const race of RACES) expect(html, race.slug).toContain(`href="/races/${race.slug}"`);
+  });
+
+  test('races: world map shows every race and follows the filters', async ({ page }) => {
     await blockMapTiles(page);
     await page.goto('/races');
     await page.getByRole('button', { name: '地図' }).click();
 
     const markers = page.locator('.leaflet-marker-icon');
     await expect(markers.first()).toBeVisible();
-    expect(await markers.count()).toBeGreaterThanOrEqual(40);
+    // Nice and Singapore each host two races, which share a marker.
+    await expect(markers).toHaveCount(RACES.length - 2);
 
+    await page.getByLabel('大会を検索').fill('ニース');
+    await expect(markers).toHaveCount(1);
     await markers.first().click();
-    await expect(page.locator('.leaflet-popup').getByRole('link', { name: '詳細を見る' })).toBeVisible();
+    const popup = page.locator('.leaflet-popup');
+    await expect(popup.getByRole('link', { name: '詳細を見る' })).toHaveCount(2);
+    await expect(popup.getByRole('link', { name: 'プランを作る' }).first()).toHaveAttribute('href', /^\/\?race=IRONMAN/);
+    // Nothing may cover the buttons (the legend used to, on phones).
+    await popup.getByRole('link', { name: 'プランを作る' }).first().click();
+    await expect(page.getByLabel(/レース名/)).toHaveValue(/IRONMAN/);
   });
 
-  test('race detail links into the planner', async ({ page }) => {
-    await page.goto('/races');
-    await page.locator('a[href^="/races/"]').first().click();
-    await expect(page).toHaveURL(/\/races\/[a-z0-9-]+$/);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  test('races: a row leads to the planner with the race filled in', async ({ page }) => {
+    await page.goto('/races?q=valencia');
+    await page.getByRole('link', { name: 'プランを作る：Valencia Marathon' }).click();
+    await expect(page.getByLabel(/レース名/)).toHaveValue('Valencia Marathon');
+    await expect(page.getByRole('button', { name: 'マラソン', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('race detail: travel essentials and prep timeline', async ({ page }) => {
@@ -188,6 +266,18 @@ test.describe('accessibility (axe, WCAG 2.2 AA, serious + critical)', () => {
 
   test('races', async ({ page }) => {
     await page.goto('/races');
+    await expectNoA11yViolations(page);
+  });
+
+  test('races: filter sheet and empty result', async ({ page, isMobile }) => {
+    await page.goto('/races?sport=marathon&month=9');
+    if (isMobile) {
+      await page.getByRole('button', { name: /^絞り込み/ }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+    }
+    await expectNoA11yViolations(page);
+    await page.goto('/races?q=zzz&sport=marathon');
+    await expect(page.getByText('条件に合う大会がありません')).toBeVisible();
     await expectNoA11yViolations(page);
   });
 

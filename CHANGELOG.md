@@ -24,6 +24,24 @@
   the service exists
 - Unit tests 158 → 162, E2E 60 → 64
 
+### Phase 3: race directory
+
+- Cards replaced by aligned rows, so month, place, distance, time difference and flight time can
+  be compared down the list
+- Search understands Japanese country and place names (ドイツ, ハワイ), hiragana, half-width kana
+  and several words; the homepage suggestions use the same search
+- New region filter; sport, region and month accept several values and show how many races each
+  option would give
+- Conditions live in the URL: they survive "back", can be shared, and the race page's
+  breadcrumb returns to the same list
+- Applied conditions are listed and can be dropped one by one; an empty result says which one to
+  drop, and offers a plan for a race that is not in the directory
+- Filters open in a modal sheet on phones
+- Map: races in the same city no longer hide each other (Nice, Singapore); the map no longer
+  covers the sticky header
+- Sorting: soonest first (new default), closest to Japan, or January first
+- Unit tests 162 → 176, E2E 64 → 74
+
 ## v0.4.3 — IRONMAN Vietnam (2026-12)
 
 - IRONMAN Vietnam (Da Nang, first held in 2026) added, with entry rules and travel data for
