@@ -79,7 +79,7 @@
 
 ```
 app/
-  page.tsx                    # ホーム（ヒーロー + 入力フォーム + Why セクション）
+  page.tsx                    # ホーム（見出しと写真 + 入力フォーム + 次の大会 + 使い方とサンプル + FAQ）
   layout.tsx                  # 全体レイアウト + ヘッダー + フッター
   globals.css                 # デザイントークン, 地図, print CSS, focus ring
   not-found.tsx               # カスタム 404
@@ -100,6 +100,7 @@ components/
   SectionCard.tsx             # 折りたたみ式セクション（markdown 風レンダ + linkify）
   SourceChips.tsx             # 出典リンク（safeHttpUrl を通ったものだけ表示）
   AppsCard.tsx                # 現地アプリ専用カード（アプリアイコン + Store 検索リンク）
+  RaceFeature.tsx             # ホームの写真付き大会
   RaceCard.tsx                # /races ディレクトリのカード
   RaceList.tsx                # /races フィルタ + Grid/Map view 切替
   WorldMap.tsx / WorldMapInner.tsx  # 地図（Leaflet は window 必須なので dynamic ssr:false）
@@ -132,12 +133,14 @@ lib/
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
+  photos.ts                   # 写真（Unsplash）と出典。撮影地を確認できたものだけ
+  upcoming.ts                 # ホームに出す「次の大会」の選び方
   sample.ts / text.ts         # サンプルプラン / previewLine / plainTitle（server でも使えるよう client ファイルから分離）
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 158件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 60件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts                 # Vitest 単体テスト 162件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 64件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -220,8 +223,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 158 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。60 E2E（API 不要）
+npm test             # 162 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。64 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```

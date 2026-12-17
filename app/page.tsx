@@ -2,70 +2,34 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import InputForm from '@/components/InputForm';
+import RaceFeature from '@/components/RaceFeature';
 import RecentPlans from '@/components/RecentPlans';
 import Flag from '@/components/Flag';
 import SectionHeading from '@/components/SectionHeading';
-import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
-import { badge, card, cardLink, link } from '@/components/ui/styles';
+import Icon, { SECTION_ICONS } from '@/components/ui/Icon';
+import { cardLink, link } from '@/components/ui/styles';
+import { HERO_PHOTO, photoUrl, STORY_PHOTO } from '@/lib/photos';
 import { RACES } from '@/lib/races';
-import { raceTravel, typicalRaceDate } from '@/lib/travel';
 import { SAMPLE_BRIEFING } from '@/lib/sample';
-import { SECTION_KEYS } from '@/lib/types';
+import type { SectionKey } from '@/lib/types';
 import { plainTitle, previewLine } from '@/lib/text';
+import { upcomingWithPhotos } from '@/lib/upcoming';
 
 // "Upcoming races" depends on today's month.
 export const revalidate = 86400;
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=2000&q=70&auto=format&fit=crop';
-const ACTION_IMAGE =
-  'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=2000&q=70&auto=format&fit=crop';
-
 const STEPS = [
   {
-    no: '01',
-    title: '大会名を入れる',
-    desc: '大会名か開催地、出発地、パスポート、種目を選ぶだけ。一覧にない大会でも自由に入力できます。',
+    title: '大会を選ぶ',
+    desc: `${RACES.length}大会の一覧から選ぶか、大会名や開催地を自由に入力します。`,
   },
   {
-    no: '02',
-    title: '最新情報を調べて整理',
-    desc: '公式サイトや現地情報をその場で検索。進み具合はリアルタイムで表示され、約60秒で揃います。',
+    title: '遠征を計画する',
+    desc: 'ビザ、移動、宿、食事、気候、機材輸送など9項目を調べ、参照元のリンク付きで1ページにまとめます。',
   },
   {
-    no: '03',
-    title: '1ページの遠征プラン',
-    desc: '9つの項目を出発前・移動・現地の順に整理。参照元リンク付きで、共有・PDF保存・カレンダー登録も。',
-  },
-];
-
-const EXTRAS: { icon: IconName; title: string; desc: string }[] = [
-  { icon: 'clock', title: '時差と現地入り日', desc: '開催時期の夏時間まで反映した時差と、時差ボケから逆算した到着日の目安' },
-  { icon: 'calendar', title: '準備タイムライン', desc: '宿・航空券・保険・入国手続き・機材をレース日から逆算して日付で表示' },
-  { icon: 'check', title: '種目別チェックリスト', desc: 'バイクケースからジェルまで。チェック状態はブラウザに保存' },
-  { icon: 'plug', title: '入国・電源・通貨', desc: '日本国籍での入国条件、プラグ形状、緊急番号、チップ文化を国別に' },
-];
-
-const VALUE_PROPS: { icon: IconName; title: string; desc: string }[] = [
-  {
-    icon: 'run',
-    title: '競技者が設計',
-    desc: 'アスリート自身が遠征準備で困った経験から設計。本当に必要な情報だけを残しました。',
-  },
-  {
-    icon: 'link',
-    title: '参照元のリンク付き',
-    desc: '各項目に参照元のリンク付き。気になる情報はその場で一次情報を確かめられます。',
-  },
-  {
-    icon: 'list',
-    title: '必要なことを1ページに',
-    desc: 'ビザ・移動・食事・天気・機材・通貨・治安・アプリ。9項目を1ページに集約。',
-  },
-  {
-    icon: 'clock',
-    title: '調べる時間を練習へ',
-    desc: '何時間もの調査を1分に。練習とレース本番に集中する時間を取り戻します。',
+    title: '準備を進める',
+    desc: '種目別のチェックリストで持ち物を確認できます。一覧の大会なら、時差の目安と、レース日から逆算した準備の日程も付きます。URLでの共有やPDF保存もできます。',
   },
 ];
 
@@ -92,33 +56,13 @@ const FAQ = [
   },
 ];
 
-function monthsAhead(month: number, current: number): number {
-  return (month - current + 12) % 12;
-}
+const SAMPLE_KEYS: SectionKey[] = ['visa', 'flight', 'accommodation', 'weather'];
 
-function upcomingRaces(count: number) {
-  const now = new Date();
-  const [current, day] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric' })
-    .format(now)
-    .split('/')
-    .map(Number);
-  // Only the month is known, so after mid-month this month's races are treated as over.
-  const key = (month: number) => (month === current && day > 15 ? 12 : monthsAhead(month, current));
-  return [...RACES]
-    .sort((a, b) => key(a.month) - key(b.month))
-    .slice(0, count)
-    .map((race) => ({ race, travel: raceTravel(race, typicalRaceDate(race, now)) }));
-}
-
-function formatOffset(hours: number | undefined): string {
-  if (hours === undefined) return '';
-  if (hours === 0) return '時差なし';
-  return `時差 ${hours > 0 ? '+' : '−'}${Math.abs(hours)}h`;
-}
+const container = 'mx-auto max-w-6xl px-5';
 
 export default function Home() {
-  const upcoming = upcomingRaces(8);
-  const sampleRows = SECTION_KEYS.slice(0, 5).map((key) => {
+  const upcoming = upcomingWithPhotos(new Date(), 6);
+  const sampleRows = SAMPLE_KEYS.map((key) => {
     const section = SAMPLE_BRIEFING.sections[key];
     return { key, title: section.title, line: previewLine(section.content) };
   });
@@ -134,208 +78,162 @@ export default function Home() {
   };
 
   return (
-    <div className="relative">
-      {/* Hero */}
-      <section className="on-dark relative -mx-5 overflow-hidden bg-forest px-5 pb-20 pt-14 text-center text-white sm:mx-0 sm:rounded-lg sm:pb-24 sm:pt-20">
-        <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover object-center opacity-30" />
-
-        <div className="relative mx-auto max-w-3xl">
-          <h1 className="mb-6 text-4xl font-bold leading-tight min-[400px]:text-5xl sm:text-7xl">
-            海外レースを、
-            <br />
-            迷わず走れ。
-          </h1>
-
-          <p className="mx-auto max-w-xl text-base leading-relaxed sm:text-lg">
-            レース名を入れるだけで、ビザ・移動・食事・天気・機材輸送まで。
-            <br className="hidden sm:inline" />
-            あなたの遠征準備が、1ページに揃う。
-          </p>
+    // data-wide lifts the page width limit set on <main>, so the photos can reach the edges.
+    <div data-wide>
+      {/* Hero: text beside the photo, never on top of it, so it stays readable at any crop. */}
+      <section className="lg:relative">
+        <div className={`${container} lg:flex lg:h-[430px] lg:items-center`}>
+          <div className="pb-6 pt-8 sm:pt-12 lg:w-[44%] lg:pb-5 lg:pt-0">
+            <h1 className="text-[2.75rem] font-bold leading-[1.15] text-ink sm:text-6xl lg:text-[4.25rem]">
+              世界を、
+              <br />
+              <span className="whitespace-nowrap">走りに行こう。</span>
+            </h1>
+            <p className="mt-4 text-lg font-bold text-ink sm:text-xl">海外レースの遠征準備を、ひとつに。</p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+              ビザ、移動、宿、食事、天気、機材輸送。大会名を入れると、必要な情報を1ページにまとめます。
+            </p>
+            <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+                <Icon name="check" size={16} />
+                無料・登録不要
+              </span>
+              <Link href="/sample" className={`${link} inline-flex min-h-[32px] items-center`}>
+                サンプルを見る
+              </Link>
+            </p>
+          </div>
+        </div>
+        <div className="relative h-56 bg-sunken sm:h-96 lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:h-auto">
+          <Image
+            src={photoUrl(HERO_PHOTO, 2000)}
+            alt={HERO_PHOTO.place}
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[70%_100%]"
+          />
         </div>
       </section>
 
       {/* Form */}
-      <section className="relative mx-auto -mt-10 max-w-2xl" aria-labelledby="form-heading">
-        <div className={`${card} p-5 sm:p-8`}>
-          <h2 id="form-heading" className="mb-6 text-xl font-bold text-ink">
+      <section className={`${container} relative -mt-5`} aria-labelledby="form-heading">
+        <div className="rounded-lg border border-line bg-surface p-5 sm:p-6">
+          <h2 id="form-heading" className="sr-only">
             遠征条件を入力
           </h2>
-          <Suspense fallback={<div className="h-96 animate-pulse rounded bg-sunken" />}>
+          <Suspense fallback={<div className="h-[640px] sm:h-[380px] lg:h-[230px]" />}>
             <InputForm />
           </Suspense>
         </div>
-        <p className="mt-4 text-center text-sm text-muted">
-          どんなプランができるか先に見たい方は{' '}
-          <Link href="/sample" className={link}>
-            サンプルを見る
-          </Link>
-        </p>
       </section>
 
-      <RecentPlans />
+      <div className={container}>
+        <RecentPlans />
 
-      {/* How it works */}
-      <section className="mt-24 max-w-5xl mx-auto" aria-labelledby="how-heading">
-        <SectionHeading id="how-heading" title="60秒で、遠征の全体像を。" />
-        <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {STEPS.map((step) => (
-            <li key={step.no} className="border-t-2 border-ink pt-4">
-              <p className="mb-2 font-display text-3xl font-bold leading-none text-ink" aria-hidden>
-                {Number(step.no)}
-              </p>
-              <h3 className="mb-2 text-lg font-bold text-ink">{step.title}</h3>
-              <p className="text-sm text-muted leading-relaxed">{step.desc}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* What you get */}
-      <section className="mt-24 max-w-5xl mx-auto" aria-labelledby="get-heading">
-        <SectionHeading
-          id="get-heading"
-          title="調べた結果を、使える形で。"
-          description="9項目の遠征プランに加えて、一覧に載っている大会では渡航の基本情報と準備スケジュールも自動で付きます。"
-        />
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-6 items-start">
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {EXTRAS.map((item) => (
-              <li key={item.title} className="border-t border-line pt-4">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <Icon name={item.icon} />
-                  <h3 className="text-sm font-bold text-ink">{item.title}</h3>
-                </div>
-                <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
+        {/* Races */}
+        <section className="mt-16 sm:mt-24" aria-labelledby="upcoming-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <SectionHeading id="upcoming-heading" title="次の挑戦を探す" />
+            <Link href="/races" className={`${link} mb-5 inline-flex min-h-[32px] items-center gap-1.5 text-sm`}>
+              全{RACES.length}大会を見る
+              <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
+          <ul className="grid gap-x-5 gap-y-4 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-3">
+            {upcoming.map(({ race, photo }, i) => (
+              <li key={race.slug} className={i === 0 ? 'sm:col-span-2 lg:row-span-2' : ''}>
+                <RaceFeature race={race} photo={photo} lead={i === 0} />
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-xs text-muted">
+            写真は開催地の風景です。開催月は例年のもので、日程は大会の公式サイトでご確認ください。
+          </p>
+        </section>
 
-          <Link
-            href="/sample"
-            className={`${cardLink} block overflow-hidden`}
-          >
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-line">
-              <Flag country="Australia" size={14} />
-              <div className="min-w-0 flex-1">
-                <p className="text-xs text-muted font-bold">サンプルプラン</p>
-                <p className="text-sm font-bold text-ink truncate">{SAMPLE_BRIEFING.raceName}</p>
-              </div>
-              <span className="text-sm font-bold text-moss underline underline-offset-4">全部見る</span>
-            </div>
-            <ul className="divide-y divide-line">
-              {sampleRows.map((row) => (
-                <li key={row.key} className="px-5 py-3">
-                  <p className="mb-1 flex items-center gap-2 text-sm font-bold text-ink">
-                    <Icon name={SECTION_ICONS[row.key]} size={16} />
-                    {plainTitle(row.title)}
-                  </p>
-                  <p className="line-clamp-2 text-sm leading-relaxed text-muted">{row.line}</p>
+        {/* How it works */}
+        <section className="mt-16 sm:mt-24" aria-labelledby="how-heading">
+          <SectionHeading id="how-heading" title="大会選びから、出発の日まで" />
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <ol>
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="flex gap-5 border-t border-line py-6 first:border-t-0 first:pt-2">
+                  <span className="w-8 shrink-0 font-display text-5xl font-bold leading-none text-ink" aria-hidden>
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-ink">{step.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">{step.desc}</p>
+                  </div>
                 </li>
               ))}
-            </ul>
-            <p className="border-t border-line px-5 py-3 text-sm text-muted">
-              ほか 機材輸送・通貨・注意事項・現地アプリ
-            </p>
-          </Link>
-        </div>
-      </section>
+            </ol>
 
-      {/* Upcoming races */}
-      <section className="mt-24 max-w-6xl mx-auto" aria-labelledby="upcoming-heading">
-        <div className="flex items-end justify-between gap-4">
-          <SectionHeading id="upcoming-heading" title="これから開催の海外レース" />
-          <Link
-            href="/races"
-            className={`${link} mb-5 shrink-0 text-sm`}
-          >
-            全{RACES.length}大会を見る
-          </Link>
-        </div>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {upcoming.map(({ race, travel }) => (
-            <li key={race.slug}>
-              <Link
-                href={`/races/${race.slug}`}
-                className={`${cardLink} flex h-full flex-col p-4`}
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <Flag country={race.country} size={12} />
-                  <span className="text-xs font-bold text-muted truncate">
-                    {race.city}
-                  </span>
-                  <Icon name={SPORT_ICONS[race.sport]} className="ml-auto" />
+            <Link href="/sample" className={`${cardLink} block overflow-hidden`}>
+              <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+                <Flag country="Australia" size={16} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-muted">実際のプラン（東京発）</p>
+                  <p className="truncate font-display text-2xl font-bold leading-tight text-ink">
+                    {SAMPLE_BRIEFING.raceName}
+                  </p>
                 </div>
-                <p className="mb-3 font-display text-xl font-bold leading-tight text-ink">
-                  {race.name}
-                </p>
-                <div className="mt-auto flex items-center gap-2 text-xs text-muted tabular-nums">
-                  <span className={badge()}>{race.month}月</span>
-                  <span>{formatOffset(travel.jetLag?.offsetHours)}</span>
-                  {travel.flightHours !== undefined && race.country !== 'Japan' && (
-                    <span>· 約{travel.flightHours}h</span>
-                  )}
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+                <span className="text-sm font-bold text-moss underline underline-offset-4">全文を読む</span>
+              </div>
+              <ul className="divide-y divide-line">
+                {sampleRows.map((row) => (
+                  <li key={row.key} className="px-5 py-3.5">
+                    <p className="mb-1 flex items-center gap-2 text-sm font-bold text-ink">
+                      <Icon name={SECTION_ICONS[row.key]} size={16} />
+                      {plainTitle(row.title)}
+                    </p>
+                    <p className="line-clamp-2 text-sm leading-relaxed text-muted">{row.line}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="border-t border-line px-5 py-3 text-sm text-muted">
+                ほか 食事・機材輸送・通貨・注意事項・現地アプリ
+              </p>
+            </Link>
+          </div>
+        </section>
+      </div>
 
-      {/* Manifesto */}
-      <section className="on-dark relative -mx-5 mt-24 overflow-hidden bg-forest px-5 py-20 text-white sm:mx-0 sm:rounded-lg sm:px-12">
-        <Image src={ACTION_IMAGE} alt="" fill sizes="100vw" className="object-cover object-center opacity-30" />
-
-        <div className="relative max-w-5xl mx-auto">
-          <div className="max-w-xl">
-            <h2 className="text-3xl sm:text-5xl font-bold leading-[1.05] mb-5">
-              限界に挑む、
+      {/* Why it exists */}
+      <section className="on-dark mt-16 bg-forest text-white sm:mt-24 lg:grid lg:grid-cols-2" aria-labelledby="story-heading">
+        <div className="relative h-64 sm:h-96 lg:h-[460px]">
+          <Image
+            src={photoUrl(STORY_PHOTO, 1800)}
+            alt={STORY_PHOTO.place}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[80%_70%]"
+          />
+        </div>
+        <div className="flex items-center px-5 py-12 sm:py-16 lg:px-16">
+          <div className="mx-auto w-full max-w-6xl lg:mx-0 lg:max-w-md">
+            <h2 id="story-heading" className="text-2xl font-bold leading-snug sm:text-3xl">
+              競技者が、自分の遠征で
               <br />
-              すべてのアスリートへ。
+              困ったことから作りました。
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed">
-              海を渡り、未知の地で自己ベストを狙う。 遠征の準備で消耗するな。KomeBoundは、トレーニング外の煩雑な調査を、たった1ページで終わらせる。
+            <p className="mt-5 text-sm leading-relaxed sm:text-base">
+              ビザの要否、バイクを預ける追加料金、レース前日に食べる店。海外トライアスロンの準備では、ひとつずつ別のサイトを調べる必要がありました。その手間を減らし、練習とレースに時間を使うためのサービスです。
             </p>
-
-            <div className="mt-8 flex gap-6 sm:gap-10">
-              {[
-                { num: String(RACES.length), label: '掲載大会' },
-                { num: '9', label: '調べる項目' },
-                { num: '60秒', label: '作成時間の目安' },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-display text-4xl font-bold">
-                    {stat.num}
-                  </div>
-                  <div className="text-xs text-muted-on-dark font-bold mt-1">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Link
+              href="/about"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 font-bold underline underline-offset-4 hover:text-lime"
+            >
+              KomeBoundについて
+              <Icon name="arrowRight" size={16} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Why */}
-      <section className="mt-24 max-w-5xl mx-auto" aria-labelledby="why-heading">
-        <SectionHeading id="why-heading" title="ビザの確認だけで終わらない、競技者のための準備" />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {VALUE_PROPS.map((item) => (
-            <div
-              key={item.title}
-              className="border-t border-line pt-4"
-            >
-              <Icon name={item.icon} size={24} className="mb-3" />
-              <h3 className="text-base font-bold text-ink mb-2">{item.title}</h3>
-              <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="mt-24 max-w-3xl mx-auto" aria-labelledby="faq-heading">
+      <section className="mx-auto mt-16 max-w-3xl px-5 sm:mt-24" aria-labelledby="faq-heading">
         <SectionHeading id="faq-heading" title="よくある質問" />
         <div className="divide-y divide-line border-y border-line">
           {FAQ.map((item) => (

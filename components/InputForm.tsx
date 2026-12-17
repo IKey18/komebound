@@ -126,6 +126,7 @@ export default function InputForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
       <div ref={raceWrapRef}>
         {prefilled && (
           <p className="mb-3 flex items-center gap-2 text-sm font-bold text-moss">
@@ -133,7 +134,7 @@ export default function InputForm() {
             大会一覧から自動入力しました
           </p>
         )}
-        <div className="flex items-center justify-between mb-2">
+        <div className="mb-1.5 flex items-center justify-between">
           <label htmlFor="raceName" className={`${labelClass} !mb-0`}>
             レース名 <span className="ml-1 text-xs font-normal text-muted">必須</span>
           </label>
@@ -150,7 +151,7 @@ export default function InputForm() {
             type="text"
             required
             autoComplete="off"
-            placeholder="例: IRONMAN Texas / Berlin Marathon"
+            placeholder="大会名・開催地"
             className={field}
             value={form.raceName}
             onChange={(e) => {
@@ -246,9 +247,9 @@ export default function InputForm() {
 
       <div>
         <p id="sport-label" className={labelClass}>
-          種目<span className="ml-1 text-xs font-normal text-muted">必須</span>
+          種目 <span className="ml-1 text-xs font-normal text-muted">必須</span>
         </p>
-        <div role="group" aria-labelledby="sport-label" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div role="group" aria-labelledby="sport-label" className="grid grid-cols-2 gap-2 sm:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           {SPORT_OPTIONS.map((opt) => {
             const active = form.sport === opt.value;
             return (
@@ -274,8 +275,9 @@ export default function InputForm() {
           選択中: {SPORT_LABELS[form.sport]}
         </span>
       </div>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr_1.1fr_1.5fr] lg:items-end">
         <div>
           <label htmlFor="departureCountry" className={labelClass}>
             出発国 <span className="ml-1 text-xs font-normal text-muted">必須</span>
@@ -306,9 +308,6 @@ export default function InputForm() {
             onChange={(e) => setForm({ ...form, departureCity: e.target.value })}
           />
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="passportCountry" className={labelClass}>
             パスポート <span className="ml-1 text-xs font-normal text-muted">必須</span>
@@ -337,6 +336,10 @@ export default function InputForm() {
             onChange={(e) => setForm({ ...form, travelDate: e.target.value })}
           />
         </div>
+        <button type="submit" disabled={loading} className={`${button('primary', 'lg')} w-full sm:col-span-2 lg:col-span-1 lg:!min-h-[48px] lg:px-3`}>
+          {loading ? '作成中…' : '遠征プランを作成'}
+          {!loading && <Icon name="arrowRight" size={20} />}
+        </button>
       </div>
 
       {error && (
@@ -356,13 +359,7 @@ export default function InputForm() {
         </div>
       )}
 
-      <div>
-        <button type="submit" disabled={loading} className={`${button('primary', 'lg')} w-full`}>
-          {loading ? '作成中…' : '遠征プランを作成'}
-          {!loading && <Icon name="arrowRight" size={20} />}
-        </button>
-        <p className="mt-2 text-center text-sm text-muted">約60秒で完成。同じ条件なら2回目はすぐに表示します。</p>
-      </div>
+      <p className="text-sm text-muted">約60秒で完成します。同じ条件なら、2回目はすぐに表示します。</p>
     </form>
   );
 }

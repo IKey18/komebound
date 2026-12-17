@@ -14,11 +14,25 @@ test.describe('pages', () => {
     const errors = trackConsoleErrors(page);
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('海外レースを');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('走りに行こう');
     await expect(page.getByLabel(/レース名/)).toBeVisible();
     await page.getByRole('button', { name: /Berlin Marathon/ }).click();
     await expect(page.getByLabel(/レース名/)).toHaveValue('Berlin Marathon');
     expect(errors).toEqual([]);
+  });
+
+  test('home: the main button is on the first screen of a laptop', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'stacked form on phones');
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: '遠征プランを作成' })).toBeInViewport({ ratio: 1 });
+  });
+
+  test('home: a race page fills in the form', async ({ page }) => {
+    await page.goto('/?race=Berlin%20Marathon&sport=marathon');
+    await expect(page.getByLabel(/レース名/)).toHaveValue('Berlin Marathon');
+    await expect(page.getByRole('button', { name: 'マラソン', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText('大会一覧から自動入力しました')).toBeVisible();
   });
 
   test('home: race name suggestions come from the directory', async ({ page }) => {
@@ -31,7 +45,9 @@ test.describe('pages', () => {
   test('home: upcoming races, sample preview and FAQ', async ({ page }) => {
     await page.goto('/');
     const upcoming = page.locator('section[aria-labelledby="upcoming-heading"] li a');
-    await expect(upcoming).toHaveCount(8);
+    await expect(upcoming).toHaveCount(6);
+    // Each photo says which place it shows.
+    await expect(upcoming.first().getByRole('img')).toHaveAttribute('alt', /.+/);
     await expect(upcoming.first()).toHaveAttribute('href', /^\/races\/[a-z0-9-]+$/);
 
     const faq = page.locator('details').first();

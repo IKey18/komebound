@@ -56,7 +56,10 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main id="main" className="mx-auto max-w-6xl px-5 py-10">{children}</main>
+        <main
+          id="main"
+          className="mx-auto max-w-6xl px-5 py-10 has-[>[data-wide]]:max-w-none has-[>[data-wide]]:p-0"
+        >{children}</main>
 
         <Analytics />
         <SiteFooter />

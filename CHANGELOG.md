@@ -14,6 +14,16 @@
 - The "suggest a race" link pointed to a mail address nobody owns; it now opens a GitHub issue
 - Unit tests 135 → 158 (contrast of every text/background pair), axe raised to WCAG 2.2 AA
 
+### Phase 2: homepage
+
+- New first screen: headline beside a race photo, and the whole form (same six inputs, same
+  validation) in one panel, so the main button is visible without scrolling on a laptop
+- Upcoming races show a photo of the host city. Every photo is under the free Unsplash licence,
+  its location was checked on the photo's page, and it is credited on the About page
+- Three overlapping explanation sections merged into one; the slogan band became the reason
+  the service exists
+- Unit tests 158 → 162, E2E 60 → 64
+
 ## v0.4.3 — IRONMAN Vietnam (2026-12)
 
 - IRONMAN Vietnam (Da Nang, first held in 2026) added, with entry rules and travel data for

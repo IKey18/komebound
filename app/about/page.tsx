@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SectionHeading from '@/components/SectionHeading';
 import Icon, { IconName } from '@/components/ui/Icon';
 import { button, card } from '@/components/ui/styles';
+import { allPhotos } from '@/lib/photos';
 
 export const metadata: Metadata = {
   title: 'About — KomeBound',
@@ -174,6 +175,29 @@ export default function AboutPage() {
 
       {/* Divider */}
       <hr className="mb-12 border-line" />
+
+      {/* Photo credits */}
+      <section className="mb-12">
+        <SectionHeading
+          title="写真"
+          description="Unsplashの無料ライセンスで使用しています。大会の横の写真は開催地の風景で、大会の様子を写したものではありません。"
+        />
+        <ul className="grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2">
+          {allPhotos().map((photo) => (
+            <li key={photo.page}>
+              <a
+                href={`https://unsplash.com/photos/${photo.page}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[32px] flex-wrap items-center gap-x-2 text-ink underline-offset-4 hover:underline"
+              >
+                {photo.place}
+                <span className="text-muted">{photo.author}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Links */}
       <section className="mb-16">

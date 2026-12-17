@@ -64,7 +64,7 @@ test.describe('desktop', () => {
   test('home sections', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => {
-      document.getElementById('get-heading')!.scrollIntoView();
+      document.getElementById('how-heading')!.scrollIntoView();
       window.scrollBy(0, -90);
     });
     await page.waitForLoadState('networkidle');
