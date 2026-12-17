@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RACES } from '@/lib/races';
 import { BADGE_LABELS, distanceLabel } from '@/lib/race-filter';
+import { photoUrl, RACE_PHOTOS } from '@/lib/photos';
 import { placeLabel } from '@/lib/race-places';
 import { SPORT_LABELS } from '@/lib/types';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
@@ -15,7 +17,7 @@ import RacesLink from '@/components/RacesLink';
 import JetLagPlan from '@/components/JetLagPlan';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
 import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
-import { badge, button, card, cardLink, link } from '@/components/ui/styles';
+import { badge, button, cardLink, link } from '@/components/ui/styles';
 
 const CTA_ITEMS = [
   { key: 'visa', label: 'ビザ' },
@@ -75,30 +77,24 @@ export default async function RaceDetailPage({ params }: Props) {
 
   const ctaHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
   const distance = distanceLabel(race);
+  const photo = RACE_PHOTOS[race.slug];
   const sportLabel = SPORT_LABELS[race.sport];
 
   return (
     <div>
       <nav aria-label="パンくずリスト" className="flex items-center gap-2 text-sm text-muted mb-8 flex-wrap">
-        <Link href="/" className="hover:text-ink hover:underline underline-offset-4">ホーム</Link>
+        <Link href="/" className="-my-3 inline-flex min-h-[44px] items-center hover:text-ink hover:underline underline-offset-4">ホーム</Link>
         <span aria-hidden>/</span>
-        <RacesLink className="hover:text-ink hover:underline underline-offset-4">大会一覧</RacesLink>
+        <RacesLink className="-my-3 inline-flex min-h-[44px] items-center hover:text-ink hover:underline underline-offset-4">大会一覧</RacesLink>
         <span aria-hidden>/</span>
         <span className="text-ink truncate max-w-[200px]">{race.name}</span>
       </nav>
 
       {/* Hero */}
       <section className="mb-14">
-        <div className="grid lg:grid-cols-[1fr_320px] gap-10 items-end">
+        <div className={photo ? 'grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-12' : ''}>
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-5">
-              <Flag country={race.country} size={36} className="rounded-sm" />
-              {race.badge && (
-                <span className={badge()}>
-                  {BADGE_LABELS[race.badge] ?? race.badge}
-                </span>
-              )}
-            </div>
+            {race.badge && <p className={`${badge()} mb-4`}>{BADGE_LABELS[race.badge] ?? race.badge}</p>}
 
             <h1 className="mb-3 font-display text-5xl font-bold leading-none text-ink sm:text-7xl">
               {race.name}
@@ -122,50 +118,41 @@ export default async function RaceDetailPage({ params }: Props) {
             </ul>
 
             <p className="text-base text-ink leading-relaxed max-w-2xl">{race.description}</p>
-            {race.tagline && (
-              <p className="mt-3 text-sm font-bold text-muted">{race.tagline}</p>
-            )}
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href={ctaHref} className={button('primary', 'lg')}>
+                この大会の遠征プランを作る
+                <Icon name="arrowRight" size={20} />
+              </Link>
+              {race.website && (
+                <a
+                  href={race.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${link} inline-flex min-h-[44px] items-center gap-1.5 text-sm`}
+                >
+                  公式サイト
+                  <Icon name="external" size={16} />
+                </a>
+              )}
+            </div>
           </div>
 
-          {/* At a glance */}
-          <aside className={`${card} p-5`}>
-            <h2 className="mb-4 text-base font-bold text-ink">遠征の目安</h2>
-            <dl className="space-y-3 text-sm">
-              {travel.jetLag && (
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted">時差</dt>
-                  <dd className="font-bold text-ink text-right">
-                    {travel.jetLag.offsetHours === 0
-                      ? 'なし'
-                      : `${travel.jetLag.offsetHours > 0 ? '+' : '−'}${Math.abs(travel.jetLag.offsetHours)}時間`}
-                  </dd>
-                </div>
-              )}
-              {travel.flightHours !== undefined && race.country !== 'Japan' && (
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted">直行便換算</dt>
-                  <dd className="font-bold text-ink">約{travel.flightHours}時間</dd>
-                </div>
-              )}
-              {travel.country && (
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted">通貨</dt>
-                  <dd className="font-bold text-ink">{travel.country.currency.code}</dd>
-                </div>
-              )}
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted">現地入り</dt>
-                <dd className="font-bold text-ink">{travel.arrivalDays}日前</dd>
+          {photo && (
+            <figure>
+              <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-sunken">
+                <Image
+                  src={photoUrl(photo, 1200)}
+                  alt={photo.place}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 416px, 100vw"
+                  className="object-cover"
+                />
               </div>
-            </dl>
-            <Link
-              href={ctaHref}
-              className={`${button('primary')} mt-5 w-full`}
-            >
-              遠征プランを作る
-              <Icon name="arrowRight" />
-            </Link>
-          </aside>
+              <figcaption className="mt-2 text-xs text-muted">開催地の風景（撮影：{photo.author}）</figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
@@ -219,16 +206,6 @@ export default async function RaceDetailPage({ params }: Props) {
           </Link>
           <p className="mt-4 text-sm text-muted-on-dark">出発地とパスポートは次の画面で選べます。</p>
         </section>
-
-        {race.website && (
-          <section aria-labelledby="official-heading">
-            <SectionHeading id="official-heading" title="公式サイト" />
-            <a href={race.website} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-2 break-all text-sm`}>
-              {race.website}
-              <Icon name="external" size={16} />
-            </a>
-          </section>
-        )}
 
         {related.length > 0 && (
           <section aria-labelledby="related-heading">

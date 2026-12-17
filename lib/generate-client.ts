@@ -7,7 +7,15 @@ export interface GenerateResult {
   fromCache: boolean;
 }
 
-const FALLBACK_ERROR = '通信が途中で切れました。もう一度お試しください。';
+// The server finishes and stores a plan even when the connection drops (see the route), so
+// asking again with the same conditions is free once it is done.
+const FALLBACK_ERROR =
+  '通信が切れました。電波の状況を確認して、同じ条件でもう一度お試しください。プランができあがっていれば、すぐに表示します。';
+
+/** fetch and stream reads fail with the browser's own English message; never show that. */
+const connectionLost = (): never => {
+  throw new Error(FALLBACK_ERROR);
+};
 
 /**
  * Calls POST /api/generate. A cache hit (or an error) comes back as JSON; a fresh
@@ -23,19 +31,22 @@ export async function requestBriefing(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
-  });
+  }).catch(connectionLost);
 
   const contentType = res.headers.get('content-type') ?? '';
   if (!contentType.includes('application/x-ndjson')) {
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || data.status !== 'success') {
-      throw new Error(data?.error || 'エラーが発生しました');
+      throw new Error(data?.error || 'サーバーでエラーが発生しました。時間をおいてもう一度お試しください。');
     }
     return { id: data.id, briefing: data.briefing, fromCache: Boolean(data.fromCache) };
   }
 
   if (!res.body) throw new Error(FALLBACK_ERROR);
-  for await (const event of readNdjson<GenerateEvent>(res.body)) {
+  const events = readNdjson<GenerateEvent>(res.body)[Symbol.asyncIterator]();
+  for (;;) {
+    const { value: event, done } = await events.next().catch(connectionLost);
+    if (done) break;
     switch (event.type) {
       case 'search':
       case 'sources':

@@ -28,7 +28,7 @@
 - 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
 - 生成のレート制限（キャッシュミス時のみ IP ごと 5回/時）
 - 56大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
-- 各レース個別ページ SSG（56 ページ）= 大会ガイド: At a glance、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
+- 各レース個別ページ SSG（56 ページ）= 大会ガイド: 概要、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
 - **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。26か国
 - **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
 - **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
@@ -47,7 +47,7 @@
 - ホーム入力例ボタン（IRONMAN Texas / Berlin / HYROX）
 - 動的 OGP 画像（Edge runtime、X/LINE シェア時のカード）
 - カスタム 404 ページ
-- モバイル用 FAB TOC（結果ページのセクションジャンプ）
+- 結果ページの目次（PCは左、スマホは固定タブ＋シート）
 - アクセシビリティ: focus-visible リング、skip-to-content リンク、aria-* 整備
 - ライト固定のデザインシステム（`DESIGN.md`、フォレスト＋ライム）
 
@@ -146,8 +146,8 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 195件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 86件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts                 # Vitest 単体テスト 196件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 90件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -232,7 +232,7 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 195 tests（ネットワーク不要）
+npm test             # 196 tests（ネットワーク不要）
 npm run test:e2e     # 要 npm run build。86 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
@@ -269,7 +269,7 @@ npm run build        # 本番ビルド検証
 - → 旧 URL は Remove 推奨（SEO 重複回避）
 
 ### Edge runtime と絵文字
-- 以前は絵文字入り OGP が空 PNG になった。v0.4.0 の大会別 OG では国旗絵文字・日本語とも描画されることを確認済み（本番 /opengraph-image も日本語表示）
+- 以前は絵文字入り OGP が空 PNG になった。v0.4.0 の大会別 OG では日本語も描画されることを確認済み（本番 /opengraph-image も日本語表示）
 - 画面側の国旗絵文字は Windows で2文字表示になるので SVG（Flag コンポーネント）を使う
 
 ### プリレンダーとハイドレーション（v0.4.0）
@@ -296,7 +296,7 @@ npm run build        # 本番ビルド検証
 
 ### コスト変動なしで効くもの
 - **2レース比較**: "Texas vs Cozumel どっち" UI、1日
-- **race detail に countdown 統合**: /races/[slug] にも巨大カウントダウン
+- **生成の中止ボタン**: 作成中に条件の間違いに気づいても戻れない。サーバー側の生成は止まらないため、費用の扱いを先に決める
 - **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
 - **生成品質の評価セット**: 代表的な大会 × パスポートの組で、モデル・プロンプト変更時の回帰チェック
 

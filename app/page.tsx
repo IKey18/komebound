@@ -84,7 +84,7 @@ export default function Home() {
       <section className="lg:relative">
         <div className={`${container} lg:flex lg:h-[430px] lg:items-center`}>
           <div className="pb-6 pt-8 sm:pt-12 lg:w-[44%] lg:pb-5 lg:pt-0">
-            <h1 className="text-[2.75rem] font-bold leading-[1.15] text-ink sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="text-[2.4rem] font-bold leading-[1.15] min-[360px]:text-[2.75rem] text-ink sm:text-6xl lg:text-[4.25rem]">
               世界を、
               <br />
               <span className="whitespace-nowrap">走りに行こう。</span>
@@ -98,7 +98,7 @@ export default function Home() {
                 <Icon name="check" size={16} />
                 無料・登録不要
               </span>
-              <Link href="/sample" className={`${link} inline-flex min-h-[32px] items-center`}>
+              <Link href="/sample" className={`${link} inline-flex min-h-[44px] items-center`}>
                 サンプルを見る
               </Link>
             </p>
@@ -135,7 +135,7 @@ export default function Home() {
         <section className="mt-16 sm:mt-24" aria-labelledby="upcoming-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <SectionHeading id="upcoming-heading" title="次の挑戦を探す" />
-            <Link href="/races" className={`${link} mb-5 inline-flex min-h-[32px] items-center gap-1.5 text-sm`}>
+            <Link href="/races" className={`${link} mb-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm`}>
               全{RACES.length}大会を見る
               <Icon name="arrowRight" size={16} />
             </Link>
@@ -175,11 +175,11 @@ export default function Home() {
                 <Flag country="Australia" size={16} />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-muted">実際のプラン（東京発）</p>
-                  <p className="truncate font-display text-2xl font-bold leading-tight text-ink">
+                  <p className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
                     {SAMPLE_BRIEFING.raceName}
                   </p>
                 </div>
-                <span className="text-sm font-bold text-moss underline underline-offset-4">全文を読む</span>
+                <span className="shrink-0 text-sm font-bold text-moss underline underline-offset-4">全文を読む</span>
               </div>
               <ul className="divide-y divide-line">
                 {sampleRows.map((row) => (
@@ -237,12 +237,12 @@ export default function Home() {
         <SectionHeading id="faq-heading" title="よくある質問" />
         <div className="divide-y divide-line border-y border-line">
           {FAQ.map((item) => (
-            <details key={item.q} className="group py-4 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-base font-bold text-ink">
+            <details key={item.q} className="group [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold text-ink">
                 {item.q}
                 <Icon name="plus" size={20} className="transition-transform group-open:rotate-45" />
               </summary>
-              <p className="mt-3 text-sm text-muted leading-relaxed">{item.a}</p>
+              <p className="pb-5 text-sm leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
         </div>

@@ -1,11 +1,12 @@
 import { ImageResponse } from 'next/og';
+import { BRAND, displayFont, Wordmark } from '@/lib/brand-image';
 
 export const runtime = 'edge';
-export const alt = 'KomeBound — 海外レース遠征プラン';
+export const alt = 'KomeBound — 海外レースの遠征準備を、ひとつに。';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OG() {
+export default async function OG() {
   return new ImageResponse(
     (
       <div
@@ -16,107 +17,23 @@ export default function OG() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px 80px',
-          background: '#09090b',
-          backgroundImage:
-            'radial-gradient(ellipse at top left, rgba(163, 230, 53, 0.18), transparent 60%), radial-gradient(ellipse at bottom right, rgba(34, 211, 238, 0.12), transparent 60%)',
-          color: '#fafafa',
-          fontFamily: 'sans-serif',
+          background: BRAND.forest,
+          color: BRAND.white,
         }}
       >
-        {/* Top: badge + brand */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 14,
-              padding: '10px 22px',
-              borderRadius: 999,
-              border: '1px solid rgba(163, 230, 53, 0.5)',
-              background: 'rgba(163, 230, 53, 0.08)',
-              fontSize: 22,
-              letterSpacing: '0.2em',
-              color: '#bef264',
-              fontWeight: 700,
-            }}
-          >
-            <div style={{ width: 12, height: 12, borderRadius: 999, background: '#a3e635' }} />
-            RACE TRIP PLAN
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              fontSize: 36,
-              fontWeight: 900,
-              letterSpacing: '0.2em',
-            }}
-          >
-            <span>KOME</span>
-            <span style={{ color: '#a3e635' }}>BOUND</span>
-          </div>
+        <Wordmark size={56} />
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', fontSize: 108, fontWeight: 700, lineHeight: 1.15 }}>世界を、</div>
+          <div style={{ display: 'flex', fontSize: 108, fontWeight: 700, lineHeight: 1.15 }}>走りに行こう。</div>
         </div>
-
-        {/* Middle: headline */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div
-            style={{
-              fontSize: 112,
-              fontWeight: 900,
-              letterSpacing: '-0.04em',
-              lineHeight: 1,
-            }}
-          >
-            海外レースを、
+        <div style={{ display: 'flex', flexDirection: 'column', borderTop: `2px solid ${BRAND.line}`, paddingTop: 28 }}>
+          <div style={{ display: 'flex', fontSize: 36, fontWeight: 700, color: BRAND.lime }}>海外レースの遠征準備を、ひとつに。</div>
+          <div style={{ display: 'flex', fontSize: 28, marginTop: 10, color: BRAND.mutedOnDark }}>
+            ビザ・移動・宿・食事・天気・機材輸送を1ページに
           </div>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 112,
-              fontWeight: 900,
-              letterSpacing: '-0.04em',
-              lineHeight: 1,
-            }}
-          >
-            <span
-              style={{
-                background: 'linear-gradient(90deg, #67e8f9, #6ee7b7, #bef264)',
-                backgroundClip: 'text',
-                color: 'transparent',
-              }}
-            >
-              迷わず
-            </span>
-            <span>走れ。</span>
-          </div>
-          <div style={{ fontSize: 30, color: '#a1a1aa', marginTop: 16 }}>
-            ビザ・移動・食事・天気・機材輸送・通貨。9セクションを1ページに集約。
-          </div>
-        </div>
-
-        {/* Bottom: sport tags */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 28,
-            fontSize: 24,
-            fontWeight: 800,
-            color: '#71717a',
-            letterSpacing: '0.22em',
-          }}
-        >
-          <span>TRIATHLON</span>
-          <span style={{ color: '#3f3f46' }}>/</span>
-          <span>MARATHON</span>
-          <span style={{ color: '#3f3f46' }}>/</span>
-          <span>HYROX</span>
-          <span style={{ color: '#3f3f46' }}>/</span>
-          <span>ULTRA</span>
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: await displayFont('KOMEBOUND.') },
   );
 }

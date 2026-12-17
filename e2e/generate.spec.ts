@@ -70,6 +70,42 @@ test.describe('plan generation', () => {
     await expect(page.getByLabel(/レース名/)).toHaveValue('Gold Coast Marathon');
   });
 
+  test('a lost connection is explained in Japanese, on screen, and can be retried', async ({ page }) => {
+    await page.route('**/api/generate', (route) => route.abort('internetdisconnected'));
+    await page.goto('/');
+    await fillForm(page, 'Gold Coast Marathon');
+    const submit = page.getByRole('button', { name: /遠征プランを作成/ });
+    await submit.click();
+
+    const alert = page.getByRole('alert').filter({ hasText: 'プランを作成できませんでした' });
+    await expect(alert).toContainText('通信が切れました');
+    await expect(alert).not.toContainText('fetch');
+    // On phones the message used to appear below the fold.
+    await expect(alert).toBeInViewport({ ratio: 1 });
+    await expect(alert).toBeFocused();
+
+    await page.unroute('**/api/generate');
+    await stubGeneration(page, [{ type: 'done', id: BRIEFING_ID, briefing: BRIEFING }]);
+    await submit.click();
+    await expect(page).toHaveURL(`/briefing/${BRIEFING_ID}`);
+  });
+
+  test('a finished plan opens even when the browser cannot store it', async ({ page }) => {
+    await page.addInitScript(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    });
+    await page.route('**/api/briefing/**', (route) =>
+      route.fulfill({ json: { status: 'success', briefing: BRIEFING } }),
+    );
+    await stubGeneration(page, [{ type: 'done', id: BRIEFING_ID, briefing: BRIEFING }]);
+    await page.goto('/');
+    await fillForm(page, 'Gold Coast Marathon');
+    await page.getByRole('button', { name: /遠征プランを作成/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: BRIEFING.raceName })).toBeVisible();
+  });
+
   test('explains the rate limit', async ({ page }) => {
     await page.route('**/api/generate', (route) =>
       route.fulfill({

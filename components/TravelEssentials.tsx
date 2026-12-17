@@ -102,7 +102,7 @@ export default function TravelEssentials({ travel, whenLabel, fromJapan = true, 
                 href={country.entry.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${link} inline-flex items-center gap-1`}
+                className={`${link} inline-flex min-h-[44px] items-center gap-1 sm:min-h-[32px]`}
               >
                 公式サイトで確認
                 <Icon name="external" size={14} />

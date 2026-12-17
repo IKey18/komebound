@@ -16,7 +16,7 @@ const PROJECT = [
   { href: `${REPO}/issues`, label: 'ご意見・不具合の報告' },
 ];
 
-const linkClass = 'inline-flex min-h-[32px] items-center gap-1.5 text-sm hover:underline underline-offset-4';
+const linkClass = 'inline-flex min-h-[44px] items-center sm:min-h-[32px] gap-1.5 text-sm hover:underline underline-offset-4';
 
 export default function SiteFooter() {
   return (
@@ -24,10 +24,10 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
           <div>
-            <Link href="/" className="inline-block" aria-label="KomeBound ホーム">
+            <Link href="/" className="inline-flex min-h-[44px] items-center" aria-label="KomeBound ホーム">
               <Logo className="text-2xl" />
             </Link>
-            <p className="mt-3 text-sm text-muted-on-dark">海外レースの遠征準備を、ひとつに。</p>
+            <p className="mt-1 text-sm text-muted-on-dark">海外レースの遠征準備を、ひとつに。</p>
           </div>
           <div className="flex flex-wrap gap-x-16 gap-y-8">
             <nav aria-label="ページ">

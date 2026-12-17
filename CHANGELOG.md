@@ -59,6 +59,21 @@
 - The photo behind the race name, which did not show that race, is gone
 - Unit tests 176 → 195, E2E 74 → 86
 
+### Phase 5: audit
+
+- Fixed: on phones a failed plan looked as if nothing had happened, because the message was below
+  the fold. It now takes the focus and scrolls into view
+- Fixed: a lost connection showed the browser's English "Failed to fetch". It now says what to do
+- Fixed: a finished plan was reported as failed when the browser could not store it
+- Race name suggestions work as a combobox for screen readers and close when the focus moves on
+- Shared images, app icons and favicon follow the design system
+- Race page: duplicate summary, English taglines and the separate "official site" section removed;
+  host city photo where there is one
+- About page: price and distance examples without a source removed, icon grids became a plain list
+- Larger tap targets, jet-lag plan text 12px → 14px, no sideways overflow at 320px
+- README screenshots retaken
+- Unit tests 195 → 196, E2E 86 → 90
+
 ## v0.4.3 — IRONMAN Vietnam (2026-12)
 
 - IRONMAN Vietnam (Da Nang, first held in 2026) added, with entry rules and travel data for

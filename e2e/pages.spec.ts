@@ -40,8 +40,20 @@ test.describe('pages', () => {
   test('home: race name suggestions come from the directory', async ({ page }) => {
     await page.goto('/');
     await page.getByLabel(/レース名/).fill('berlin');
-    await page.getByRole('button', { name: /BMW Berlin Marathon|Berlin Marathon/ }).first().click();
-    await expect(page.getByLabel(/レース名/)).toHaveValue(/Berlin/);
+    const name = page.getByRole('combobox', { name: /レース名/ });
+    await expect(name).toHaveAttribute('aria-expanded', 'true');
+    await page.getByRole('option', { name: /Berlin Marathon/ }).first().click();
+    await expect(name).toHaveValue(/Berlin/);
+
+    // The same with the keyboard, and the list does not stay open behind other fields.
+    await name.fill('ドイツ');
+    await name.press('ArrowDown');
+    await expect(page.getByRole('listbox', { name: '大会の候補' }).getByRole('option', { selected: true })).toHaveCount(1);
+    await name.press('Enter');
+    await expect(name).not.toHaveValue('ドイツ');
+    await name.fill('ドイツ');
+    await page.getByLabel(/出発都市/).focus();
+    await expect(page.getByRole('listbox', { name: '大会の候補' })).toHaveCount(0);
   });
 
   test('home: upcoming races, sample preview and FAQ', async ({ page }) => {
@@ -201,6 +213,7 @@ test.describe('pages', () => {
     await expect(page.getByRole('heading', { name: '渡航の基本' })).toBeVisible();
     // Brisbane has no DST, so the July time difference is always +1h.
     await expect(page.getByText('日本より1時間進んでいる')).toBeVisible();
+    await expect(page.getByRole('link', { name: '公式サイト', exact: true })).toBeVisible();
     await expect(page.getByText(/AUD/).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'レース日から逆算した準備' })).toBeVisible();
     await expect(page.getByText('RACE DAY')).toBeVisible();

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: "KomeBound — 海外レース遠征プラン",
   description:
-    "海外レース遠征の準備プランを1ページに。ビザ・移動・食事・天気・機材輸送・通貨・現地情報を集約。日本人アスリートのための遠征インテル。",
+    "海外レース遠征の準備プランを1ページに。ビザ・移動・食事・天気・機材輸送・通貨・現地情報をまとめ、参照元のリンクを付けます。",
 };
 
 export const viewport: Viewport = {

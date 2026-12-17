@@ -64,7 +64,25 @@ describe('requestBriefing', () => {
   it('fails clearly when the stream ends without a result', async () => {
     const fetchImpl = vi.fn(async () => ndjsonResponse({ type: 'search', query: 'x' }));
     await expect(requestBriefing(input, vi.fn(), fetchImpl as typeof fetch)).rejects.toThrow(
-      '通信が途中で切れました',
+      '通信が切れました',
     );
+  });
+
+  it('never shows the browser’s own message when the connection drops', async () => {
+    const offline = vi.fn(async () => {
+      throw new TypeError('Failed to fetch');
+    });
+    await expect(requestBriefing(input, vi.fn(), offline as typeof fetch)).rejects.toThrow('通信が切れました');
+
+    const cut = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(JSON.stringify({ type: 'search', query: 'x' }) + '\n'));
+      },
+      pull(controller) {
+        controller.error(new TypeError('network error'));
+      },
+    });
+    const dropped = vi.fn(async () => new Response(cut, { headers: { 'Content-Type': 'application/x-ndjson' } }));
+    await expect(requestBriefing(input, vi.fn(), dropped as typeof fetch)).rejects.toThrow('通信が切れました');
   });
 });

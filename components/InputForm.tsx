@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
-import { RACES } from '@/lib/races';
+import { Race, RACES } from '@/lib/races';
 import { matchesText } from '@/lib/race-filter';
 import { placeLabel } from '@/lib/race-places';
 import Flag from '@/components/Flag';
@@ -42,6 +42,7 @@ export default function InputForm() {
   const [activeIdx, setActiveIdx] = useState(-1);
   const [prefilled, setPrefilled] = useState(false);
   const raceWrapRef = useRef<HTMLDivElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
 
   const [form, setForm] = useState<BriefingInput>({
     raceName: '',
@@ -66,6 +67,7 @@ export default function InputForm() {
     if (!form.raceName.trim()) return [];
     return RACES.filter((r) => matchesText(r, form.raceName)).slice(0, 6);
   })();
+  const suggesting = showSuggest && suggestions.length > 0;
 
   useEffect(() => {
     const race = searchParams.get('race');
@@ -92,6 +94,17 @@ export default function InputForm() {
     setShowSuggest(false);
   };
 
+  // The form comes back scrolled to wherever it was, which on phones hides the message.
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
+
+  const pick = (race: Race) => {
+    setForm((f) => ({ ...f, raceName: race.name, sport: race.sport }));
+    setShowSuggest(false);
+    setActiveIdx(-1);
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -102,7 +115,11 @@ export default function InputForm() {
       const { id, briefing } = await requestBriefing(form, (event) =>
         setProgress((p) => applyProgress(p, event)),
       );
-      sessionStorage.setItem(`briefing_${id}`, JSON.stringify(briefing));
+      try {
+        sessionStorage.setItem(`briefing_${id}`, JSON.stringify(briefing));
+      } catch {
+        // Storage blocked or full: the result page loads the saved plan from the server.
+      }
       router.push(`/briefing/${id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'エラーが発生しました');
@@ -122,7 +139,12 @@ export default function InputForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-      <div ref={raceWrapRef}>
+      <div
+        ref={raceWrapRef}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setShowSuggest(false);
+        }}
+      >
         {prefilled && (
           <p className="mb-3 flex items-center gap-2 text-sm font-bold text-moss">
             <Icon name="check" size={16} />
@@ -135,7 +157,7 @@ export default function InputForm() {
           </label>
           <Link
             href="/races"
-            className={`${link} text-sm`}
+            className={`${link} -my-3 inline-flex min-h-[44px] items-center text-sm`}
           >
             一覧から探す
           </Link>
@@ -146,6 +168,11 @@ export default function InputForm() {
             type="text"
             required
             autoComplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={suggesting}
+            aria-controls="race-suggestions"
+            aria-activedescendant={suggesting && activeIdx >= 0 ? `race-option-${activeIdx}` : undefined}
             placeholder="大会名・開催地"
             className={field}
             value={form.raceName}
@@ -156,7 +183,7 @@ export default function InputForm() {
             }}
             onFocus={() => setShowSuggest(true)}
             onKeyDown={(e) => {
-              if (!showSuggest || suggestions.length === 0) return;
+              if (!suggesting) return;
               if (e.key === 'ArrowDown') {
                 e.preventDefault();
                 setActiveIdx((i) => Math.min(i + 1, suggestions.length - 1));
@@ -165,31 +192,28 @@ export default function InputForm() {
                 setActiveIdx((i) => Math.max(i - 1, -1));
               } else if (e.key === 'Enter' && activeIdx >= 0) {
                 e.preventDefault();
-                const r = suggestions[activeIdx];
-                setForm({ ...form, raceName: r.name, sport: r.sport });
-                setShowSuggest(false);
+                pick(suggestions[activeIdx]);
               } else if (e.key === 'Escape') {
                 setShowSuggest(false);
               }
             }}
           />
 
-          {showSuggest && suggestions.length > 0 && (
-            <ul className="absolute z-30 left-0 right-0 mt-1 max-h-72 overflow-auto rounded-lg border border-control bg-surface shadow-overlay">
+          {suggesting && (
+            <div className="absolute z-30 left-0 right-0 mt-1 max-h-72 overflow-auto rounded-lg border border-control bg-surface shadow-overlay">
+              <ul id="race-suggestions" role="listbox" aria-label="大会の候補">
               {suggestions.map((r, i) => (
-                <li key={r.slug}>
-                  <button
-                    type="button"
+                  <li
+                    key={r.slug}
+                    id={`race-option-${i}`}
+                    role="option"
+                    aria-selected={activeIdx === i}
                     onMouseEnter={() => setActiveIdx(i)}
-                    onClick={() => {
-                      setForm({ ...form, raceName: r.name, sport: r.sport });
-                      setShowSuggest(false);
-                    }}
+                    onMouseDown={(e) => e.preventDefault() /* keep focus in the field */}
+                    onClick={() => pick(r)}
                     className={
-                      'w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ' +
-                      (activeIdx === i
-                        ? 'bg-sunken'
-                        : 'hover:bg-sunken')
+                      'flex cursor-pointer items-center gap-3 px-3 py-2.5 text-left ' +
+                      (activeIdx === i ? 'bg-sunken' : 'hover:bg-sunken')
                     }
                   >
                     <Flag country={r.country} size={14} />
@@ -198,23 +222,21 @@ export default function InputForm() {
                         {r.name}
                       </span>
                       <span className="block text-xs text-muted">
-                        {placeLabel(r)} · {r.month}月
+                        {placeLabel(r)} / {r.month}月
                       </span>
                     </span>
                     <Icon name={SPORT_ICONS[r.sport]} />
-                  </button>
-                </li>
+                  </li>
               ))}
-              <li className="border-t border-line">
+              </ul>
                 <Link
                   href="/races"
-                  className="flex min-h-[44px] items-center justify-between px-3 text-sm font-bold text-ink hover:bg-sunken"
+                  className="flex border-t border-line min-h-[44px] items-center justify-between px-3 text-sm font-bold text-ink hover:bg-sunken"
                 >
                   大会一覧をすべて見る
                   <Icon name="arrowRight" />
                 </Link>
-              </li>
-            </ul>
+            </div>
           )}
         </div>
         <p className="mt-1.5 text-sm text-muted">
@@ -231,7 +253,7 @@ export default function InputForm() {
                 key={ex.race}
                 type="button"
                 onClick={() => fillExample(ex.race, ex.sport)}
-                className="inline-flex min-h-[32px] items-center rounded border border-line bg-surface px-2.5 text-sm text-ink hover:border-ink"
+                className="inline-flex min-h-[40px] items-center rounded border border-line sm:min-h-[32px] bg-surface px-2.5 text-sm text-ink hover:border-ink"
               >
                 {ex.label}
               </button>
@@ -338,7 +360,7 @@ export default function InputForm() {
       </div>
 
       {error && (
-        <div role="alert" className="flex items-start gap-3 rounded-md border border-danger bg-danger-soft p-4 text-danger">
+        <div ref={errorRef} tabIndex={-1} role="alert" className="scroll-my-24 flex items-start gap-3 rounded-md border border-danger bg-danger-soft p-4 text-danger">
           <Icon name="alert" size={20} className="mt-0.5" />
           <div className="min-w-0 flex-1">
             <p className="mb-1 text-sm font-bold">プランを作成できませんでした</p>
@@ -346,7 +368,7 @@ export default function InputForm() {
             <button
               type="button"
               onClick={() => setError(null)}
-              className="mt-3 text-sm font-bold underline underline-offset-4"
+              className="mt-1 inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4"
             >
               閉じる
             </button>
