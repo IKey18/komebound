@@ -133,7 +133,7 @@ flowchart TB
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
 | Rendering | SSG (56 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (176 unit) / Playwright (74 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
+| Quality | Vitest (195 unit) / Playwright (86 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -212,8 +212,8 @@ flowchart TB
 
 | 層 | ツール | 何を保証するか |
 |---|---|---|
-| ロジック | Vitest 176件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
-| E2E | Playwright 64件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
+| ロジック | Vitest 195件 | JSON 抽出・検証、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
+| E2E | Playwright 86件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
 | アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.2 AA の serious / critical 違反ゼロ |
 
 生成 API はブラウザ内でスタブするので、**CI は API キー不要・コストゼロ**。
@@ -287,11 +287,14 @@ components/
   InputForm.tsx             # 入力 + オートコンプリート
   RaceRow.tsx               # ディレクトリの1行
   RaceList.tsx              # フィルタ + 検索
-  BriefingReport.tsx        # 結果ページ（フェーズ別構造化）
+  BriefingReport.tsx        # 結果ページ（概要・準備・渡航・現地）
   BriefingClient.tsx        # 結果ページ クライアント側ロジック
-  SectionCard.tsx           # 折りたたみ式セクション
-  SourceChips.tsx           # 出典リンク（URL 検証済みのみ表示）
-  AppsCard.tsx              # 現地アプリ専用カード
+  PlanSection.tsx           # プランの1項目（本文・未確認の印・出典）
+  PlanNav.tsx               # 目次（PC は左、スマホは固定タブ + シート）
+  NextStep.tsx              # 次にやること
+  CriticalInfo.tsx          # 優先して確認すること（法律・規則 / 推奨 / 未確認）
+  SourceChips.tsx           # 出典リンク（URL 検証済みのみ表示。公的機関・大会公式を区別）
+  AppList.tsx               # 現地アプリの一覧
   WorldMap.tsx              # 世界地図（Leaflet を client のみで遅延読み込み）
   Checklist.tsx             # スポーツ別チェックリスト
   ShareBar.tsx              # シェア + PDF
@@ -319,6 +322,8 @@ lib/
   countries.ts              # 国ごとの入国条件・通貨・電源・緊急番号（日本国籍向け）
   travel.ts                 # 時差（夏時間対応）・距離・時差ボケの向き・現地入り日数
   prep-timeline.ts          # 準備タイムライン
+  plan-view.ts              # プランの読み方（未確認の検出・出典の分類・次にやること）
+  checklist.ts              # チェック項目と、ブラウザへの保存
   jetlag-plan.ts            # 時差調整プラン
   sample.ts / text.ts       # サンプルプラン / 本文の要約行
   types.ts                  # 型定義

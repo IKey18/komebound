@@ -21,6 +21,7 @@ import RaceRow, { cachedTravel, ROW_COLUMNS } from './RaceRow';
 import { rememberRaceQuery } from './RacesLink';
 import WorldMap from './WorldMap';
 import Icon from './ui/Icon';
+import Sheet from './ui/Sheet';
 import { button, field, link, toggle } from './ui/styles';
 
 const flightHours = (race: Race) => cachedTravel(race).flightHours ?? Infinity;
@@ -227,16 +228,29 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
       </div>
 
       {sheetOpen && (
-        <FilterSheet
-          query={query}
-          count={races.length}
-          onChange={setQuery}
-          onClear={() => setQuery({ ...query, sports: [], regions: [], months: [] })}
+        <Sheet
+          title="絞り込み"
           onClose={() => {
             setSheetOpen(false);
             change(query);
           }}
-        />
+          footer={(close) => (
+            <>
+              <button
+                type="button"
+                onClick={() => setQuery({ ...query, sports: [], regions: [], months: [] })}
+                className={`${button('secondary')} shrink-0`}
+              >
+                解除
+              </button>
+              <button type="button" onClick={close} className={`${button('primary')} flex-1`}>
+                {races.length}大会を表示
+              </button>
+            </>
+          )}
+        >
+          {() => <RaceFilters query={query} onChange={setQuery} />}
+        </Sheet>
       )}
     </div>
   );
@@ -258,68 +272,6 @@ function ViewToggle({ query, onChange }: { query: RaceQuery; onChange: (next: Ra
         </button>
       ))}
     </div>
-  );
-}
-
-interface SheetProps {
-  query: RaceQuery;
-  count: number;
-  onChange: (next: RaceQuery) => void;
-  onClear: () => void;
-  onClose: () => void;
-}
-
-/** Filters on small screens. A native modal dialog: focus trap, Esc and focus return built in. */
-function FilterSheet({ query, count, onChange, onClear, onClose }: SheetProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    const root = document.documentElement;
-    dialog?.showModal();
-    root.style.overflow = 'hidden';
-    return () => {
-      root.style.overflow = '';
-    };
-  }, []);
-
-  const close = () => ref.current?.close();
-
-  return (
-    <dialog
-      ref={ref}
-      aria-labelledby="filter-sheet-title"
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && close()}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto w-full max-w-lg rounded-t-lg bg-paper p-0 text-ink shadow-overlay backdrop:bg-forest/60"
-    >
-      <div className="flex max-h-[85dvh] flex-col">
-        <div className="flex items-center justify-between border-b border-line py-2 pl-5 pr-3">
-          <h2 id="filter-sheet-title" className="text-base font-bold">
-            絞り込み
-          </h2>
-          <button
-            type="button"
-            onClick={close}
-            aria-label="閉じる"
-            className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-sunken"
-          >
-            <Icon name="close" size={20} />
-          </button>
-        </div>
-        <div className="overflow-y-auto overscroll-contain px-5 py-5">
-          <RaceFilters query={query} onChange={onChange} />
-        </div>
-        <div className="flex items-center gap-3 border-t border-line px-5 py-3">
-          <button type="button" onClick={onClear} className={`${button('secondary')} shrink-0`}>
-            解除
-          </button>
-          <button type="button" onClick={close} className={`${button('primary')} flex-1`}>
-            {count}大会を表示
-          </button>
-        </div>
-      </div>
-    </dialog>
   );
 }
 

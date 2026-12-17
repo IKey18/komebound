@@ -7,6 +7,10 @@ export interface TimelineItem {
   title: string;
   detail: string;
   tag: 'entry' | 'travel' | 'gear' | 'body' | 'race';
+  /** Checklist items (components/Checklist.tsx) that complete this step. */
+  tasks?: string[];
+  /** The date is a real deadline from the plan, not a rule of thumb. */
+  deadline?: boolean;
 }
 
 interface TimelineOptions {
@@ -47,6 +51,7 @@ export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: 
           ? 'トランジションとスタート地点の近くから埋まる。キャンセル無料プランで先に確保'
           : 'スタート地点に歩ける範囲から埋まる。キャンセル無料プランで先に確保',
       tag: 'travel',
+      tasks: ['hotel'],
     },
     {
       daysBefore: 90,
@@ -56,18 +61,21 @@ export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: 
           ? 'バイク輸送の料金と事前申請の要否を航空会社ごとに比較してから決める'
           : '到着日はレースの' + arrivalDays + '日前を目安に',
       tag: 'travel',
+      tasks: sport === 'triathlon' ? ['flight', 'bike_ship'] : ['flight'],
     },
     {
       daysBefore: 60,
       title: '海外旅行保険',
       detail: 'レース中の事故・救急搬送が補償対象かを確認（競技中は対象外の保険もある）',
       tag: 'travel',
+      tasks: ['insurance'],
     },
     {
       daysBefore: 30,
       title: '入国手続き・決済・通信',
       detail: `${entrySummary ? entrySummary + '。' : '入国条件を公式で確認。'}クレジットカード2枚とeSIMを用意`,
       tag: 'entry',
+      tasks: ['visa', 'forex', 'esim'],
     },
     { daysBefore: 21, title: '機材の最終準備', detail: GEAR_CHECK[sport], tag: 'gear' },
   ];
@@ -90,12 +98,13 @@ export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: 
       title: '補給食・常備薬をパッキング',
       detail: '使い慣れたジェルやサプリは現地で手に入らないことが多い。肉エキス入り食品は持ち込み禁止の国もある',
       tag: 'gear',
+      tasks: ['nutrition', 'first_aid'],
     },
     {
       daysBefore: arrivalDays,
       title: '現地入り',
       detail: jetLag && jetLag.shiftHours >= 3
-        ? `時差${jetLag.shiftHours}時間。到着日は日光を浴びて現地時間で過ごす`
+        ? `体内時計で約${jetLag.shiftHours}時間のずれ。到着日は日光を浴びて現地時間で過ごす`
         : '移動の疲れを抜くため、軽いジョグで体をほぐす',
       tag: 'travel',
     },

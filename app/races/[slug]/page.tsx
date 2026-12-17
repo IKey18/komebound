@@ -187,14 +187,14 @@ export default async function RaceDetailPage({ params }: Props) {
           />
           {jetLagPlan ? (
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6 items-start">
-              <PrepTimeline items={timeline} />
+              <PrepTimeline items={timeline} arrivalDays={travel.arrivalDays} />
               <div className="lg:sticky lg:top-24">
                 <JetLagPlan plan={jetLagPlan} arrivalDays={travel.arrivalDays} />
               </div>
             </div>
           ) : (
             <div className="max-w-3xl">
-              <PrepTimeline items={timeline} />
+              <PrepTimeline items={timeline} arrivalDays={travel.arrivalDays} />
             </div>
           )}
         </section>

@@ -3,7 +3,7 @@
 import { Briefing } from '@/lib/types';
 import { safeHttpUrl } from '@/lib/safe-url';
 import Icon from './ui/Icon';
-import { button } from './ui/styles';
+import { link } from './ui/styles';
 
 interface Props {
   briefing: Briefing;
@@ -71,11 +71,12 @@ export default function AddToCalendarButton({ briefing }: Props) {
   return (
     <button
       onClick={handleClick}
-      className={button('onDark', 'sm')}
-      title="カレンダーに追加（.ics ダウンロード）"
+      type="button"
+      className={`${link} inline-flex min-h-[40px] items-center gap-1.5 text-sm`}
+      title="カレンダー用のファイル（.ics）をダウンロード"
     >
-      <Icon name="calendar" />
-      カレンダー追加
+      <Icon name="calendar" size={16} />
+      カレンダーに追加
     </button>
   );
 }

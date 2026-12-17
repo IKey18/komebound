@@ -1,329 +1,413 @@
 'use client';
 
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import { Briefing, BRIEFING_PHASES, RegistrationStatus } from '@/lib/types';
-import SectionCard from './SectionCard';
-import SectionHeading from './SectionHeading';
-import Icon, { SECTION_ICONS } from './ui/Icon';
-import { button, cardLink } from './ui/styles';
-import { plainTitle, previewLine } from '@/lib/text';
-import AppsCard from './AppsCard';
-import ShareBar from './ShareBar';
-import MobileToc from './MobileToc';
-import Countdown from './Countdown';
-import AddToCalendarButton from './AddToCalendarButton';
-import QuickLinks from './QuickLinks';
-import Checklist from './Checklist';
-import { safeHttpUrl } from '@/lib/safe-url';
-import { findRaceByName, raceTravel, typicalRaceDate } from '@/lib/travel';
-import { buildPrepTimeline } from '@/lib/prep-timeline';
-import TravelEssentials from './TravelEssentials';
-import PrepTimeline from './PrepTimeline';
-import JetLagPlan from './JetLagPlan';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useChecklist } from '@/lib/checklist';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
+import {
+  classifySources,
+  criticalItems,
+  daysBetween,
+  parseDay,
+  shortDate,
+  stepProgress,
+  withEntryDeadline,
+} from '@/lib/plan-view';
+import { addDays, buildPrepTimeline } from '@/lib/prep-timeline';
+import { distanceLabel } from '@/lib/race-filter';
+import { placeLabel } from '@/lib/race-places';
+import { safeHttpUrl } from '@/lib/safe-url';
+import { plainTitle } from '@/lib/text';
+import { findRaceByName, raceTravel, typicalRaceDate } from '@/lib/travel';
+import { Briefing, BRIEFING_PHASES, RegistrationStatus, SECTION_TITLES, SPORT_LABELS } from '@/lib/types';
+import AddToCalendarButton from './AddToCalendarButton';
+import Checklist from './Checklist';
+import CriticalInfo from './CriticalInfo';
+import JetLagPlan from './JetLagPlan';
+import NextStep from './NextStep';
+import { NavGroup, PlanSidebar, PlanTabs } from './PlanNav';
+import PlanSection from './PlanSection';
+import PrepTimeline from './PrepTimeline';
+import QuickLinks from './QuickLinks';
+import { offsetLabel } from './RaceRow';
+import SectionHeading from './SectionHeading';
+import ShareBar from './ShareBar';
+import TravelEssentials from './TravelEssentials';
+import Icon, { IconName, SPORT_ICONS } from './ui/Icon';
+import { card, link } from './ui/styles';
 
-const TLDR_KEYS = ['visa', 'weather', 'equipment'] as const;
-const TLDR_LABELS: Record<(typeof TLDR_KEYS)[number], string> = {
-  visa: '入国',
-  weather: '気候',
-  equipment: '機材',
+const STATUS_LABEL: Record<RegistrationStatus, string> = {
+  open: '受付中',
+  closed: '受付終了・開催待ち',
+  not_yet: '受付開始前',
+  completed: '開催終了',
+  unknown: '未確認（公式サイトで要確認）',
 };
-const DEFAULT_OPEN_KEYS = new Set(['visa', 'weather', 'equipment']);
 
-interface BriefingReportProps {
+const GROUP_ICONS: Record<string, IconName> = { pre: 'check', travel: 'plane', local: 'pin' };
+/** The first group now also holds the checklist and timeline, hence "準備" instead of "出発前". */
+const GROUP_LABELS: Record<string, string> = { pre: '準備', travel: '渡航', local: '現地' };
+
+const longDate = (d: Date) =>
+  `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日${shortDate(d).replace(/^[^(]+/, '')}`;
+const isJapan = (value: string | undefined) => value === undefined || value === '日本' || value === 'Japan';
+
+interface Props {
   briefing: Briefing;
   briefingId: string;
+  /** The public example: no "new plan" link, because the page has its own. */
+  sample?: boolean;
 }
 
-const HERO_IMAGE_BY_SPORT: Record<string, string> = {
-  triathlon: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=2400&q=70&auto=format&fit=crop',
-  marathon: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=2400&q=70&auto=format&fit=crop',
-  hyrox: 'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=2400&q=70&auto=format&fit=crop',
-  ultramarathon: 'https://images.unsplash.com/photo-1486218119243-13883505764c?w=2400&q=70&auto=format&fit=crop',
-  other: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=2400&q=70&auto=format&fit=crop',
-};
+export default function BriefingReport({ briefing, briefingId, sample = false }: Props) {
+  // Read after mount, so the prerendered sample never disagrees with the browser.
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    const now = new Date();
+    setToday(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+  }, []);
+  const { checked, setItems, saved } = useChecklist(briefingId);
 
-const STATUS_CONFIG: Record<RegistrationStatus, { label: string; dot: string }> = {
-  open: { label: '申込受付中', dot: 'bg-lime' },
-  closed: { label: '申込終了・開催待ち', dot: 'bg-control' },
-  not_yet: { label: '申込開始前', dot: 'border-2 border-lime' },
-  completed: { label: '開催終了', dot: 'bg-control' },
-  unknown: { label: '申込状況は公式で要確認', dot: 'border-2 border-muted-on-dark' },
-};
-
-function daysUntil(dateStr: string | undefined, now: number | null): number | null {
-  if (!dateStr || now === null) return null;
-  const t = Date.parse(dateStr);
-  if (Number.isNaN(t)) return null;
-  return Math.ceil((t - now) / (1000 * 60 * 60 * 24));
-}
-
-export default function BriefingReport({ briefing, briefingId }: BriefingReportProps) {
-  const generatedDate = new Date(briefing.generatedAt).toLocaleString('ja-JP', {
+  const { input, raceMeta: meta } = briefing;
+  const readOn = new Date(briefing.generatedAt).toLocaleDateString('ja-JP', {
     year: 'numeric',
-    month: 'short',
+    month: 'long',
     day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    // Fixed zone: the sample page is prerendered on a UTC server.
-    timeZone: 'Asia/Tokyo',
+    timeZone: 'Asia/Tokyo', // the sample is prerendered on a UTC server
   });
 
-  // Anything that depends on the current time is computed after mount, so prerendered
-  // HTML (the sample page) never disagrees with the browser.
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => setNow(Date.now()), []);
+  // Facts from the directory; a race that is not listed simply shows fewer of them.
+  const race = findRaceByName(briefing.raceName);
+  const raceDay = useMemo(() => parseDay(meta?.raceDate), [meta?.raceDate]);
+  const travel = useMemo(
+    () => (race ? raceTravel(race, raceDay ? new Date(raceDay.getTime() + 12 * 3600_000) : typicalRaceDate(race)) : undefined),
+    [race, raceDay],
+  );
+  // Time difference, flight time and arrival advice are all measured from Japan.
+  const fromJapan = isJapan(input?.departureCountry);
+  const japanesePassport = isJapan(input?.passportCountry);
+  const sport = input?.sport ?? race?.sport ?? 'other';
+  const lag = fromJapan ? travel?.jetLag : undefined;
+  const arrivalDays = (fromJapan && travel?.arrivalDays) || 3;
 
-  const meta = briefing.raceMeta;
-  const status = meta?.registrationStatus || 'unknown';
-  const statusCfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.unknown;
-  const days = daysUntil(meta?.raceDate, now);
-  const dateDisplay = meta?.raceDateDisplay || meta?.raceDate;
-  const raceWebsite = safeHttpUrl(meta?.raceWebsite);
+  const timeline = useMemo(
+    () =>
+      withEntryDeadline(
+        buildPrepTimeline({
+          sport,
+          jetLag: lag,
+          arrivalDays,
+          entrySummary: japanesePassport ? travel?.country?.entry.action : undefined,
+        }),
+        meta,
+      ),
+    [sport, lag, arrivalDays, japanesePassport, travel, meta],
+  );
+  const progress = stepProgress(timeline, checked, today, raceDay);
+  const jetLagPlan = lag ? buildJetLagPlan(lag, arrivalDays) : null;
+  const critical = criticalItems(briefing, travel, japanesePassport);
 
-  // Static travel facts when the race is in the directory; the timeline works for any race.
-  const directoryRace = findRaceByName(briefing.raceName);
-  const raceDay = meta?.raceDate ? new Date(meta.raceDate + 'T12:00:00Z') : undefined;
-  const travel = directoryRace
-    ? raceTravel(directoryRace, raceDay ?? typicalRaceDate(directoryRace))
-    : undefined;
-  const timeline = buildPrepTimeline({
-    sport: briefing.input?.sport ?? directoryRace?.sport ?? 'other',
-    jetLag: travel?.jetLag,
-    arrivalDays: travel?.arrivalDays ?? 3,
-    entrySummary: travel?.country?.entry.action,
-  });
-  const jetLagPlan = travel ? buildJetLagPlan(travel.jetLag, travel.arrivalDays) : null;
+  const days = raceDay && today ? daysBetween(today, raceDay) : null;
+  const arrival = raceDay ? addDays(raceDay, -arrivalDays) : null;
+  const departure = parseDay(input?.travelDate);
+  const departsLate = departure && arrival && departure > arrival && departure <= raceDay!;
 
-  const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
+  // Only the directory's link counts as official; one found by the search is shown as such.
+  const foundSite = safeHttpUrl(meta?.raceWebsite);
+  const foundIsOfficial = foundSite && classifySources([foundSite], race?.website)[0]?.kind === 'race';
+  const site = foundIsOfficial ? foundSite : (race?.website ?? foundSite);
+  const deadline = parseDay(meta?.registrationDeadline);
+  const status = meta?.registrationStatus ?? 'unknown';
+  const deadlineText =
+    (status === 'open' || status === 'not_yet') && meta?.registrationDeadline
+      ? deadline
+        ? longDate(deadline)
+        : meta.registrationDeadline
+      : undefined;
+
+  const retryHref = `/?race=${encodeURIComponent(briefing.raceName)}&sport=${input?.sport ?? ''}`;
+
+  const groups: NavGroup[] = [
+    { id: 'overview', label: '概要', icon: 'flag', items: [{ id: 'critical', label: '優先して確認' }] },
+    ...BRIEFING_PHASES.map((phase) => ({
+      id: `phase-${phase.id}`,
+      label: GROUP_LABELS[phase.id] ?? phase.label,
+      icon: GROUP_ICONS[phase.id] ?? 'list',
+      items: [
+        ...(phase.id === 'pre'
+          ? [
+              { id: 'checklist', label: 'チェックリスト' },
+              { id: 'timeline', label: 'タイムライン' },
+            ]
+          : []),
+        ...(phase.id === 'travel'
+          ? [...(travel ? [{ id: 'travel', label: '渡航の基本' }] : []), { id: 'booking', label: '予約・検索' }]
+          : []),
+        ...phase.sections.map((key) => ({
+          id: `section-${key}`,
+          label: plainTitle(briefing.sections[key]?.title || SECTION_TITLES[key]),
+        })),
+      ],
+    })),
+  ];
+
+  const about: { icon: IconName; text: string }[] = [
+    {
+      icon: 'calendar',
+      text: raceDay ? longDate(raceDay) : meta?.raceDateDisplay ? `${meta.raceDateDisplay}（日付は要確認）` : '開催日は未確認',
+    },
+    ...(race ? [{ icon: 'pin' as const, text: placeLabel(race) }] : []),
+    {
+      icon: SPORT_ICONS[sport],
+      text: [SPORT_LABELS[sport], race && race.sport === sport ? distanceLabel(race) : ''].filter(Boolean).join(' '),
+    },
+    ...(input?.departureCity ? [{ icon: 'plane' as const, text: `${input.departureCity}発` }] : []),
+  ];
 
   return (
-    <div>
-      <section className="on-dark relative -mx-5 mb-10 overflow-hidden bg-forest px-5 pb-10 pt-10 text-white sm:mx-0 sm:rounded-lg sm:px-10 sm:pt-14">
-        <Image
-          src={HERO_IMAGE_BY_SPORT[briefing.input?.sport ?? 'other'] ?? HERO_IMAGE_BY_SPORT.other}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-20"
-        />
+    <div className="lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-x-10">
+      <PlanSidebar groups={groups} />
 
-        <div className="relative">
-          <p className="mb-3 text-sm text-muted-on-dark">遠征プラン（{generatedDate} 作成）</p>
-
-          <h1 className="mb-5 font-display text-5xl font-bold leading-none text-white sm:text-7xl">
-            {briefing.raceName}
-          </h1>
-
-          {meta?.raceDate && days !== null && days > 0 && (
-            <div className="mb-5">
-              <Countdown raceDate={meta.raceDate} />
-            </div>
-          )}
-
-          {(dateDisplay || statusCfg) && (
-            <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              {dateDisplay && (
-                <span className="inline-flex items-center gap-2 font-bold">
-                  <Icon name="calendar" />
-                  {dateDisplay}
-                  {days !== null && days <= 0 && (
-                    <span className="text-sm font-normal text-muted-on-dark">開催済み</span>
-                  )}
-                </span>
+      <div className="min-w-0">
+        <PlanHeader
+          name={briefing.raceName}
+          readOn={readOn}
+          about={about}
+          links={
+            <>
+              <Link href={retryHref} className={`${link} inline-flex min-h-[36px] items-center gap-1.5 text-sm`}>
+                <Icon name="refresh" size={16} />
+                条件を変えて作り直す
+              </Link>
+              {!sample && (
+                <Link href="/" className={`${link} inline-flex min-h-[36px] items-center gap-1.5 text-sm`}>
+                  <Icon name="plus" size={16} />
+                  新しいプラン
+                </Link>
               )}
-              <span className="inline-flex items-center gap-2 font-bold">
-                <span className={`h-2.5 w-2.5 rounded-full ${statusCfg.dot}`} aria-hidden />
-                {statusCfg.label}
-                {meta?.registrationDeadline && status === 'open' && (
-                  <span className="text-sm font-normal text-muted-on-dark">〜 {meta.registrationDeadline}</span>
-                )}
-              </span>
-              {raceWebsite && (
-                <a
-                  href={raceWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={button('onDark', 'sm')}
-                >
-                  公式サイト
-                  <Icon name="external" size={16} />
-                </a>
-              )}
-              <AddToCalendarButton briefing={briefing} />
-            </div>
-          )}
-
-          <nav aria-label="時期別の項目" className="mb-6 flex flex-wrap gap-x-5 gap-y-1">
-            {BRIEFING_PHASES.map((phase) => (
-              <a
-                key={phase.id}
-                href={`#phase-${phase.id}`}
-                onClick={(e) => handleAnchor(e, `phase-${phase.id}`)}
-                className="inline-flex min-h-[36px] items-center text-sm font-bold underline decoration-muted-on-dark underline-offset-4 hover:decoration-lime"
-              >
-                {phase.label}
-              </a>
-            ))}
-          </nav>
-
-          <p className="mb-6 flex max-w-2xl items-start gap-2 text-sm">
-            <Icon name="alert" className="mt-0.5" />
-            参考情報です。ビザ等の重要事項は必ず公式機関でご確認ください。
-          </p>
-
+            </>
+          }
+        >
           <ShareBar briefing={briefing} />
+        </PlanHeader>
 
-          <a
-            href={`/?race=${encodeURIComponent(briefing.raceName)}&sport=${briefing.input?.sport ?? ''}`}
-            className="no-print mt-4 inline-flex min-h-[36px] items-center gap-2 text-sm font-bold underline-offset-4 hover:underline"
-          >
-            <Icon name="refresh" size={16} />
-            条件を変えて作り直す
-          </a>
-        </div>
-      </section>
+        <PlanTabs groups={groups} />
 
-      <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-[200px_1fr] lg:gap-10">
-        <aside className="hidden lg:block no-print">
-          <div className="sticky top-24">
-            <p className="mb-3 text-sm font-bold text-muted">目次</p>
-            <nav className="space-y-1" aria-label="目次">
-              {travel && (
-                <a
-                  href="#travel"
-                  onClick={(e) => handleAnchor(e, 'travel')}
-                  className="block py-1.5 text-sm font-bold text-ink underline-offset-4 hover:underline"
-                >
-                  渡航の基本
-                </a>
+        <section id="overview" aria-label="概要" className="scroll-mt-12 pt-6 focus:outline-none lg:scroll-mt-0">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5 sm:grid-cols-4">
+            <Fact label="レースまで">
+              {!raceDay ? (
+                <span className="text-base">未確定</span>
+              ) : days === null ? (
+                '–'
+              ) : days > 0 ? (
+                <>
+                  {days}
+                  <Unit>日</Unit>
+                </>
+              ) : (
+                <span className="text-base">{days === 0 ? '今日' : '開催済み'}</span>
               )}
-              {BRIEFING_PHASES.map((phase) => (
-                <div key={phase.id}>
-                  <a
-                    href={`#phase-${phase.id}`}
-                    onClick={(e) => handleAnchor(e, `phase-${phase.id}`)}
-                    className="block py-1.5 text-sm font-bold text-ink underline-offset-4 hover:underline"
-                  >
-                    {phase.label}
-                  </a>
-                  <ul className="ml-3 border-l border-line space-y-0.5 mb-2">
-                    {phase.sections.map((key) => {
-                      const sec = briefing.sections[key];
-                      if (!sec) return null;
-                      const cleanTitle = plainTitle(sec.title);
-                      return (
-                        <li key={key}>
-                          <a
-                            href={`#section-${key}`}
-                            onClick={(e) => handleAnchor(e, `section-${key}`)}
-                            className="block py-1.5 pl-3 text-sm text-muted hover:text-ink"
-                          >
-                            {cleanTitle}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-          </div>
-        </aside>
+            </Fact>
+            <Fact
+              label="現地入りの目安"
+              note={arrival ? shortDate(arrival) : undefined}
+            >
+              {arrivalDays}
+              <Unit>日前</Unit>
+            </Fact>
+            {lag && (
+              <Fact label="時差" note={lag.direction === 'none' ? '時差ボケの心配は少なめ' : `体内時計で約${lag.shiftHours}時間`}>
+                {offsetLabel(lag.offsetHours).replace('時間', '')}
+                {lag.offsetHours !== 0 && <Unit>時間</Unit>}
+              </Fact>
+            )}
+            {fromJapan && travel?.flightHours !== undefined && race?.country !== 'Japan' && (
+              <Fact label="移動（直行便換算）" note="距離で計算した目安">
+                <span className="mr-0.5 text-base">約</span>
+                {travel.flightHours}
+                <Unit>時間</Unit>
+              </Fact>
+            )}
+          </dl>
 
-        <div className="space-y-14">
-          <section className="scroll-mt-24">
-            <SectionHeading title="予約・検索" />
-            <QuickLinks raceName={briefing.raceName} input={briefing.input} />
-          </section>
-
-          <section className="scroll-mt-24">
-            <SectionHeading title="先に確認したい3点" />
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {TLDR_KEYS.map((key) => {
-                const sec = briefing.sections[key];
-                if (!sec) return null;
-                const summary = previewLine(sec.content);
-                                return (
-                  <a
-                    key={key}
-                    href={`#section-${key}`}
-                    onClick={(e) => handleAnchor(e, `section-${key}`)}
-                    className={`${cardLink} block p-4`}
-                  >
-                    <div className="flex items-center gap-2 mb-2">
-                      <Icon name={SECTION_ICONS[key]} />
-                      <span className="text-sm font-bold text-ink">{TLDR_LABELS[key]}</span>
-                    </div>
-                    <p className="line-clamp-3 text-sm leading-relaxed text-muted">
-                      {summary || '詳細はセクションで確認'}
-                    </p>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-
-          {travel && (
-            <section id="travel" className="scroll-mt-24">
-              <SectionHeading title="渡航の基本" />
-              <TravelEssentials travel={travel} whenLabel={raceDay ? 'レース当日' : `${travel.race.month}月の開催時期`} />
-            </section>
+          {departsLate && (
+            <p className="mt-4 flex items-start gap-2 text-sm font-bold text-caution">
+              <Icon name="alert" className="mt-0.5" />
+              出発予定日（{shortDate(departure)}）が、現地入りの目安より後です。到着日を確認してください。
+            </p>
           )}
 
-          {BRIEFING_PHASES.map((phase) => (
-            <section key={phase.id} id={`phase-${phase.id}`} className="scroll-mt-24">
-              <SectionHeading title={phase.label} />
+          <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+            <NextStep
+              items={timeline}
+              progress={progress}
+              raceDay={raceDay}
+              finished={days !== null && days < 0}
+              ready={today !== null}
+              onDone={(tasks) => setItems(tasks, true)}
+            />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {phase.sections.map((key) => {
-                  const section = briefing.sections[key];
-                  if (!section) return null;
-                  return (
-                    <div key={key} id={`section-${key}`} className="scroll-mt-24 contents">
-                      {key === 'apps' ? (
-                        <AppsCard section={section} />
-                      ) : (
-                        <SectionCard
-                          sectionKey={key}
-                          section={section}
-                          defaultOpen={DEFAULT_OPEN_KEYS.has(key)}
-                        />
-                      )}
-                    </div>
-                  );
-                })}
+            <section aria-labelledby="race-heading" className={`${card} p-5`}>
+              <h2 id="race-heading" className="text-sm font-bold text-ink">
+                大会の情報
+              </h2>
+              <dl className="mt-3 space-y-3 text-sm">
+                <div>
+                  <dt className="text-muted">エントリー</dt>
+                  <dd className="font-bold text-ink">{STATUS_LABEL[status] ?? STATUS_LABEL.unknown}</dd>
+                </div>
+                {deadlineText && (
+                  <div>
+                    <dt className="text-muted">締切</dt>
+                    <dd className="font-bold text-ink">
+                      {deadlineText}
+                      {deadline && today && deadline < today && <span className="block text-caution">締切日を過ぎています</span>}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                {readOn}時点の検索結果です。最新の日程と申込状況は{site ? '下の' : '大会の'}サイトで確認してください。
+              </p>
+              <div className="no-print mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+                {site && (
+                  <a
+                    href={site}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${link} inline-flex min-h-[40px] items-center gap-1.5 text-sm`}
+                  >
+                    {race ? '公式サイト' : '大会サイト（検索結果）'}
+                    <Icon name="external" size={14} />
+                  </a>
+                )}
+                <AddToCalendarButton briefing={briefing} />
               </div>
             </section>
-          ))}
+          </div>
 
-          <section id="timeline" className="scroll-mt-24">
-            <SectionHeading title="準備タイムライン" />
-            {!meta?.raceDate && (
-              <p className="mb-4 text-sm text-muted">大会日が確定していないため、レース日からの日数で表示しています。</p>
+          <CriticalInfo items={critical} />
+        </section>
+
+        {BRIEFING_PHASES.map((phase) => (
+          <section
+            key={phase.id}
+            id={`phase-${phase.id}`}
+            aria-label={GROUP_LABELS[phase.id] ?? phase.label}
+            className="pt-16 focus:outline-none"
+          >
+            <SectionHeading title={GROUP_LABELS[phase.id] ?? phase.label} />
+
+            {phase.id === 'pre' && (
+              <>
+                <div className="grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+                  <div id="checklist" className="scroll-mt-12 lg:scroll-mt-0">
+                    <Checklist sport={sport} checked={checked} onToggle={(id, done) => setItems([id], done)} saved={saved} />
+                  </div>
+                  <div id="timeline" className="scroll-mt-12 lg:scroll-mt-0">
+                    <h3 className="text-lg font-bold text-ink">準備タイムライン</h3>
+                    <p className="mb-5 mt-1 text-sm leading-relaxed text-muted">
+                      {raceDay
+                        ? '日付は大会日から逆算した目安です。受付の日時は大会の案内を優先してください。'
+                        : '大会日が確定していないため、レース日からの日数で表示しています。'}
+                    </p>
+                    <PrepTimeline items={timeline} arrivalDays={arrivalDays} raceDay={raceDay} progress={progress} />
+                  </div>
+                </div>
+                {jetLagPlan && (
+                  <div className="mt-8">
+                    <JetLagPlan plan={jetLagPlan} arrivalDays={arrivalDays} />
+                  </div>
+                )}
+                <div className="h-8" />
+              </>
             )}
-            <div className="max-w-3xl space-y-6">
-              <PrepTimeline items={timeline} raceDate={meta?.raceDate} />
-              {jetLagPlan && travel && <JetLagPlan plan={jetLagPlan} arrivalDays={travel.arrivalDays} />}
+
+            {phase.id === 'travel' && (
+              <>
+                {travel && (
+                  <div id="travel" className="mb-8 scroll-mt-12 lg:scroll-mt-0">
+                    <h3 className="mb-3 text-lg font-bold text-ink">渡航の基本</h3>
+                    <TravelEssentials
+                      travel={travel}
+                      whenLabel={raceDay ? 'レース当日' : `${travel.race.month}月の開催時期`}
+                      fromJapan={fromJapan}
+                      japanesePassport={japanesePassport}
+                    />
+                  </div>
+                )}
+                <div id="booking" className="no-print mb-8 scroll-mt-12 lg:scroll-mt-0">
+                  <h3 className="mb-3 text-lg font-bold text-ink">予約・検索</h3>
+                  <QuickLinks raceName={briefing.raceName} input={input} />
+                </div>
+              </>
+            )}
+
+            <div className="border-b border-line">
+              {phase.sections.map((key) => (
+                <PlanSection
+                  key={key}
+                  sectionKey={key}
+                  section={briefing.sections[key]}
+                  raceSite={race?.website}
+                  readOn={readOn}
+                  retryHref={retryHref}
+                />
+              ))}
             </div>
           </section>
-
-          <section className="scroll-mt-24">
-            <Checklist sport={briefing.input?.sport ?? 'other'} briefingId={briefingId} />
-          </section>
-        </div>
+        ))}
       </div>
-
-      <MobileToc briefing={briefing} />
     </div>
   );
+}
+
+interface HeaderProps {
+  name: string;
+  readOn: string;
+  about: { icon: IconName; text: string }[];
+  links: ReactNode;
+  children: ReactNode;
+}
+
+function PlanHeader({ name, readOn, about, links, children }: HeaderProps) {
+  return (
+    <div className="pb-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6">
+        <p className="text-sm text-muted">遠征プラン（{readOn}に作成）</p>
+        <div className="no-print flex flex-wrap gap-x-5">{links}</div>
+      </div>
+      <h1
+        className={`font-display font-bold leading-none text-ink ${name.length > 24 ? 'text-4xl sm:text-5xl' : 'text-5xl sm:text-6xl'}`}
+      >
+        {name}
+      </h1>
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        {about.map((item) => (
+          <li key={item.icon} className="flex items-center gap-2 text-sm font-bold text-ink sm:text-base">
+            <Icon name={item.icon} />
+            {item.text}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5">{children}</div>
+    </div>
+  );
+}
+
+function Fact({ label, note, children }: { label: string; note?: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="text-xs font-bold text-muted">{label}</dt>
+      <dd className="mt-1">
+        <span className="block font-display text-4xl font-bold leading-none tabular-nums text-ink">{children}</span>
+        {note && <span className="mt-1.5 block text-xs text-muted">{note}</span>}
+      </dd>
+    </div>
+  );
+}
+
+function Unit({ children }: { children: ReactNode }) {
+  return <span className="ml-0.5 text-base">{children}</span>;
 }

@@ -1,7 +1,7 @@
 import { COUNTRY_INFO_AS_OF } from '@/lib/countries';
 import { RaceTravel } from '@/lib/travel';
 import Icon, { IconName } from './ui/Icon';
-import { card, link } from './ui/styles';
+import { link } from './ui/styles';
 
 function formatOffset(hours: number): string {
   if (hours === 0) return '時差なし';
@@ -20,17 +20,15 @@ interface TileProps {
 
 function Tile({ icon, label, value, note, wide }: TileProps) {
   return (
-    <div
-      className={
-        `${card} p-4 ` + (wide ? 'sm:col-span-2' : '')
-      }
-    >
-      <div className="flex items-center gap-2 mb-2">
+    <div className={`break-inside-avoid border-t border-line py-4 ${wide ? 'sm:col-span-2' : ''}`}>
+      <dt className="mb-1 flex items-center gap-2 text-sm text-muted">
         <Icon name={icon} />
-        <span className="text-xs font-bold text-muted">{label}</span>
-      </div>
-      <div className="text-sm font-bold text-ink leading-snug">{value}</div>
-      {note && <div className="mt-1 text-xs text-muted leading-relaxed">{note}</div>}
+        {label}
+      </dt>
+      <dd className="text-base font-bold leading-snug text-ink">
+        {value}
+        {note && <span className="mt-1 block text-sm font-normal leading-relaxed text-muted">{note}</span>}
+      </dd>
     </div>
   );
 }
@@ -39,19 +37,23 @@ interface Props {
   travel: RaceTravel;
   /** What the time difference was evaluated at, e.g. "レース当日" or "9月の開催時期". */
   whenLabel: string;
+  /** Time difference, flight and arrival are measured from Japan; hidden for other departures. */
+  fromJapan?: boolean;
+  /** The entry rule is the one for Japanese nationals; hidden for other passports. */
+  japanesePassport?: boolean;
 }
 
 /**
  * Static, verifiable travel facts for a race in the directory: time difference (DST-aware
  * at race time), flight distance, entry requirement, money, power, emergency number.
  */
-export default function TravelEssentials({ travel, whenLabel }: Props) {
+export default function TravelEssentials({ travel, whenLabel, fromJapan = true, japanesePassport = true }: Props) {
   const { country, jetLag, distanceKm, flightHours, arrivalDays, race } = travel;
 
   return (
     <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {jetLag && (
+      <dl className="grid grid-cols-1 gap-x-8 border-b border-line sm:grid-cols-2 lg:grid-cols-4">
+        {fromJapan && jetLag && (
           <Tile
             icon="clock"
             label="時差"
@@ -65,7 +67,7 @@ export default function TravelEssentials({ travel, whenLabel }: Props) {
             }
           />
         )}
-        {distanceKm !== undefined && flightHours !== undefined && race.country !== 'Japan' && (
+        {fromJapan && distanceKm !== undefined && flightHours !== undefined && race.country !== 'Japan' && (
           <Tile
             icon="plane"
             label="移動"
@@ -73,12 +75,14 @@ export default function TravelEssentials({ travel, whenLabel }: Props) {
             note={`成田から直行便換算で約${flightHours}時間（乗り継ぎ便は長くなる）`}
           />
         )}
-        <Tile
-          icon="calendar"
-          label="推奨現地入り"
-          value={`レースの${arrivalDays}日前`}
-          note={race.sport === 'triathlon' ? 'バイクの組み立てと前日チェックインを含む' : '時差と移動疲れを抜く日数'}
-        />
+        {fromJapan && (
+          <Tile
+            icon="calendar"
+            label="推奨現地入り"
+            value={`レースの${arrivalDays}日前`}
+            note={race.sport === 'triathlon' ? 'バイクの組み立てと前日チェックインを含む' : '時差と移動疲れを抜く日数'}
+          />
+        )}
         {country && (
           <Tile
             icon="coin"
@@ -87,7 +91,7 @@ export default function TravelEssentials({ travel, whenLabel }: Props) {
             note="カードは国際ブランド2枚（Visa / Mastercard）が安心"
           />
         )}
-        {country && (
+        {country && japanesePassport && (
           <Tile
             icon="passport"
             label="入国（日本国籍）"
@@ -124,7 +128,7 @@ export default function TravelEssentials({ travel, whenLabel }: Props) {
           />
         )}
         {country && <Tile icon="tip" label="チップ" value={country.tipping} wide />}
-      </div>
+      </dl>
       <p className="mt-3 text-xs text-muted">
         {COUNTRY_INFO_AS_OF}時点の目安です。入国条件は変わることがあるため、出発前に必ず公式サイトで確認してください。
       </p>

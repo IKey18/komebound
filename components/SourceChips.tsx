@@ -1,45 +1,59 @@
-import { safeHttpUrl } from '@/lib/safe-url';
+import { classifySources, SourceKind } from '@/lib/plan-view';
+import Icon from './ui/Icon';
+import { badge } from './ui/styles';
+
+const KIND_LABEL: Partial<Record<SourceKind, string>> = {
+  government: '公的機関',
+  race: '大会公式',
+};
 
 interface Props {
   sources: readonly unknown[] | undefined;
+  /** The race's official site from the directory, if it is listed there. */
+  raceSite?: string;
+  /** When the sources were read, e.g. "2026年12月7日". */
+  readOn: string;
 }
 
-/** Source links from model output. Briefings cached before validation existed may hold any string. */
-export default function SourceChips({ sources }: Props) {
-  const urls = (sources ?? []).map(safeHttpUrl).filter((u): u is string => Boolean(u));
-  if (urls.length === 0) return null;
+/** Where a section's text comes from. Sites without a label are neither public bodies nor the organiser. */
+export default function SourceChips({ sources, raceSite, readOn }: Props) {
+  const list = classifySources(sources, raceSite);
+
+  if (list.length === 0) {
+    return (
+      <p className="mt-4 flex items-start gap-2 text-sm text-caution">
+        <Icon name="alert" size={16} className="mt-1" />
+        参照元はありません。一般的な内容のため、公式の情報で確認してください。
+      </p>
+    );
+  }
 
   return (
-    <div className="mt-5 pt-4 border-t border-line">
-      <p className="mb-3 text-xs font-bold text-muted">
-        参照元 {urls.length}件
+    <div className="mt-4">
+      <p className="text-xs text-muted">
+        参照元 {list.length}件（{readOn}に参照）
       </p>
-      <ul className="flex flex-wrap gap-1.5">
-        {urls.map((url) => {
-          const host = new URL(url).hostname.replace(/^www\./, '');
-          return (
-            <li key={url}>
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-line bg-surface text-xs text-ink hover:border-ink hover:text-ink hover:bg-sunken transition-all"
-                title={url}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`}
-                  alt=""
-                  width={14}
-                  height={14}
-                  className="rounded-sm"
-                  loading="lazy"
-                />
-                <span className="truncate max-w-[200px]">{host}</span>
-              </a>
-            </li>
-          );
-        })}
+      <ul className="mt-1 text-sm">
+        {list.map(({ url, host, path, kind }) => (
+          <li key={url}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={url}
+              className="group/source inline-flex min-h-[32px] max-w-full items-center gap-2 text-ink"
+            >
+              <Icon name="external" size={14} className="text-muted" />
+              <span className="min-w-0 truncate">
+                <span className="underline decoration-control underline-offset-4 group-hover/source:decoration-ink">
+                  {host}
+                </span>
+                <span className="text-muted">{path}</span>
+              </span>
+              {KIND_LABEL[kind] && <span className={`${badge()} shrink-0`}>{KIND_LABEL[kind]}</span>}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   );

@@ -37,7 +37,7 @@
 - SVG 国旗（`components/Flag.tsx`、`public/flags`、`npm run flags` で country-flag-icons から必要分だけコピー）
 - Web App Manifest + アプリアイコン（`app/icon.tsx` / `apple-icon.tsx`）
 - **インタラクティブ世界地図** (`/races` Map view、react-leaflet + OpenStreetMap タイル)
-- レース日カウントダウン（Days:Hrs:Min ライブ更新）
+- レースまでの日数と「次にやること」（`lib/plan-view.ts`。チェックリストと連動）
 - スポーツ別チェックリスト（45項目以上、localStorage 永続）
 - PDF 出力（印刷用 CSS）
 - シェアバー（X / LINE / URLコピー / Native Share）
@@ -96,30 +96,31 @@ app/
 components/
   InputForm.tsx               # 入力 + オートコンプリート + 例ボタン + prefill インジケーター
   BriefingClient.tsx          # 結果ページ クライアント側ロジック（履歴保存 + フォールバック）
-  BriefingReport.tsx          # 結果ページ メインUI（フェーズ別構造 + TL;DR + 関連UIまとめ）
-  SectionCard.tsx             # 折りたたみ式セクション（markdown 風レンダ + linkify）
+  BriefingReport.tsx          # 結果ページ メインUI（概要 → 準備 → 渡航 → 現地）
+  PlanSection.tsx             # プランの1項目。閉じても DOM に残し、印刷には全文を出す
+  PlanNav.tsx                 # 目次（PC は左、スマホは固定タブ + シート）
+  NextStep.tsx                # 次にやること（完了にするとチェックリストに反映）
+  CriticalInfo.tsx            # 優先して確認すること
   SourceChips.tsx             # 出典リンク（safeHttpUrl を通ったものだけ表示）
-  AppsCard.tsx                # 現地アプリ専用カード（アプリアイコン + Store 検索リンク）
+  AppList.tsx                 # 現地アプリの一覧（Store 検索リンク）
   RaceFeature.tsx             # ホームの写真付き大会
   RaceList.tsx                # /races 検索・並び順・一覧/地図。条件は URL に保存
   RaceFilters.tsx             # 種目・地域・開催月（PC の左欄とスマホのシートで共用）
   RaceRow.tsx                 # /races の1行
   RacesLink.tsx               # 直前の条件つきで /races に戻るリンク
   WorldMap.tsx / WorldMapInner.tsx  # 地図（Leaflet は window 必須なので dynamic ssr:false）
-  Countdown.tsx               # レース日カウントダウン
   Checklist.tsx               # スポーツ別チェックリスト
   ShareBar.tsx                # シェア + PDF
   AddToCalendarButton.tsx     # .ics ダウンロード
   QuickLinks.tsx              # フライト/ホテル/eSIM アフィリ動線
   RecentPlans.tsx             # 履歴
   LoadingScreen.tsx           # 生成中UI（NDJSON の実イベントで 検索中/整理中/作成中 + 9項目グリッド）
-  MobileToc.tsx               # モバイル用 FAB セクション目次
-  TravelEssentials.tsx        # 渡航の基本タイル（サーバーでも描画可）
-  PrepTimeline.tsx            # 準備タイムライン（'use client'、今日はマウント後）
+  TravelEssentials.tsx        # 渡航の基本（サーバーでも描画可。日本発・日本国籍以外では該当項目を隠す）
+  PrepTimeline.tsx            # 準備タイムライン（段階別。進み具合は親から渡す）
   JetLagPlan.tsx              # 時差調整プラン
   SectionHeading.tsx / Flag.tsx
   SiteNav.tsx / SiteFooter.tsx  # 共通ヘッダーのナビ・フッター
-  ui/                         # Icon（自作SVG）, Logo, styles.ts（button / field / toggle / card などのクラス定義）
+  ui/                         # Icon（自作SVG）, Logo, Sheet（下から開くパネル）, styles.ts（button / field / toggle / card などのクラス定義）
 
 lib/
   claude.ts                   # Claude 呼び出し（pause_turn 再開, refusal/max_tokens → GenerationError, client 注入可）
@@ -135,6 +136,8 @@ lib/
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
+  plan-view.ts                # 未確認の検出・出典の分類・優先事項・次にやること（React なし）
+  checklist.ts                # チェック項目 + useChecklist（localStorage `checklist_<id>`、サーバーには送らない）
   race-filter.ts              # 検索・絞り込み・並び替え・URL の読み書き（React なし）
   race-places.ts              # 開催地の日本語名
   photos.ts                   # 写真（Unsplash）と出典。撮影地を確認できたものだけ
@@ -143,8 +146,8 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 176件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 64件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts                 # Vitest 単体テスト 195件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 86件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -229,8 +232,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 176 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。74 E2E（API 不要）
+npm test             # 195 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。86 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```

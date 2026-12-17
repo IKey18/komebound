@@ -8,15 +8,13 @@ import Icon, { SECTION_ICONS } from './ui/Icon';
 import { badge, card } from './ui/styles';
 
 const TIPS = [
-  'IRONMAN Texas のフィニッシャー平均完走時間は約 12 時間。',
-  'バイク輸送はベトナム航空ほか多くの航空会社で事前申請必須。',
-  '海外マラソンは制限時間が日本より厳しい大会が多い（5-6時間）。',
-  '時差ボケ対策はレース 3 日前から現地時間で生活するのが鉄則。',
+  'バイクの輸送は、事前申請の要否と料金を航空会社ごとに確認する。',
+  'マラソンの制限時間は大会ごとに違う。申し込む前に公式サイトで確認する。',
+  '時差調整は出発の3日前から、毎日1時間ずつ寝る時刻をずらす。',
   '機内預け荷物のロストバゲージ対策に、補給食 1 日分は機内持込推奨。',
   'カーボローディングは大会 3 日前から、1日 8-10g/kg 体重が目安。',
   '南半球レース（ニュージーランド・オーストラリア）は日本と季節逆転。',
   '空港から会場までの移動手段は、レース 1 週間前に必ず確認。',
-  '熱帯レースは熱中症対策にアイススラリーが効く（コンビニ氷で代用可）。',
   'HYROX は会場で機材提供、自分で運ぶ必要なし。シューズだけは必須。',
 ];
 
@@ -146,7 +144,7 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
         </div>
 
         {/* Sections */}
-        <ul className="grid grid-cols-3 gap-1.5 mb-8">
+        <ul className="mb-8 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
           {SECTION_KEYS.map((key) => {
             const started = progress.sections.includes(key);
             const active = key === activeSection;

@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Briefing } from '@/lib/types';
 import { readSavedPlan, rememberPlan } from '@/lib/plan-store';
 import BriefingReport from '@/components/BriefingReport';
-import Icon from '@/components/ui/Icon';
 import { button } from '@/components/ui/styles';
 
 /** The copy a generation just left in this tab (see InputForm). */
@@ -55,7 +53,6 @@ interface BriefingClientProps {
 }
 
 export default function BriefingClient({ id }: BriefingClientProps) {
-  const router = useRouter();
   const [briefing, setBriefing] = useState<Briefing | null>(null);
   const [error, setError] = useState<LoadError | null>(null);
   const [fetching, setFetching] = useState(false);
@@ -116,16 +113,5 @@ export default function BriefingClient({ id }: BriefingClientProps) {
     );
   }
 
-  return (
-    <div className="relative">
-      <button
-        onClick={() => router.push('/')}
-        className={`no-print absolute right-0 top-0 z-20 ${button('onDark', 'sm')}`}
-      >
-        <Icon name="plus" size={16} />
-        新しいプラン
-      </button>
-      <BriefingReport briefing={briefing} briefingId={id} />
-    </div>
-  );
+  return <BriefingReport briefing={briefing} briefingId={id} />;
 }

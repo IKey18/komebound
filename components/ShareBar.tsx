@@ -21,7 +21,7 @@ export default function ShareBar({ briefing }: ShareBarProps) {
 
   useEffect(() => {
     setCanNativeShare(typeof navigator !== 'undefined' && 'share' in navigator);
-    setShareUrl(window.location.href);
+    setShareUrl(window.location.href.split('#')[0]);
   }, []);
 
   const text = buildShareText(briefing);
@@ -47,55 +47,38 @@ export default function ShareBar({ briefing }: ShareBarProps) {
     }
   };
 
-  const btn = button('onDark', 'sm');
+  const btn = `${button('secondary', 'sm')} !min-h-[44px] sm:!min-h-[40px]`;
+  // The system share sheet already offers these apps, so small screens skip the extra buttons.
+  const appBtn = canNativeShare ? btn.replace('inline-flex', 'hidden sm:inline-flex') : btn;
 
   return (
-    <div className="no-print flex flex-col gap-2">
-      {/* Mobile: native share = primary lime CTA */}
-      {canNativeShare && (
-        <button
-          onClick={handleNativeShare}
-          className={`${button('primary')} w-full sm:hidden`}
-          aria-label="このプランをシェア"
-        >
-          <Icon name="share" />
-          このプランをシェア
-        </button>
-      )}
-
-      {/* Secondary buttons (visible on both, but role differs) */}
+    <div className="no-print flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <button onClick={handleCopy} className={btn}>
+        {canNativeShare && (
+          <button type="button" onClick={handleNativeShare} className={`${btn} sm:hidden`}>
+            <Icon name="share" />
+            共有
+          </button>
+        )}
+
+        <button type="button" onClick={handleCopy} className={btn}>
           <Icon name={copyResult === 'copied' ? 'check' : 'link'} />
-          <span>URLをコピー</span>
+          URLをコピー
         </button>
 
-        <a
-          href={twitterUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={btn}
-        >
-          {/* Plain text so the accessible name matches what is on screen. */}
-          <span className="font-bold">X</span>
-          <span>でシェア</span>
-        </a>
-
-        <a
-          href={lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={btn}
-          aria-label="LINEでシェア"
-        >
-          <Icon name="chat" />
-          LINE
-        </a>
-
-        <button onClick={handlePrint} className={btn} aria-label="PDFとして保存">
+        <button type="button" onClick={handlePrint} className={btn}>
           <Icon name="file" />
-          PDF
+          PDF保存・印刷
         </button>
+
+        <a href={lineUrl} target="_blank" rel="noopener noreferrer" className={appBtn}>
+          <Icon name="chat" />
+          LINEで送る
+        </a>
+
+        <a href={twitterUrl} target="_blank" rel="noopener noreferrer" className={appBtn}>
+          Xでシェア
+        </a>
       </div>
 
       {/* The URL itself is always shown after a press, so it can be taken by hand when the

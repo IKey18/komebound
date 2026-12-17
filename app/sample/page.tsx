@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function SamplePage() {
   return (
-    <div className="relative">
+    <div>
       <div
         role="note"
         className="no-print mb-6 flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3"
@@ -34,7 +34,7 @@ export default function SamplePage() {
           自分のプランを作る
         </Link>
       </div>
-      <BriefingReport briefing={SAMPLE_BRIEFING} briefingId={SAMPLE_ID} />
+      <BriefingReport briefing={SAMPLE_BRIEFING} briefingId={SAMPLE_ID} sample />
     </div>
   );
 }

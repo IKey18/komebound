@@ -42,6 +42,23 @@
 - Sorting: soonest first (new default), closest to Japan, or January first
 - Unit tests 162 → 176, E2E 64 → 74
 
+### Phase 4: trip plan
+
+- The result page and the sample are ordered overview, preparation, travel, on site. The first
+  screen has days to the race, arrival date, time difference and the one thing to do next
+- "Next step" comes from the timeline and the checklist, which now share their state. The race's
+  entry deadline, when the plan found one, is part of the timeline
+- Entry rules, goods at customs, equipment and insurance come first, each marked as a rule or a
+  recommendation, and as unconfirmed when the text says so or has no source
+- Sources show their address and whether they belong to a public body or the race organiser
+- Contents beside the plan on desktop; fixed tabs and a contents sheet on phones. Links to a
+  topic did nothing before, because their target had no box
+- Fixed: entry rules for Japanese nationals and time differences from Japan were shown for every
+  passport and departure country; closed topics were missing from the PDF; text about apps was
+  dropped when the plan also listed them
+- The photo behind the race name, which did not show that race, is gone
+- Unit tests 176 → 195, E2E 74 → 86
+
 ## v0.4.3 — IRONMAN Vietnam (2026-12)
 
 - IRONMAN Vietnam (Da Nang, first held in 2026) added, with entry rules and travel data for
