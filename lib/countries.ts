@@ -353,9 +353,9 @@ export const COUNTRIES: Record<string, CountryInfo> = {
     voltage: '110V',
     japanesePlugFits: true,
     entry: {
-      summary: '90日以内はビザ不要。オンライン入国カードの事前登録が可能',
-      action: 'ビザ不要。オンライン入国カードを登録',
-      url: 'https://niaspeedy.immigration.gov.tw/webacard/',
+      summary: '90日以内はビザ不要。オンライン入国カード（TWAC）の登録が必須で、入国日の7日前からできる。紙の入国カードは廃止',
+      action: 'オンライン入国カード（TWAC）の登録が必須。入国日の7日前から登録できる',
+      url: 'https://twac.immigration.gov.tw/',
     },
     emergency: '110（警察） / 119（救急）',
     tipping: '不要（サービス料10%込みが多い）',

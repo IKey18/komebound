@@ -56,13 +56,21 @@ describe('buildBriefingPrompt', () => {
     expect(p).toMatch(/シューズ/);
   });
 
-  it('uses "未定" when travelDate is omitted', () => {
-    const p = buildBriefingPrompt(baseInput);
-    expect(p).toContain('出発予定日: 未定');
+  it('never contains the travel date: the plan is shared by everyone with the same conditions', () => {
+    const p = buildBriefingPrompt({ ...baseInput, travelDate: '2027-05-01' });
+    expect(p).not.toContain('2027-05-01');
+    expect(p).not.toContain('出発予定日');
   });
 
-  it('includes the explicit travelDate when provided', () => {
-    const p = buildBriefingPrompt({ ...baseInput, travelDate: '2027-05-09' });
-    expect(p).toContain('2027-05-09');
+  it('asks for the venue and forbids guessed dates', () => {
+    const p = buildBriefingPrompt(baseInput);
+    expect(p).toContain('venue');
+    expect(p).toContain('推定した日付を書かない');
+  });
+
+  it('does not let CO2 cartridges be called safe to pack', () => {
+    const p = buildBriefingPrompt(baseInput);
+    expect(p).toContain('航空会社の承認');
+    expect(p).toContain('断定せず');
   });
 });

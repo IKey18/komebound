@@ -9,7 +9,7 @@ import SectionHeading from '@/components/SectionHeading';
 import Icon, { SECTION_ICONS } from '@/components/ui/Icon';
 import { cardLink, link } from '@/components/ui/styles';
 import { HERO_PHOTO, photoUrl, STORY_PHOTO } from '@/lib/photos';
-import { RACES } from '@/lib/races';
+import { ACTIVE_RACES } from '@/lib/races';
 import { SAMPLE_BRIEFING } from '@/lib/sample';
 import type { SectionKey } from '@/lib/types';
 import { plainTitle, previewLine } from '@/lib/text';
@@ -21,15 +21,15 @@ export const revalidate = 86400;
 const STEPS = [
   {
     title: '大会を選ぶ',
-    desc: `${RACES.length}大会の一覧から選ぶか、大会名や開催地を自由に入力します。`,
+    desc: `${ACTIVE_RACES.length}大会の一覧から選ぶか、大会名や開催地を自由に入力します。`,
   },
   {
     title: '遠征を計画する',
-    desc: 'ビザ、移動、宿、食事、気候、機材輸送など9項目を調べ、参照元のリンク付きで1ページにまとめます。',
+    desc: 'ビザ、移動、宿、食事、気候、機材輸送など9項目をウェブで調べ、1ページにまとめます。参照元が見つかった項目には、リンクを付けます。',
   },
   {
     title: '準備を進める',
-    desc: '種目別のチェックリストで持ち物を確認できます。一覧の大会なら、時差の目安と、レース日から逆算した準備の日程も付きます。URLでの共有やPDF保存もできます。',
+    desc: '種目別のチェックリストで持ち物を確認できます。一覧の大会なら、時差の目安と、大会日から逆算した準備の日程も付きます。URLでの共有やPDF保存もできます。',
   },
 ];
 
@@ -40,7 +40,7 @@ const FAQ = [
   },
   {
     q: '情報はどこから来ていますか？正確ですか？',
-    a: '作成のたびに大会公式サイトや政府機関、現地情報をウェブ検索して整理し、各項目に参照元リンクを付けています。ただし内容は参考情報です。ビザ・入国条件・持ち込み制限などの重要事項は、必ず公式機関で確認してください。',
+    a: '新しくプランを作るときにウェブを検索し、見つかったページをもとにまとめています。参照元が見つからなかった項目や、確認できなかった内容は「未確認」と表示します。一覧にある大会の時差や入国条件は、検索結果ではなく、あらかじめ用意したデータから表示します。内容は参考情報です。開催日、ビザ・入国条件、持ち込み制限などの重要事項は、必ず公式サイトで確認してください。',
   },
   {
     q: '一覧にない大会でも使えますか？',
@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: '入力した内容は保存されますか？',
-    a: 'サーバーに保存されるのは、入力した大会名・出発地・国籍・種目・出発日と、作成したプランだけです。同じ条件のプランは30日間再利用されるため、2回目以降はすぐに表示されます。連続作成の制限のためにIPアドレスを短時間だけ数えますが、プランとは結び付けません。氏名やメールアドレスなどの入力は不要です。',
+    a: 'サーバーに保存されるのは、入力した大会名・出発地・国籍・種目と、作成したプランです。同じ条件のプランは最長30日間、ほかの方が作るときにも再利用します。出発予定日は日程の計算だけに使い、サーバーには保存しません。お使いのブラウザにだけ残ります。連続作成の制限のためにIPアドレスを短時間だけ数えますが、プランとは結び付けません。氏名やメールアドレスなどの入力は不要です。',
   },
 ];
 
@@ -136,7 +136,7 @@ export default function Home() {
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <SectionHeading id="upcoming-heading" title="次の挑戦を探す" />
             <Link href="/races" className={`${link} mb-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm`}>
-              全{RACES.length}大会を見る
+              全{ACTIVE_RACES.length}大会を見る
               <Icon name="arrowRight" size={16} />
             </Link>
           </div>

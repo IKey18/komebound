@@ -3,10 +3,11 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Race, RACES } from '@/lib/races';
+import { ACTIVE_RACES, Race, RACES } from '@/lib/races';
 import {
   activeFilters,
   EMPTY_QUERY,
+  endedMatches,
   matchesText,
   parseQuery,
   RaceQuery,
@@ -151,7 +152,7 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
               <span role="status">
                 <span className="font-display text-3xl font-bold tabular-nums text-ink">{races.length}</span>
                 <span className="ml-1 font-bold text-ink">大会</span>
-                {chips.length > 0 && <span className="ml-2">全{RACES.length}大会中</span>}
+                {chips.length > 0 && <span className="ml-2">全{ACTIVE_RACES.length}大会中</span>}
               </span>
             </h2>
             <div className="flex items-center gap-4">
@@ -286,6 +287,7 @@ function NoResults({ query, cleared, onChange }: NoResultsProps) {
   const options = relaxations(query);
   const q = query.q.trim();
   const unlisted = q !== '' && !RACES.some((race) => matchesText(race, q));
+  const ended = endedMatches(q);
   const sport = query.sports.length === 1 ? `&sport=${query.sports[0]}` : '';
 
   return (
@@ -307,8 +309,23 @@ function NoResults({ query, cleared, onChange }: NoResultsProps) {
         </>
       )}
       <button type="button" onClick={() => onChange(cleared)} className={`${link} mt-4 min-h-[44px] text-sm`}>
-        すべて解除して{RACES.length}大会を見る
+        すべて解除して{ACTIVE_RACES.length}大会を見る
       </button>
+
+      {ended.length > 0 && (
+        <div className="mt-8 border-t border-line pt-8">
+          <p className="font-bold text-ink">開催を終了した大会</p>
+          <ul className="mt-2">
+            {ended.map((race) => (
+              <li key={race.slug}>
+                <Link href={`/races/${race.slug}`} className={`${link} inline-flex min-h-[44px] items-center text-sm`}>
+                  {race.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {unlisted && (
         <div className="mt-8 border-t border-line pt-8">

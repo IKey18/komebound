@@ -1,5 +1,37 @@
 # Changelog
 
+## Unreleased — Accuracy fixes (Phase 7A)
+
+### Wrong race data
+
+- Checked every race's month, town and link against its official page. Corrected eight: IRONMAN
+  France, Austria, Australia, Philippines (now Davao), Brazil and South Africa (now Mossel Bay),
+  the Hong Kong Marathon and HYROX Singapore. Fixed six dead or moved official links
+- The Nice world championship and IRONMAN Arizona are no longer held. Their pages stay and say so;
+  they left the list, the map, the suggestions, the counts and the sitemap
+- Taiwan's online arrival card is mandatory, not optional
+
+### Contradictions and guesses
+
+- The plan compares the town and month the search found with the directory. When they differ it
+  says so, and hides the time difference, flight time and booking links that depend on the town
+- Hotel and flight searches use the host town instead of the race's name
+- CO2 cartridges: "put them in checked baggage" is gone. The plan explains that it depends on the
+  country, airline and flight, that US airports allow neither, and what to use instead
+- Dates that do not exist or have passed are never shown as the next race day; weekdays are
+  calculated; a date that was not read on the race's own site is marked as one to confirm
+- The race page from the directory is no longer replaced by the front page of the organiser's site
+
+### Travel dates
+
+- A departure date reached other people through the shared plan, and changing it had no effect. It
+  is no longer part of the prompt or of what is stored; each reader's own date is applied on screen
+- Impossible and past departure dates are rejected
+- Cached plans made before these fixes are not reused; links to them still open
+
+- Home, FAQ, About and README now describe what the app does, no more
+- Unit tests 196 → 259, E2E 90 → 120
+
 ## Unreleased — Redesign
 
 ### Phase 1: design system

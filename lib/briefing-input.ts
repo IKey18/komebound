@@ -1,3 +1,4 @@
+import { earliestToday, parseDay } from './day';
 import { BriefingInput, isSport } from './types';
 
 const MAX_FIELD_LENGTH = 120;
@@ -17,7 +18,7 @@ export function sanitizeField(value: unknown): string {
 
 export type ParseResult = { ok: true; input: BriefingInput } | { ok: false; error: string };
 
-export function parseBriefingInput(body: unknown): ParseResult {
+export function parseBriefingInput(body: unknown, now: Date = new Date()): ParseResult {
   if (typeof body !== 'object' || body === null) {
     return { ok: false, error: 'リクエスト形式が不正です' };
   }
@@ -37,8 +38,11 @@ export function parseBriefingInput(body: unknown): ParseResult {
   }
 
   const travelDate = sanitizeField(raw.travelDate);
-  if (travelDate && !/^\d{4}-\d{2}-\d{2}$/.test(travelDate)) {
-    return { ok: false, error: '出発予定日の形式が不正です' };
+  if (travelDate && !parseDay(travelDate)) {
+    return { ok: false, error: '出発予定日が正しい日付ではありません。カレンダーから選び直してください。' };
+  }
+  if (travelDate && travelDate < earliestToday(now)) {
+    return { ok: false, error: '出発予定日が過ぎています。今日以降の日付を選んでください。' };
   }
 
   return {

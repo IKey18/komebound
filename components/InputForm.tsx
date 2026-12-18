@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
-import { Race, RACES } from '@/lib/races';
+import { ACTIVE_RACES, Race } from '@/lib/races';
 import { matchesText } from '@/lib/race-filter';
 import { placeLabel } from '@/lib/race-places';
 import Flag from '@/components/Flag';
@@ -12,6 +12,7 @@ import LoadingScreen from '@/components/LoadingScreen';
 import Icon, { SPORT_ICONS } from '@/components/ui/Icon';
 import { button, field, label as labelClass, link } from '@/components/ui/styles';
 import { requestBriefing } from '@/lib/generate-client';
+import { findRaceByName } from '@/lib/travel';
 import { applyProgress, EMPTY_PROGRESS, LiveProgress } from '@/lib/generate-events';
 
 const PASSPORT_COUNTRIES = [
@@ -65,9 +66,14 @@ export default function InputForm() {
 
   const suggestions = (() => {
     if (!form.raceName.trim()) return [];
-    return RACES.filter((r) => matchesText(r, form.raceName)).slice(0, 6);
+    return ACTIVE_RACES.filter((r) => matchesText(r, form.raceName)).slice(0, 6);
   })();
   const suggesting = showSuggest && suggestions.length > 0;
+  const matched = findRaceByName(form.raceName);
+  const endedRace = matched?.ended ? matched : undefined;
+  // The reader's own calendar day. Set after mount: the page is prerendered, on an earlier day.
+  const [today, setToday] = useState<string>();
+  useEffect(() => setToday(new Intl.DateTimeFormat('sv-SE').format(new Date())), []);
 
   useEffect(() => {
     const race = searchParams.get('race');
@@ -242,6 +248,17 @@ export default function InputForm() {
         <p className="mt-1.5 text-sm text-muted">
           一覧にない大会も、自由に入力できます。
         </p>
+        {endedRace && (
+          <p role="status" className="mt-3 flex items-start gap-2 text-sm font-bold text-caution">
+            <Icon name="alert" className="mt-0.5" />
+            <span>
+              {endedRace.name}は開催を終了しています。
+              <Link href={`/races/${endedRace.slug}`} className="underline underline-offset-4 hover:text-ink">
+                詳しく見る
+              </Link>
+            </span>
+          </p>
+        )}
 
         {!form.raceName && (
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -348,6 +365,7 @@ export default function InputForm() {
           <input
             id="travelDate"
             type="date"
+            min={today}
             className={field}
             value={form.travelDate}
             onChange={(e) => setForm({ ...form, travelDate: e.target.value })}
@@ -376,7 +394,7 @@ export default function InputForm() {
         </div>
       )}
 
-      <p className="text-sm text-muted">約60秒で完成します。同じ条件なら、2回目はすぐに表示します。</p>
+      <p className="text-sm text-muted">約60秒で完成します。同じ条件のプランが30日以内に作られていれば、すぐに表示します。</p>
     </form>
   );
 }

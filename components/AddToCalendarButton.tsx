@@ -1,36 +1,20 @@
 'use client';
 
-import { Briefing } from '@/lib/types';
-import { safeHttpUrl } from '@/lib/safe-url';
+import { isoDay } from '@/lib/day';
+import { addDays } from '@/lib/prep-timeline';
 import Icon from './ui/Icon';
 import { link } from './ui/styles';
 
 interface Props {
-  briefing: Briefing;
+  raceName: string;
+  raceDay: Date;
+  /** The same link the page shows as the race's site. */
+  siteUrl?: string;
 }
 
-function buildIcs(briefing: Briefing): string {
-  const meta = briefing.raceMeta;
-  if (!meta?.raceDate) return '';
-
-  const date = meta.raceDate.replace(/-/g, ''); // YYYYMMDD
-  if (!/^\d{8}$/.test(date)) return '';
-
-  const dtNext = (() => {
-    const y = parseInt(date.slice(0, 4), 10);
-    const m = parseInt(date.slice(4, 6), 10);
-    const d = parseInt(date.slice(6, 8), 10);
-    const next = new Date(Date.UTC(y, m - 1, d + 1));
-    return next
-      .toISOString()
-      .slice(0, 10)
-      .replace(/-/g, '');
-  })();
-
-  const uid = `${date}-${briefing.raceName.replace(/[^\w]/g, '')}@komebound`;
-  const summary = briefing.raceName;
-  const description = `Race day! KomeBound plan: ${typeof window !== 'undefined' ? window.location.href : ''}`;
-  const url = safeHttpUrl(meta.raceWebsite) || (typeof window !== 'undefined' ? window.location.href : '');
+function buildIcs({ raceName, raceDay, siteUrl }: Props): string {
+  const date = isoDay(raceDay).replace(/-/g, '');
+  const planUrl = window.location.href;
 
   // VEVENT all-day
   return [
@@ -39,29 +23,25 @@ function buildIcs(briefing: Briefing): string {
     'PRODID:-//KomeBound//Race Plan//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${uid}`,
+    `UID:${date}-${raceName.replace(/[^\w]/g, '')}@komebound`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
     `DTSTART;VALUE=DATE:${date}`,
-    `DTEND;VALUE=DATE:${dtNext}`,
-    `SUMMARY:🏁 ${summary}`,
-    `DESCRIPTION:${description}`,
-    `URL:${url}`,
+    `DTEND;VALUE=DATE:${isoDay(addDays(raceDay, 1)).replace(/-/g, '')}`,
+    `SUMMARY:🏁 ${raceName}`,
+    `DESCRIPTION:Race day! KomeBound plan: ${planUrl}`,
+    `URL:${siteUrl ?? planUrl}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
 }
 
-export default function AddToCalendarButton({ briefing }: Props) {
-  if (!briefing.raceMeta?.raceDate) return null;
-
+export default function AddToCalendarButton(props: Props) {
   const handleClick = () => {
-    const ics = buildIcs(briefing);
-    if (!ics) return;
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([buildIcs(props)], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${briefing.raceName.replace(/[^\w]/g, '_')}.ics`;
+    a.download = `${props.raceName.replace(/[^\w]/g, '_')}.ics`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

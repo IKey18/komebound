@@ -59,7 +59,7 @@ export default function LoadingScreen({ raceName, progress = EMPTY_PROGRESS }: P
     ? { badge: 'プランを作成中', note: '集めた情報をもとに、9 つの項目をまとめています。' }
     : organizing
     ? { badge: '情報を整理中', note: '集めた情報を照らし合わせて整理しています。' }
-    : { badge: '情報を検索中', note: '公式サイトや最新の情報を検索しています。' };
+    : { badge: '情報を検索中', note: '大会や現地の情報をウェブで検索しています。' };
   const activeSection = progress.sections[progress.sections.length - 1];
   const recentSearches = progress.searches.slice(-VISIBLE_SEARCHES);
   const hiddenSearches = progress.searches.length - recentSearches.length;

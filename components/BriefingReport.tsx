@@ -3,22 +3,14 @@
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useChecklist } from '@/lib/checklist';
+import { daysBetween, longDate, parseDay, shortDate } from '@/lib/day';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
-import {
-  classifySources,
-  criticalItems,
-  daysBetween,
-  parseDay,
-  shortDate,
-  stepProgress,
-  withEntryDeadline,
-} from '@/lib/plan-view';
+import { criticalItems, stepProgress, withDeparture, withEntryDeadline } from '@/lib/plan-view';
 import { addDays, buildPrepTimeline } from '@/lib/prep-timeline';
+import { checkPlanRace, RaceIssue, raceSite } from '@/lib/race-check';
 import { distanceLabel } from '@/lib/race-filter';
-import { placeLabel } from '@/lib/race-places';
 import { safeHttpUrl } from '@/lib/safe-url';
 import { plainTitle } from '@/lib/text';
-import { findRaceByName, raceTravel, typicalRaceDate } from '@/lib/travel';
 import { Briefing, BRIEFING_PHASES, RegistrationStatus, SECTION_TITLES, SPORT_LABELS } from '@/lib/types';
 import AddToCalendarButton from './AddToCalendarButton';
 import Checklist from './Checklist';
@@ -40,7 +32,7 @@ const STATUS_LABEL: Record<RegistrationStatus, string> = {
   open: '受付中',
   closed: '受付終了・開催待ち',
   not_yet: '受付開始前',
-  completed: '開催終了',
+  completed: '前回の大会は終了',
   unknown: '未確認（公式サイトで要確認）',
 };
 
@@ -48,8 +40,6 @@ const GROUP_ICONS: Record<string, IconName> = { pre: 'check', travel: 'plane', l
 /** The first group now also holds the checklist and timeline, hence "準備" instead of "出発前". */
 const GROUP_LABELS: Record<string, string> = { pre: '準備', travel: '渡航', local: '現地' };
 
-const longDate = (d: Date) =>
-  `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日${shortDate(d).replace(/^[^(]+/, '')}`;
 const isJapan = (value: string | undefined) => value === undefined || value === '日本' || value === 'Japan';
 
 interface Props {
@@ -76,13 +66,13 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
     timeZone: 'Asia/Tokyo', // the sample is prerendered on a UTC server
   });
 
-  // Facts from the directory; a race that is not listed simply shows fewer of them.
-  const race = findRaceByName(briefing.raceName);
-  const raceDay = useMemo(() => parseDay(meta?.raceDate), [meta?.raceDate]);
-  const travel = useMemo(
-    () => (race ? raceTravel(race, raceDay ? new Date(raceDay.getTime() + 12 * 3600_000) : typicalRaceDate(race)) : undefined),
-    [race, raceDay],
+  // What the search found, checked against the directory. A race that is not listed, or whose
+  // town is in doubt, simply shows fewer facts.
+  const { race, raceDay, dateFromRaceSite, lastRaceDay, placeText, booking, travel, issues } = useMemo(
+    () => checkPlanRace(briefing),
+    [briefing],
   );
+  const departure = useMemo(() => parseDay(input?.travelDate), [input?.travelDate]);
   // Time difference, flight time and arrival advice are all measured from Japan.
   const fromJapan = isJapan(input?.departureCountry);
   const japanesePassport = isJapan(input?.passportCountry);
@@ -92,38 +82,41 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
 
   const timeline = useMemo(
     () =>
-      withEntryDeadline(
-        buildPrepTimeline({
-          sport,
-          jetLag: lag,
-          arrivalDays,
-          entrySummary: japanesePassport ? travel?.country?.entry.action : undefined,
-        }),
-        meta,
+      withDeparture(
+        withEntryDeadline(
+          buildPrepTimeline({
+            sport,
+            jetLag: lag,
+            arrivalDays,
+            entrySummary: japanesePassport ? travel?.country?.entry.action : undefined,
+          }),
+          meta,
+        ),
+        departure,
+        raceDay,
       ),
-    [sport, lag, arrivalDays, japanesePassport, travel, meta],
+    [sport, lag, arrivalDays, japanesePassport, travel, meta, departure, raceDay],
   );
   const progress = stepProgress(timeline, checked, today, raceDay);
   const jetLagPlan = lag ? buildJetLagPlan(lag, arrivalDays) : null;
-  const critical = criticalItems(briefing, travel, japanesePassport);
+  const critical = criticalItems(briefing, travel, japanesePassport, sport);
 
   const days = raceDay && today ? daysBetween(today, raceDay) : null;
   const arrival = raceDay ? addDays(raceDay, -arrivalDays) : null;
-  const departure = parseDay(input?.travelDate);
-  const departsLate = departure && arrival && departure > arrival && departure <= raceDay!;
+  const departureProblem =
+    !departure || !raceDay || !arrival
+      ? null
+      : departure > raceDay
+        ? `出発予定日（${shortDate(departure)}）が、大会日（${shortDate(raceDay)}）より後です。日付を確認してください。`
+        : departure > arrival
+          ? `出発予定日（${shortDate(departure)}）が、現地入りの目安より後です。到着日を確認してください。`
+          : null;
 
-  // Only the directory's link counts as official; one found by the search is shown as such.
-  const foundSite = safeHttpUrl(meta?.raceWebsite);
-  const foundIsOfficial = foundSite && classifySources([foundSite], race?.website)[0]?.kind === 'race';
-  const site = foundIsOfficial ? foundSite : (race?.website ?? foundSite);
+  const site = raceSite(race, safeHttpUrl(meta?.raceWebsite));
   const deadline = parseDay(meta?.registrationDeadline);
   const status = meta?.registrationStatus ?? 'unknown';
-  const deadlineText =
-    (status === 'open' || status === 'not_yet') && meta?.registrationDeadline
-      ? deadline
-        ? longDate(deadline)
-        : meta.registrationDeadline
-      : undefined;
+  const raceOver = days !== null && days < 0;
+  const deadlineText = deadline && (status === 'open' || status === 'not_yet') ? longDate(deadline) : undefined;
 
   const retryHref = `/?race=${encodeURIComponent(briefing.raceName)}&sport=${input?.sport ?? ''}`;
 
@@ -154,14 +147,22 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
   const about: { icon: IconName; text: string }[] = [
     {
       icon: 'calendar',
-      text: raceDay ? longDate(raceDay) : meta?.raceDateDisplay ? `${meta.raceDateDisplay}（日付は要確認）` : '開催日は未確認',
+      text: raceDay
+        ? `${longDate(raceDay)}${dateFromRaceSite ? '' : '（公式サイトで要確認）'}`
+        : lastRaceDay
+          ? `次回の開催日は未確認（前回は${longDate(lastRaceDay)}）`
+          : race && !race.ended
+            ? `開催日は未確認（例年${race.month}月）`
+            : '開催日は未確認',
     },
-    ...(race ? [{ icon: 'pin' as const, text: placeLabel(race) }] : []),
+    ...(placeText ? [{ icon: 'pin' as const, text: placeText }] : []),
     {
       icon: SPORT_ICONS[sport],
       text: [SPORT_LABELS[sport], race && race.sport === sport ? distanceLabel(race) : ''].filter(Boolean).join(' '),
     },
-    ...(input?.departureCity ? [{ icon: 'plane' as const, text: `${input.departureCity}発` }] : []),
+    ...(input?.departureCity
+      ? [{ icon: 'plane' as const, text: `${input.departureCity}発${departure ? `・${shortDate(departure)}出発予定` : ''}` }]
+      : []),
   ];
 
   return (
@@ -194,6 +195,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
         <PlanTabs groups={groups} />
 
         <section id="overview" aria-label="概要" className="scroll-mt-12 pt-6 focus:outline-none lg:scroll-mt-0">
+          <RaceIssues issues={issues} successor={race?.ended?.successor} />
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5 sm:grid-cols-4">
             <Fact label="レースまで">
               {!raceDay ? (
@@ -231,10 +233,10 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
             )}
           </dl>
 
-          {departsLate && (
+          {departureProblem && (
             <p className="mt-4 flex items-start gap-2 text-sm font-bold text-caution">
               <Icon name="alert" className="mt-0.5" />
-              出発予定日（{shortDate(departure)}）が、現地入りの目安より後です。到着日を確認してください。
+              {departureProblem}
             </p>
           )}
 
@@ -243,7 +245,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
               items={timeline}
               progress={progress}
               raceDay={raceDay}
-              finished={days !== null && days < 0}
+              finished={raceOver}
               ready={today !== null}
               onDone={(tasks) => setItems(tasks, true)}
             />
@@ -255,7 +257,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
               <dl className="mt-3 space-y-3 text-sm">
                 <div>
                   <dt className="text-muted">エントリー</dt>
-                  <dd className="font-bold text-ink">{STATUS_LABEL[status] ?? STATUS_LABEL.unknown}</dd>
+                  <dd className="font-bold text-ink">{raceOver ? '開催済み' : (STATUS_LABEL[status] ?? STATUS_LABEL.unknown)}</dd>
                 </div>
                 {deadlineText && (
                   <div>
@@ -273,16 +275,16 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
               <div className="no-print mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
                 {site && (
                   <a
-                    href={site}
+                    href={site.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${link} inline-flex min-h-[40px] items-center gap-1.5 text-sm`}
                   >
-                    {race ? '公式サイト' : '大会サイト（検索結果）'}
+                    {site.listed ? '公式サイト' : '大会サイト（検索結果）'}
                     <Icon name="external" size={14} />
                   </a>
                 )}
-                <AddToCalendarButton briefing={briefing} />
+                {raceDay && <AddToCalendarButton raceName={briefing.raceName} raceDay={raceDay} siteUrl={site?.url} />}
               </div>
             </section>
           </div>
@@ -339,7 +341,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
                 )}
                 <div id="booking" className="no-print mb-8 scroll-mt-12 lg:scroll-mt-0">
                   <h3 className="mb-3 text-lg font-bold text-ink">予約・検索</h3>
-                  <QuickLinks raceName={briefing.raceName} input={input} />
+                  <QuickLinks place={booking} departureCity={input?.departureCity} />
                 </div>
               </>
             )}
@@ -359,6 +361,33 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
           </section>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Where the search and the directory disagree, said before anything that depends on it. */
+function RaceIssues({ issues, successor }: { issues: RaceIssue[]; successor?: string }) {
+  if (issues.length === 0) return null;
+  return (
+    <div role="note" aria-label="大会の情報について" className="mb-6 space-y-3">
+      {issues.map((issue) => (
+        <div key={issue.kind} className="flex items-start gap-3 rounded-lg bg-caution-soft p-4">
+          <Icon name="alert" size={20} className="mt-0.5 text-caution" />
+          <div className="min-w-0">
+            <p className="text-base font-bold text-caution">{issue.title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">{issue.text}</p>
+            {issue.kind === 'ended' && (
+              <Link
+                href={successor ? `/races/${successor}` : '/races'}
+                className={`${link} no-print mt-1 inline-flex min-h-[40px] items-center gap-1.5 text-sm`}
+              >
+                {successor ? '現在の大会を見る' : 'ほかの大会を探す'}
+                <Icon name="arrowRight" size={16} />
+              </Link>
+            )}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

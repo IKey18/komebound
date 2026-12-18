@@ -1,4 +1,5 @@
-import { Progress, shortDate } from '@/lib/plan-view';
+import { shortDate } from '@/lib/day';
+import { Progress } from '@/lib/plan-view';
 import { addDays, TimelineItem } from '@/lib/prep-timeline';
 import { relativeLabel } from './PrepTimeline';
 import Icon from './ui/Icon';
@@ -41,7 +42,9 @@ export default function NextStep({ items, progress, raceDay, finished, ready, on
               <span className="font-normal text-muted">
                 {step.deadline
                   ? 'エントリー締切'
-                  : `レース${step.daysBefore === 0 ? '当日' : `の${relativeLabel(step.daysBefore)}`}が目安`}
+                  : step.fixed
+                    ? '入力した出発予定日'
+                    : `レース${step.daysBefore === 0 ? '当日' : `の${relativeLabel(step.daysBefore)}`}が目安`}
               </span>
               {overdue && <span className={badge('caution')}>{step.deadline ? '締切日を過ぎています' : '目安の日を過ぎています'}</span>}
             </p>

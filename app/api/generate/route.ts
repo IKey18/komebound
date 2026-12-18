@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateBriefing } from '@/lib/claude';
 import { describeGenerationError } from '@/lib/api-errors';
-import { cacheGetById, cacheSetById, makeKey } from '@/lib/cache';
+import { cacheGetById, cacheSetById, makeKey, withTravelDate } from '@/lib/cache';
 import { parseBriefingInput } from '@/lib/briefing-input';
 import { clientIdentifier, limitGeneration } from '@/lib/rate-limit';
 import { GenerateEvent, NDJSON_CONTENT_TYPE } from '@/lib/generate-events';
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   const id = makeKey(input);
   const cached = await cacheGetById(id);
   if (cached) {
-    return NextResponse.json({ status: 'success', id, briefing: cached, fromCache: true });
+    return NextResponse.json({ status: 'success', id, briefing: withTravelDate(cached, input), fromCache: true });
   }
 
   // Only uncached generations spend API credits, so only they count against the limit.
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
       try {
         const briefing = await generateBriefing(input, { onProgress: send });
         await cacheSetById(id, briefing);
-        send({ type: 'done', id, briefing });
+        send({ type: 'done', id, briefing: withTravelDate(briefing, input) });
       } catch (error) {
         console.error('Generate API error:', error);
         const { status, message } = describeGenerationError(error);

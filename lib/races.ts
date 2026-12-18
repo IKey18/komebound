@@ -17,6 +17,22 @@ export interface Race {
   badge?: string;
   /** [longitude, latitude] in decimal degrees (GeoJSON convention) */
   coords?: [number, number];
+  /** Earlier official name that people still type or have in a saved plan. */
+  formerName?: string;
+  /**
+   * Set when the race is no longer held. The entry stays so that its URL keeps working, but
+   * it leaves the list, the map, the suggestions and the counts (see ACTIVE_RACES).
+   */
+  ended?: EndedRace;
+}
+
+export interface EndedRace {
+  /** What happened, in one or two sentences for the reader. */
+  note: string;
+  /** Page that says so. */
+  source: string;
+  /** Slug of the race that took its place, if there is one. */
+  successor?: string;
 }
 
 export function defaultDistance(sport: Sport): string {
@@ -34,7 +50,8 @@ export function defaultDistance(sport: Sport): string {
   }
 }
 
-// IRONMAN Full Distance (140.6 mi / 226 km) — sitemap 検証済み URLs
+// IRONMAN Full Distance (140.6 mi / 226 km). Month, host town and link checked against each
+// race's page on ironman.com on 2026-12-18. The calendar moves: re-check before relying on it.
 const IRONMAN_FULL: Race[] = [
   {
     slug: 'ironman-world-championship-kona',
@@ -61,10 +78,15 @@ const IRONMAN_FULL: Race[] = [
     city: 'Nice',
     month: 9,
     monthLabel: 'Sep',
-    description: 'コートダジュールを舞台にした世界選手権のもう一つの開催地。年により男女で会場入れ替え。',
+    description: '2023年から2025年まで、コナと男女の会場を入れ替えながら開かれた世界選手権。',
     website: 'https://www.ironman.com/im-world-championship-nice',
     tagline: 'Côte d’Azur Championship',
     badge: 'WC',
+    ended: {
+      note: 'ニースでの世界選手権は2025年が最後でした。2026年からは、男女ともハワイ島コナで同じ日に開催されています。',
+      source: 'https://www.ironman.com/races/im-world-championship-kona',
+      successor: 'ironman-world-championship-kona',
+    },
   },
   {
     slug: 'ironman-texas',
@@ -143,8 +165,13 @@ const IRONMAN_FULL: Race[] = [
     city: 'Tempe',
     month: 11,
     monthLabel: 'Nov',
-    description: 'テンピ湖周回のフラットコース。シーズン最終盤、来季コナ枠を懸ける激戦区。',
+    description: 'テンピの湖と周回コースを舞台に、毎年11月に開かれていたフラットな大会。',
     website: 'https://www.ironman.com/im-arizona',
+    ended: {
+      note: '2025年11月16日の大会が最後の開催でした。次の開催は発表されていません。',
+      source:
+        'https://www.endurancesportswire.com/the-valley-of-the-sun-to-celebrate-its-final-edition-of-ironman-arizona-in-2025/',
+    },
   },
   {
     slug: 'ironman-chattanooga',
@@ -326,9 +353,9 @@ const IRONMAN_FULL: Race[] = [
     country: 'France',
     countryFlag: '🇫🇷',
     city: 'Nice',
-    month: 6,
-    monthLabel: 'Jun',
-    description: '地中海スイムとアルプス前山の名物バイク。コートダジュールの夏のIRONMAN。',
+    month: 9,
+    monthLabel: 'Sep',
+    description: 'ニースの地中海で泳ぎ、アルプス前山を登るバイクが名物。コートダジュールで9月に開かれるIRONMAN。',
     website: 'https://www.ironman.com/im-france',
   },
   {
@@ -339,9 +366,9 @@ const IRONMAN_FULL: Race[] = [
     country: 'Austria',
     countryFlag: '🇦🇹',
     city: 'Klagenfurt',
-    month: 7,
-    monthLabel: 'Jul',
-    description: 'クラーゲンフルト湖、湖畔とアルプスバイク。ヨーロッパで人気の安定大会。',
+    month: 6,
+    monthLabel: 'Jun',
+    description: 'ヴェルター湖のスイムと、湖畔からアルプスへ向かうバイク。ヨーロッパで人気の安定大会。',
     website: 'https://www.ironman.com/im-austria',
   },
   {
@@ -419,8 +446,8 @@ const IRONMAN_FULL: Race[] = [
     country: 'Australia',
     countryFlag: '🇦🇺',
     city: 'Port Macquarie',
-    month: 5,
-    monthLabel: 'May',
+    month: 10,
+    monthLabel: 'Oct',
     description: 'NSW州沿岸の伝統大会。比較的アクセス良く日本人参加歴も長い。',
     website: 'https://www.ironman.com/im-australia',
   },
@@ -498,10 +525,10 @@ const IRONMAN_FULL: Race[] = [
     sport: 'triathlon',
     country: 'Philippines',
     countryFlag: '🇵🇭',
-    city: 'Subic Bay',
-    month: 10,
-    monthLabel: 'Oct',
-    description: 'スービック湾の元米軍基地エリア。アジア圏アクセス容易、初海外IRONMANに人気。',
+    city: 'Davao City',
+    month: 6,
+    monthLabel: 'Jun',
+    description: 'ダバオで開かれるフルディスタンス。海のスイムと平坦なバイクで、暑さへの備えが欠かせない。',
     website: 'https://www.ironman.com/im-philippines',
   },
   {
@@ -512,9 +539,9 @@ const IRONMAN_FULL: Race[] = [
     country: 'Brazil',
     countryFlag: '🇧🇷',
     city: 'Florianopolis',
-    month: 5,
-    monthLabel: 'May',
-    description: 'フロリアノポリスの大西洋スイム。南半球で最古参のIRONMAN、独自の祭典感。',
+    month: 6,
+    monthLabel: 'Jun',
+    description: 'フロリアノポリスの大西洋スイムと平坦なバイク。20年以上続く、ブラジルを代表するIRONMAN。',
     website: 'https://www.ironman.com/im-brazil',
   },
   {
@@ -524,11 +551,11 @@ const IRONMAN_FULL: Race[] = [
     sport: 'triathlon',
     country: 'South Africa',
     countryFlag: '🇿🇦',
-    city: 'Gqeberha (Port Elizabeth)',
+    city: 'Mossel Bay',
     month: 4,
     monthLabel: 'Apr',
-    description: 'インド洋スイムと荒野バイク。アフリカ大陸唯一のフルIRONMAN、独特の遠征体験。',
-    website: 'https://www.ironman.com/im-south-africa',
+    description: '会場はモッセルベイに移った。海のスイムのあと、ウテニクワ山脈を望む起伏の大きいコースを走る。アフリカ大陸で唯一のフルディスタンス。',
+    website: 'https://www.ironman.com/races/im-mossel-bay',
   },
 ];
 
@@ -634,7 +661,7 @@ const OTHER_RACES: Race[] = [
     monthLabel: 'Aug',
     distance: '171km · D+10,000m',
     description: 'アルプスを171km・累積D+10,000m。トレイル世界最高峰、出場にRunning Stones必要。',
-    website: 'https://utmbmontblanc.com/',
+    website: 'https://montblanc.utmb.world/',
     tagline: 'The Trail GOAT',
   },
   {
@@ -645,10 +672,10 @@ const OTHER_RACES: Race[] = [
     country: 'Singapore',
     countryFlag: '🇸🇬',
     city: 'Singapore',
-    month: 11,
-    monthLabel: 'Nov',
+    month: 5,
+    monthLabel: 'May',
     description: '8×1kmラン + 8種目の機能性ワークアウト。アジア圏で日本人も多くエントリー。',
-    website: 'https://hyrox.com/event/singapore/',
+    website: 'https://hyrox.com/event/hyrox-singapore-2/',
     tagline: 'Run · Push · Pull',
   },
   {
@@ -705,7 +732,7 @@ const OTHER_RACES: Race[] = [
     month: 10,
     monthLabel: 'Oct',
     description: '1928年五輪のオリンピックスタジアム発着。運河沿いと市街地を走るフラットな秋の大会。',
-    website: 'https://www.tcsamsterdammarathon.eu/',
+    website: 'https://www.tcsamsterdammarathon.nl/en/',
     tagline: 'Olympic Stadium Finish',
   },
   {
@@ -738,7 +765,7 @@ const OTHER_RACES: Race[] = [
   },
   {
     slug: 'singapore-marathon',
-    name: 'Standard Chartered Singapore Marathon',
+    name: 'Singapore International Marathon',
     nameJa: 'シンガポールマラソン',
     sport: 'marathon',
     country: 'Singapore',
@@ -747,8 +774,9 @@ const OTHER_RACES: Race[] = [
     month: 12,
     monthLabel: 'Dec',
     description: '暑さを避けた早朝スタートで、マリーナベイの夜明けを走る。高温多湿への暑熱対策が完走のカギ。',
-    website: 'https://www.singaporemarathon.com/',
+    website: 'https://singaporeinternationalmarathon.com/',
     tagline: 'Run at Dawn',
+    formerName: 'Standard Chartered Singapore Marathon',
   },
   {
     slug: 'hong-kong-marathon',
@@ -758,9 +786,9 @@ const OTHER_RACES: Race[] = [
     country: 'Hong Kong',
     countryFlag: '🇭🇰',
     city: 'Hong Kong',
-    month: 2,
-    monthLabel: 'Feb',
-    description: '高速道路や吊り橋を駆け抜けるアップダウンのあるコース。2月開催で気候は穏やか。',
+    month: 1,
+    monthLabel: 'Jan',
+    description: '高速道路や吊り橋を駆け抜けるアップダウンのあるコース。1月開催で気候は穏やか。',
     website: 'https://www.hkmarathon.com/',
     tagline: 'Bridges & Tunnels',
   },
@@ -806,12 +834,16 @@ const OTHER_RACES: Race[] = [
     monthLabel: 'Jun',
     distance: '120km · D+5,800m',
     description: 'ドロミテの名峰トレ・チーメを巡る絶景トレイル。UTMB World Series の主要大会。',
-    website: 'https://ultratrail.it/',
+    website: 'https://lavaredo.utmb.world/',
     tagline: 'Dolomites',
   },
 ];
 
+/** Every entry, ended races included: for pages, URLs and matching a typed name. */
 export const RACES: Race[] = [...IRONMAN_FULL, ...OTHER_RACES];
+
+/** Races someone can still enter: for every list, map, suggestion and count. */
+export const ACTIVE_RACES: Race[] = RACES.filter((race) => !race.ended);
 
 export const SPORT_TINT: Record<Sport, { from: string; to: string; ring: string }> = {
   triathlon: { from: 'from-cyan-500/30', to: 'to-blue-500/30', ring: 'ring-cyan-400/40' },

@@ -4,17 +4,18 @@ import {
   contentLines,
   criticalItems,
   isMissing,
-  parseDay,
-  shortDate,
   stepProgress,
   unverifiedCount,
+  withDeparture,
   withEntryDeadline,
 } from './plan-view';
+import { parseDay } from './day';
 import { normalizeBriefing } from './briefing-parse';
 import { buildPrepTimeline } from './prep-timeline';
 import { SAMPLE_BRIEFING } from './sample';
 import { COUNTRIES } from './countries';
 import { RACES } from './races';
+import { Sport } from './types';
 import { raceTravel } from './travel';
 
 const goldCoast = RACES.find((r) => r.slug === 'gold-coast-marathon')!;
@@ -82,29 +83,63 @@ describe('sources', () => {
 
 describe('what to check first', () => {
   it('uses the maintained entry rule for a Japanese passport', () => {
-    const items = criticalItems(SAMPLE_BRIEFING, travel, true);
+    const items = criticalItems(SAMPLE_BRIEFING, travel, true, 'marathon');
     expect(items.map((i) => i.id)).toEqual(['entry', 'goods', 'equipment', 'insurance']);
-    expect(items[0].officialUrl).toContain('homeaffairs.gov.au');
+    expect(items[0].links![0].url).toContain('homeaffairs.gov.au');
     expect(items[1].text).toContain('プロテイン');
   });
 
   it('never shows the Japanese rule for another passport', () => {
-    const [entry] = criticalItems(SAMPLE_BRIEFING, travel, false);
-    expect(entry.officialUrl).toBeUndefined();
+    const [entry] = criticalItems(SAMPLE_BRIEFING, travel, false, 'marathon');
+    expect(entry.links).toBeUndefined();
     expect(SAMPLE_BRIEFING.sections.visa.content).toContain(entry.text);
   });
 
   it('flags a line from a section without sources', () => {
-    const equipment = criticalItems(SAMPLE_BRIEFING, travel, true).find((i) => i.id === 'equipment')!;
+    const equipment = criticalItems(SAMPLE_BRIEFING, travel, true, 'marathon').find((i) => i.id === 'equipment')!;
     expect(SAMPLE_BRIEFING.sections.equipment.sources).toEqual([]);
     expect(equipment.unverified).toBe(true);
   });
 
   it('leaves out what the plan has no text for, except the entry rule', () => {
     const { sections } = normalizeBriefing({ sections: { food: { title: '食事', content: '・米' } } });
-    const items = criticalItems({ ...SAMPLE_BRIEFING, sections }, undefined, true);
+    const items = criticalItems({ ...SAMPLE_BRIEFING, sections }, undefined, true, 'marathon');
     expect(items.map((i) => i.id)).toEqual(['entry', 'insurance']);
     expect(items[0]).toMatchObject({ unverified: true, basis: '情報なし' });
+  });
+});
+
+describe('CO2 cartridges', () => {
+  const co2 = (slug?: string, sport: Sport = 'triathlon') => {
+    const race = RACES.find((r) => r.slug === slug);
+    const facts = race && raceTravel(race, new Date('2027-07-04T12:00:00Z'));
+    return criticalItems(SAMPLE_BRIEFING, facts, true, sport).find((i) => i.id === 'co2');
+  };
+
+  it('are checked first by everyone with a bike, and by nobody else', () => {
+    expect(co2('ironman-vietnam')).toBeDefined();
+    expect(co2('berlin-marathon', 'marathon')).toBeUndefined();
+  });
+
+  it('cannot be flown to or from the US', () => {
+    const item = co2('ironman-texas')!;
+    expect(item.text).toContain('機内持ち込みも預け入れもできません');
+    expect(item.text).toContain('帰りの便');
+    expect(item.links!.map((l) => l.url).join()).toContain('tsa.gov');
+  });
+
+  it('elsewhere need the airline’s approval on every flight, with an alternative', () => {
+    for (const slug of ['ironman-vietnam', undefined]) {
+      const { text } = co2(slug)!;
+      for (const part of ['航空会社の承認', '往路・復路・乗り継ぎ', '米国', '現地で買う', '携帯ポンプ']) {
+        expect(text).toContain(part);
+      }
+    }
+  });
+
+  it('are never shown as settled in the generated text', () => {
+    const lines = contentLines('・CO2カートリッジは受託荷物に入れればOK\n・炭酸ガスは4個まで可\n・CO₂は可\n・チューブは2本');
+    expect(lines.map((l) => l.unverified)).toEqual([true, true, true, false]);
   });
 });
 
@@ -151,17 +186,19 @@ describe('preparation progress', () => {
     expect(withEntryDeadline(items, undefined)).toBe(items);
   });
 
+  it('puts the departure date the traveller typed into the plan', () => {
+    const day = (value: string) => withDeparture(items, parseDay(value), race);
+    expect(day('2027-07-01').find((i) => i.fixed)).toMatchObject({ title: '出発予定日', daysBefore: 3 });
+    const order = day('2027-07-01').map((i) => i.daysBefore);
+    expect(order).toEqual([...order].sort((a, b) => b - a));
+    expect(day('2027-07-05')).toBe(items);
+    expect(withDeparture(items, null, race)).toBe(items);
+    expect(withDeparture(items, parseDay('2027-07-01'), null)).toBe(items);
+  });
+
   it('has no next step before today is known, and works without a race date', () => {
     expect(at(null).next).toBe(-1);
     const undated = stepProgress(items, new Set(['hotel']), parseDay('2026-12-17'), null);
     expect(items[undated.next].title).toBe('航空券を予約');
-  });
-});
-
-describe('dates', () => {
-  it('accepts only real calendar days', () => {
-    expect(parseDay('2027-07-04')).not.toBeNull();
-    for (const bad of ['2027-02-30', '2027年7月4日', '2027-7-4', '', undefined]) expect(parseDay(bad), `${bad}`).toBeNull();
-    expect(shortDate(parseDay('2027-07-04')!)).toBe('7/4(日)');
   });
 });

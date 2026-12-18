@@ -1,8 +1,10 @@
+import { CO2_LINKS, co2Advice, MENTIONS_CO2 } from './co2';
 import { COUNTRY_INFO_AS_OF } from './countries';
+import { daysBetween, parseDay } from './day';
 import { safeHttpUrl } from './safe-url';
 import { RaceTravel } from './travel';
 import { TimelineItem } from './prep-timeline';
-import { Briefing, BriefingSection, RaceMeta, SectionKey } from './types';
+import { Briefing, BriefingSection, RaceMeta, SectionKey, Sport } from './types';
 
 /**
  * How a saved plan is read by the result page: which lines still need checking, what to put
@@ -15,11 +17,12 @@ import { Briefing, BriefingSection, RaceMeta, SectionKey } from './types';
 export interface ContentLine {
   type: 'bullet' | 'heading' | 'text';
   text: string;
-  /** The line itself says it could not be confirmed. */
+  /** The line says it could not be confirmed, or is about something no plan can settle. */
   unverified: boolean;
 }
 
 const UNVERIFIED = /未確認|要確認|未取得|未検証|確認できず|確認できません|確認できなかった/;
+const isUnverified = (text: string) => UNVERIFIED.test(text) || MENTIONS_CO2.test(text);
 
 export function contentLines(content: string): ContentLine[] {
   return content
@@ -31,7 +34,7 @@ export function contentLines(content: string): ContentLine[] {
       if (heading) return { type: 'heading', text: heading[1], unverified: false };
       const bullet = line.match(/^[・\-*•]\s*(.+)/) ?? line.match(/^\d+[.．]\s*(.+)/);
       const text = bullet ? bullet[1] : line;
-      return { type: bullet ? 'bullet' : 'text', text, unverified: UNVERIFIED.test(text) };
+      return { type: bullet ? 'bullet' : 'text', text, unverified: isUnverified(text) };
     });
 }
 
@@ -83,8 +86,13 @@ export function classifySources(sources: readonly unknown[] | undefined, raceSit
 
 /* ---------- What to check first ---------- */
 
+export interface CriticalLink {
+  label: string;
+  url: string;
+}
+
 export interface CriticalItem {
-  id: 'entry' | 'goods' | 'equipment' | 'insurance';
+  id: 'entry' | 'goods' | 'equipment' | 'co2' | 'insurance';
   title: string;
   /** legal: a rule of the country. advice: worth doing, nobody requires it. */
   level: 'legal' | 'advice';
@@ -92,7 +100,7 @@ export interface CriticalItem {
   unverified: boolean;
   /** Where the text comes from, in words. */
   basis: string;
-  officialUrl?: string;
+  links?: CriticalLink[];
   /** Section with the full text. */
   section?: SectionKey;
 }
@@ -101,10 +109,15 @@ const GOODS = /サプリ|プロテイン|食品|補給食|肉|検疫|バイオ�
 const strip = (text: string) => text.replace(/\*\*(.+?)\*\*/g, '$1');
 
 /**
- * Entry rules, goods at customs, equipment and insurance. Lines from the generated plan are
+ * Entry rules, goods at customs, equipment, CO2 cartridges and insurance. Lines from the generated plan are
  * quoted as they are and flagged when they name no source or say they are unconfirmed.
  */
-export function criticalItems(briefing: Briefing, travel: RaceTravel | undefined, japanesePassport: boolean): CriticalItem[] {
+export function criticalItems(
+  briefing: Briefing,
+  travel: RaceTravel | undefined,
+  japanesePassport: boolean,
+  sport: Sport,
+): CriticalItem[] {
   const { visa, safety, equipment } = briefing.sections;
   const items: CriticalItem[] = [];
 
@@ -139,7 +152,7 @@ export function criticalItems(briefing: Briefing, travel: RaceTravel | undefined
       text: entry.summary,
       unverified: false,
       basis: `${COUNTRY_INFO_AS_OF}時点の目安`,
-      officialUrl: entry.url,
+      links: [{ label: '公的機関のサイトで確認', url: entry.url }],
       section: 'visa',
     });
   } else if (!fromPlan({ id: 'entry', title: '入国・渡航認証', level: 'legal' }, 'visa', quote(visa))) {
@@ -158,6 +171,18 @@ export function criticalItems(briefing: Briefing, travel: RaceTravel | undefined
   if (!fromPlan(goods, 'visa', quote(visa, GOODS))) fromPlan(goods, 'safety', quote(safety, GOODS));
 
   fromPlan({ id: 'equipment', title: '機材・用具の輸送', level: 'advice' }, 'equipment', quote(equipment));
+
+  if (sport === 'triathlon') {
+    items.push({
+      id: 'co2',
+      title: 'CO2カートリッジ',
+      level: 'legal',
+      text: co2Advice(travel?.race.country),
+      unverified: false,
+      basis: `${COUNTRY_INFO_AS_OF}時点の規則。航空会社ごとの決まりは含みません`,
+      links: CO2_LINKS,
+    });
+  }
 
   items.push({
     id: 'insurance',
@@ -192,6 +217,19 @@ export function withEntryDeadline(items: TimelineItem[], meta: RaceMeta | undefi
   return [...items, entry].sort((a, b) => b.daysBefore - a.daysBefore);
 }
 
+/** Puts the traveller's own departure date into the timeline. */
+export function withDeparture(items: TimelineItem[], departure: Date | null, raceDay: Date | null): TimelineItem[] {
+  if (!departure || !raceDay || departure > raceDay) return items;
+  const step: TimelineItem = {
+    daysBefore: daysBetween(departure, raceDay),
+    title: '出発予定日',
+    detail: '入力した日付です。航空券の日付と合っているか確認してください。',
+    tag: 'travel',
+    fixed: true,
+  };
+  return [...items, step].sort((a, b) => b.daysBefore - a.daysBefore);
+}
+
 /** done: every linked task is ticked. overdue: its time has passed and a task is still open. */
 export type StepState = 'done' | 'past' | 'overdue' | 'upcoming';
 
@@ -199,13 +237,6 @@ export interface Progress {
   states: StepState[];
   /** Index of the step to do now; -1 when there is none or today is not known yet. */
   next: number;
-}
-
-const DAY = 24 * 60 * 60 * 1000;
-
-/** Both dates are UTC midnights of a calendar day. */
-export function daysBetween(from: Date, to: Date): number {
-  return Math.round((to.getTime() - from.getTime()) / DAY);
 }
 
 export function stepProgress(
@@ -226,17 +257,4 @@ export function stepProgress(
     states,
     next: today ? states.findIndex((s) => s === 'overdue' || s === 'upcoming') : -1,
   };
-}
-
-/** A calendar day as UTC midnight, or null for anything that is not a real YYYY-MM-DD. */
-export function parseDay(value: string | undefined): Date | null {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const date = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? null : date;
-}
-
-const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
-
-export function shortDate(date: Date): string {
-  return `${date.getUTCMonth() + 1}/${date.getUTCDate()}(${WEEKDAYS[date.getUTCDay()]})`;
 }

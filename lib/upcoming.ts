@@ -1,11 +1,11 @@
 import { Photo, RACE_PHOTOS } from './photos';
 import { monthsUntil } from './race-filter';
-import { Race, RACES } from './races';
+import { ACTIVE_RACES, Race } from './races';
 
 /** Races with a photo of the host city, soonest first. Only the race month is known. */
 export function upcomingWithPhotos(now: Date, count: number): { race: Race; photo: Photo }[] {
   const seen = new Set<Photo>();
-  return [...RACES]
+  return [...ACTIVE_RACES]
     .sort((a, b) => monthsUntil(a.month, now) - monthsUntil(b.month, now))
     .flatMap((race) => {
       const photo = RACE_PHOTOS[race.slug];

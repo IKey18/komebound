@@ -18,9 +18,16 @@ export const REGISTRATION_STATUSES = ['open', 'closed', 'not_yet', 'completed', 
 export type RegistrationStatus = (typeof REGISTRATION_STATUSES)[number];
 
 export interface RaceMeta {
-  raceDate?: string;            // "2027-05-09" or descriptive fallback
-  raceDateDisplay?: string;     // human readable e.g. "2027年5月9日"
+  /** Next edition, YYYY-MM-DD. Only a real day that had not passed when the plan was made. */
+  raceDate?: string;
+  /** The page raceDate was read on. Anything but the race's own site leaves the date open. */
+  raceDateSource?: string;
+  /** Previous edition, when the next one has no announced date. */
+  lastRaceDate?: string;
+  /** Host town found by the search, "Davao City, Philippines". Compared with the directory. */
+  venue?: string;
   registrationStatus: RegistrationStatus;
+  /** YYYY-MM-DD */
   registrationDeadline?: string;
   raceWebsite?: string;
 }

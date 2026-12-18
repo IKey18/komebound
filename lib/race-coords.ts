@@ -38,9 +38,9 @@ export const RACE_COORDS: Record<string, [number, number]> = {
   'ironman-south-hokkaido': [140.74, 41.79],                 // South Hokkaido, JP
   'ironman-vietnam': [108.25, 16.07],                        // Da Nang
   'ironman-malaysia': [99.81, 6.35],                         // Langkawi
-  'ironman-philippines': [120.27, 14.79],                    // Subic Bay
+  'ironman-philippines': [125.61, 7.07],                     // Davao City
   'ironman-brazil': [-48.55, -27.59],                        // Florianopolis
-  'ironman-south-africa': [25.61, -33.96],                   // Gqeberha (Port Elizabeth)
+  'ironman-south-africa': [22.14, -34.18],                   // Mossel Bay
 
   // Marathons
   'berlin-marathon': [13.41, 52.52],

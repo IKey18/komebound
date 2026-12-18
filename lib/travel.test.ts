@@ -32,6 +32,66 @@ describe('directory data', () => {
   });
 });
 
+/** Rough country boxes [west, south, east, north]: enough to catch a swapped or stale point. */
+const BOXES: Record<string, [number, number, number, number]> = {
+  Philippines: [116, 4, 127, 21],
+  'South Africa': [16, -35, 33, -22],
+  Japan: [122, 24, 146, 46],
+  France: [-5, 41, 10, 51],
+  Austria: [9, 46, 17, 49],
+  Australia: [113, -44, 154, -10],
+  Brazil: [-74, -34, -34, 5],
+  Singapore: [103.5, 1.1, 104.1, 1.5],
+};
+
+describe('races whose details were corrected in December 2026', () => {
+  it.each([
+    ['ironman-france', 9, 'Nice'],
+    ['ironman-austria', 6, 'Klagenfurt'],
+    ['ironman-australia', 10, 'Port Macquarie'],
+    ['ironman-philippines', 6, 'Davao City'],
+    ['ironman-brazil', 6, 'Florianopolis'],
+    ['ironman-south-africa', 4, 'Mossel Bay'],
+    ['hong-kong-marathon', 1, 'Hong Kong'],
+    ['hyrox-singapore', 5, 'Singapore'],
+  ])('%s is in month %i at %s', (slug, month, city) => {
+    expect(race(slug)).toMatchObject({ month, city });
+  });
+
+  it('month label and number agree everywhere', () => {
+    const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    for (const r of RACES) expect(r.monthLabel, r.slug).toBe(labels[r.month - 1]);
+  });
+
+  it('map points lie in the country they belong to', () => {
+    for (const r of RACES) {
+      const box = BOXES[r.country];
+      if (!box) continue;
+      const [lon, lat] = (RACE_COORDS[r.slug] ?? r.coords)!;
+      expect(lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3], `${r.slug} ${lon},${lat}`).toBe(true);
+    }
+  });
+
+  it('the clock at each race fits its longitude', () => {
+    const winter = new Date('2027-01-15T00:00:00Z');
+    for (const r of RACES) {
+      const [lon] = (RACE_COORDS[r.slug] ?? r.coords)!;
+      const utcOffset = hoursFromJapan(raceTravel(r, winter).timeZone!, winter) + 9;
+      expect(Math.abs(utcOffset - lon / 15), r.slug).toBeLessThan(3.1);
+    }
+  });
+
+  it('an ended race says so, with a source, and points at a race that is still held', () => {
+    const ended = RACES.filter((r) => r.ended);
+    expect(ended.map((r) => r.slug).sort()).toEqual(['ironman-arizona', 'ironman-world-championship-nice']);
+    for (const r of ended) {
+      expect(r.ended!.note.length).toBeGreaterThan(10);
+      expect(r.ended!.source).toMatch(/^https:\/\//);
+      if (r.ended!.successor) expect(race(r.ended!.successor).ended).toBeUndefined();
+    }
+  });
+});
+
 describe('hoursFromJapan', () => {
   it('follows daylight saving time', () => {
     expect(hoursFromJapan('America/New_York', new Date('2027-07-01T00:00:00Z'))).toBe(-13);
@@ -108,6 +168,12 @@ describe('findRaceByName', () => {
 
   it('prefers the most specific directory name', () => {
     expect(findRaceByName('IRONMAN World Championship Nice')?.slug).toBe('ironman-world-championship-nice');
+  });
+
+  it('knows former names, and does not take a half for the full distance', () => {
+    expect(findRaceByName('Standard Chartered Singapore Marathon 2027')?.slug).toBe('singapore-marathon');
+    expect(findRaceByName('IRONMAN 70.3 Vietnam')).toBeUndefined();
+    expect(findRaceByName('IRONMAN Vietnam 70.3')).toBeUndefined();
   });
 
   it('returns nothing for races outside the directory', () => {

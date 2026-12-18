@@ -133,17 +133,21 @@ export function typicalRaceDate(race: Race, today: Date = new Date()): Date {
 }
 
 const normalize = (s: string) => s.toLowerCase().replace(/[\s\-–・·.]/g, '').replace(/\d{4}/g, '');
+const knownNames = (race: Race) =>
+  [race.name, race.nameJa, race.formerName].filter((n): n is string => Boolean(n)).map(normalize);
 
 /**
  * Matches a free-text race name (as typed or picked in the form) to the directory, so a
  * generated plan can show the same static travel facts as the race page. Exact name match
- * first, then a directory name contained in the input ("IRONMAN Texas 2027").
+ * first, then a directory name contained in the input ("IRONMAN Texas 2027"). Ended races are
+ * matched too, so that the plan can say so.
  */
 export function findRaceByName(name: string): Race | undefined {
   const target = normalize(name);
-  if (!target) return undefined;
-  const exact = RACES.find((r) => normalize(r.name) === target || normalize(r.nameJa) === target);
+  // The directory has no half-distance races: "IRONMAN Vietnam 70.3" is not IRONMAN Vietnam.
+  if (!target || /70\.3/.test(name)) return undefined;
+  const exact = RACES.find((r) => knownNames(r).includes(target));
   if (exact) return exact;
-  return RACES.filter((r) => target.includes(normalize(r.name)) || target.includes(normalize(r.nameJa)))
+  return RACES.filter((r) => knownNames(r).some((name) => target.includes(name)))
     .sort((a, b) => b.name.length - a.name.length)[0];
 }

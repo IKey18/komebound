@@ -36,17 +36,18 @@ export default function CriticalInfo({ items }: { items: CriticalItem[] }) {
               <p className="text-base leading-relaxed text-ink">{item.text}</p>
               <p className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted">
                 <span>{item.basis}</span>
-                {item.officialUrl && (
+                {item.links?.map((l) => (
                   <a
-                    href={item.officialUrl}
+                    key={l.url}
+                    href={l.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${link} inline-flex min-h-[32px] items-center gap-1.5`}
                   >
-                    公的機関のサイトで確認
+                    {l.label}
                     <Icon name="external" size={14} />
                   </a>
-                )}
+                ))}
                 {item.section && (
                   <a href={`#section-${item.section}`} className={`${link} no-print inline-flex min-h-[32px] items-center`}>
                     詳しく見る

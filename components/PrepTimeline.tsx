@@ -1,4 +1,5 @@
-import { Progress, shortDate } from '@/lib/plan-view';
+import { shortDate } from '@/lib/day';
+import { Progress } from '@/lib/plan-view';
 import { addDays, TimelineItem } from '@/lib/prep-timeline';
 import Icon from './ui/Icon';
 import { badge } from './ui/styles';

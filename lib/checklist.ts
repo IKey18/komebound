@@ -22,6 +22,8 @@ const ITEMS: ChecklistItem[] = [
   { id: 'vaccine', label: 'ワクチン・健康証明確認', category: 'task' },
   // 事前タスク（スポーツ別）
   { id: 'bike_ship', label: 'バイク輸送会社予約', category: 'task', sports: ['triathlon'] },
+  // A new id: a tick on the old item meant "packed in checked baggage", which is not what this asks.
+  { id: 'co2_rules', label: 'CO2カートリッジの可否を全便で確認（できなければ現地で購入）', category: 'task', sports: ['triathlon'] },
   { id: 'pole_check', label: 'ポール受託手続き確認', category: 'task', sports: ['ultramarathon'] },
 
   // パッキング（全スポーツ共通）
@@ -37,8 +39,7 @@ const ITEMS: ChecklistItem[] = [
   { id: 'helmet', label: 'ヘルメット', category: 'pack', sports: ['triathlon'] },
   { id: 'bike_shoes', label: 'バイクシューズ・ペダル', category: 'pack', sports: ['triathlon'] },
   { id: 'race_belt', label: 'レースベルト', category: 'pack', sports: ['triathlon'] },
-  { id: 'co2', label: 'CO2カートリッジ（受託荷物に入れる）', category: 'pack', sports: ['triathlon'] },
-  { id: 'tube_tool', label: 'チューブ・タイヤレバー・携帯工具', category: 'pack', sports: ['triathlon'] },
+  { id: 'tube_tool', label: 'チューブ・タイヤレバー・携帯ポンプ・工具', category: 'pack', sports: ['triathlon'] },
   { id: 'run_shoes_tri', label: 'ランシューズ', category: 'pack', sports: ['triathlon'] },
   // パッキング（マラソン）
   { id: 'race_shoes', label: 'レースシューズ（本命）', category: 'pack', sports: ['marathon'] },

@@ -11,6 +11,8 @@ export interface TimelineItem {
   tasks?: string[];
   /** The date is a real deadline from the plan, not a rule of thumb. */
   deadline?: boolean;
+  /** The date was entered by the traveller, not counted back from the race. */
+  fixed?: boolean;
 }
 
 interface TimelineOptions {

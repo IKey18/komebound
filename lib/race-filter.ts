@@ -1,4 +1,4 @@
-import { Race, RACES, defaultDistance } from './races';
+import { ACTIVE_RACES, Race, RACES, defaultDistance } from './races';
 import { countryLabel, PLACE_JA } from './race-places';
 import { isSport, Sport, SPORT_LABELS } from './types';
 
@@ -84,6 +84,7 @@ function haystack(race: Race): string[] {
     fields = [
       race.name,
       race.nameJa,
+      race.formerName ?? '',
       race.country,
       countryLabel(race),
       COUNTRY_ALIASES[race.country] ?? '',
@@ -102,6 +103,11 @@ export function matchesText(race: Race, q: string): boolean {
   const words = q.normalize('NFKC').split(/\s+/).map(searchKey).filter(Boolean);
   const fields = haystack(race);
   return words.every((word) => fields.some((f) => f.includes(word)));
+}
+
+/** Races that are no longer held but match what was typed, to say so instead of "not found". */
+export function endedMatches(q: string): Race[] {
+  return q.trim() ? RACES.filter((race) => race.ended && matchesText(race, q)) : [];
 }
 
 /* ---------- Filters ---------- */
@@ -126,7 +132,7 @@ export function monthsUntil(month: number, now: Date): number {
 }
 
 export function searchRaces(query: RaceQuery, now: Date, flightHours: (race: Race) => number): Race[] {
-  const found = RACES.filter((r) => matches(r, query));
+  const found = ACTIVE_RACES.filter((r) => matches(r, query));
   if (query.sort === 'near') return found.sort((a, b) => flightHours(a) - flightHours(b));
   if (query.sort === 'month') return found.sort((a, b) => a.month - b.month);
   const wait = new Map(found.map((r) => [r, monthsUntil(r.month, now)]));
@@ -138,7 +144,7 @@ export function countOptions(query: RaceQuery) {
   const sports: Partial<Record<Sport, number>> = {};
   const months: Record<number, number> = {};
   const regions: Partial<Record<Region, number>> = {};
-  for (const race of RACES) {
+  for (const race of ACTIVE_RACES) {
     if (matches(race, query, 'sports')) sports[race.sport] = (sports[race.sport] ?? 0) + 1;
     if (matches(race, query, 'months')) months[race.month] = (months[race.month] ?? 0) + 1;
     const region = regionOf(race);
@@ -184,7 +190,7 @@ export interface Relaxation {
 
 /** For an empty result: which single kind of condition to drop, and what that would find. */
 export function relaxations(query: RaceQuery): Relaxation[] {
-  const count = (q: RaceQuery) => RACES.filter((r) => matches(r, q)).length;
+  const count = (q: RaceQuery) => ACTIVE_RACES.filter((r) => matches(r, q)).length;
   const options: Omit<Relaxation, 'count'>[] = [
     { key: 'months', label: '開催月', query: { ...query, months: [] } },
     { key: 'regions', label: '地域', query: { ...query, regions: [] } },

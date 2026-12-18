@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { parseBriefingInput, sanitizeField } from './briefing-input';
 
+const NOW = new Date('2026-12-18T03:00:00Z');
+
 const valid = {
   raceName: 'IRONMAN Texas',
   departureCountry: '日本',
@@ -31,7 +33,7 @@ describe('parseBriefingInput', () => {
   });
 
   it('accepts a YYYY-MM-DD travel date and treats empty as unset', () => {
-    expect(parseBriefingInput({ ...valid, travelDate: '2027-05-09' })).toMatchObject({
+    expect(parseBriefingInput({ ...valid, travelDate: '2027-05-09' }, NOW)).toMatchObject({
       ok: true,
       input: { travelDate: '2027-05-09' },
     });
@@ -57,5 +59,19 @@ describe('parseBriefingInput', () => {
 
   it('rejects a malformed travel date', () => {
     expect(parseBriefingInput({ ...valid, travelDate: '来年5月' }).ok).toBe(false);
+  });
+
+  it.each(['2027-99-99', '2027-02-30', '2027-13-01', '2027-02-29'])('rejects a day that does not exist (%s)', (travelDate) => {
+    const result = parseBriefingInput({ ...valid, travelDate }, NOW);
+    expect(result).toMatchObject({ ok: false, error: expect.stringContaining('正しい日付') });
+  });
+
+  it('rejects a past day, but nobody’s today', () => {
+    const at = (travelDate: string, now: string) => parseBriefingInput({ ...valid, travelDate }, new Date(now)).ok;
+    expect(at('2020-01-01', '2026-12-18T03:00:00Z')).toBe(false);
+    expect(at('2026-12-16', '2026-12-18T03:00:00Z')).toBe(false);
+    expect(at('2026-12-18', '2026-12-18T03:00:00Z')).toBe(true);
+    // 09:00 in Japan on the 18th is still the 17th in Honolulu.
+    expect(at('2026-12-17', '2026-12-18T00:00:00Z')).toBe(true);
   });
 });

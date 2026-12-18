@@ -8,6 +8,7 @@ import {
   SECTION_KEYS,
   SECTION_TITLES,
 } from './types';
+import { fixWeekdays, parseDay, todayInJapan } from './day';
 import { safeHttpUrl } from './safe-url';
 
 const MAX_SOURCES = 6;
@@ -101,7 +102,7 @@ function normalizeApps(value: unknown): AppItem[] | undefined {
 
 function normalizeSection(key: (typeof SECTION_KEYS)[number], value: unknown): BriefingSection {
   const raw = isObject(value) ? value : {};
-  const content = typeof raw.content === 'string' ? cleanContent(raw.content) : '';
+  const content = typeof raw.content === 'string' ? fixWeekdays(cleanContent(raw.content)) : '';
   const section: BriefingSection = {
     title: str(raw.title, 40) ?? SECTION_TITLES[key],
     content: content || MISSING_CONTENT,
@@ -114,22 +115,38 @@ function normalizeSection(key: (typeof SECTION_KEYS)[number], value: unknown): B
   return section;
 }
 
-function normalizeRaceMeta(value: unknown): RaceMeta {
+/** A real calendar day as YYYY-MM-DD, also from 2027年1月8日; anything vaguer is dropped. */
+function day(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const ja = value.trim().match(/^(\d{4})年(\d{1,2})月(\d{1,2})日/);
+  const iso = ja ? `${ja[1]}-${ja[2].padStart(2, '0')}-${ja[3].padStart(2, '0')}` : value.trim();
+  return parseDay(iso) ? iso : undefined;
+}
+
+/** `today` is YYYY-MM-DD, so days compare as plain strings. */
+function normalizeRaceMeta(value: unknown, today: string): RaceMeta {
   const raw = isObject(value) ? value : {};
-  const raceDate =
-    typeof raw.raceDate === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(raw.raceDate) &&
-    !Number.isNaN(Date.parse(raw.raceDate))
-      ? raw.raceDate
-      : undefined;
-  const status = (REGISTRATION_STATUSES as readonly unknown[]).includes(raw.registrationStatus)
+
+  // A day that has passed is the previous edition, whichever field it came in.
+  const found = day(raw.raceDate);
+  const raceDate = found && found >= today ? found : undefined;
+  const past = [day(raw.lastRaceDate), found].filter((d): d is string => d !== undefined && d < today);
+
+  let status: RegistrationStatus = (REGISTRATION_STATUSES as readonly unknown[]).includes(raw.registrationStatus)
     ? (raw.registrationStatus as RegistrationStatus)
     : 'unknown';
+  if (raceDate && status === 'completed') status = 'unknown'; // it has not been held yet
+
+  // Only a deadline someone can still meet, and only before the race.
+  const deadline = day(raw.registrationDeadline);
+  const usable = deadline && deadline >= today && !(raceDate && deadline > raceDate);
   return {
     raceDate,
-    raceDateDisplay: str(raw.raceDateDisplay, 40),
+    raceDateSource: raceDate ? safeHttpUrl(raw.raceDateSource) : undefined,
+    lastRaceDate: raceDate ? undefined : past.sort().at(-1),
+    venue: str(raw.venue, 80),
     registrationStatus: status,
-    registrationDeadline: str(raw.registrationDeadline, 40),
+    registrationDeadline: usable ? deadline : undefined,
     raceWebsite: safeHttpUrl(raw.raceWebsite),
   };
 }
@@ -139,7 +156,10 @@ function normalizeRaceMeta(value: unknown): RaceMeta {
  * model got wrong degrades to a safe default instead of crashing the page; a response with
  * no usable section content at all is rejected so it is never cached.
  */
-export function normalizeBriefing(raw: Json): { raceMeta: RaceMeta; sections: BriefingSections } {
+export function normalizeBriefing(
+  raw: Json,
+  now: Date = new Date(),
+): { raceMeta: RaceMeta; sections: BriefingSections } {
   const rawSections = isObject(raw.sections) ? raw.sections : {};
   const sections = {} as BriefingSections;
   for (const key of SECTION_KEYS) {
@@ -150,5 +170,5 @@ export function normalizeBriefing(raw: Json): { raceMeta: RaceMeta; sections: Br
     throw new Error('モデル出力に有効なセクションがありませんでした');
   }
 
-  return { raceMeta: normalizeRaceMeta(raw.raceMeta), sections };
+  return { raceMeta: normalizeRaceMeta(raw.raceMeta, todayInJapan(now)), sections };
 }

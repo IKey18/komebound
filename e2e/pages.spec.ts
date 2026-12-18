@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { RACES } from '../lib/races';
+import { ACTIVE_RACES } from '../lib/races';
 import {
   expect,
   test,
@@ -110,7 +110,7 @@ test.describe('pages', () => {
   test('races: search in Japanese and clear one condition at a time', async ({ page, isMobile }) => {
     const errors = trackConsoleErrors(page);
     await page.goto('/races');
-    await expect(rows(page)).toHaveCount(RACES.length);
+    await expect(rows(page)).toHaveCount(ACTIVE_RACES.length);
 
     // Country names in Japanese used to find nothing.
     await page.getByLabel('大会を検索').fill('ドイツ');
@@ -123,11 +123,11 @@ test.describe('pages', () => {
     await expect(rows(page)).toContainText('Berlin Marathon');
 
     await page.getByRole('button', { name: '「ドイツ」を外す' }).click();
-    await expect(rows(page)).toHaveCount(RACES.filter((r) => r.sport === 'marathon').length);
+    await expect(rows(page)).toHaveCount(ACTIVE_RACES.filter((r) => r.sport === 'marathon').length);
     // The pressed button is gone; focus must not fall back to the top of the page.
     await expect(page.locator('#results-heading')).toBeFocused();
     await page.getByRole('button', { name: 'すべて解除' }).click();
-    await expect(rows(page)).toHaveCount(RACES.length);
+    await expect(rows(page)).toHaveCount(ACTIVE_RACES.length);
     expect(errors).toEqual([]);
   });
 
@@ -138,7 +138,7 @@ test.describe('pages', () => {
     await filters.getByRole('button', { name: /^11月/ }).click();
     if (isMobile) await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/month=10,11$/);
-    const count = RACES.filter((r) => r.month === 10 || r.month === 11).length;
+    const count = ACTIVE_RACES.filter((r) => r.month === 10 || r.month === 11).length;
     await expect(rows(page)).toHaveCount(count);
 
     await rows(page).first().getByRole('heading').getByRole('link').click();
@@ -151,7 +151,7 @@ test.describe('pages', () => {
     await page.getByRole('navigation', { name: 'パンくずリスト' }).getByRole('link', { name: '大会一覧' }).click();
     await expect(rows(page)).toHaveCount(count);
     await page.getByRole('navigation', { name: 'メイン' }).getByRole('link', { name: '大会を探す' }).click();
-    await expect(rows(page)).toHaveCount(RACES.length);
+    await expect(rows(page)).toHaveCount(ACTIVE_RACES.length);
     await expect(page).toHaveURL(/\/races$/);
   });
 
@@ -176,7 +176,7 @@ test.describe('pages', () => {
 
   test('races: every race is in the HTML without JavaScript', async ({ request }) => {
     const html = await (await request.get('/races')).text();
-    for (const race of RACES) expect(html, race.slug).toContain(`href="/races/${race.slug}"`);
+    for (const race of ACTIVE_RACES) expect(html, race.slug).toContain(`href="/races/${race.slug}"`);
   });
 
   test('races: world map shows every race and follows the filters', async ({ page }) => {
@@ -186,18 +186,18 @@ test.describe('pages', () => {
 
     const markers = page.locator('.leaflet-marker-icon');
     await expect(markers.first()).toBeVisible();
-    // Nice and Singapore each host two races, which share a marker.
-    await expect(markers).toHaveCount(RACES.length - 2);
+    // Singapore hosts two races, which share a marker.
+    await expect(markers).toHaveCount(ACTIVE_RACES.length - 1);
 
-    await page.getByLabel('大会を検索').fill('ニース');
+    await page.getByLabel('大会を検索').fill('シンガポール');
     await expect(markers).toHaveCount(1);
     await markers.first().click();
     const popup = page.locator('.leaflet-popup');
     await expect(popup.getByRole('link', { name: '詳細を見る' })).toHaveCount(2);
-    await expect(popup.getByRole('link', { name: 'プランを作る' }).first()).toHaveAttribute('href', /^\/\?race=IRONMAN/);
+    await expect(popup.getByRole('link', { name: 'プランを作る' }).first()).toHaveAttribute('href', /^\/\?race=.*Singapore/);
     // Nothing may cover the buttons (the legend used to, on phones).
     await popup.getByRole('link', { name: 'プランを作る' }).first().click();
-    await expect(page.getByLabel(/レース名/)).toHaveValue(/IRONMAN/);
+    await expect(page.getByLabel(/レース名/)).toHaveValue(/Singapore/);
   });
 
   test('races: a row leads to the planner with the race filled in', async ({ page }) => {
@@ -218,6 +218,42 @@ test.describe('pages', () => {
     await expect(page.getByRole('heading', { name: 'レース日から逆算した準備' })).toBeVisible();
     await expect(page.getByText('RACE DAY')).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  test('ended races keep their page, which says so and offers no plan', async ({ page, request }) => {
+    const errors = trackConsoleErrors(page);
+    await page.goto('/races/ironman-arizona');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('IRONMAN Arizona');
+    await expect(page.getByRole('note')).toContainText('この大会は開催を終了しています');
+    await expect(page.getByRole('link', { name: /情報元を見る/ })).toHaveAttribute('href', /^https:/);
+    // The footer links to the planner on every page.
+    await expect(page.locator('main').getByRole('link', { name: /遠征プランを作る/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: '渡航の基本' })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.goto('/races/ironman-world-championship-nice');
+    await page.getByRole('link', { name: /コナ.*を見る/ }).click();
+    await expect(page).toHaveURL(/\/races\/ironman-world-championship-kona$/);
+    await expect(page.locator('main').getByRole('link', { name: /遠征プランを作る/ }).first()).toBeVisible();
+    expect(errors).toEqual([]);
+
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).not.toContain('ironman-arizona');
+    expect((await request.get('/races/ironman-arizona/opengraph-image')).status()).toBe(200);
+  });
+
+  test('ended races are named, not offered, in search and in the form', async ({ page }) => {
+    await page.goto('/races?q=arizona');
+    await expect(page.getByText('条件に合う大会がありません')).toBeVisible();
+    await expect(page.getByText('開催を終了した大会')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'IRONMAN Arizona' })).toHaveAttribute('href', '/races/ironman-arizona');
+    await expect(page.getByRole('link', { name: /「arizona」でプランを作る/ })).toHaveCount(0);
+
+    await page.goto('/');
+    await page.getByLabel(/レース名/).fill('IRONMAN Arizona');
+    await expect(page.getByRole('listbox', { name: '大会の候補' })).toHaveCount(0);
+    await expect(page.getByRole('status')).toContainText('開催を終了しています');
+    await expectNoA11yViolations(page);
   });
 
   test('result page: dated prep timeline for a directory race', async ({ page }) => {

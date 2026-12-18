@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { cacheGetById, isValidBriefingId, makeKey } from './cache';
 import type { BriefingInput } from './types';
@@ -41,9 +42,21 @@ describe('cache.makeKey', () => {
     expect(makeKey(baseInput)).not.toBe(makeKey(other));
   });
 
-  it('ignores travelDate (not part of cache key)', () => {
+  it('ignores travelDate, which the plan never contains', () => {
     const withDate = { ...baseInput, travelDate: '2027-05-09' };
     expect(makeKey(baseInput)).toBe(makeKey(withDate));
+  });
+
+  it('does not reuse the keys of plans made before December 2026', () => {
+    // How version 1 made the key of the same request.
+    const v1 = {
+      raceName: 'ironman texas',
+      departureCountry: '日本',
+      departureCity: '東京',
+      sport: 'triathlon',
+      passportCountry: '日本',
+    };
+    expect(makeKey(baseInput)).not.toBe(createHash('sha256').update(JSON.stringify(v1)).digest('hex').slice(0, 16));
   });
 
   it('emits IDs that pass isValidBriefingId', () => {

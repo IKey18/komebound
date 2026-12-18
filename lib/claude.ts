@@ -107,7 +107,7 @@ export async function generateBriefing(
 
     let parsed;
     try {
-      parsed = normalizeBriefing(extractBriefingJson(text));
+      parsed = normalizeBriefing(extractBriefingJson(text), now);
     } catch (error) {
       throw new GenerationError((error as Error).message, 'invalid_output');
     }

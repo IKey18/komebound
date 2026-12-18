@@ -40,6 +40,9 @@ describe('cleanContent', () => {
   });
 });
 
+const NOW = new Date('2026-12-18T03:00:00Z');
+const meta = (raceMeta: Record<string, unknown>) => normalizeBriefing({ ...minimal, raceMeta }, NOW).raceMeta;
+
 describe('normalizeBriefing', () => {
   it('fills every section, with default titles and placeholder content for missing ones', () => {
     const { sections } = normalizeBriefing(minimal);
@@ -62,10 +65,7 @@ describe('normalizeBriefing', () => {
   });
 
   it('rejects an unsafe race website and an unknown registration status', () => {
-    const { raceMeta } = normalizeBriefing({
-      ...minimal,
-      raceMeta: { raceWebsite: 'javascript:alert(1)', registrationStatus: 'maybe', raceDate: '2027-05-09' },
-    });
+    const raceMeta = meta({ raceWebsite: 'javascript:alert(1)', registrationStatus: 'maybe', raceDate: '2027-05-09' });
     expect(raceMeta.raceWebsite).toBeUndefined();
     expect(raceMeta.registrationStatus).toBe('unknown');
     expect(raceMeta.raceDate).toBe('2027-05-09');
@@ -74,6 +74,56 @@ describe('normalizeBriefing', () => {
   it('drops a raceDate that is not YYYY-MM-DD', () => {
     const { raceMeta } = normalizeBriefing({ ...minimal, raceMeta: { raceDate: '2027年5月' } });
     expect(raceMeta.raceDate).toBeUndefined();
+  });
+
+  it.each(['2027-02-30', '2027-13-01', '2027-00-10', '9999-99-99'])('drops a raceDate that does not exist (%s)', (raceDate) => {
+    const raceMeta = meta({ raceDate });
+    expect(raceMeta.raceDate).toBeUndefined();
+    expect(raceMeta.lastRaceDate).toBeUndefined();
+  });
+
+  it('never gives a past edition as the next one', () => {
+    const old = meta({ raceDate: '2019-01-01' });
+    expect(old.raceDate).toBeUndefined();
+    expect(old.lastRaceDate).toBe('2019-01-01');
+
+    const yesterday = meta({ raceDate: '2026-12-17', registrationStatus: 'completed' });
+    expect(yesterday.raceDate).toBeUndefined();
+    expect(yesterday).toMatchObject({ lastRaceDate: '2026-12-17', registrationStatus: 'completed' });
+
+    expect(meta({ raceDate: '2026-12-18' }).raceDate).toBe('2026-12-18');
+    expect(meta({ raceDate: '2027-05-09', lastRaceDate: '2026-05-10' }).lastRaceDate).toBeUndefined();
+    expect(meta({ lastRaceDate: '2027-05-09' }).lastRaceDate).toBeUndefined();
+  });
+
+  it('does not call a race over while its date is ahead', () => {
+    expect(meta({ raceDate: '2027-05-09', registrationStatus: 'completed' }).registrationStatus).toBe('unknown');
+  });
+
+  it('keeps an entry deadline only as a real day before the race', () => {
+    const deadline = (registrationDeadline: unknown) =>
+      meta({ raceDate: '2027-05-09', registrationDeadline }).registrationDeadline;
+    expect(deadline('2027-01-08')).toBe('2027-01-08');
+    expect(deadline('2027年1月8日(金)')).toBe('2027-01-08');
+    for (const bad of ['1月上旬', '2027-02-30', '2027-06-01', '2026-12-01', 20270108]) expect(deadline(bad), `${bad}`).toBeUndefined();
+  });
+
+  it('works out weekdays itself', () => {
+    const content = '・2027年5月9日(土)に開催\n・2027-05-07（月曜日）着\n・2027年2月30日(火)\n・5月9日(土)';
+    const { sections } = normalizeBriefing({ sections: { flight: { content } } }, NOW);
+    expect(sections.flight.content).toBe('・2027年5月9日(日)に開催\n・2027-05-07(金)着\n・2027年2月30日\n・5月9日(土)');
+  });
+
+  it('keeps where the date was read, as a safe link and only with a date', () => {
+    const raceDateSource = 'https://example.com/race';
+    expect(meta({ raceDate: '2027-05-09', raceDateSource }).raceDateSource).toBe(raceDateSource);
+    expect(meta({ raceDate: '2027-05-09', raceDateSource: 'javascript:alert(1)' }).raceDateSource).toBeUndefined();
+    expect(meta({ raceDate: '2019-01-01', raceDateSource }).raceDateSource).toBeUndefined();
+  });
+
+  it('keeps the venue', () => {
+    expect(meta({ venue: ' Davao City, Philippines ' }).venue).toBe('Davao City, Philippines');
+    expect(meta({ venue: '' }).venue).toBeUndefined();
   });
 
   it('keeps well-formed app items and discards malformed ones', () => {

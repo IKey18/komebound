@@ -24,15 +24,17 @@ export default async function RaceOG({ params }: { params: Params | Promise<Para
   if (!race) return new Response('Not found', { status: 404 });
 
   const travel = raceTravel(race, typicalRaceDate(race));
-  const stats = [
-    { label: '開催', value: `${race.month}月` },
-    { label: '時差', value: offsetLabel(travel.jetLag?.offsetHours) },
-    ...(travel.flightHours !== undefined && race.country !== 'Japan'
-      ? [{ label: '直行便換算', value: `約${travel.flightHours}時間` }]
-      : []),
-    ...(travel.country ? [{ label: '通貨', value: travel.country.currency.code }] : []),
-    { label: '現地入り', value: `${travel.arrivalDays}日前` },
-  ];
+  const stats = race.ended
+    ? [{ label: '開催', value: '終了' }]
+    : [
+        { label: '開催', value: `${race.month}月` },
+        { label: '時差', value: offsetLabel(travel.jetLag?.offsetHours) },
+        ...(travel.flightHours !== undefined && race.country !== 'Japan'
+          ? [{ label: '直行便換算', value: `約${travel.flightHours}時間` }]
+          : []),
+        ...(travel.country ? [{ label: '通貨', value: travel.country.currency.code }] : []),
+        { label: '現地入り', value: `${travel.arrivalDays}日前` },
+      ];
   const nameSize = race.name.length > 34 ? 84 : race.name.length > 22 ? 104 : 128;
 
   return new ImageResponse(

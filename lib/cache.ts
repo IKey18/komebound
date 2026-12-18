@@ -71,8 +71,20 @@ export function isValidBriefingId(id: unknown): id is string {
   return typeof id === 'string' && /^[0-9a-f]{16}$/.test(id);
 }
 
+/**
+ * Part of every key. Raise it when plans made earlier should not be handed out again, because
+ * a rule or a prompt was wrong. Links to the old plans keep working until they expire.
+ * 2 (2026-12): venue and checked dates in raceMeta, CO2 rules, no travel date in the text.
+ */
+const PLAN_VERSION = 2;
+
+/**
+ * The same conditions give the same plan, shared by everyone who asks. The travel date is not
+ * one of them: it changes nothing in the text, and the plan never contains it.
+ */
 export function makeKey(input: BriefingInput): string {
   const norm = {
+    version: PLAN_VERSION,
     raceName: input.raceName.toLowerCase().replace(/\s+/g, ' ').trim(),
     departureCountry: input.departureCountry.trim(),
     departureCity: input.departureCity.toLowerCase().trim(),
@@ -80,6 +92,17 @@ export function makeKey(input: BriefingInput): string {
     passportCountry: input.passportCountry,
   };
   return createHash('sha256').update(JSON.stringify(norm)).digest('hex').slice(0, 16);
+}
+
+/** One person's travel date must not reach the others who open the same plan. */
+function withoutTravelDate(briefing: Briefing): Briefing {
+  if (!briefing.input?.travelDate) return briefing;
+  return { ...briefing, input: { ...briefing.input, travelDate: undefined } };
+}
+
+/** The stored plan with the date its reader just typed, for the answer to that reader only. */
+export function withTravelDate(briefing: Briefing, input: BriefingInput): Briefing {
+  return { ...briefing, input: { ...(briefing.input ?? input), travelDate: input.travelDate } };
 }
 
 export type CacheLookup =
@@ -95,7 +118,8 @@ export async function cacheLookupById(id: string): Promise<CacheLookup> {
   if (!isValidBriefingId(id)) return { status: 'missing' };
   try {
     const briefing = await getBackend().get(id);
-    return briefing ? { status: 'found', briefing } : { status: 'missing' };
+    // Plans stored before 2026-12-18 still carry the first reader's date.
+    return briefing ? { status: 'found', briefing: withoutTravelDate(briefing) } : { status: 'missing' };
   } catch (error) {
     // Say so in the logs: a silent miss looks like a working cache.
     console.error('cache read failed:', error);
@@ -111,7 +135,7 @@ export async function cacheGetById(id: string): Promise<Briefing | null> {
 
 export async function cacheSetById(id: string, briefing: Briefing): Promise<void> {
   if (!isValidBriefingId(id)) return;
-  await getBackend().set(id, briefing);
+  await getBackend().set(id, withoutTravelDate(briefing));
 }
 
 export function activeBackendName(): StorageBackend['name'] {

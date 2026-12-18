@@ -27,8 +27,8 @@
 - 9セクション遠征プラン生成（Claude Haiku 5.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
 - 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
 - 生成のレート制限（キャッシュミス時のみ IP ごと 5回/時）
-- 56大会のレースディレクトリ（IRONMAN Full Distance 全大会 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
-- 各レース個別ページ SSG（56 ページ）= 大会ガイド: 概要、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
+- 54大会のレースディレクトリ（IRONMAN Full Distance 35大会〔公式の全大会ではない〕 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
+- 各レース個別ページ SSG（56 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
 - **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。26か国
 - **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
 - **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
@@ -136,6 +136,9 @@ lib/
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
+  race-check.ts               # 検索結果と大会データの突き合わせ（開催地・開催月・終了）、公式リンクの選び方（React なし）
+  day.ts                      # 日付の検証・曜日の計算・日本の今日
+  co2.ts                      # CO2カートリッジの案内と出典
   plan-view.ts                # 未確認の検出・出典の分類・優先事項・次にやること（React なし）
   checklist.ts                # チェック項目 + useChecklist（localStorage `checklist_<id>`、サーバーには送らない）
   race-filter.ts              # 検索・絞り込み・並び替え・URL の読み書き（React なし）
@@ -146,8 +149,8 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 196件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 90件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts                 # Vitest 単体テスト 259件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 120件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -173,7 +176,8 @@ e2e/*.spec.ts                 # Playwright E2E 90件（desktop + Pixel 7、axe W
 
 ### キャッシュ多層化
 - 大会情報は数ヶ月単位で変化しない → TTL 30 日
-- キー: `SHA-256(レース×出発×競技×パスポート) → 16文字 hex`
+- キー: `SHA-256(PLAN_VERSION×レース×出発×競技×パスポート) → 16文字 hex`。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
+- 出発予定日は、プロンプト・キー・保存内容のどれにも入れない（プランは他人と共用）。API の応答にだけ本人の日付を付け、画面側で大会日と突き合わせる
 - バックエンド優先順位:
   1. **Upstash Redis** (env vars 設定時) → 共有URL本格化
   2. **filesystem** (`.cache/briefings/` local, `/tmp/komebound/briefings/` Vercel)
@@ -187,12 +191,15 @@ e2e/*.spec.ts                 # Playwright E2E 90件（desktop + Pixel 7、axe W
 - /races は全大会を静的 HTML に含む（Suspense の fallback が無条件の `RaceBrowser`）。URL の条件はブラウザで反映
 - 大会を足すときは `races.ts` に加えて `race-coords.ts` と `race-places.ts` も（テストが漏れを検出）
 - /races/[slug] は `generateStaticParams` で全56ページ事前ビルド
+- 開催が終わった大会は消さず `ended` を付ける（URL を残すため）。一覧・地図・候補・件数・サイトマップは `ACTIVE_RACES`、ページと大会名の照合は `RACES` を使う
 - 個別レースは中身が変わらない → 静的最強
 - /briefing/[id] は動的（生成内容ごと違う）
 
 ### JSON 出力の堅牢化
 - Claude が `<cite>` タグを混入 → 自動 strip
 - 出力テキストから `sections` を持つ最初の JSON を抽出（検索中の前置き文や別の `{}` を飛ばす）
+- 大会データと検索結果が食い違うときは `lib/race-check.ts` が判定。どちらも無条件には優先せず、画面で知らせて、開催地に依存する情報と予約リンクを止める
+- 日付は `lib/day.ts` で検証。曜日はモデルに書かせず計算する。過ぎた `raceDate` は `lastRaceDate`（前回）に回す
 - `normalizeBriefing` で検証・正規化。欠けたセクションはプレースホルダ、全部空なら拒否してキャッシュしない
 - `pause_turn` は assistant の content をそのまま積んで再送（最大3回）
 - Structured Outputs（`output_config.format`）は web search の citations と併用不可（400）なので使わない

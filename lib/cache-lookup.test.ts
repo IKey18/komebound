@@ -1,10 +1,40 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { Briefing } from './types';
 
 const redis = { get: vi.fn(), set: vi.fn(), ping: vi.fn() };
 vi.mock('./redis', () => ({ getRedis: () => redis }));
 
-const { cacheGetById, cacheLookupById } = await import('./cache');
+const { cacheGetById, cacheLookupById, cacheSetById, withTravelDate } = await import('./cache');
 const ID = '0123456789abcdef';
+
+const input = {
+  raceName: 'Berlin Marathon',
+  departureCountry: '日本',
+  departureCity: '東京',
+  sport: 'marathon' as const,
+  passportCountry: '日本',
+};
+const plan = (travelDate?: string) => ({ raceName: 'Berlin Marathon', input: { ...input, travelDate } }) as Briefing;
+
+describe('travel dates stay with the person who typed them', () => {
+  beforeEach(() => vi.resetAllMocks());
+
+  it('are not stored', async () => {
+    await cacheSetById(ID, plan('2027-09-20'));
+    expect(redis.set).toHaveBeenCalledOnce();
+    expect(JSON.stringify(redis.set.mock.calls)).not.toContain('2027-09-20');
+  });
+
+  it('are removed from plans stored earlier', async () => {
+    redis.get.mockResolvedValue(plan('2027-09-20'));
+    expect((await cacheGetById(ID))!.input).toEqual({ ...input, travelDate: undefined });
+  });
+
+  it('are put back for that person only, also when it is none', () => {
+    expect(withTravelDate(plan(), { ...input, travelDate: '2027-09-22' }).input!.travelDate).toBe('2027-09-22');
+    expect(withTravelDate(plan('2027-09-20'), input).input!.travelDate).toBeUndefined();
+  });
+});
 
 describe('cacheLookupById (Upstash backend)', () => {
   beforeEach(() => {

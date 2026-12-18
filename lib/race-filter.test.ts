@@ -6,6 +6,7 @@ import {
   countOptions,
   distanceLabel,
   EMPTY_QUERY,
+  endedMatches,
   matchesText,
   parseQuery,
   RaceQuery,
@@ -14,13 +15,13 @@ import {
   searchRaces,
   toQueryString,
 } from './race-filter';
-import { RACES } from './races';
+import { ACTIVE_RACES, RACES } from './races';
 import { raceTravel, typicalRaceDate } from './travel';
 
 const NOW = new Date('2026-12-17T03:00:00Z');
 const hours = (r: (typeof RACES)[number]) => raceTravel(r, typicalRaceDate(r, NOW)).flightHours ?? 99;
 const search = (q: Partial<RaceQuery>) => searchRaces({ ...EMPTY_QUERY, ...q }, NOW, hours);
-const text = (q: string) => RACES.filter((r) => matchesText(r, q)).map((r) => r.slug);
+const text = (q: string) => ACTIVE_RACES.filter((r) => matchesText(r, q)).map((r) => r.slug);
 
 describe('directory data', () => {
   it('every race has a region, a Japanese place, a distance and a known badge', () => {
@@ -36,7 +37,7 @@ describe('directory data', () => {
 
 describe('text search', () => {
   it('finds races by the Japanese country name', () => {
-    expect(text('ドイツ')).toEqual(RACES.filter((r) => r.country === 'Germany').map((r) => r.slug));
+    expect(text('ドイツ')).toEqual(ACTIVE_RACES.filter((r) => r.country === 'Germany').map((r) => r.slug));
     expect(text('韓国')).toEqual(['seoul-marathon']);
     expect(text('英国')).toEqual(text('イギリス'));
   });
@@ -66,6 +67,31 @@ describe('text search', () => {
   });
 });
 
+describe('races that moved or ended', () => {
+  it('filters by the month and town they are held in now', () => {
+    const october = search({ months: [10] }).map((r) => r.slug);
+    expect(october).toContain('ironman-australia');
+    expect(october).not.toContain('ironman-philippines');
+    expect(text('ダバオ')).toEqual(['ironman-philippines']);
+    expect(text('スービック')).toEqual([]);
+    expect(text('モッセルベイ')).toEqual(['ironman-south-africa']);
+  });
+
+  it('leaves ended races out of every result and count, but can still name them', () => {
+    const slugs = search({}).map((r) => r.slug);
+    expect(slugs).toHaveLength(ACTIVE_RACES.length);
+    for (const ended of ['ironman-world-championship-nice', 'ironman-arizona']) expect(slugs).not.toContain(ended);
+    expect(text('arizona')).toEqual([]);
+    expect(endedMatches('arizona').map((r) => r.slug)).toEqual(['ironman-arizona']);
+    expect(endedMatches('ベルリン')).toEqual([]);
+    expect(endedMatches(' ')).toEqual([]);
+  });
+
+  it('still finds a renamed race by its old name', () => {
+    expect(text('Standard Chartered Singapore')).toEqual(['singapore-marathon']);
+  });
+});
+
 describe('filters and sorting', () => {
   it('combines groups with AND and values in a group with OR', () => {
     const found = search({ sports: ['marathon'], months: [9, 10] });
@@ -74,7 +100,7 @@ describe('filters and sorting', () => {
 
   it('sorts the soonest first, treating this month as over after the 15th', () => {
     const months = search({}).map((r) => r.month);
-    expect(months[0]).toBe(2);
+    expect(months[0]).toBe(1);
     expect(months.at(-1)).toBe(12);
     const early = searchRaces(EMPTY_QUERY, new Date('2026-12-10T03:00:00Z'), hours);
     expect(early[0].month).toBe(12);
@@ -109,7 +135,7 @@ describe('filters and sorting', () => {
     expect(search(query)).toEqual([]);
     expect(relaxations(query).map((r) => [r.key, r.count])).toEqual([
       ['months', 1],
-      ['q', RACES.filter((r) => r.month === 9).length],
+      ['q', ACTIVE_RACES.filter((r) => r.month === 9).length],
     ]);
   });
 });

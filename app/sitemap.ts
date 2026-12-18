@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { RACES } from '@/lib/races';
+import { ACTIVE_RACES } from '@/lib/races';
 import { getBaseUrl } from '@/lib/url';
 
 const BASE = getBaseUrl();
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
-    ...RACES.map((race) => ({
+    ...ACTIVE_RACES.map((race) => ({
       url: `${BASE}/races/${race.slug}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,

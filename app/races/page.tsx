@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import RaceList, { RaceBrowser } from '@/components/RaceList';
 import Icon from '@/components/ui/Icon';
 import { button } from '@/components/ui/styles';
-import { RACES } from '@/lib/races';
+import { ACTIVE_RACES } from '@/lib/races';
 
 // The default order is "soonest first", so the prerendered list follows the calendar.
 export const revalidate = 86400;
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function RacesPage() {
-  const total = RACES.length;
-  const countries = new Set(RACES.map((r) => r.country)).size;
+  const total = ACTIVE_RACES.length;
+  const countries = new Set(ACTIVE_RACES.map((r) => r.country)).size;
 
   return (
     <div>

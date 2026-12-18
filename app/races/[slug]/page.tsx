@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { RACES } from '@/lib/races';
+import { ACTIVE_RACES, Race, RACES } from '@/lib/races';
 import { BADGE_LABELS, distanceLabel } from '@/lib/race-filter';
 import { photoUrl, RACE_PHOTOS } from '@/lib/photos';
 import { placeLabel } from '@/lib/race-places';
@@ -14,6 +14,7 @@ import PrepTimeline from '@/components/PrepTimeline';
 import SectionHeading from '@/components/SectionHeading';
 import Flag from '@/components/Flag';
 import RacesLink from '@/components/RacesLink';
+import EndedNotice from '@/components/EndedNotice';
 import JetLagPlan from '@/components/JetLagPlan';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
 import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
@@ -39,6 +40,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const race = RACES.find((r) => r.slug === slug);
   if (!race) return { title: 'KomeBound' };
 
+  if (race.ended) {
+    const title = `${race.nameJa || race.name}（開催終了） — KomeBound`;
+    const description = `${race.name}は開催を終了しています。${race.ended.note}`;
+    return {
+      title,
+      description,
+      openGraph: { title, description, url: `/races/${race.slug}` },
+      twitter: { card: 'summary_large_image', title, description },
+    };
+  }
+
   const title = `${race.nameJa || race.name} 遠征ガイド — KomeBound`;
   const description = `${race.name}（${race.city}）への海外遠征準備。時差・入国手続き・通貨・電源と、レース日から逆算した準備タイムライン。ビザ・フライト・宿泊・機材輸送まで1ページの遠征プランも作成できます。`;
 
@@ -52,6 +64,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: { card: 'summary_large_image', title, description },
   };
+}
+
+function relatedRaces(race: Race): Race[] {
+  return ACTIVE_RACES.filter((r) => r.slug !== race.slug && (r.country === race.country || r.sport === race.sport))
+    .sort((a, b) => Number(b.country === race.country) - Number(a.country === race.country))
+    .slice(0, 3);
 }
 
 export default async function RaceDetailPage({ params }: Props) {
@@ -69,12 +87,7 @@ export default async function RaceDetailPage({ params }: Props) {
   });
   const jetLagPlan = buildJetLagPlan(travel.jetLag, travel.arrivalDays);
 
-  const related = RACES.filter(
-    (r) => r.slug !== race.slug && (r.country === race.country || r.sport === race.sport),
-  )
-    .sort((a, b) => Number(b.country === race.country) - Number(a.country === race.country))
-    .slice(0, 3);
-
+  const related = relatedRaces(race);
   const ctaHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
   const distance = distanceLabel(race);
   const photo = RACE_PHOTOS[race.slug];
@@ -106,7 +119,7 @@ export default async function RaceDetailPage({ params }: Props) {
             <ul className="mb-6 flex flex-wrap gap-x-5 gap-y-2">
               {([
                 { icon: 'pin', text: placeLabel(race) },
-                { icon: 'calendar', text: `${race.month}月開催` },
+                { icon: 'calendar', text: race.ended ? '開催終了' : `${race.month}月開催` },
                 { icon: SPORT_ICONS[race.sport], text: sportLabel },
                 ...(distance ? [{ icon: 'ruler', text: distance }] : []),
               ] as { icon: IconName; text: string }[]).map((tag) => (
@@ -119,12 +132,14 @@ export default async function RaceDetailPage({ params }: Props) {
 
             <p className="text-base text-ink leading-relaxed max-w-2xl">{race.description}</p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href={ctaHref} className={button('primary', 'lg')}>
-                この大会の遠征プランを作る
-                <Icon name="arrowRight" size={20} />
-              </Link>
-              {race.website && (
+            {race.ended ? (
+              <EndedNotice ended={race.ended} />
+            ) : (
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link href={ctaHref} className={button('primary', 'lg')}>
+                  この大会の遠征プランを作る
+                  <Icon name="arrowRight" size={20} />
+                </Link>
                 <a
                   href={race.website}
                   target="_blank"
@@ -134,8 +149,8 @@ export default async function RaceDetailPage({ params }: Props) {
                   公式サイト
                   <Icon name="external" size={16} />
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {photo && (
@@ -157,55 +172,60 @@ export default async function RaceDetailPage({ params }: Props) {
       </section>
 
       <div className="space-y-16">
-        <section aria-labelledby="travel-heading">
-          <SectionHeading
-            id="travel-heading"
-            title="渡航の基本"
-            description={`日本から${race.month}月に行く場合の目安。時差はその時期の夏時間を反映しています。`}
-          />
-          <TravelEssentials travel={travel} whenLabel={`${race.month}月の開催時期`} />
-        </section>
+        {/* An ended race has no trip to prepare for: only the notice above and other races. */}
+        {!race.ended && (
+          <>
+            <section aria-labelledby="travel-heading">
+              <SectionHeading
+                id="travel-heading"
+                title="渡航の基本"
+                description={`日本から${race.month}月に行く場合の目安。時差はその時期の夏時間を反映しています。`}
+              />
+              <TravelEssentials travel={travel} whenLabel={`${race.month}月の開催時期`} />
+            </section>
 
-        <section aria-labelledby="timeline-heading">
-          <SectionHeading
-            id="timeline-heading"
-            title="レース日から逆算した準備"
-            description="遠征プランを作成すると、大会日をもとに実際の日付つきで表示されます。"
-          />
-          {jetLagPlan ? (
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6 items-start">
-              <PrepTimeline items={timeline} arrivalDays={travel.arrivalDays} />
-              <div className="lg:sticky lg:top-24">
-                <JetLagPlan plan={jetLagPlan} arrivalDays={travel.arrivalDays} />
-              </div>
-            </div>
-          ) : (
-            <div className="max-w-3xl">
-              <PrepTimeline items={timeline} arrivalDays={travel.arrivalDays} />
-            </div>
-          )}
-        </section>
+            <section aria-labelledby="timeline-heading">
+              <SectionHeading
+                id="timeline-heading"
+                title="レース日から逆算した準備"
+                description="遠征プランを作成すると、大会日をもとに実際の日付つきで表示されます。"
+              />
+              {jetLagPlan ? (
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6 items-start">
+                  <PrepTimeline items={timeline} arrivalDays={travel.arrivalDays} />
+                  <div className="lg:sticky lg:top-24">
+                    <JetLagPlan plan={jetLagPlan} arrivalDays={travel.arrivalDays} />
+                  </div>
+                </div>
+              ) : (
+                <div className="max-w-3xl">
+                  <PrepTimeline items={timeline} arrivalDays={travel.arrivalDays} />
+                </div>
+              )}
+            </section>
 
-        {/* Main CTA */}
-        <section className="on-dark rounded-lg bg-forest px-5 py-10 text-white sm:px-10">
-          <h2 className="mb-3 text-2xl font-bold leading-snug sm:text-3xl">日本からの遠征プランを作成</h2>
-          <p className="mb-6 max-w-xl text-sm leading-relaxed">
-            最新の情報を検索して、約60秒で1ページにまとめます。
-          </p>
-          <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
-            {CTA_ITEMS.map((item) => (
-              <li key={item.key} className="flex items-center gap-2 text-sm font-bold">
-                <Icon name={SECTION_ICONS[item.key]} />
-                {item.label}
-              </li>
-            ))}
-          </ul>
-          <Link href={ctaHref} className={button('primary', 'lg')}>
-            この大会の遠征プランを作る
-            <Icon name="arrowRight" size={20} />
-          </Link>
-          <p className="mt-4 text-sm text-muted-on-dark">出発地とパスポートは次の画面で選べます。</p>
-        </section>
+            {/* Main CTA */}
+            <section className="on-dark rounded-lg bg-forest px-5 py-10 text-white sm:px-10">
+              <h2 className="mb-3 text-2xl font-bold leading-snug sm:text-3xl">日本からの遠征プランを作成</h2>
+              <p className="mb-6 max-w-xl text-sm leading-relaxed">
+                ウェブを検索して、約60秒で1ページにまとめます。
+              </p>
+              <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
+                {CTA_ITEMS.map((item) => (
+                  <li key={item.key} className="flex items-center gap-2 text-sm font-bold">
+                    <Icon name={SECTION_ICONS[item.key]} />
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+              <Link href={ctaHref} className={button('primary', 'lg')}>
+                この大会の遠征プランを作る
+                <Icon name="arrowRight" size={20} />
+              </Link>
+              <p className="mt-4 text-sm text-muted-on-dark">出発地とパスポートは次の画面で選べます。</p>
+            </section>
+          </>
+        )}
 
         {related.length > 0 && (
           <section aria-labelledby="related-heading">
