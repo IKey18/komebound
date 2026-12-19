@@ -1,0 +1,146 @@
+[
+ {
+  "caseId": "philippines-osaka-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Philippines",
+   "departureCountry": "日本",
+   "departureCity": "東京",
+   "passportCountry": "日本",
+   "sport": "triathlon",
+   "travelDate": "2027-06-08"
+  },
+  "startedAt": "2026-12-18T09:23:14.147Z",
+  "seconds": 83,
+  "usage": null,
+  "searches": [
+   "IRONMAN Philippines 2027 race date registration",
+   "IRONMAN Philippines Subic Bay race",
+   "Philippines visa Japanese passport visa-free days",
+   "Philippine Airlines bicycle fee sports equipment oversize",
+   "Davao City climate June humidity rainfall"
+  ],
+  "results": null,
+  "briefing": {
+   "raceName": "IRONMAN Philippines",
+   "generatedAt": "2026-12-18T09:23:14.147Z",
+   "raceMeta": {
+    "raceDate": "2027-06-13",
+    "raceDateSource": "https://www.sunstar.com.ph/davao/sports/davao-city-opens-1st-full-ironman-race",
+    "venue": "Davao City, Davao Region, Philippines",
+    "registrationStatus": "open",
+    "raceWebsite": "https://www.ironman.com/ironmanphilippines"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本籍は30日以内の観光・商用ならビザ不要（2026年時点の複数資料で確認）。\n・入国前72時間以内にeTravel（無料の電子入国登録）が必要。\n・パスポートは滞在終了日から6か月以上の残存期間が目安。\n・レース後に滞在を延ばす場合は、ビザ延長や9Aビザの要否を個別に確認。\n・補給食・サプリ・プロテイン粉末の持ち込み規制は今回の検索で公式確認できず。税関申告は食品・植物・動物性製品が対象と案内されているため、粉末やサプリは成分表と購入レシートを携行し、扱いは在日フィリピン大使館で要確認。",
+     "sources": [
+      "https://passatlas.com/visa/japan/philippines",
+      "https://www.roafly.com/blog/philippines-entry-requirements",
+      "https://www.ivisa.com/visas/philippines/japan",
+      "https://japan-visa.com/guides/japan-passport-visa-free"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京→Davao直行便の有無と所要時間は今回未確認。乗り継ぎ前提で航空会社の公式サイトで要確認。\n・バイクはPhilippine Airlines（PAL）でスポーツ用品扱い。通常の手荷物枠に含まれる場合がある一方、超過分は通常の超過料金の対象。\n・サイズ基準は158cm（62インチ）が目安。これを超えると大きいものとして追加料金の対象になる。\n・オンラインでは特殊手荷物を事前購入できず、空港でのサイズ確認が必要な場合が多い。\n・カウンターで混雑しやすいため、輪行袋・ハードケースは余裕を持って出発。\n・旧資料（2018年）のPAL料金はP1,120/US$25とされているが、現行料金は必ず公式で確認。",
+     "sources": [
+      "https://www.cabinzero.com/blogs/air-travel-tips/philippine-airlines-baggage-allowance-guide",
+      "https://travomojo.com/baggage-policy/philippine-airlines-baggage-allowance/",
+      "https://aifly.one/guides/philippine-airlines-baggage-allowance/",
+      "https://akosibiba.wordpress.com/2018/08/01/bicycle-carriage-airline-rules/"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "【重要】2026年大会はSubic Bayで開催されたが、2027年のフルディスタンスはDavao Cityでの新設大会。Subic前提の情報は使わないこと。\n・会場周辺の推奨エリアはDavao City Coastal Road沿い（2024年の70.3 Davaoも同道路を使うコース）。\n・キッチン付き部屋、補給食の調理可否、荷物保管サービスは施設ごとに要確認（今回の検索では情報なし）。\n・ホテルから会場・バイク受付までの移動時間と手段は、大会公式の案内で確認。\n・練習走行の出発地として、大会コースの一部をホテルから徒歩・自走で行ける立地が便利（要確認）。",
+     "sources": [
+      "https://www.sunstar.com.ph/davao/sports/davao-city-opens-1st-full-ironman-race",
+      "https://www.sportsplits.com/races/ironman-philippines-2026",
+      "https://www.pressreader.com/philippines/sunstar-davao/20240413/281663965044963"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・今回の検索ではDavao Cityの具体的な飲食店・スーパー名は確認できず、店名は記載しない。\n・米・パスタ系の入手しやすさ、エネルギージェル・バナナの購入先は、地図アプリで大型店を事前確認。\n・前日夜は屋台や生ものを避け、加熱済みで衛生管理が確かな店・ホテル食を優先（一般的な食中毒対策）。\n・高温多湿の中で長時間保存された食品は避け、補給食は密封状態で持参する。\n・カーボローディングの量と時間は、大会公式のスケジュールに合わせて逆算（要確認）。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・6月のDavaoは日中約31℃、夜間約25℃の資料がある（weather-and-climate）。\n・月間降水量は約190〜200mm、雨の日は約17日と多い（weather-atlas）。\n・湿度は月平均で約82〜90%と高く、資料により数値が異なる（climate-data）。\n・UV指数は11+（Extreme）とされ、日差し対策は必須（weather2travel）。\n・水温は約29℃の資料がある（climate-data）。\n・熱中症の具体的な基準値（WBGT等）は今回未確認。高湿度と高温が重なるため、発汗量に合わせた電解質補給を前提に練習で試す。\n・直前の天気予報を確認し、雨による低体温にも備える（一般的な注意）。",
+     "sources": [
+      "https://weather-and-climate.com/davao-city-June-averages",
+      "https://www.weather-atlas.com/en/philippines/davao-city-climate",
+      "https://en.climate-data.org/asia/philippines/davao-city/davao-city-3970/t/june-6/",
+      "https://www.weather2travel.com/philippines/davao/climate/"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・バイク輸送の追加料金目安は、PALの現行料金を公式で要確認（旧資料の金額は参考程度）。\n・CO2カートリッジは往路・復路・乗り継ぎのすべてで、中身入りの可否を航空会社に個別確認。承認が必要な場合があり、国や便で扱いが違う。米国のように中身入りを認めない国もあるため、断定せず確認する。\n・代替策として、現地購入か携帯ポンプを用意し、CO2に頼らない修理手段を持つ。\n・ウェットスーツ・ヘルメットの機内持ち込み可否は航空会社に要確認。\n・現地のCO2・チューブ入手先とバイクメカニックは今回未確認。大会公式の案内や現地の自転車店を事前に確認。",
+     "sources": [
+      "https://www.cabinzero.com/blogs/air-travel-tips/philippine-airlines-baggage-allowance-guide",
+      "https://aifly.one/guides/philippine-airlines-baggage-allowance/",
+      "https://travomojo.com/baggage-policy/philippine-airlines-baggage-allowance/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はフィリピン・ペソ（PHP）。為替レートは出発直前に銀行・公式サイトで確認（今回の検索では未取得）。\n・スポーツ用品店やレース受付でのカード決済可否は未確認。受付・物販は現金を併用するのが無難。\n・現金が必要になりやすい場面：屋台、市場、三輪タクシーなど（一般的傾向、要確認）。\n・両替は空港より市内の両替所の方がレートが良いことが多い（一般的傾向）。\n・電子決済アプリ（GCash等）は地元で普及しているが、外国人の利用可否は事前に要確認。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ・CBD含有品・注射器等の持ち込み可否は、入国前に大使館・税関の公式情報で要確認。CBD含有品は持ち込まない方が安全。\n・医薬品は英文の処方箋・診断書を携行し、用途が分かる包装のまま持参（一般的推奨）。\n・夜間の一人歩きや人通りの少ない場所は避け、ホテル周辺の治安は現地で確認（今回未確認）。\n・レース前夜・早朝の練習走行は、交通量が多い時間帯の車道を避け、ヘッドライトと反射材を使用（公式で要確認）。\n・水道水は避け、ボトル入りの水を購入する。",
+     "sources": []
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・大会公式アプリの有無は今回未確認。ある場合は必須として事前インストールし、通知設定を確認（要確認）。\n・配車・フードデリバリーはGrabを基本候補にする。\n・地図検索で大型店や自転車店を探すためにGoogle Mapsを使う。\n・練習ルートや他のアスリートの走行記録の確認にはStravaが便利。\n・決済は電子決済アプリの外国人利用可否を事前確認。\n・会話・メニュー確認用にGoogle Translateを併用。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・店舗検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Translate",
+       "purpose": "翻訳・会話補助",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "練習ルート・セグメント確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "GCash",
+       "purpose": "電子決済",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Philippines",
+    "departureCountry": "日本",
+    "departureCity": "東京",
+    "passportCountry": "日本",
+    "sport": "triathlon",
+    "travelDate": "2027-06-08"
+   }
+  }
+ }
+]

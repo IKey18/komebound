@@ -26,7 +26,8 @@
 ### ✅ 動いてる機能
 - 9セクション遠征プラン生成（Claude Haiku 5.5 + web_search tool、約60秒で生成、同条件はキャッシュ即時）
 - 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
-- 生成のレート制限（キャッシュミス時のみ IP ごと 5回/時）
+- 生成費用の上限（1日30件・1か月300件・同時3件・IPごと1時間5件、環境変数で変更可、同じ条件の同時依頼は1回だけ生成）。仕様は `docs/COST_CONTROL.md`
+- 生成品質の評価（`npm run eval`、12ケース、正解は公式で確認）。使い方は `docs/EVALUATION.md`
 - 54大会のレースディレクトリ（IRONMAN Full Distance 35大会〔公式の全大会ではない〕 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
 - 各レース個別ページ SSG（56 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
 - **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。26か国
@@ -52,7 +53,7 @@
 - ライト固定のデザインシステム（`DESIGN.md`、フォレスト＋ライム）
 
 ### ⚠️ 既知の制限
-- **生成品質の評価セットなし**: 形式はテストで保証、内容の正しさの回帰検知は未整備
+- **現在の指示文での品質ベースラインが未取得**: 評価の仕組みはあるが、測れているのは Phase 7A の前の6件と、後の1件だけ。全12件の計測は有料（約$0.8）
 - **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
 - **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時のレート制限は通す（fail-open）。費用の上限は Anthropic の利用上限で守る
 
@@ -128,9 +129,12 @@ lib/
   briefing-parse.ts           # 出力テキストから JSON 抽出 → 検証・正規化（URL/enum/日付/欠損セクション）
   briefing-input.ts           # リクエスト body の検証とサニタイズ（ルートで1回だけ）
   safe-url.ts                 # http(s) 以外の URL を落とす
-  cache.ts                    # SHA-256 キー + Upstash > filesystem, ID 形式検証
-  rate-limit.ts               # 生成のレート制限（Redis 無しなら素通し）
-  redis.ts                    # Upstash クライアント（cache と rate-limit で共用）
+  cache.ts                    # プランの保存（乱数のID）と、条件からの検索。Upstash > filesystem, ID 形式検証
+  generation-limits.ts        # 生成の上限。環境変数と既定値
+  generation-budget.ts        # 枠の予約、重複生成の防止、日・月の記録（Redis / メモリ）
+  generation-cost.ts          # 料金表と費用の計算。モデルを変えたら単価を足す
+  rate-limit.ts               # IP 単位の制限（Redis 無しなら素通し、障害時は reject）
+  redis.ts                    # Upstash クライアント（4秒で打ち切り。cache・budget・rate-limit で共用）
   races.ts                    # 大会シードデータ + sport tints/icons
   race-coords.ts              # 大会の lat/lng（地図用、別ファイルで管理）
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
@@ -149,8 +153,10 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
-lib/*.test.ts                 # Vitest 単体テスト 259件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 120件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+eval/                         # 品質の評価: cases（正解）/ metrics / score / report / cli。baselines はコミットし、runs はしない
+
+lib/*.test.ts                 # Vitest 単体テスト 344件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -171,12 +177,16 @@ e2e/*.spec.ts                 # Playwright E2E 120件（desktop + Pixel 7、axe 
 
 ### セキュリティ
 - AI 出力の URL は `safeHttpUrl` で http(s) のみ（生成時 `briefing-parse.ts` + 表示時 `SourceChips` / `BriefingReport` の二重）。React 18 は `javascript:` href を描画するので、共有 URL 経由の保存型 XSS 対策
-- `/api/generate` はキャッシュミス時だけ IP 単位でレート制限。Redis 障害時は通す（Anthropic の利用上限が最後の砦）
-- 共有 URL の ID は `/^[0-9a-f]{16}$/` 以外はストレージに渡さない（filesystem backend のパストラバーサル対策）
+- `/api/generate` の順番: 保存済みを返す → 同じ条件が作成中なら待つ → IP の制限 → 日・月・同時の枠を予約 → 生成。数えるのは生成の前
+- **Redis 障害時は新規作成を止める**（fail closed）。数えられず、保存も再利用もできないため。Vercel で Redis が未設定のときも同じ
+- 共有 URL の ID は 128ビットの乱数（32桁の16進）。条件のハッシュを ID や URL に使わない（条件を知っている人が計算できてしまう）。2026-12-18 より前の16桁の ID も期限まで開ける
+- ID の形式が違うものはストレージに渡さない（filesystem backend のパストラバーサル対策）
+- プランは共有リンクで開く人向け。`noindex` と `X-Robots-Tag` は検索結果に載せないための依頼で、アクセス制御ではない
+- 存在しないプランは 404（`app/briefing/[id]/not-found.tsx` が、ブラウザの控えがあれば表示する）。セキュリティヘッダーは `next.config.mjs`
 
 ### キャッシュ多層化
 - 大会情報は数ヶ月単位で変化しない → TTL 30 日
-- キー: `SHA-256(PLAN_VERSION×レース×出発×競技×パスポート) → 16文字 hex`。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
+- `briefing:<乱数ID>` にプラン、`conditions:<SHA-256(PLAN_VERSION×レース×出発×競技×パスポート)>` に ID を保存する。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
 - 出発予定日は、プロンプト・キー・保存内容のどれにも入れない（プランは他人と共用）。API の応答にだけ本人の日付を付け、画面側で大会日と突き合わせる
 - バックエンド優先順位:
   1. **Upstash Redis** (env vars 設定時) → 共有URL本格化
@@ -305,7 +315,6 @@ npm run build        # 本番ビルド検証
 - **2レース比較**: "Texas vs Cozumel どっち" UI、1日
 - **生成の中止ボタン**: 作成中に条件の間違いに気づいても戻れない。サーバー側の生成は止まらないため、費用の扱いを先に決める
 - **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
-- **生成品質の評価セット**: 代表的な大会 × パスポートの組で、モデル・プロンプト変更時の回帰チェック
 
 ### コスト変動あり
 - **70.3 series 追加**: IRONMAN 70.3 全80大会 → race-coords.ts 拡大
@@ -323,7 +332,8 @@ npm run build        # 本番ビルド検証
 - コミットメッセージ: 英語、imperative mood 推奨（"Add X" / "Fix Y" / "Refactor Z"）
 - ファイル命名: PascalCase コンポーネント、kebab-case URL slug、camelCase 変数
 - import: `@/` alias で project root 起点
-- console.log: 本番コードでは原則使わない（`[cache] backend:` ログのみ意図的）
+- console.log: 本番コードでは使わない。例外は `console.info` の1行だけ（`event: "generation"`。生成1件の時間・トークン数・費用。大会名やIPアドレスは書かない）
+- 指示文・モデル・検索回数を変えると `eval/eval.test.ts` が失敗する。`PLAN_VERSION` を上げるか決め、変更の前後を `npm run eval compare` で比べてから値を更新する
 
 ---
 

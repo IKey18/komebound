@@ -80,7 +80,7 @@
 自分が担ったのは、自分の遠征から出てきた課題の設定、何を作るかと優先順位、そして出来たものを使って確かめること。開発では次の条件を置いた。
 
 - **実装したら毎回、実際のアプリで動作を確認してから終える** — テストが通るだけでは完了にしない
-- **費用を抑える** — テストと CI では生成 API を呼ばず、結果は30日使い回す
+- **費用を抑える** — テストと CI では生成 API を呼ばず、結果は30日使い回す。1日と1か月の生成件数に上限を置く
 - **利用者の画面に技術名を並べない** — 「AI」や API 名ではなく、遠征準備の言葉で書く
 
 ---
@@ -94,8 +94,9 @@ flowchart TB
 
     API -->|SHA-256 key| Cache{(Upstash Redis<br/>TTL 30 days)}
     Cache -->|HIT, 0 token cost| Result
-    Cache -->|MISS| Limit[Rate limit<br/>5 / IP / hour]
-    Limit --> Claude
+    Cache -->|MISS| Limit{Spending limits<br/>same plan running? / IP / day / month / concurrent}
+    Limit -->|already being made: wait| Cache
+    Limit -->|booked| Claude
 
     Claude[Claude Haiku 5.5 streaming<br/>+ web_search<br/>pause_turn resume] -->|text| Parse[Extract + validate JSON<br/>http-only URLs, enums]
     Claude -.->|searches / sections| Progress
@@ -133,7 +134,7 @@ flowchart TB
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
 | Rendering | SSG (56 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (195 unit) / Playwright (86 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
+| Quality | Vitest (344 unit) / Playwright (126 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -151,17 +152,37 @@ flowchart TB
 ### キャッシュ戦略：Upstash Redis + filesystem フォールバック
 
 - **理由**: 大会情報は **数ヶ月単位で変化しない** → TTL 30 日で十分
-- **キー**: `SHA-256(版×レース×出発×競技×パスポート) → 16文字 hex key`。プロンプトや規則の誤りを直したら版（`PLAN_VERSION`）を上げ、古い誤りを使い回さない。以前の共有URLはそのまま開ける
+- **キー**: `SHA-256(版×レース×出発×競技×パスポート)`。プロンプトや規則の誤りを直したら版（`PLAN_VERSION`）を上げ、古い誤りを使い回さない。以前の共有URLはそのまま開ける
+- **共有URLのIDはキーと別**: 以前はキーの先頭16桁をIDに使っていたため、条件が分かれば他人のプランのURLを計算できた。今は128ビットの乱数で、条件との対応はサーバーだけが持つ
 - **出発予定日はキーにも保存内容にも入れない**: プランは同じ条件の人が共用するので、誰かの日付が混ざると別の人に見えてしまう（実際にそうなっていた）。プロンプトにも渡さず、画面側で大会日と突き合わせる
 - **多層バックエンド**:
   1. **Upstash Redis** が `UPSTASH_REDIS_REST_URL` + `_TOKEN` env で利用可能なら最優先 → **共有URLが本当に動く**
   2. ローカル開発時は `.cache/briefings/` ファイルシステム（restart 後も持続）
-  3. Vercel serverless で Redis 未設定時は `/tmp/komebound/briefings/`（ephemeral だが同一インスタンス内では効く）
+  3. Vercel で Redis が未設定なら、新しいプランは作らない（件数を数えられず、費用を抑えられないため）
 - **コスト**: Upstash 無料枠 10,000 req/day で個人プロダクトには十分
 - **保存先が落ちたとき**（本番で実際に起きた: Upstash 側でデータベースが削除され、DNS から消えた）:
   - 共有URLは「見つかりません」ではなく **「一時的に開けません」**（API は 404 と 503 を区別。読み取り失敗を「無い」と同じに扱うと、障害がユーザーには「URLが間違っている」に見える）
   - 自分が最近開いたプラン（最大5件）はブラウザの localStorage に本体ごと残すので、**サーバーに聞かずに開ける**
   - Vercel Cron が毎日 `/api/health` を叩き、Redis に ping。止まっていればログに `cache ping failed` が1日以内に出る
+
+### 生成費用の上限
+
+公開している無料のサイトなので、使われ過ぎても費用が決まった範囲に収まるようにしている。仕様と設定は [docs/COST_CONTROL.md](./docs/COST_CONTROL.md)。
+
+- **数えてから作る**: 1日30件・1か月300件・同時3件（環境変数で変更できる）。生成の前に枠を予約するので、同時に何件来ても超えない
+- **同じ条件は1回だけ**: 作成中に同じ条件の依頼が来たら、2件目は作らずに、完成を待って同じプランを返す
+- **数えられないときは作らない**: Redis が落ちている間は、作っても保存も再利用もできない。リクエストのたびに課金されて捨てられるので、新規作成だけを止める（保存済みのブラウザの控え、サンプル、大会ガイドは見られる）
+- **気づき**: `@upstash/ratelimit` は、Redis の応答が5秒を超えると**通す**のが既定値だった。費用を守る用途では逆なので外した
+- **記録**: 日ごと・月ごとの件数、トークン数、検索回数、費用を Redis に残す。大会名やIPアドレスは残さない
+
+### 品質の評価
+
+プロンプトやモデルを変えたとき、良くなったのかを測る仕組みを用意した。定義と使い方は [docs/EVALUATION.md](./docs/EVALUATION.md)。
+
+- **12ケース**: 日程や会場が変わった大会、資格やライセンスが要る大会、国籍だけが違う組、終了した大会、実在しない大会など。正解は公式サイトと公的機関で確かめ、根拠のURL・確認日・期限を付けた
+- **期限の過ぎた正解では採点しない**: 日程が変わったあとに、正しいプランを誤りと判定しないため
+- **生成AIに採点させない**: 機械が判定できることと、人が確かめることを分けた。人が見ていない項目は「未確認」と出る
+- **有料の実行は別コマンド**: CI では必ず失敗する。件数と見込み額を表示し、`ok` を付けるまで生成しない
 
 ### なぜ SSG（開催終了の2大会を含む56ページ）
 
@@ -215,8 +236,8 @@ flowchart TB
 
 | 層 | ツール | 何を保証するか |
 |---|---|---|
-| ロジック | Vitest 259件 | JSON 抽出・検証、日付の検証と曜日、検索結果と大会データの突き合わせ、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
-| E2E | Playwright 120件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
+| ロジック | Vitest 344件 | JSON 抽出・検証、日付の検証と曜日、検索結果と大会データの突き合わせ、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
+| E2E | Playwright 126件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
 | アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.2 AA の serious / critical 違反ゼロ |
 
 生成 API はブラウザ内でスタブするので、**CI は API キー不要・コストゼロ**。
@@ -230,9 +251,11 @@ E2E を入れた時点で、カードから大会詳細ページへのリンク�
 | リスク | 対策 |
 |---|---|
 | AI 出力に `javascript:` URL が混ざる（プロンプトインジェクション → 共有URL経由の保存型XSS） | 出典・公式サイトの URL は http(s) のみ通す。生成時とレンダリング時の二重チェック（`lib/safe-url.ts`） |
-| 第三者が大量生成して API 料金を燃やす | キャッシュミス時のみ IP 単位で 5回/時 のレート制限（`@upstash/ratelimit`）。上限は Anthropic の利用上限で二重化 |
+| 第三者が大量生成して API 料金を燃やす | アプリ全体の日・月・同時の上限と、IP 単位の制限（5件/時）。Redis が使えない間は新規作成を止める。最後の歯止めは Anthropic の利用上限 |
+| 他人のプランを見られる | ID は128ビットの乱数で、条件からは計算できない。一覧はどこにも無い。30日で自動的に消える。検索エンジンには載せないよう伝える（これはアクセス制御ではない）。URL を知っている人は開けることを FAQ に明記 |
+| 画面の埋め込み・MIME の誤認・URL の漏れ | `frame-ancestors 'none'`、`nosniff`、`Referrer-Policy`、`Permissions-Policy` を全応答に付ける（`next.config.mjs`） |
 | 入力欄からの指示注入 | 入力を区切り文字除去・120字上限でサニタイズし、プロンプト上で「データであり指示ではない」と明示 |
-| 共有 URL の ID 経由のパストラバーサル | ID は 16桁の16進のみ受け付け、それ以外はストレージに触れない |
+| 共有 URL の ID 経由のパストラバーサル | ID は決まった桁数の16進だけを受け付け、それ以外はストレージに触れない |
 | API キー漏洩 | キーはサーバー側の環境変数のみ。`.env.local` は gitignore、履歴にも含まれていないことを確認済み |
 
 ### なぜ Edge runtime で OGP 生成
@@ -256,7 +279,7 @@ E2E ではブラウザを `America/New_York` にして、この不一致が起�
 ```bash
 cp .env.example .env.local
 # 認証: `ant auth login`（ブラウザでサインイン）または .env.local に ANTHROPIC_API_KEY
-# UPSTASH_* は任意。未設定ならローカルのファイルキャッシュで動き、レート制限は無効
+# UPSTASH_* は任意。未設定ならローカルのファイルに保存し、件数の上限はそのプロセスの中で数える
 
 npm install
 npm run dev      # http://localhost:3000
@@ -265,6 +288,8 @@ npm test         # 単体テスト（ネットワーク・API 不要）
 npx playwright install chromium   # 初回のみ
 npm run build && npm run test:e2e # E2E + アクセシビリティ（API 不要）
 npm run screenshots               # README 用スクリーンショットを再生成
+
+npm run eval                      # 品質評価のケースと結果の一覧（無料）。有料の実行は docs/EVALUATION.md
 ```
 
 ---
@@ -319,8 +344,11 @@ lib/
   briefing-parse.ts         # モデル出力の JSON 抽出・検証・正規化
   briefing-input.ts         # リクエスト入力の検証・サニタイズ
   safe-url.ts               # http(s) 以外の URL を落とす
-  cache.ts                  # SHA-256 キー + Upstash / filesystem キャッシュ
-  rate-limit.ts             # 生成のレート制限
+  cache.ts                  # プランの保存（乱数のID）と、条件からの検索
+  generation-limits.ts      # 生成の上限（環境変数）
+  generation-budget.ts      # 枠の予約・重複の防止・費用の記録
+  generation-cost.ts        # 料金表と費用の計算
+  rate-limit.ts             # IP 単位の制限
   redis.ts                  # Upstash クライアント（キャッシュと共用）
   races.ts / race-coords.ts # 大会シードデータ / 地図用座標
   countries.ts              # 国ごとの入国条件・通貨・電源・緊急番号（日本国籍向け）
@@ -342,6 +370,8 @@ e2e/
   pages.spec.ts             # 各ページ + axe アクセシビリティ
   screenshots.spec.ts       # README 用スクリーンショット
 
+eval/                       # 品質の評価（ケース・指標・採点・比較・ベースライン）
+
 data/
   sample-briefing.json      # 実際の生成結果（Gold Coast Marathon）: /sample と E2E で共用
   country-iso.json          # 国名 → ISO コード（国旗）
@@ -356,7 +386,8 @@ data/
 ### Known Limitations
 - **生成に約60秒かかる**：Web 検索を含むため。待ち時間は実際の進捗をストリーミング表示して緩和
 - **生成内容の正確性**：AI の要約なので誤りがあり得る。出典リンクと「公式で要確認」の明示で補っている
-- **品質の回帰検知**：形式（JSON・URL・列挙値）はテストで保証しているが、内容の正しさを測る評価セットはまだない
+- **品質の評価はまだ途中**：12ケースの評価セットを用意したが、現在のプロンプトで全件を測った結果はまだ無い。金額や所要時間の正しさ、出典と本文の一致は、人が確かめる必要がある
+- **公的機関の出典が少ない**：手元の6件では、ビザの項目の出典に公的機関が1つも無かった（正解と比べたビザの要否と日数は合っていた）
 - **多言語化**：日本語のみ
 - **Race Directory**：54大会（HYROX はシンガポールのみ。70.3 系列と、IRONMAN Full Distance の一部は未収録）
 - **大会情報の鮮度**：開催月・開催地・公式リンクは2026年12月18日に公式サイトと照合した。移転や日程変更の検知は手動
@@ -366,7 +397,8 @@ data/
 ### Future Work
 - [x] ストリーミング表示で 60秒の待ち時間 UX を改善（v0.3.0）
 - [x] E2E + アクセシビリティテスト（v0.3.0）
-- [ ] 生成品質の評価セット（代表的な大会 × パスポートで回帰チェック）
+- [x] 生成品質の評価セット（12ケース。`npm run eval`）
+- [ ] 現在のプロンプトで全ケースのベースラインを取る
 - [x] レースごとの動的 OGP 画像（v0.4.0）
 - [x] 主要マラソン・ウルトラ追加（Sydney, Valencia, Comrades, Western States 等、v0.4.0）
 - [x] 時差・入国・準備タイムラインを静的データで提供（v0.4.0）

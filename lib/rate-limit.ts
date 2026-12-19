@@ -1,20 +1,19 @@
 import { Ratelimit } from '@upstash/ratelimit';
 import { getRedis } from './redis';
 
-/** Uncached generations per client IP. Cache hits cost nothing and are not limited. */
-const GENERATIONS_PER_WINDOW = 5;
-const WINDOW = '1 h';
-
 let limiter: Ratelimit | null | undefined;
 
-function getLimiter(): Ratelimit | null {
+function getLimiter(perHour: number): Ratelimit | null {
   if (limiter === undefined) {
     const redis = getRedis();
     limiter = redis
       ? new Ratelimit({
           redis,
-          limiter: Ratelimit.slidingWindow(GENERATIONS_PER_WINDOW, WINDOW),
+          limiter: Ratelimit.slidingWindow(perHour, '1 h'),
           prefix: 'komebound:ratelimit:generate',
+          // By default the library lets a request through when Redis takes over 5 s. Our client
+          // has its own timeout, which rejects.
+          timeout: 0,
         })
       : null;
   }
@@ -24,20 +23,16 @@ function getLimiter(): Ratelimit | null {
 export type LimitResult = { allowed: true } | { allowed: false; retryAfterSeconds: number };
 
 /**
- * Without Redis (local dev) there is nothing to count against, so requests pass. If Redis is
- * unreachable we also let the request through: the Anthropic spend limit is the backstop.
+ * Uncached generations per client IP and hour. Cache hits cost nothing and are not limited.
+ * Without Redis (local dev) requests pass. Rejects when Redis cannot be reached: the caller
+ * must not generate then.
  */
-export async function limitGeneration(identifier: string): Promise<LimitResult> {
-  const rl = getLimiter();
+export async function limitGeneration(identifier: string, perHour: number): Promise<LimitResult> {
+  const rl = getLimiter(perHour);
   if (!rl) return { allowed: true };
-  try {
-    const { success, reset } = await rl.limit(identifier);
-    if (success) return { allowed: true };
-    return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((reset - Date.now()) / 1000)) };
-  } catch (error) {
-    console.error('Rate limiter unavailable:', error);
-    return { allowed: true };
-  }
+  const { success, reset } = await rl.limit(identifier);
+  if (success) return { allowed: true };
+  return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((reset - Date.now()) / 1000)) };
 }
 
 /** Vercel sets x-forwarded-for itself, so its first entry is the client address. */

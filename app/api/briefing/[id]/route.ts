@@ -19,5 +19,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ status: 'error', error: 'Not found' }, { status: 404 });
   }
 
-  return NextResponse.json({ status: 'success', briefing: lookup.briefing });
+  return NextResponse.json(
+    { status: 'success', briefing: lookup.briefing },
+    { headers: { 'Cache-Control': 'private, no-store' } },
+  );
 }

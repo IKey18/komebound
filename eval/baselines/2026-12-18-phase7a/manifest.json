@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-18-phase7a",
+ "createdAt": "2026-12-18T09:23:14.147Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 1,
+ "promptHash": "fe03cc1379e3",
+ "dataHash": "885b96eddfd6",
+ "commit": "7f064b1",
+ "note": "Phase 7Aの修正後。実際のアプリで生成した1件だけ。出発地はケースの大阪ではなく東京。トークン数と検索結果は残していない。"
+}

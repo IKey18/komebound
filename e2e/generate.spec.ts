@@ -144,18 +144,55 @@ test.describe('result page safety', () => {
     expect(dialogs).toBe(0);
   });
 
-  test('tells the user when a shared plan does not exist', async ({ page }) => {
-    await page.goto('/briefing/0123456789abcdef');
-    await expect(page.getByText('遠征プランが見つかりませんでした')).toBeVisible();
-  });
 
   test('says "try again later", not "not found", while storage is down', async ({ page }) => {
     await page.route('**/api/briefing/**', (route) =>
       route.fulfill({ status: 503, json: { status: 'error', error: 'Storage unavailable' } }),
     );
-    await page.goto('/briefing/0123456789abcdef');
+    await page.goto(`/briefing/${BRIEFING_ID}`);
     await expect(page.getByRole('heading', { name: '共有プランを一時的に開けません' })).toBeVisible();
     await expect(page.getByText('遠征プランが見つかりませんでした')).toHaveCount(0);
+  });
+});
+
+test.describe('shared links', () => {
+  const MISSING_ID = '0'.repeat(32);
+
+  test('open the stored plan for whoever has the link, but not for search engines', async ({ page }) => {
+    const res = await page.goto(`/briefing/${BRIEFING_ID}`);
+    expect(res!.status()).toBe(200);
+    expect(res!.headers()['x-robots-tag']).toContain('noindex');
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  });
+
+  test('a plan that does not exist is a 404 that says so', async ({ page, request }) => {
+    const res = await page.goto(`/briefing/${MISSING_ID}`);
+    expect(res!.status()).toBe(404);
+    await expect(page.getByText('遠征プランが見つかりませんでした')).toBeVisible();
+    expect((await request.get(`/api/briefing/${MISSING_ID}`)).status()).toBe(404);
+  });
+
+  test('a plan the store has deleted still opens where it was read before', async ({ page }) => {
+    await page.addInitScript(
+      ({ id, briefing }) => localStorage.setItem(`komebound_plan_${id}`, JSON.stringify(briefing)),
+      { id: MISSING_ID, briefing: BRIEFING },
+    );
+    const res = await page.goto(`/briefing/${MISSING_ID}`);
+    expect(res!.status()).toBe(404);
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
+  });
+
+  test('every answer carries the security headers', async ({ request }) => {
+    for (const path of ['/', '/races', `/briefing/${BRIEFING_ID}`, '/api/health', '/no-such-page']) {
+      const headers = (await request.get(path)).headers();
+      expect(headers['content-security-policy'], path).toContain("frame-ancestors 'none'");
+      expect(headers['x-content-type-options'], path).toBe('nosniff');
+      expect(headers['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
+      expect(headers['x-powered-by'], path).toBeUndefined();
+    }
+    // Race pages are for everyone, search engines included.
+    expect((await request.get('/races')).headers()['x-robots-tag']).toBeUndefined();
   });
 });
 

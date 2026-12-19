@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
-import { cacheGetById, isValidBriefingId, makeKey } from './cache';
+import { cacheLookupById, conditionsKey, isValidBriefingId } from './cache';
 import type { BriefingInput } from './types';
 
 const baseInput: BriefingInput = {
@@ -11,68 +10,67 @@ const baseInput: BriefingInput = {
   passportCountry: '日本',
 };
 
-describe('cache.makeKey', () => {
-  it('returns a 16-character hex string', () => {
-    const key = makeKey(baseInput);
-    expect(key).toMatch(/^[a-f0-9]{16}$/);
+describe('conditionsKey', () => {
+  it('is not an ID a plan can be opened with', () => {
+    expect(conditionsKey(baseInput)).toMatch(/^[a-f0-9]{64}$/);
+    expect(isValidBriefingId(conditionsKey(baseInput))).toBe(false);
   });
 
   it('produces the same key for identical inputs', () => {
-    expect(makeKey(baseInput)).toBe(makeKey(baseInput));
+    expect(conditionsKey(baseInput)).toBe(conditionsKey(baseInput));
   });
 
   it('produces different keys for different races', () => {
     const other = { ...baseInput, raceName: 'Boston Marathon' };
-    expect(makeKey(baseInput)).not.toBe(makeKey(other));
+    expect(conditionsKey(baseInput)).not.toBe(conditionsKey(other));
   });
 
   it('normalizes whitespace in race name', () => {
     const noisy = { ...baseInput, raceName: '  IRONMAN   Texas  ' };
-    expect(makeKey(noisy)).toBe(makeKey(baseInput));
+    expect(conditionsKey(noisy)).toBe(conditionsKey(baseInput));
   });
 
   it('is case-insensitive for race name and city', () => {
     const upper = { ...baseInput, raceName: 'IRONMAN TEXAS', departureCity: 'TOKYO' };
     const lower = { ...baseInput, raceName: 'ironman texas', departureCity: 'tokyo' };
-    expect(makeKey(upper)).toBe(makeKey(lower));
+    expect(conditionsKey(upper)).toBe(conditionsKey(lower));
   });
 
   it('treats different passport countries as different keys', () => {
     const other = { ...baseInput, passportCountry: 'アメリカ' };
-    expect(makeKey(baseInput)).not.toBe(makeKey(other));
+    expect(conditionsKey(baseInput)).not.toBe(conditionsKey(other));
   });
 
   it('ignores travelDate, which the plan never contains', () => {
     const withDate = { ...baseInput, travelDate: '2027-05-09' };
-    expect(makeKey(baseInput)).toBe(makeKey(withDate));
+    expect(conditionsKey(baseInput)).toBe(conditionsKey(withDate));
   });
 
-  it('does not reuse the keys of plans made before December 2026', () => {
-    // How version 1 made the key of the same request.
-    const v1 = {
-      raceName: 'ironman texas',
-      departureCountry: '日本',
-      departureCity: '東京',
-      sport: 'triathlon',
-      passportCountry: '日本',
-    };
-    expect(makeKey(baseInput)).not.toBe(createHash('sha256').update(JSON.stringify(v1)).digest('hex').slice(0, 16));
-  });
-
-  it('emits IDs that pass isValidBriefingId', () => {
-    expect(isValidBriefingId(makeKey(baseInput))).toBe(true);
+  it.each<[keyof BriefingInput, string]>([
+    ['raceName', 'IRONMAN Wales'],
+    ['departureCountry', '韓国'],
+    ['departureCity', '大阪'],
+    ['sport', 'marathon'],
+    ['passportCountry', 'インド'],
+  ])('changes with %s, which the text depends on', (field, value) => {
+    expect(conditionsKey({ ...baseInput, [field]: value })).not.toBe(conditionsKey(baseInput));
   });
 });
 
 describe('cache ID validation', () => {
-  it.each(['../../package', '..%2F..%2Fpackage', 'ABCDEF0123456789', 'abc', 'a'.repeat(17), ''])(
+  it.each(['../../package', '..%2F..%2Fpackage', 'ABCDEF0123456789', 'abc', 'a'.repeat(17), 'a'.repeat(33), 'a'.repeat(64), ''])(
     'rejects %s',
     (id) => {
       expect(isValidBriefingId(id)).toBe(false);
     },
   );
 
+  it('accepts the random IDs and, until they expire, the older ones', () => {
+    expect(isValidBriefingId('0123456789abcdef0123456789abcdef')).toBe(true);
+    expect(isValidBriefingId('0123456789abcdef')).toBe(true);
+  });
+
   it('never reads storage for an invalid ID', async () => {
-    await expect(cacheGetById('../../package')).resolves.toBeNull();
+    await expect(cacheLookupById('../../package')).resolves.toEqual({ status: 'missing' });
   });
 });

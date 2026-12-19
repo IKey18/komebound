@@ -1,0 +1,170 @@
+[
+ {
+  "caseId": "vietnam-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "philippines-osaka-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "berlin-tokyo-in",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "fictional-nepal-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "vietnam-tokyo-jp",
+  "repeat": 2,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "hyrox-singapore-fukuoka-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ }
+]

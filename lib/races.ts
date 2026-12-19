@@ -571,7 +571,7 @@ const OTHER_RACES: Race[] = [
     month: 9,
     monthLabel: 'Sep',
     description: '世界記録量産の超高速コース。Abbott World Marathon Majorsの一角、PB狙いの定番。',
-    website: 'https://www.bmw-berlin-marathon.com/',
+    website: 'https://www.generali-berlin-marathon.com/',
     tagline: 'Chase the WR',
     badge: 'WMM',
   },

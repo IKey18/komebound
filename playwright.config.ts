@@ -8,6 +8,7 @@ const PORT = 3200;
  */
 export default defineConfig({
   testDir: './e2e',
+  globalSetup: './e2e/global-setup.ts',
   testIgnore: /screenshots\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -31,8 +32,11 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
-      // The server never calls the API in these tests; the key only has to exist.
-      ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY ?? 'sk-ant-e2e-placeholder',
+      // The server never calls the API in these tests; the key only has to exist. Never a real
+      // one, even if the shell or .env.local has it: a mistake here would cost money.
+      ANTHROPIC_API_KEY: 'sk-ant-e2e-placeholder',
+      UPSTASH_REDIS_REST_URL: '',
+      UPSTASH_REDIS_REST_TOKEN: '',
       NEXT_PUBLIC_APP_URL: `http://localhost:${PORT}`,
     },
   },

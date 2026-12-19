@@ -50,9 +50,11 @@ const ERROR_TEXT: Record<LoadError, { title: string; body: string }> = {
 
 interface BriefingClientProps {
   id: string;
+  /** The server has already looked: only a copy in this browser is left to try. */
+  deleted?: boolean;
 }
 
-export default function BriefingClient({ id }: BriefingClientProps) {
+export default function BriefingClient({ id, deleted = false }: BriefingClientProps) {
   const [briefing, setBriefing] = useState<Briefing | null>(null);
   const [error, setError] = useState<LoadError | null>(null);
   const [fetching, setFetching] = useState(false);
@@ -64,6 +66,7 @@ export default function BriefingClient({ id }: BriefingClientProps) {
       remember(id, stored);
       return;
     }
+    if (deleted) return setError('missing');
 
     setFetching(true);
     fetch(`/api/briefing/${encodeURIComponent(id)}`)
@@ -79,7 +82,7 @@ export default function BriefingClient({ id }: BriefingClientProps) {
       })
       .catch(() => setError('network'))
       .finally(() => setFetching(false));
-  }, [id]);
+  }, [id, deleted]);
 
   if (error) {
     const text = ERROR_TEXT[error];

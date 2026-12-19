@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased — Quality evaluation and cost control (Phase 7B)
+
+### Spending limits
+
+- New plans are limited for the whole app: 30 a day, 300 a month, 3 at once, besides 5 an hour per
+  IP address. All can be changed with environment variables; 0 stops new plans
+- The same conditions asked for at the same moment are generated once; the others wait for that plan
+- When Redis cannot be reached no new plan is made. Before, every request was paid for and lost
+- A generation is cut off after 240 seconds, retries included
+- Cost, tokens and searches are recorded per day and month, without any detail about the reader
+
+### Shared plans
+
+- Links use random IDs. The old ones were a hash of the conditions, so anyone who knew the race,
+  city and passport could work out the address. Old links still open until they expire
+- Plans ask search engines not to list them; a plan that does not exist answers 404
+- Security headers on every response
+
+### Measuring quality
+
+- `npm run eval`: twelve cases with answers checked on official pages, metrics, and a comparison of
+  two runs. The paid part is a separate command that never runs on CI
+- The Berlin Marathon's official link follows its new name
+
 ## Unreleased — Accuracy fixes (Phase 7A)
 
 ### Wrong race data

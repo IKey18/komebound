@@ -1,0 +1,30 @@
+[
+ {
+  "caseId": "philippines-osaka-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ }
+]

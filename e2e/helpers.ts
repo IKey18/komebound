@@ -39,7 +39,8 @@ export { expect };
 export const BRIEFING: Briefing = JSON.parse(
   readFileSync(path.join(__dirname, '..', 'data', 'sample-briefing.json'), 'utf8'),
 );
-export const BRIEFING_ID = 'd453941d3d0a648f';
+/** Stored by global-setup.ts. Not a real ID, so it never touches a plan somebody made. */
+export const BRIEFING_ID = 'e2e0'.repeat(8);
 
 export const PROGRESS: GenerateEvent[] = [
   { type: 'search', query: 'Gold Coast Marathon 2027 date registration' },

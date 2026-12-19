@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-18-phase6",
+ "createdAt": "2026-12-17T19:37:36.864Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 1,
+ "promptHash": "ad3d1ee0e572",
+ "dataHash": "defc2ebf84bc",
+ "commit": "22aa166",
+ "note": "Phase 7Aの修正前。Phase 6の監査で生成した6件を取り込んだもの。5ケース、うちVietnamは2回。"
+}

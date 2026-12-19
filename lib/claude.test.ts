@@ -16,9 +16,12 @@ const briefingJson = JSON.stringify({
   sections: { visa: { title: '🛂 ビザ・入国', content: 'ESTA が必要', sources: ['https://esta.cbp.dhs.gov/'] } },
 });
 
+const USAGE = { input_tokens: 2000, output_tokens: 12000, server_tool_use: { web_search_requests: 5 } };
+
 function reply(stop_reason: string, text?: string) {
   return {
     stop_reason,
+    usage: USAGE,
     content: text ? [{ type: 'text', text }] : [{ type: 'server_tool_use', id: 'x', name: 'web_search', input: {} }],
   } as unknown as Anthropic.Message;
 }
@@ -114,6 +117,7 @@ describe('generateBriefing', () => {
     });
     const message = {
       stop_reason: 'end_turn',
+      usage: USAGE,
       content: [
         { type: 'server_tool_use', id: 's1', name: 'web_search', input: { query: ' IRONMAN Texas 2027 date ' } },
         {
@@ -145,6 +149,44 @@ describe('generateBriefing', () => {
     const briefing = await generateBriefing(input, { client, now, onProgress });
     expect(briefing.sections.visa.content).toBe('ESTA が必要');
     expect(onProgress).toHaveBeenCalled();
+  });
+
+  it('reports what was spent, resumed turns included', async () => {
+    const { client } = fakeClient(reply('pause_turn'), reply('end_turn', briefingJson));
+    const onUsage = vi.fn();
+    await generateBriefing(input, { client, now, onUsage });
+    expect(onUsage).toHaveBeenCalledTimes(1);
+    expect(onUsage.mock.calls[0][0]).toMatchObject({ turns: 2, searches: 10, outputTokens: 24000 });
+    expect(onUsage.mock.calls[0][0].usd).toBeCloseTo(0.1 + (4000 * 0.1 + 24000 * 0.5) / 1e6, 10);
+  });
+
+  it('reports what was spent on a plan that could not be used', async () => {
+    const { client } = fakeClient(reply('end_turn', 'すみません'));
+    const onUsage = vi.fn();
+    await expect(generateBriefing(input, { client, now, onUsage })).rejects.toThrow();
+    expect(onUsage.mock.calls[0][0]).toMatchObject({ turns: 1, searches: 5 });
+  });
+
+  it('is cut off after timeoutMs, and the searches made so far are still counted', async () => {
+    const stream = vi.fn((_params: unknown, { signal }: { signal: AbortSignal }) => {
+      let onBlock: (block: unknown) => void = () => {};
+      return {
+        on(event: string, listener: (block: unknown) => void) {
+          if (event === 'contentBlock') onBlock = listener;
+        },
+        finalMessage: () =>
+          new Promise((_, reject) => {
+            onBlock({ type: 'server_tool_use', name: 'web_search', input: { query: 'a' } });
+            signal.addEventListener('abort', () => reject(new Error('Request was aborted.')));
+          }),
+      };
+    });
+    const client = { messages: { stream } } as unknown as Pick<Anthropic, 'messages'>;
+    const onUsage = vi.fn();
+    await expect(generateBriefing(input, { client, now, onUsage, timeoutMs: 20 })).rejects.toMatchObject({
+      code: 'timeout',
+    });
+    expect(onUsage.mock.calls[0][0]).toMatchObject({ turns: 0, searches: 1, usd: 0.01 });
   });
 
   it('reports invalid output when the text has no briefing JSON', async () => {

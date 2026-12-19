@@ -34,6 +34,9 @@ yarn-error.log*
 # briefing cache
 /.cache/
 
+# quality evaluation: results worth keeping are moved to eval/baselines
+/eval/runs/
+
 # Claude Code local settings (per-developer)
 .claude/settings.local.json
 

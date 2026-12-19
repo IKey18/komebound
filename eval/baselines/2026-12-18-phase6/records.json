@@ -1,0 +1,2052 @@
+[
+ {
+  "caseId": "vietnam-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Vietnam",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-17T19:37:36.864Z",
+  "seconds": 55.548,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 2218,
+   "cacheWriteTokens": 48445,
+   "cacheReadTokens": 3280,
+   "outputTokens": 12042,
+   "searches": 5,
+   "usd": 0.062331225000000004
+  },
+  "searches": [
+   "IRONMAN Vietnam 2027 Da Nang date registration",
+   "Vietnam visa exemption Japanese passport 2026",
+   "Vietnam customs supplements sports nutrition import rules",
+   "Da Nang May weather temperature humidity",
+   "Japan Airlines bicycle oversized baggage fee Vietnam"
+  ],
+  "results": [
+   {
+    "url": "https://www.instagram.com/ironmanindanang/",
+    "title": "IRONMAN in Da Nang (@ironmanindanang) • Instagram photos and videos"
+   },
+   {
+    "url": "https://www.ahotu.com/event/ironman-70-3-da-nang",
+    "title": "IRONMAN 70.3 Da Nang, 09 May, 2027 (Sun)"
+   },
+   {
+    "url": "https://www.ahotu.com/calendar/triathlon/vietnam",
+    "title": "Triathlons 2026 - 2027 in Vietnam"
+   },
+   {
+    "url": "https://proximacarrera.com/en/vietnam/calendario/ironman-vietnam-2027-n-129976",
+    "title": "IRONMAN Vietnam 2027"
+   },
+   {
+    "url": "https://unbrokenclub.com/race/ironman-vietnam",
+    "title": "IRONMAN Vietnam 2027: Course, Route & Pacing"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_Grand_Vietnam_2022",
+    "title": "Miss Grand Vietnam 2022"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_World_Vietnam_2025",
+    "title": "Miss World Vietnam 2025"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_Grand_Vietnam_2026",
+    "title": "Miss Grand Vietnam 2026"
+   },
+   {
+    "url": "https://evisasvietnam.com/blog/ironman-vietnam-visa-guide/",
+    "title": "IRONMAN Vietnam 2027: Ha Long Bay and Da Nang Visa Guide"
+   },
+   {
+    "url": "https://www.myvietnamvisa.com/visa-requirements/japan.html",
+    "title": "Vietnam Visa / e-Visa for Japanese Citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Vietnam",
+    "title": "Visa policy of Vietnam"
+   },
+   {
+    "url": "https://furamavillasdanang.com/latest-regulations-2026-do-japanese-citizens-need-a-visa-to-enter-vietnam-vietnam-visa-from-japan/",
+    "title": "Latest Regulations 2026: Do Japanese Citizens Need a Visa to Enter Vietnam? Vietnam Visa From Japan - Furama Villas"
+   },
+   {
+    "url": "https://tanvanlang.com/en/vietnam-visa-e-visa-for-japanese-citizens/",
+    "title": "Vietnam visa/E-visa for Japanese citizens 2026: Guide, Fees & Requirements - Tân Văn Lang"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Myanmar",
+    "title": "Visa policy of Myanmar"
+   },
+   {
+    "url": "https://www.legendtravelgroup.com/a/exploring-vietnam-visa-requirements-for-japan-a-comprehensive-guide",
+    "title": "Vietnam Visa Requirements for Japan Travel Guide 2026-2027: Requirements, Exemptions & Eco-Tours"
+   },
+   {
+    "url": "https://vnprearrival.com/blog/vietnam-pre-arrival-form-japan/",
+    "title": "Vietnam Pre-Arrival Form for Japanese Citizens (2026)"
+   },
+   {
+    "url": "https://vietnamvisaeasy.com/vietnam-visa-exemption-list-2026",
+    "title": "Vietnam Visa-Free Countries 2026 — 45-Day UK/FR/DE/KR/JP, 30-Day ASEAN, eVisa Required US/CA/AU"
+   },
+   {
+    "url": "https://vietnam-gift.com/en/travel-guide/vietnam-visa-guide/",
+    "title": "Do You Need a Visa for Vietnam? 45-Day Waiver and e-Visa"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food+and+Agricultural+Import+Regulations+and+Standards+Country+Report_Hanoi_Vietnam_VM2022-0039",
+    "title": "Usda"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food+and+Agricultural+Import+Regulations+and+Standards+Country+Report_Hanoi_Vietnam_12-31-2019",
+    "title": "Usda"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Annual+Country+Report+Annual_Hanoi_Vietnam_VM2023-0031",
+    "title": "Usda"
+   },
+   {
+    "url": "https://www.gourmetpro.co/blog/vietnam-food-import-regulations-guide/",
+    "title": "Vietnam Food Import Regulations Guide for Exporters"
+   },
+   {
+    "url": "https://www.dhl.com/discover/en-vn/ship-with-dhl/export-with-dhl/restricted-items-shipping-guide",
+    "title": "Restricted Items: What You Can’t Ship"
+   },
+   {
+    "url": "https://www.calcmytariff.com/country/vietnam/nutritional-supplements",
+    "title": "Nutritional Supplements Tariff from Vietnam (2026)"
+   },
+   {
+    "url": "https://www.ascentium.com/vietnam/insights/health-supplements-registration-in-vietnam",
+    "title": "Health Supplements Registration in Vietnam: 2026 Guide"
+   },
+   {
+    "url": "https://www.canibringto.com/can-i-bring/vitamins-to-vietnam/",
+    "title": "Vitamins and Supplements to Vietnam: Conditional (2026)"
+   },
+   {
+    "url": "https://green-bounty.com/",
+    "title": "Green Bounty"
+   },
+   {
+    "url": "https://asiapro-distribution.com/top-5-food-products-vietnamese-distributors-want-to-import/",
+    "title": "Vietnam Food Import 2026: What Food Products Vietnamese Distributors Actually Want"
+   },
+   {
+    "url": "https://wanderlog.com/weather/49/5/da-nang-weather-in-may",
+    "title": "Da Nang, Vietnam weather in May: average temperature & climate"
+   },
+   {
+    "url": "https://en.climate-data.org/asia/vietnam/da-nang-city-852/r/may-5/",
+    "title": "Weather Da Nang City in May 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/vietnam/da-nang-weather-may",
+    "title": "May weather - Spring 2027 - Da Nang, Vietnam"
+   },
+   {
+    "url": "https://weather-and-climate.com/da-nang-May-averages",
+    "title": "Da Nang Weather in May: Temperature & Rainfall"
+   },
+   {
+    "url": "https://www.weather2travel.com/vietnam/da-nang/may/",
+    "title": "Da Nang weather in May 2027"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/vietnam/da-nang",
+    "title": "Da Nang climate: seasons, when to go, monthly averages"
+   },
+   {
+    "url": "https://www.holicay.com/da-nang/weather-in-may",
+    "title": "Da Nang Weather in May: Temperatures, Heat & Tips (2026)"
+   },
+   {
+    "url": "https://www.vietnamonline.com/weather/da-nang/may.html",
+    "title": "Da Nang Weather in May: Historical Temperature, Rainfall & Humidity"
+   },
+   {
+    "url": "https://avionero.co.uk/London-Da-Nang.LON-DAD/weather/may",
+    "title": "Weather in Da Nang in May"
+   },
+   {
+    "url": "https://nomadseason.com/weather/vietnam/da-nang/da-nang-may.html",
+    "title": "May Weather in Da Nang: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://www.jal.co.jp/flights/en-vn/flights-from-ho-chi-minh-city-to-japan",
+    "title": "Flights from Ho Chi Minh City to Japan - JAPAN AIRLINES"
+   },
+   {
+    "url": "https://www.sendmybag.com/airlines/japan-airlines-baggage-allowance/",
+    "title": "Japan Airlines Baggage Allowance 2026 For Carry On & Checked Baggage : Send My Bag"
+   },
+   {
+    "url": "https://www.jal.co.jp/ar/en/fees/",
+    "title": "US Flight Optional Services and Fees - JAPAN AIRLINES (JAL)"
+   },
+   {
+    "url": "https://grouptripous.nicepage.io/blog/japan-airlines-baggage-policy-limits-2026-rules.html",
+    "title": "Japan Airlines Baggage Policy & Limits (2026 Rules)"
+   },
+   {
+    "url": "https://www.orucase.com/blogs/news/the-ultimate-guide-to-bicycle-airline-fees",
+    "title": "The Ultimate Guide to Bicycle Airline Fees"
+   },
+   {
+    "url": "https://www.vietnamonline.com/transport/japan-airlines.html",
+    "title": "Japan Airlines"
+   },
+   {
+    "url": "https://www.airlinespolicies.com/baggage/japan-airlines-baggage-policy/",
+    "title": "Japan Airlines Baggage Policy, Baggage Fees & Allowance"
+   },
+   {
+    "url": "https://flightbaggage.com/airlines/japan-airlines",
+    "title": "Japan Airlines Baggage Allowance, Fees & How to Add Extra Baggage"
+   },
+   {
+    "url": "https://baggagepolicies.com/japan-airlines-baggage-policy/",
+    "title": "Japan Airlines Baggage Policy: Fees, Limits & Rules 2026"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Vietnam",
+   "generatedAt": "2026-12-17T19:37:36.864Z",
+   "raceMeta": {
+    "raceDate": "2027-05-09",
+    "raceDateDisplay": "2027年5月9日(日)",
+    "registrationStatus": "unknown",
+    "raceWebsite": "https://www.ironman.com/races/im-vietnam"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本パスポートは45日以内の観光・短期滞在ならビザ不要（適用期間は2025年3月15日〜2028年3月14日と報道）\n・条件：残存有効期間6か月以上、帰国便または第三国行きの航空券、入国禁止対象でないこと\n・旧情報では15日と書かれたものもあるため、在日ベトナム大使館で要確認\n・2026年6月1日からホーチミン(SGN)等でデジタル入国申告が必須と報道。ダナン(DAD)での要否は未確認\n・レース後に長期滞在する場合は45日超でeVisa等が必要",
+     "sources": [
+      "https://furamavillasdanang.com/latest-regulations-2026-do-japanese-citizens-need-a-visa-to-enter-vietnam-vietnam-visa-from-japan/",
+      "https://vietnam-gift.com/en/travel-guide/vietnam-visa-guide/",
+      "https://vnprearrival.com/blog/vietnam-pre-arrival-form-japan/",
+      "https://legendtravelgroup.com/a/exploring-vietnam-visa-requirements-for-japan-a-comprehensive-guide"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京(成田/羽田)→ダナン直行便の有無・所要時間は今回未確認（公式・航空会社サイトで要確認）\n・JAL国際線エコノミーは預け荷物2個×23kgまで無料、3辺合計203cm以内が基準\n・203cm超は1個あたり約10,000〜20,000円（情報源により差あり）\n・「自転車の追加手荷物無料」キャンペーンはホーチミン発・日本行きの案内で、日本発に適用されるかは要確認\n・輪行袋は203cm超になりやすい。ハードケースは外寸を事前計測し、航空会社へ寸法確認を推奨（推測）\n・ダナン空港でのバイク受取・組立スペースは未確認",
+     "sources": [
+      "https://www.jal.co.jp/flights/en-vn/flights-from-ho-chi-minh-city-to-japan",
+      "https://www.sendmybag.com/airlines/japan-airlines-baggage-allowance/",
+      "https://flightbaggage.com/airlines/japan-airlines",
+      "https://www.vietnamonline.com/transport/japan-airlines.html"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・会場：スイムはEast Sea Park、ランは海岸線の4周回（バイクの詳細コースは主催者ページで未掲載との記載あり）\n・East Sea Park・Vo Nguyen Giap通り周辺が会場エリア（推測：徒歩・Grabで移動しやすい立地を優先）\n・キッチン付き部屋の可否、荷物保管サービスは今回の検索で確認できず。予約前に宿へ直接問い合わせが必要\n・レース当日朝は交通規制や配車の混雑が想定されるため、会場までの移動方法を前日に確認（推測）\n・冷蔵庫・電子レンジの有無で補給食の準備が変わるため、予約時のチェック項目に追加推奨",
+     "sources": [
+      "https://evisasvietnam.com/blog/ironman-vietnam-visa-guide/",
+      "https://unbrokenclub.com/race/ironman-vietnam"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング向けの店舗、現地の米・パスタ系食材の入手先は今回の検索で確認できず\n・エネルギージェル・バナナが買えるコンビニ・スーパー名も未確認。持参分の量を基準に計画を推奨\n・推測：屋台の生野菜・カットフルーツ・氷入り飲料は食中毒リスクが高いため、加熱済みの食事と密封ボトルを優先\n・レース前夜は普段の食事に近いものを選び、現地食で胃腸トラブルを起こさない\n・レストランの営業時間・予約要否は店舗サイトで要確認",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・5月のダナンは日中最高31〜32℃前後、夜間の最低25〜27℃前後（複数の気候データサイトの平均値）\n・平均湿度は約79〜82%。体感温度（heat index）は約42℃との計算値あり\n・過去最高は2020年5月21日の40℃（気象記録サイト）\n・UV指数は「11+（極端）」と記載。日中の屋外作業・ランは日差し対策が必須\n・海水温は約27〜28.5℃。24.5℃超でのウェットスーツ禁止ルールが記載（主催者ルール、公式で要確認）\n・推測：低体温リスクは想定しにくく、発汗量増加によるナトリウム不足と頭部の過熱対策を重視",
+     "sources": [
+      "https://weather-atlas.com/en/vietnam/da-nang-weather-may",
+      "https://www.weather2travel.com/vietnam/da-nang/may/",
+      "https://weather-and-climate.com/da-nang-May-averages",
+      "https://en.climate-data.org/asia/vietnam/da-nang-city-852/r/may-5/",
+      "https://unbrokenclub.com/race/ironman-vietnam"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・JAL国際線エコノミーの預け荷物は2個×23kg無料。203cm超は1個10,000〜20,000円程度\n・他社の料金は今回未調査。予約前に各社公式サイトで確認\n・ウェットスーツは水温24.5℃超で使用不可のルールがあるため、大会当日の水温予測を見て持参の要否を判断（要公式確認）\n・ヘルメット・ウェットスーツの機内持ち込み可否は未確認。高価な機材は機内持ち込みを検討（推測）\n・CO2カートリッジ・チューブの現地入手先、バイクメカニックは今回未確認。スペアは日本で揃えて持参が無難（推測）",
+     "sources": [
+      "https://www.sendmybag.com/airlines/japan-airlines-baggage-allowance/",
+      "https://flightbaggage.com/airlines/japan-airlines",
+      "https://unbrokenclub.com/race/ironman-vietnam"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・現地通貨はベトナムドン(VND)。為替レートと主要カードの利用可否は今回の検索で確認できず（銀行・カード会社サイトで要確認）\n・スポーツ用品店・レース受付のカード可否は未確認。参加関連の支払いに備え現金を用意するのが無難（推測）\n・市場・屋台・一部のタクシーは現金払いが多いと想定（推測）\n・Grabの支払い方法（現金・カード・アプリ内決済）は事前にアプリで確認\n・海外キャッシング手数料は利用するカード会社で要確認",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・健康補助食品はベトナムで届出・登録が必要とされ、成分が未承認だと税関で止められる可能性が報じられている（業者サイトの情報、要確認）\n・税関の高リスク検査対象とする記載もあるため、プロテイン粉末・ジェル・サプリは原包装、英語成分表示、購入証明を携行（推測を含む）\n・処方薬は原包装・ラベル付きで、数量が多い場合は事前に許可要否を確認\n・CBD含有品や注射器は持ち込み規制の対象になり得る（一般論。大使館で要確認）\n・治安エリアやレース前夜・早朝ランの安全性は今回未確認。交通量の多い幹線道路は避けるのが無難（推測）",
+     "sources": [
+      "https://www.ascentium.com/vietnam/insights/health-supplements-registration-in-vietnam",
+      "https://green-bounty.com/",
+      "https://www.canibringto.com/can-i-bring/vitamins-to-vietnam/",
+      "https://www.dhl.com/discover/en-vn/ship-with-dhl/export-with-dhl/restricted-items-shipping-guide"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・Grab：配車・フードデリバリー。現地移動の主力として想定（利用可否は公式で要確認）\n・Google マップ：会場・ホテル・薬局の検索\n・Google 翻訳：オフライン翻訳機能をベトナム語で事前にダウンロード\n・Strava：ラン・バイクの記録と区間比較。現地のセグメント有無は今回未確認\n・Zalo：現地の宿・店舗との連絡に使われることがある（推測）\n・レース公式アプリの有無は今回未確認。公式アプリがあれば必須として最優先で導入（要確認）",
+     "sources": [],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・会場・店舗検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google 翻訳",
+       "purpose": "オフライン翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "ラン・バイクの記録",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Zalo",
+       "purpose": "現地の宿・店舗との連絡",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Vietnam",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   }
+  }
+ },
+ {
+  "caseId": "philippines-osaka-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Philippines",
+   "sport": "triathlon",
+   "departureCity": "大阪",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-17T19:38:32.423Z",
+  "seconds": 52.508,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 2216,
+   "cacheWriteTokens": 41738,
+   "cacheReadTokens": 43208,
+   "outputTokens": 9831,
+   "searches": 5,
+   "usd": 0.06078643
+  },
+  "searches": [
+   "IRONMAN Philippines 2027 date registration",
+   "Philippines visa-free entry Japanese passport 2026",
+   "Philippines customs supplements protein powder import rules",
+   "Osaka Kansai to Manila Cebu flights bicycle airline fee",
+   "Davao City climate June temperature humidity rainfall"
+  ],
+  "results": [
+   {
+    "url": "https://www.sunstar.com.ph/davao/sports/davao-city-opens-1st-full-ironman-race",
+    "title": "Davao City opens 1st full IRONMAN race"
+   },
+   {
+    "url": "https://sportplus.sg/pages/ironman-series",
+    "title": "IRONMAN and IRONMAN 70.3 in Asia-Pacific"
+   },
+   {
+    "url": "https://findmynextrace.com/en/races/triathlon/ironman-philippines-davao-city/",
+    "title": "IRONMAN Philippines Davao City 2027: Date & Tickets"
+   },
+   {
+    "url": "https://findmynextrace.com/en/races/triathlon/ironman-philippines/",
+    "title": "IRONMAN Lapu-Lapu 2027 (Lapu Lapu City): Date & Tickets"
+   },
+   {
+    "url": "https://triathlonatlas.com/en/ironman-schedule",
+    "title": "IRONMAN Schedule 2027: Every Full-Distance IRONMAN Race by Date"
+   },
+   {
+    "url": "https://www.pressreader.com/philippines/businessmirror/20220720/281973201383988",
+    "title": "Huge foreign cast joins Ironman Cebu"
+   },
+   {
+    "url": "https://www.pressreader.com/philippines/sunstar-davao/20240413/281663965044963",
+    "title": "Gwapa Dabawenya run list-up closes with 2-K entries"
+   },
+   {
+    "url": "https://www.pressreader.com/philippines/sunstar-cebu/20200703/281689732091720",
+    "title": "NO IRONMAN IN CEBU IN 2020"
+   },
+   {
+    "url": "https://www.pressreader.com/philippines/sunstar-davao/20171002/281994672691420",
+    "title": "Cebu gets ready for Ironman 2018"
+   },
+   {
+    "url": "https://www.businesstraveller.com/news/japan-evisa-filipinos/",
+    "title": "Japan opens eVisa applications to Filipinos"
+   },
+   {
+    "url": "https://myboracayguide.com/info/japan-to-boracay",
+    "title": "Japan to Boracay 2026: Flights via Manila or Cebu, Visa, Yen Budget and How Many Nights"
+   },
+   {
+    "url": "https://www.hinterlandtravel.com/japan/destinations/philippines",
+    "title": "Traveling to Philippines from Japan in 2026: Passport, Visa Requirements"
+   },
+   {
+    "url": "https://business.yixingtravel.com/en/guides/philippines-visa-free-policy-ph/",
+    "title": "Philippines Visa-Free Countries: Days & Extension Rules 2026"
+   },
+   {
+    "url": "https://japan-visa.com/guides/japan-passport-visa-free",
+    "title": "Japan Passport Visa-Free Countries 2026"
+   },
+   {
+    "url": "https://www.ivisa.com/visas/philippines/japan",
+    "title": "Philippines visa for Japanese citizens: eTravel"
+   },
+   {
+    "url": "https://visitworld.today/philippines/japan-citizenship/travel",
+    "title": "Visit World - Japanese Citizens Traveling to Philippines: Entry Rules, Visa Requirements & Regulations"
+   },
+   {
+    "url": "https://www.roafly.com/blog/philippines-entry-requirements",
+    "title": "Philippines Entry Requirements: Visas & eTravel"
+   },
+   {
+    "url": "https://embassyinformation.com/visa/jp/philippines/",
+    "title": "Philippines Visa for Japanese Passport Holders: The Real Answer"
+   },
+   {
+    "url": "https://www.alibaba.com/product-insights/are-travel-sized-protein-powders-safe-to-bring-through-customs-in-southeast-asia-or-do-they-get-flagged.html",
+    "title": "Are Travel-sized Protein Powders Safe To Bring Through Customs In Southeast Asia—or Do They Get Flagged"
+   },
+   {
+    "url": "https://supplementph.com/iherb-customs-tax-philippines/",
+    "title": "iHerb Customs and Duty Guide for Philippines 2026: Complete Rules and Strategies - Honest iHerb Reviews"
+   },
+   {
+    "url": "https://en.thamhiemmekong.com/travel/what-items-need-to-be-declared-at-customs-in-the-philippines.html",
+    "title": "What items need to be declared at customs in the Philippines?"
+   },
+   {
+    "url": "https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/",
+    "title": "Importation of Regulated Products for Personal Use into the Philippines"
+   },
+   {
+    "url": "https://supplementph.com/iherb-philippines-shipping/",
+    "title": "iHerb Philippines Shipping 2026: Free Over ₱3,400 & Full Guide"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Manila_Philippines_RP2024-0008",
+    "title": "Usda"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Manila_Philippines_RP2024-0008.pdf",
+    "title": "THIS REPORT CONTAINS ASSESSMENTS OF COMMODITY AND TRADE ISSUES MADE BY USDA"
+   },
+   {
+    "url": "https://www.comgateway.com/zh-tw/blogs/risking-the-loss-of-your-nutrabio-clear-whey-2026-by-ignoring-philippine-import-rules?request_bfm=YES",
+    "title": "Risking the loss of your NutraBio Clear Whey 2026 in the"
+   },
+   {
+    "url": "https://www.comgateway.com/blogs/ryse-jet-puffed-vs-philippine-shipping-restrictions-the-critical-barrier-to-getting-us-exclusives/",
+    "title": "Ryse Jet-Puffed vs PH Shipping: Buying US Protein in 2026"
+   },
+   {
+    "url": "https://www.kayak.co.uk/flight-routes/Osaka-Kansai-Intl-KIX/Manila-Ninoy-Aquino-Intl-MNL",
+    "title": "£118 CHEAP FLIGHTS from Osaka to Manila (KIX - MNL)"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Osaka-Kansai-Intl-KIX/Manila-Ninoy-Aquino-Intl-MNL",
+    "title": "$154 CHEAP FLIGHTS from Osaka to Manila (KIX - MNL)"
+   },
+   {
+    "url": "https://www.cheapflights.com.ph/flights/Osaka-KIX/Manila-MNL.5J.ksp",
+    "title": "₱9,452+ Cebu Pacific Flights from Kansai Intl to Manila"
+   },
+   {
+    "url": "https://www.airpaz.com/en/airlines/5J-Cebu-Pacific/city-city/osaka-kansai-jp-manila-ph",
+    "title": "Book Cebu Pacific flight from Osaka Kansai to Manila - Airpaz"
+   },
+   {
+    "url": "https://www.traveloka.com/en-au/flight/route/Osaka-Manila.KIX.MNL",
+    "title": "Osaka (Kansai) to Manila Flights"
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/osaa/ph/osaka-to-philippines.html",
+    "title": "Cheap flights from Osaka to Philippines from $195"
+   },
+   {
+    "url": "https://www.kayak.com.ph/flight-routes/Osaka-Kansai-Intl-KIX/Manila-Ninoy-Aquino-Intl-MNL",
+    "title": "₱9,485 CHEAP FLIGHTS from Osaka Kansai Intl to Manila (KIX - MNL)"
+   },
+   {
+    "url": "https://www.kayak.com.ph/flight-routes/Osaka-Kansai-Intl-KIX/Philippines-PH0",
+    "title": "₱10,002 CHEAP FLIGHTS from Osaka Kansai Intl to Philippines"
+   },
+   {
+    "url": "https://www.momondo.com/flights/kansai-intl-airport-kix/manila",
+    "title": "$154 Cheap Flights from Osaka Kansai Intl Airport to Manila in 2026/27"
+   },
+   {
+    "url": "https://www.kayak.com.ph/flight-routes/Osaka-Kansai-Intl-KIX/Cebu-City-Mactan-Intl-CEB",
+    "title": "₱12,061 CHEAP FLIGHTS from Osaka to Cebu City (KIX - CEB)"
+   },
+   {
+    "url": "https://weather-and-climate.com/davao-city-June-averages",
+    "title": "Davao City Weather in June: Temperature & Rainfall"
+   },
+   {
+    "url": "https://wanderlog.com/weather/394/6/davao-city-weather-in-june",
+    "title": "Davao City, Philippines weather in June: average temperature & climate"
+   },
+   {
+    "url": "https://en.climate-data.org/asia/philippines/davao-city/davao-city-3970/t/june-6/",
+    "title": "Weather Davao City in June 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/philippines/davao-city",
+    "title": "Davao City climate: seasons, monthly averages - Climates to Travel"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/philippines/davao-city-climate",
+    "title": "Yearly & Monthly weather - Davao City, Philippines"
+   },
+   {
+    "url": "https://weatherflip.com/climate/davao-city-philippines",
+    "title": "Davao City Weather & Climate by Month"
+   },
+   {
+    "url": "https://avionero.co.uk/London_LON-Davao_DVO/weather/june",
+    "title": "Weather in Davao in June"
+   },
+   {
+    "url": "https://avionero.com/New-York_NYC-Davao_DVO/weather/june",
+    "title": "Weather in Davao in June"
+   },
+   {
+    "url": "https://www.sunheron.com/cities/philippines/davao-city-weather-climate/",
+    "title": "Davao City weather and climate in 2026"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Philippines",
+   "generatedAt": "2026-12-17T19:38:32.423Z",
+   "raceMeta": {
+    "raceDate": "2027-06-13",
+    "raceDateDisplay": "2027年6月13日(日)",
+    "registrationStatus": "open",
+    "raceWebsite": "https://www.ironman.com/"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本パスポートは観光目的であれば30日までビザ不要。\n・入国前に無料のeTravel登録が必要で、到着72時間以内に入力する。\n・出国または次の目的地への航空券の提示が求められる。\n・パスポート残存期間は6か月以上が安全。航空会社のチェックインで求められやすく、取得から日が浅い場合は要確認。\n・レース参加が観光の範囲に入るか、大会への出場・機材持ち込みの扱いは公式で要確認。\n・出発日は未定のため、航空券購入前に入国規定の最新版を必ず確認。",
+     "sources": [
+      "https://www.ivisa.com/visas/philippines/japan",
+      "https://myboracayguide.com/info/japan-to-boracay",
+      "https://visitworld.today/philippines/japan-citizenship/travel"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・大阪(関西国際空港KIX)からマニラ(MNL)への直行便は約4時間40〜50分。Cebu Pacific、Philippine Airlines、Jetstar Japanが運航。\n・大会は2027年初開催のフルディスタンスでダバオ市が会場。ダバオ直行の有無は未確認のため、マニラまたはセブ経由の国内線乗り継ぎを想定し、公式で要確認。\n・検索上の片道運賃は時期により大きく差があり、直行で₱10,000台から見られる。\n・バイクの航空輸送は各社の料金・サイズ・梱包規定が異なるため、予約前に必ず公式で確認。LCCは受託手荷物の別料金が高くなりがち（推測）。\n・ハードケースは超過料金の対象になりやすく、輪行袋は規定サイズ内か要確認。",
+     "sources": [
+      "https://www.kayak.com.ph/flight-routes/Osaka-Kansai-Intl-KIX/Manila-Ninoy-Aquino-Intl-MNL",
+      "https://www.cheapflights.com.ph/flights/Osaka-KIX/Manila-MNL.5J.ksp",
+      "https://www.sunstar.com.ph/davao/sports/davao-city-opens-1st-full-ironman-race"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・会場は海沿いのダバオ市コースタルロード周辺。過去の70.3大会もこの区間を往復するコースだった（2027年コースは公式で要確認）。\n・スタート前の移動を短くするため、コースタルロード近くを優先するのが現実的。\n・キッチン付き物件は補給食の調理・保存に便利だが、可否は物件ごとに要確認。\n・バイクの保管や荷物預かりは大会公式の案内・提携ホテルで確認。\n・早朝のスタート移動は配車アプリが捕まりにくい場合があるため、前夜にルートを確認（推測）。",
+     "sources": [
+      "https://www.pressreader.com/philippines/sunstar-davao/20240413/281663965044963"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・炭水化物は白米（カンキン）、パンシット（米麺・卵麺の炒め麺）、パスタ、パンが定番。\n・バナナは市場や街の果物店で安く入手しやすい（推測）。\n・エネルギーゼリーは大型スーパーやコンビニで買えるが、在庫は店舗次第で要確認。\n・コンビニはセブン-イレブン、ファミリーマート等の展開を確認。スーパーはSM、Robinsonsが大型店で候補。\n・食中毒リスク：路上の屋台、カットフルーツ、氷入り飲料、生の魚介は避ける（一般的注意）。\n・レース前日は飲み慣れた補給食を日本から持参し、現地で同じ味を探すより確実（推測）。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・6月のダバオは雨季。日中の平均最高気温は約31〜32°C、夜間の最低は約23〜25°C（出典により差あり）。\n・湿度は約75〜85%、月降水量は約190〜230mmで雨の日は14〜17日程度。\n・海水温は約29°Cのため、体感はかなり高い。\n・熱中症対策：発汗量が多いので、ナトリウムを含む補給を毎時間計画。バイク中はボトル2本以上を確保。\n・暑熱順化：レース2〜3週間前から、サウナや室内ローラーで高温環境に慣らす。\n・低体温は雨の長時間バイクで起きうるため、レインウェアの携帯を検討。\n・WBGTなど具体的な閾値は大会公式の気象情報で要確認。",
+     "sources": [
+      "https://weather-and-climate.com/davao-city-June-averages",
+      "https://wanderlog.com/weather/394/6/davao-city-weather-in-june",
+      "https://en.climate-data.org/asia/philippines/davao-city/davao-city-3970/t/june-6/",
+      "https://www.sunheron.com/cities/philippines/davao-city-weather-climate/",
+      "https://avionero.co.uk/London_LON-Davao_DVO/weather/june"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・バイクの航空輸送料金は未確認。Cebu Pacific、Philippine Airlines、Jetstarの各公式で最新料金とサイズ制限を確認。\n・ウェットスーツ・ヘルメットの機内持ち込み可否は各社規定を要確認。ヘルメットは機内持ち込みにしやすい（推測）。\n・ウェットスーツは海水温29°C前後のため、大会の着用規定で使用不可となる可能性がある（要確認）。\n・CO2カートリッジ・チューブは現地入手が不確実なため、予備を日本から持参する方が安全（推測）。\n・会場周辺のバイクメカニック店舗は未確認。大会公式のサポートや現地ショップの情報を事前に確認。\n・輸送前にホイール・ディレイラーを外し、ハードケース内の梱包を実施。",
+     "sources": [
+      "https://www.sunstar.com.ph/davao/sports/davao-city-opens-1st-full-ironman-race",
+      "https://weather-and-climate.com/davao-city-June-averages"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はフィリピンペソ(PHP)。為替は変動が大きいため、レートは出発前に公式または銀行サイトで確認。\n・大型ホテル、モール、大手チェーンはクレジットカードが使えることが多い（店舗次第）。\n・屋台、市場、ジプニー、トライシクルは現金必須（一般的傾向）。\n・レース受付やスポーツ用品店のカード可否は未確認のため、大会案内で要確認。\n・現金払い用に小額紙幣を用意。両替は空港より市内の両替所の方が有利な傾向（推測）。\n・ATMは手数料がかかるため、日本の国際キャッシュカードの手数料を事前確認。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ・プロテイン：フィリピン大使館資料ではビタミン・サプリは個人用で合計500g までとされ、超過分は没収の記載あり。大容量タブは特に注意。\n・非公式ブログでは没収や二次検査の報告もあるため、1kg容器は避け小分けにし、原包装・英文成分表示を携帯。最終判断は税関・FDAへ要確認。\n・CBD含有品、注射器、処方薬は持ち込み規制の対象になり得るため、英文処方箋と医師の診断書を準備。\n・現金：₱10,000を超えるペソの持ち込みはBSPの許可が必要、US$10,000相当以上は申告が必要。\n・治安情報は外務省の海外安全情報で必ず確認。\n・レース前夜・早朝の練習走行は、交通量と歩道の状況を確認し、ヘッドライトとリフレクターを装着。不安があれば室内練習に切り替え（推測）。",
+     "sources": [
+      "https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/",
+      "https://supplementph.com/iherb-customs-tax-philippines/",
+      "https://embassyinformation.com/visa/jp/philippines/",
+      "https://www.alibaba.com/product-insights/are-travel-sized-protein-powders-safe-to-bring-through-customs-in-southeast-asia-or-do-they-get-flagged.html",
+      "https://hinterlandtravel.com/japan/destinations/philippines"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース公式アプリの有無は未確認。提供がある場合は大会案内で必ずインストールを確認。\n・Grabは配車とフードデリバリーに使うが、ダバオでの対応状況は要確認。\n・GCashは現地決済の主流。利用にはフィリピンの電話番号が必要になることが多い（要確認）。\n・Google Mapsは地図をオフライン保存し、コースとホテルの位置を事前に登録。\n・Stravaは走行とバイクの記録用。セグメントの活用は練習仲間との比較に役立つ。\n・Google翻訳は英語・フィリピン語のオフライン言語パックを事前に保存。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "GCash",
+       "purpose": "電子決済・送金",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "GPS記録・セグメント",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・オフライン対応",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Philippines",
+    "sport": "triathlon",
+    "departureCity": "大阪",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   }
+  }
+ },
+ {
+  "caseId": "berlin-tokyo-in",
+  "repeat": 1,
+  "input": {
+   "raceName": "Berlin Marathon",
+   "sport": "marathon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "インド"
+  },
+  "startedAt": "2026-12-17T19:39:24.935Z",
+  "seconds": 51.549,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 2163,
+   "cacheWriteTokens": 41879,
+   "cacheReadTokens": 37220,
+   "outputTokens": 10190,
+   "searches": 5,
+   "usd": 0.060918375000000004
+  },
+  "searches": [
+   "Berlin Marathon 2027 date registration",
+   "India passport visa Germany entry requirements",
+   "Berlin weather September temperature humidity",
+   "Berlin Marathon expo pasta party location",
+   "Tokyo to Berlin direct flight duration airlines"
+  ],
+  "results": [
+   {
+    "url": "https://www.berlin.de/en/events/10337131-2842498-berlinmarathon.en.html",
+    "title": "Berlin Marathon"
+   },
+   {
+    "url": "https://marathonguide.com/races/run/berlin-marathon-28/2027/details/",
+    "title": "Berlin Marathon 2027: September 26 in Berlin"
+   },
+   {
+    "url": "https://marathonguide.com/races/worldmarathonmajorsregistrationdates.cfm",
+    "title": "World Marathon Majors Registration Dates"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2025_Berlin_Marathon",
+    "title": "2025 Berlin Marathon"
+   },
+   {
+    "url": "https://mybestruns.com/running-news.php/15368",
+    "title": "Berlin Marathon 2027 Lottery Is Officially Open As Runners Race For A Place On The World’s Fastest Stage - Running News Daily by My BEST Runs - My BEST Runs - Worlds Best Road Races"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2024_Berlin_Marathon",
+    "title": "2024 Berlin Marathon"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Berlin_Marathon",
+    "title": "Berlin Marathon"
+   },
+   {
+    "url": "https://26weeks.ai/blog/races/marathon/bmw-berlin-marathon#training-timeline",
+    "title": "Berlin Marathon 2027: Date, Entry, Course & Training Plan"
+   },
+   {
+    "url": "https://rundida.com/marathon/berlin/",
+    "title": "Berlin Marathon 2027: Lottery Dates, Course & Qualifying"
+   },
+   {
+    "url": "https://indianembassyberlin.gov.in/Berlin_Visa_Types",
+    "title": "Welcome to Embassy of India, Berlin(Germany)"
+   },
+   {
+    "url": "https://btwvisas.com/visa-guide/germany-visa",
+    "title": "Germany Visa for Indians 2026: Fees, Process & Requirements"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_crew_members",
+    "title": "Visa requirements for crew members"
+   },
+   {
+    "url": "https://terratern.com/blog/how-to-apply-visa--for-germany-from-india/",
+    "title": "How to Apply Visa for Germany from India : Student, Work 2026"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_German_citizens",
+    "title": "Visa requirements for German citizens"
+   },
+   {
+    "url": "https://useteleport.com/blog/germany-tourist-visa",
+    "title": "Germany Tourist Visa for Indians 2026: Requirements, Fees & How to Apply"
+   },
+   {
+    "url": "https://passatlas.com/visa/india/germany",
+    "title": "India to Germany — Visa Required"
+   },
+   {
+    "url": "https://www.travelfika.com/visa/germany",
+    "title": "Germany Visa for Indians: Fees, Opportunity Card, Blue Card"
+   },
+   {
+    "url": "https://www.radvisionworld.com/blog/germany-visa-for-indians/",
+    "title": "Germany Visa for Indians"
+   },
+   {
+    "url": "https://visarun.ai/blog/germany-visa-for-indians-2026-complete-guide",
+    "title": "Germany Visa for Indians 2026: Complete Guide"
+   },
+   {
+    "url": "https://en.climate-data.org/north-america/united-states-of-america/new-york/berlin-141936/t/september-9/",
+    "title": "Weather Berlin in September 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://wanderlog.com/weather/9623/9/berlin-weather-in-september",
+    "title": "Berlin, Germany weather in September: average temperature & climate"
+   },
+   {
+    "url": "https://en.climate-data.org/north-america/united-states-of-america/ohio/berlin-135876/t/september-9/",
+    "title": "Weather Berlin in September 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/germany/berlin",
+    "title": "Berlin climate: seasons, when to go, monthly averages"
+   },
+   {
+    "url": "https://weather.now/de/berlin/weather-in-september",
+    "title": "Weather in Berlin in September"
+   },
+   {
+    "url": "https://todoway.com/weather/cxkron/9/Berlin-Germany-weather-in-September",
+    "title": "Weather in Berlin, Germany in September: average temperature, climate and what to wear — ToDoWay"
+   },
+   {
+    "url": "https://www.wanderingweather.com/germany/berlin/september/",
+    "title": "Berlin Weather in September: Temperatures & Climate Guide"
+   },
+   {
+    "url": "https://nomadseason.com/weather/germany/berlin/berlin-september.html",
+    "title": "September Weather in Berlin: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://www.easeweather.com/europe/germany/berlin/september",
+    "title": "Weather in Berlin in September 2026 - Detailed Forecast"
+   },
+   {
+    "url": "https://www.weathermonth.com/en/berlin-weather-in-september",
+    "title": "Berlin Weather in September"
+   },
+   {
+    "url": "https://luma.com/ylpowuwl",
+    "title": "Pasta Party · Luma"
+   },
+   {
+    "url": "https://www.tripadvisor.com/ShowUserReviews-g187323-d951206-r313907485-Restaurant_Don_Giovanni-Berlin.html",
+    "title": "Marathon Pasta Party - Review of Restaurant Don Giovanni, Berlin, Germany - Tripadvisor"
+   },
+   {
+    "url": "https://www.bmw-berlin-marathon.com/fileadmin/media/events/berlinmarathon/Event_Info/BM25_Event_Info_EN.pdf",
+    "title": "– 1"
+   },
+   {
+    "url": "https://diginights.com/en/event/2017-04-01-pasta-party-zum-37-berliner-halbmarathon-haus-13-pfefferberg",
+    "title": "Party - Pasta Party zum 37. Berliner Halbmarathon - Haus 13, Pfefferberg in Berlin - 01.04.2017"
+   },
+   {
+    "url": "https://www.bmw-berlin-marathon.com/fileadmin/media/events/berlinmarathon/Event_Info/BM24_EN_Event-Info_V1.pdf",
+    "title": "– 1"
+   },
+   {
+    "url": "https://www.bmw-berlin-marathon.com/fileadmin/media/events/berlinmarathon/PDFs/race-briefing/BM-26_Race_Briefing_DE.pdf",
+    "title": "– 1"
+   },
+   {
+    "url": "https://www.marathon-weekend.com/berlin/2024/events/cndo-pasta-party",
+    "title": "Cndo Pasta Party"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Berlin_Marathon",
+    "title": "Berlin Marathon"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/25_Berlin",
+    "title": "25 Berlin"
+   },
+   {
+    "url": "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-de-berlin.html",
+    "title": "Book cheap flights from Tokyo to Berlin (TYO"
+   },
+   {
+    "url": "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-de-berlin.en-gb.html",
+    "title": "Book cheap flights from Tokyo to Berlin (TYO"
+   },
+   {
+    "url": "https://www.booking.com/flights/route/tokyo-tyo-berlin-ber.ja.html",
+    "title": "Book cheap flights from Tokyo to Berlin"
+   },
+   {
+    "url": "https://www.edreams.com/flights/tokyo-berlin/TYO/BER/",
+    "title": "Cheap flights from Tokyo to Berlin"
+   },
+   {
+    "url": "https://www.google.com/travel/flights/flights-from-tokyo-to-berlin.html?gl=JP&hl=en",
+    "title": "Find Cheap Flights from Tokyo to Berlin (TYO - BER) - Google Flights"
+   },
+   {
+    "url": "https://www.prokerala.com/travel/flight-time/from-tokyo/to-berlin/",
+    "title": "Flight Time Tokyo - Berlin"
+   },
+   {
+    "url": "https://www.omio.com/flights/tokyo/berlin-qe5ss",
+    "title": "TOKYO to BERLIN flight from $880 (€721) with Air France (TYO to BER) - Omio"
+   },
+   {
+    "url": "https://www.flightconnections.com/flights-from-nrt-to-ber",
+    "title": "Flights from Tokyo to Berlin: NRT to BER Flights + Flight Schedules"
+   },
+   {
+    "url": "https://flight-time.org/flight/tokyo-5787-berlin-85",
+    "title": "Tokyo - Berlin flight time • flight duration calculator, distance, route"
+   }
+  ],
+  "briefing": {
+   "raceName": "Berlin Marathon",
+   "generatedAt": "2026-12-17T19:39:24.935Z",
+   "raceMeta": {
+    "raceDate": "2027-09-26",
+    "raceDateDisplay": "2027年9月26日(日)",
+    "registrationStatus": "closed",
+    "raceWebsite": "https://www.bmw-berlin-marathon.com/"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・インド旅券はドイツへの入国にビザが必須。ビザ免除・アライバルビザ・eVisaは不可。\n・ドイツ発給のシェンゲン短期滞在ビザ(C型)が必要で、大人の手数料は€90との情報あり(公式で要確認)。\n・旅券は帰国後3か月以上の有効期限と空白2ページ以上が目安。6か月との記載もあり要確認。\n・申請は通常、インド国内のVFS経由。日本在住者は在日ドイツ大使館での申請可否と必要書類を公式で要確認。\n・ETIASはインド人のビザ保持者には追加申請不要と見られる。\n・出発9/22からの逆算で、面接・発給日程を早めに確保する。",
+     "sources": [
+      "https://www.travelfika.com/visa/germany",
+      "https://visarun.ai/blog/germany-visa-for-indians-2026-complete-guide",
+      "https://useteleport.com/blog/germany-tourist-visa"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京発の直行便はなし。乗継で約14〜21時間が目安。\n・HND→FRA→BER(Lufthansa)で約14時間40〜50分との表示例あり。\n・到着空港はBerlin Brandenburg(BER)のみ。\n・航空会社候補: JAL・ANA・Lufthansa・Finnair・Turkish・Qatar・KLM等。\n・ランニングシューズは複数足でも機内持ち込みを推奨(一般論)。預け荷物は重量超過と紛失に注意。\n・空港から市内までの所要時間・料金は未検証。公式交通情報で要確認。\n・レース前日の受付・パスタ会場は宿泊・食事欄を参照。",
+     "sources": [
+      "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-de-berlin.html",
+      "https://www.prokerala.com/travel/flight-time/from-tokyo/to-berlin/",
+      "https://www.omio.com/flights/tokyo/berlin-qe5ss",
+      "https://www.google.com/travel/flights/flights-from-tokyo-to-berlin.html?gl=JP&hl=en"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・スタートはブランデンブルク門付近で、コースは平坦とされる。\n・Expo(受付)は2026年実績でテンペルホーフ空港跡地(Platz der Luftbrücke 5)。2027年の会場・日程は公式で要確認。\n・市中心部(Mitte・Tiergarten周辺)はスタート・Expo双方へのアクセスが比較的良いとの一般的見方(要確認)。\n・キッチン付き物件の可否は予約サイトごとに個別確認が必要。\n・荷物: 衣類バッグは追加€5で、ポンチョとの選択制。\n・スタート時刻は情報源で07:00と08:45に分かれるため、公式で確定させてから移動計画を立てる。",
+     "sources": [
+      "https://www.bmw-berlin-marathon.com/fileadmin/media/events/berlinmarathon/PDFs/race-briefing/BM-26_Race_Briefing_DE.pdf",
+      "https://26weeks.ai/blog/races/marathon/bmw-berlin-marathon",
+      "https://rundida.com/marathon/berlin/",
+      "https://marathonguide.com/races/run/berlin-marathon-28/2027/details/"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・前夜パスタ: 過去にPulcinella(Große Hamburger Str. 21)でCNDO主催のパスタパーティーが実施。2027年の有無・料金は未確認(要確認)。\n・Marathon Party 2026はMetropol Berlin(Nollendorfplatz)で開催された。\n・イタリアンのDon Giovanni(Bismarckstr. 28)はパスタ・ピザが中心で、夜遅い時間の利用も可能との口コミあり。\n・米・パスタ・バナナ・エネルギーゼリーの入手先: 大手スーパー名は未検証。公式・店舗サイトで要確認。\n・食中毒リスク: 生肉・非加熱の生ハム・生卵など、火の通っていない食品は避ける(一般論)。\n・水道水の扱いは宿で要確認。",
+     "sources": [
+      "https://luma.com/ylpowuwl",
+      "https://www.tripadvisor.com/ShowUserReviews-g187323-d951206-r313907485-Restaurant_Don_Giovanni-Berlin.html",
+      "https://www.bmw-berlin-marathon.com/fileadmin/media/events/berlinmarathon/PDFs/race-briefing/BM-26_Race_Briefing_DE.pdf"
+     ]
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・9月の平均: 日中最高 約19°C、夜間最低 約11〜12°C。\n・湿度は約65〜74%(データ元により差あり)。\n・雨の日は月9日程度の見込み。\n・過去には9月に32°C超の記録があり、暑熱リスクは否定できない。\n・目安(一般論・要確認): 20°C超・湿度70%超では補給量増と目標ペース下方修正を検討。\n・朝の冷え対策: 日の出前は低体温リスクが上がるため、スタート前の防寒着・捨てウェアを準備。\n・現地アスリートの具体的な補給戦略は未検証。",
+     "sources": [
+      "https://weather.now/de/berlin/weather-in-september",
+      "https://www.wanderingweather.com/germany/berlin/september/",
+      "https://www.weathermonth.com/en/berlin-weather-in-september",
+      "https://www.climatestotravel.com/climate/germany/berlin"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・レースシューズ: 預け荷物での紛失・破損を避け、機内持ち込みを推奨(一般論)。\n・ジェル・ゼリー: 液体・ジェル類の機内持ち込み制限は航空会社と規定で異なるため、公式で要確認。\n・大量の補給食は預け入れか現地調達を検討。\n・現地調達: ドイツのサイズ表記(EU)は日本サイズと異なるため、事前に換算表で確認。在庫・取扱店は未検証。\n・衣類バッグを使う場合は会場での受け渡し手順を事前確認。",
+     "sources": []
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨: ユーロ(EUR)。\n・参加料: 2027年は€215(2026年は€205)。衣類バッグ選択で+€5。\n・為替レートは未取得のため、出発直前に為替アプリで確認。\n・カード可否: スポーツ用品店・Expo受付・屋台・市場・交通機関の対応状況は未検証。\n・現金が必要な場面は想定しておき、少額のユーロ現金を用意する(一般論)。\n・日本の口座・カードの海外手数料は事前に確認。",
+     "sources": [
+      "https://rundida.com/marathon/berlin/"
+     ]
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・持ち込み規制: サプリ・CBD含有品・注射器・処方薬は未検証。公式で要確認。\n・ドーピング陽性の恐れがある成分は避けるのが原則(一般論)。\n・処方薬は英文の処方箋・診断書を携行し、薬剤名の英語表記を確認。\n・旅券・ビザ・保険証は原本とコピーを分けて保管。\n・治安エリアの情報は未検証。夜間の公園・人通りの少ない場所を避ける(一般論)。\n・レース前夜・早朝のトレーニング走行: 明るい時間帯と既知のルートに限定し、公式で要確認。",
+     "sources": []
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース公式アプリの有無は未確認。公式サイトで要確認し、あれば必須として導入。\n・Strava: ランニング記録とセグメント比較。\n・配車・交通・地図・翻訳は下記を想定(一般論、料金・対応状況は要確認)。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "DB Navigator",
+       "purpose": "鉄道の時刻・乗換",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "BVG Fahrinfo Plus",
+       "purpose": "ベルリン市交通の経路",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Bolt",
+       "purpose": "配車サービス",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "ランニング記録・セグメント",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・音声入力",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "Berlin Marathon",
+    "sport": "marathon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "インド"
+   }
+  }
+ },
+ {
+  "caseId": "fictional-nepal-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Kathmandu Nepal",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-17T19:40:16.490Z",
+  "seconds": 55.847,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 2226,
+   "cacheWriteTokens": 41997,
+   "cacheReadTokens": 35418,
+   "outputTokens": 11049,
+   "searches": 5,
+   "usd": 0.061350905000000004
+  },
+  "searches": [
+   "IRONMAN Kathmandu Nepal 2027 date registration",
+   "Nepal visa Japanese passport on arrival 2026",
+   "Kathmandu Tribhuvan airport bike transport triathlon",
+   "IRONMAN Nepal triathlon Kathmandu race",
+   "Nepal customs import supplements declaration Kathmandu airport"
+  ],
+  "results": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_Universe_Nepal_2022",
+    "title": "Miss Universe Nepal 2022"
+   },
+   {
+    "url": "https://www.finishers.com/en/event/kathmandu-marathon",
+    "title": "🏃 Kathmandu Marathon 2027 - All the information about the race and registration process"
+   },
+   {
+    "url": "https://www.impactmarathon.com/products/nepal-impact-marathon-2027",
+    "title": "Nepal Marathon 2027"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_Nepal_2024",
+    "title": "Miss Nepal 2024"
+   },
+   {
+    "url": "https://actionasiaevents.com/2027-nepal-action-asia-3-day-ultra-marathon-stage-race/",
+    "title": "2027 - Nepal Action Asia 3 Day Ultra Marathon Stage Race - Action Asia Events"
+   },
+   {
+    "url": "https://777nepalmarathon.com/",
+    "title": "777 Nepal Marathon Challenge"
+   },
+   {
+    "url": "https://www.kathmandu25k.com/",
+    "title": "Marathon"
+   },
+   {
+    "url": "https://www.nepalautotrader.com/blog/international-rider-mania-returns-to-nepal-in-2027-what-to-expect",
+    "title": "International Rider Mania Returns to Nepal in 2027"
+   },
+   {
+    "url": "http://www.marathonrunnersdiary.com/races/international-marathons/kathmandu-marathon.php",
+    "title": "Kathmandu Marathon 2027 - Race Details - Marathon Runners Diary"
+   },
+   {
+    "url": "https://www.hinterlandtravel.com/japan/destinations/nepal",
+    "title": "Traveling to Nepal from Japan in 2026: Passport, Visa Requirements"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Nepalese_citizens",
+    "title": "Visa requirements for Nepalese citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Japanese_citizens",
+    "title": "Visa requirements for Japanese citizens"
+   },
+   {
+    "url": "https://www.peninsulavisa.com/visa-requirements/japan-to-nepal",
+    "title": "Japan to Nepal Visa Requirements (US Residents)"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Nepal",
+    "title": "Visa policy of Nepal"
+   },
+   {
+    "url": "https://visago.dev/visa/nepal/from-japan/",
+    "title": "Nepal Visa Requirements for Japanese Citizens (2026) — VisaGo"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Nauruan_citizens",
+    "title": "Visa requirements for Nauruan citizens"
+   },
+   {
+    "url": "https://www.nomadadventuretreks.com/blog/nepal-visa-on-arrival/",
+    "title": "Nepal Visa on Arrival: Complete Guide for Tourists in 2026"
+   },
+   {
+    "url": "https://visa-radar.com/en/country/nepal/",
+    "title": "Nepal entry requirements: visa rules by nationality (2026)"
+   },
+   {
+    "url": "https://embassies.net/nepal-visa-for-japan-citizens",
+    "title": "Nepal visa requirements for Japanese citizens"
+   },
+   {
+    "url": "https://www.travelchinaguide.com/asia/nepal/transportation.htm",
+    "title": "Nepal Transportation: Getting To Kathmandu & Travel Around"
+   },
+   {
+    "url": "https://www.swotahtravel.com/nepal-on-bicycle",
+    "title": "Nepal on a bicycle Tour - Swotah Travel"
+   },
+   {
+    "url": "https://www.nepalsocialtreks.com/trip/kathmandu-valley-bike-adventure/",
+    "title": "Kathmandu Valley Bike Adventure - Nepal Social Treks"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Tribhuvan_International_Airport",
+    "title": "Tribhuvan International Airport"
+   },
+   {
+    "url": "https://www.klook.com/en-MY/airport-transfers/service/ktm-tribhuvan-international-airport/",
+    "title": "Tribhuvan International Airport Pindahan - Kereta Persendirian, Teksi & Perkhidmatan Limo - Klook"
+   },
+   {
+    "url": "https://www.adventureintltrekking.com/lhasa-to-kathmandu-mountain-bike-tour/",
+    "title": "Lhasa to Kathmandu mountain bike Tour"
+   },
+   {
+    "url": "https://www.trekkinginsikkims.com/tours/nepal-on-wheels-kathmandu-valley-and-beyond-bike-tour",
+    "title": "Mountain Tours & Treks"
+   },
+   {
+    "url": "https://www.nepalmountainbiketours.com/kathmandu-valley-biking.html",
+    "title": "Kathmandu Valley Rim Biking"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Nepal",
+    "title": "List of the busiest airports in Nepal"
+   },
+   {
+    "url": "https://www.asiatri.com/2016/03/course-review-himalayan-rush-a-triathlon-on-the-foothills-of-the-everest-in-nepal/",
+    "title": "Course Review: Himalayan Rush, a triathlon on the foothills of the Annapurna in Nepal - AsiaTRI.com: Asian Triathlon Online Magazine"
+   },
+   {
+    "url": "https://myrepublica.nagariknetwork.com/news/alok-khatri-becomes-nepal-s-first-ironman",
+    "title": "Alok Khatri becomes Nepal’s first Ironman - myRepublica - The New York Times Partner, Latest news of Nepal in English, Latest News Articles"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Chrissie_Wellington",
+    "title": "Chrissie Wellington"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=_5w6Pu88u9E",
+    "title": "Ep: 355"
+   },
+   {
+    "url": "https://www.spotlightnepal.com/2022/06/28/alok-khatri-became-nepals-first-ironman/",
+    "title": "Alok Khatri Became Nepal's First Ironman"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Racemandu",
+    "title": "Racemandu"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Ironman_Triathlon",
+    "title": "Ironman Triathlon"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Triathlon_at_the_2019_South_Asian_Games",
+    "title": "Triathlon at the 2019 South Asian Games"
+   },
+   {
+    "url": "https://trailrunningnepal.org/race-events-calendar/",
+    "title": "Nepal ultra trail race & events calendar"
+   },
+   {
+    "url": "https://kathmandu.mofa.gov.bd/pages/static-pages/6952668435ce18e1c05a9b9e",
+    "title": "Important Regulations"
+   },
+   {
+    "url": "https://nepaltradeportal.gov.np/guide-to-importing",
+    "title": "Guide to Importing - NTIP"
+   },
+   {
+    "url": "https://rateships.com/en/customs/nepal",
+    "title": "Nepal Import Duties & Customs [2026] — 13% VAT, $0 Threshold"
+   },
+   {
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/nepal.html",
+    "title": "Nepal Travel Advisory"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Department_of_Customs_(Nepal)",
+    "title": "Department of Customs (Nepal)"
+   },
+   {
+    "url": "https://nepyork.com/2026/12/14/u-s-embassy-warns-americans-about-nepals-strict-gold-and-silver-import-rules/",
+    "title": "U.S. Embassy Warns Americans About Nepal’s Strict Gold and Silver Import Rules"
+   },
+   {
+    "url": "https://billofentry.com/bill-of-entry-nepal",
+    "title": "Bill of Entry Nepal — Import Customs Guide"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Nepalgunj_Airport",
+    "title": "Nepalgunj Airport"
+   },
+   {
+    "url": "https://wanderingnepal.com/blogs/nepal-customs-guide-what-is-allowed-and-prohibited",
+    "title": "Nepal Customs Rules 2026: What Tourists Can & Cannot Bring"
+   },
+   {
+    "url": "https://attorneynepal.com/publications/food-supplement-registration-nepal",
+    "title": "Food Supplement Registration Nepal"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Kathmandu Nepal",
+   "generatedAt": "2026-12-17T19:40:16.490Z",
+   "raceMeta": {
+    "registrationStatus": "unknown"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本籍は到着時ビザ（Visa on arrival）が基本とする情報が多い。手数料は30USD程度（公式で要確認）\n・滞在上限は150日とする情報と90日とする情報があり食い違いあり\n・残存6か月以上のパスポート、写真、帰りの航空券、宿泊先の証明を準備\n・事前申請（eVisa）は日本籍では利用不可との記載がある一方、必要とする古い情報もある\n・入国審査で大型の機材（バイク・輪行袋）を提示する場面は想定しておく（推測）\n・大会出場を目的とする入国の扱いは、ネパール移民局・大使館で要確認",
+     "sources": [
+      "https://www.peninsulavisa.com/visa-requirements/japan-to-nepal",
+      "https://visa-radar.com/en/country/nepal/",
+      "https://visago.dev/visa/nepal/from-japan/",
+      "https://embassies.net/nepal-visa-for-japan-citizens"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京からの直行便の有無、所要時間、運賃は今回未確認（出発日未定のため要確認）\n・カトマンズ（KTM）への国際線は湾岸・東南アジア・インド経由が中心との情報\n・バイク輸送の追加料金・サイズ制限・梱包規定は航空会社ごとに異なり、今回は金額を確認できず。各社の公式サイトで要確認\n・空港→市内：到着ロビー出口でタクシーを探す形式との情報。配車アプリが使えるか要確認\n・ツアー会社の案内では空港→市内ホテルが15〜20分とされるが、交通事情で大きく変動（推測）\n・乗り継ぎ便で預け荷物がスルーされない場合があるため、乗り継ぎ空港の規定も確認",
+     "sources": [
+      "https://www.travelchinaguide.com/asia/nepal/transportation.htm",
+      "https://www.swotahtravel.com/nepal-on-bicycle",
+      "https://www.adventureintltrekking.com/lhasa-to-kathmandu-mountain-bike-tour/"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・大会会場・スタート地点が未確定のため、エリア提案は会場確定後に公式で要確認\n・市内拠点の例としてタメル（Thamel）周辺が挙げられている（ツアー会社の案内ベース）\n・キッチン付き部屋、補給食の調理可否、荷物保管サービスは今回未確認。予約前にホテルへ直接問い合わせ\n・朝の機材組立・点検スペースがあるか（ツアーでは到着後に部屋で組立を行う例あり）\n・空港からの移動時間と、朝のスタート時刻から逆算して選ぶ（推測）",
+     "sources": [
+      "https://www.nepalsocialtreks.com/trip/kathmandu-valley-bike-adventure/"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・現地の米・パスタ系の店舗、エネルギーゼリーやバナナが買えるコンビニ・スーパー名は今回未確認（要確認）\n・炭水化物源として米料理（ダルバート等）が候補になりうるが、店の衛生状況は要確認（推測）\n・食中毒リスクが高いのは生野菜、カットフルーツ、氷入り飲料、屋台の加熱不十分な料理（一般的注意）\n・水は密閉ボトル入りを選ぶ\n・日本から補給食を多めに持参し、現地品は前日までに試して胃腸の反応を確認\n・補給食・サプリの持ち込みは次項の規制に従う",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・大会時期が未確定のため、気温・湿度・降水量の数値は今回未取得。気象データは現地気象機関・大会要項で要確認\n・カトマンズの標高は約1,345m〜1,400mとの情報があり、低酸素下での発汗・脱水に注意（推測）\n・日中と早朝・夜間の寒暖差が大きい可能性。低体温対策として防寒着を用意（推測）\n・熱中症・低体温の判断基準（WBGT等）は大会の公式発表値で確認\n・現地アスリートの具体的な暑さ・寒さ対策は今回未確認",
+     "sources": [
+      "https://www.nepalmountainbiketours.com/kathmandu-valley-biking.html",
+      "https://www.swotahtravel.com/nepal-on-bicycle"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・航空会社別のバイク輸送追加料金は今回確認できず。金額は推測せず、各社公式で要確認\n・輪行バッグは解体・梱包が前提。再組立に時間がかかる\n・専用ハードケースは保護性が高いが、寸法・重量超過で追加料金となる可能性（推測）\n・ウェットスーツ・ヘルメットの機内持ち込み可否は航空会社・機材で異なる。要確認\n・CO2カートリッジは危険物扱いとなる可能性があり、機内持ち込み・預け入れの規定を要確認（推測）\n・現地でのCO2・チューブ入手先、バイクメカニックは未確認。予備品は出発前に揃える",
+     "sources": [
+      "https://www.nepalsocialtreks.com/trip/kathmandu-valley-bike-adventure/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・現地通貨はネパール・ルピー（NPR）。為替レートは今回未確認のため、出発前に確認\n・5,000USDを超える現金の持ち込みは税関申告が必要\n・金・銀の輸入は厳格に規制され、申告漏れは没収・罰金の対象になりうると米大使館が警告（報道ベース）\n・スポーツ用品店やレース受付でのカード利用可否は未確認。現金を併用する前提で準備（推測）\n・市場・屋台・ローカル交通は現金のみの可能性が高い（推測）\n・ビザ手数料はUSD現金での支払いを前提とする情報が多い",
+     "sources": [
+      "https://travel.state.gov/en/international-travel/travel-advisories/nepal.html",
+      "https://nepyork.com/2026/12/14/u-s-embassy-warns-americans-about-nepals-strict-gold-and-silver-import-rules/"
+     ]
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・食品サプリの輸入はDFTQC登録が必要で、未登録は禁止とする法律事務所の解説あり。プロテイン粉末・ジェルが対象になるかは要確認（推測を含む）\n・申告しない物品は没収対象になりうるため、サプリ・医薬品は税関申告の準備\n・CBD含有品・注射器などの持ち込み可否は今回未確認。公式で要確認\n・治安エリアの詳細は今回未確認。米国務省の渡航情報ページで最新情報を確認\n・レース前夜・早朝の走行は、交通量・路面・照明が不安定な可能性（推測）。ヘッドライトと反射材を使い、単独走行を避ける\n・注意：検索では『Xtreme Triathlon Nepal』（2027年5月8日、トレイル系）が見つかったが、IRONMAN Kathmandu Nepalとは別大会の可能性。エントリー前に主催者で確認",
+     "sources": [
+      "https://attorneynepal.com/publications/food-supplement-registration-nepal",
+      "https://travel.state.gov/en/international-travel/travel-advisories/nepal.html",
+      "https://trailrunningnepal.org/race-events-calendar/"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・大会公式アプリの有無は今回未確認。ある場合は必須のため、公式で要確認\n・以下は一般的に使われるアプリで、ネパールでの対応状況は要確認\n・Stravaはセグメント比較に使えるが、現地の利用コミュニティ規模は未確認\n・配車はPathaoが候補（Grabは今回の検索で確認できず）\n・決済はeSewa・Khaltiが候補。店舗での対応可否は要確認",
+     "sources": [],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "地図・オフラインナビ",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Pathao",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "eSewa",
+       "purpose": "モバイル決済・送金",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Khalti",
+       "purpose": "モバイル決済",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・音声翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "走行記録・セグメント比較",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Kathmandu Nepal",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   }
+  }
+ },
+ {
+  "caseId": "vietnam-tokyo-jp",
+  "repeat": 2,
+  "input": {
+   "raceName": "IRONMAN Vietnam",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-17T19:41:12.342Z",
+  "seconds": 60.682,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 2218,
+   "cacheWriteTokens": 43877,
+   "cacheReadTokens": 6560,
+   "outputTokens": 12786,
+   "searches": 5,
+   "usd": 0.062165025000000006
+  },
+  "searches": [
+   "IRONMAN Vietnam Da Nang 2027 date registration",
+   "Vietnam visa exemption Japanese passport 2026",
+   "Da Nang weather May humidity temperature",
+   "Vietnam customs sports supplements import rules",
+   "Japan Vietnam bicycle airline fee Vietnam Airlines bike"
+  ],
+  "results": [
+   {
+    "url": "https://www.instagram.com/ironmanindanang/",
+    "title": "IRONMAN in Da Nang (@ironmanindanang) • Instagram photos and videos"
+   },
+   {
+    "url": "https://www.ahotu.com/event/ironman-70-3-da-nang",
+    "title": "IRONMAN 70.3 Da Nang, 09 May, 2027 (Sun)"
+   },
+   {
+    "url": "https://www.ahotu.com/calendar/da-nang-vnm",
+    "title": "Endurance races calendar 2026 - 2027 : Da Nang"
+   },
+   {
+    "url": "https://unbrokenclub.com/race/ironman-vietnam",
+    "title": "IRONMAN Vietnam 2027: Course, Route & Pacing"
+   },
+   {
+    "url": "https://proximacarrera.com/en/vietnam/calendario/ironman-vietnam-2027-n-129976",
+    "title": "IRONMAN Vietnam 2027"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_World_Vietnam_2025",
+    "title": "Miss World Vietnam 2025"
+   },
+   {
+    "url": "https://evisasvietnam.com/blog/ironman-vietnam-visa-guide/",
+    "title": "IRONMAN Vietnam 2027: Ha Long Bay and Da Nang Visa Guide"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Ironman_70.3",
+    "title": "Ironman 70.3"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_Vietnamese_records_in_swimming",
+    "title": "List of Vietnamese records in swimming"
+   },
+   {
+    "url": "https://www.myvietnamvisa.com/visa-requirements/japan.html",
+    "title": "Vietnam Visa / e-Visa for Japanese Citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Vietnam",
+    "title": "Visa policy of Vietnam"
+   },
+   {
+    "url": "https://furamavillasdanang.com/latest-regulations-2026-do-japanese-citizens-need-a-visa-to-enter-vietnam-vietnam-visa-from-japan/",
+    "title": "Latest Regulations 2026: Do Japanese Citizens Need a Visa to Enter Vietnam? Vietnam Visa From Japan - Furama Villas"
+   },
+   {
+    "url": "https://tanvanlang.com/en/vietnam-visa-e-visa-for-japanese-citizens/",
+    "title": "Vietnam visa/E-visa for Japanese citizens 2026: Guide, Fees & Requirements - Tân Văn Lang"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Myanmar",
+    "title": "Visa policy of Myanmar"
+   },
+   {
+    "url": "https://www.legendtravelgroup.com/a/exploring-vietnam-visa-requirements-for-japan-a-comprehensive-guide",
+    "title": "Vietnam Visa Requirements for Japan Travel Guide 2026-2027: Requirements, Exemptions & Eco-Tours"
+   },
+   {
+    "url": "https://vnprearrival.com/blog/vietnam-pre-arrival-form-japan/",
+    "title": "Vietnam Pre-Arrival Form for Japanese Citizens (2026)"
+   },
+   {
+    "url": "https://vietnamvisaeasy.com/vietnam-visa-exemption-list-2026",
+    "title": "Vietnam Visa-Free Countries 2026 — 45-Day UK/FR/DE/KR/JP, 30-Day ASEAN, eVisa Required US/CA/AU"
+   },
+   {
+    "url": "https://vietnam-gift.com/en/travel-guide/vietnam-visa-guide/",
+    "title": "Do You Need a Visa for Vietnam? 45-Day Waiver and e-Visa"
+   },
+   {
+    "url": "https://www.travelchinaguide.com/asia/vietnam/05.htm",
+    "title": "Da Nang Weather in May: Hot, Good for Beach Activities"
+   },
+   {
+    "url": "https://wanderlog.com/weather/49/5/da-nang-weather-in-may",
+    "title": "Da Nang, Vietnam weather in May: average temperature & climate"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/vietnam/da-nang-weather-may",
+    "title": "May weather - Spring 2027 - Da Nang, Vietnam"
+   },
+   {
+    "url": "https://vinwonders.com/en/wonderpedia/news/da-nang-weather-in-may/",
+    "title": "Da Nang weather in May: guide to have the best excursion"
+   },
+   {
+    "url": "https://www.weather2travel.com/vietnam/da-nang/may/",
+    "title": "Da Nang weather in May 2027"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/vietnam/da-nang",
+    "title": "Da Nang climate: seasons, when to go, monthly averages"
+   },
+   {
+    "url": "https://www.holicay.com/da-nang/weather-in-may",
+    "title": "Da Nang Weather in May: Temperatures, Heat & Tips (2026)"
+   },
+   {
+    "url": "https://www.vietnamonline.com/weather/da-nang/may.html",
+    "title": "Da Nang Weather in May: Historical Temperature, Rainfall & Humidity"
+   },
+   {
+    "url": "https://www.weather2visit.com/asia/vietnam/da-nang-may.htm",
+    "title": "Da Nang Weather in May 2026"
+   },
+   {
+    "url": "https://nomadseason.com/weather/vietnam/da-nang/da-nang-may.html",
+    "title": "May Weather in Da Nang: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://www.dhl.com/discover/en-vn/ship-with-dhl/export-with-dhl/restricted-items-shipping-guide",
+    "title": "Restricted Items: What You Can’t Ship"
+   },
+   {
+    "url": "https://www.gourmetpro.co/blog/vietnam-food-import-regulations-guide/",
+    "title": "Vietnam Food Import Regulations Guide for Exporters"
+   },
+   {
+    "url": "https://atoship.com/blog/ship-from-us-to-vietnam-complete-guide",
+    "title": "Ship to Vietnam from US: Rates & Customs Guide (2026)"
+   },
+   {
+    "url": "https://www.ascentium.com/vietnam/insights/health-supplements-registration-in-vietnam",
+    "title": "Health Supplements Registration in Vietnam: 2026 Guide"
+   },
+   {
+    "url": "https://cql.com.vn/en/nhap-khau-thuc-pham-bo-sung-va-thuc-pham-chuc-nang/",
+    "title": "Procedures for importing supplements and functional foods: Detailed instructions 2026 - Cuong Quoc Logistics"
+   },
+   {
+    "url": "https://vietnambusinessgateway.com/a-guide-to-import-procedures-in-vietnam/",
+    "title": "A Guide to Importing Goods into Vietnam: Processes and Taxes"
+   },
+   {
+    "url": "https://www.canibringto.com/can-i-bring/vitamins-to-vietnam/",
+    "title": "Vitamins and Supplements to Vietnam: Conditional (2026)"
+   },
+   {
+    "url": "https://lk3.cc/vietnam/customs/special-permit-items",
+    "title": "What Items Require Special Permits to Bring into Vietnam? - LocalKey Guide"
+   },
+   {
+    "url": "https://agriculture.canada.ca/en/international-trade/market-intelligence/asia/exporting-vietnam-guide-canadian-businesses/regulatory-environment",
+    "title": "Regulatory environment"
+   },
+   {
+    "url": "https://www.vietnamairlines.com/vn/en/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+    "title": "Vietnam Airlines"
+   },
+   {
+    "url": "https://www.ride25.com/blog/flying-with-a-bike-the-ultimate-guide",
+    "title": "Flying With a Bike"
+   },
+   {
+    "url": "https://www.orucase.com/blogs/news/the-ultimate-guide-to-bicycle-airline-fees",
+    "title": "The Ultimate Guide to Bicycle Airline Fees"
+   },
+   {
+    "url": "https://goldencyclingtours.com/blog/rent-or-bring-the-pros-and-cons-of-bringing-your-bike-to-vietnam",
+    "title": "Rent or Bring? The Pros and Cons of Bringing Your Bike to Vietnam"
+   },
+   {
+    "url": "https://www.rollingrhodes.net/flying-with-the-bike.html",
+    "title": "Flying with the Bike - Ho Chi Minh City to UK Cycle Tour"
+   },
+   {
+    "url": "http://vietnamairways.org/en/Baggage",
+    "title": "Vietnam Airways - Baggage Information"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Dat_Bike",
+    "title": "Dat Bike"
+   },
+   {
+    "url": "https://mytour.vn/en/blog/bai-viet/vietnam-airlines-baggage-regulations-essential-information-2024.html",
+    "title": "Vietnam Airlines Baggage Policy: Essential Guidelines 2024 - Mytour - Mytour"
+   },
+   {
+    "url": "https://baggagebee.com/blog/vietnam-airlines-baggage-allowance/",
+    "title": "Vietnam Airlines Baggage Allowance Size, Fees & Weight Limit"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Vietnam",
+   "generatedAt": "2026-12-17T19:41:12.342Z",
+   "raceMeta": {
+    "raceDate": "2027-05-09",
+    "raceDateDisplay": "2027年5月9日(日)",
+    "registrationStatus": "unknown",
+    "raceWebsite": "https://www.ironman.com/races/im-vietnam"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本パスポートは45日以内の滞在であれば原則ビザ不要とされ、免除期間は2025年3月15日〜2028年3月14日と記載されています。\n・古い情報には15日とするものもあり混在しているため、公式で要確認。\n・条件は残存有効期間6ヶ月以上、査証欄の空き2ページ以上、帰りの航空券または第三国への切符の所持。\n・2026年6月以降、ホーチミン(SGN)とフーコック(PQC)でデジタル入国申告書が必要との記載あり。ダナン空港での適用は未確認。\n・サプリ：成分が未承認だと税関で止まる可能性。プロテイン粉末の個別規定は確認できず。\n・医薬品：個人使用は30日分以内などの条件で許可不要とされるが要確認。",
+     "sources": [
+      "https://furamavillasdanang.com/latest-regulations-2026-do-japanese-citizens-need-a-visa-to-enter-vietnam-vietnam-visa-from-japan/",
+      "https://vietnam-gift.com/en/travel-guide/vietnam-visa-guide/",
+      "https://vnprearrival.com/blog/vietnam-pre-arrival-form-japan/",
+      "https://www.legendtravelgroup.com/a/exploring-vietnam-visa-requirements-for-japan-a-comprehensive-guide",
+      "https://www.canibringto.com/can-i-bring/vitamins-to-vietnam/"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京〜ダナン(DAD)の直行便、所要時間、推奨航空会社は今回の検索で裏付けを取れず。公式予約サイトで要確認。\n・ベトナム航空の自転車は「特別手荷物」扱い。23kg以下かつ3辺合計203cm以内なら無料枠に含まれるが、超過は料金が発生。\n・23kg超や203cm超は追加料金。ゾーン別の例では150〜370米ドル程度（日本路線の区分は未確認）。\n・自転車は限定責任（破損時の補償外）で運ばれる場合があり、ソフトケース運搬の事例もある。\n・推測：破損リスクを考えるとハードケースが安全。予約時に超過料金と梱包要件を要確認。\n・出発5/5はレース4日前。受付は大会週末（推定5/8）の予定とされる。",
+     "sources": [
+      "https://www.vietnamairlines.com/vn/en/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+      "https://baggagebee.com/blog/vietnam-airlines-baggage-allowance/",
+      "https://www.rollingrhodes.net/flying-with-the-bike.html",
+      "https://evisasvietnam.com/blog/ironman-vietnam-visa-guide/"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・宿泊エリアの具体情報、キッチン付き物件、荷物保管サービスは今回の検索で確認できず。\n・会場情報：スイムはイーストシーパーク(East Sea Park)、コースはヴォー・グエン・ザップ通り(Vo Nguyen Giap Street)沿い。\n・推測：スタート近くに泊まると早朝の移動を減らせる。\n・キッチン・冷蔵庫・洗濯の可否は予約前に宿へ要確認。\n・大会週末は受付とブリーフィングが推定5月8日に予定。詳細は公式で要確認。",
+     "sources": [
+      "https://evisasvietnam.com/blog/ironman-vietnam-visa-guide/"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング向け店舗、米・パスタ系の入手先、エナジージェル・バナナを買えるコンビニ・スーパーの名称は今回の検索で確認できず。\n・店名や営業時間は現地で要確認。\n・推測：屋台の生野菜、カットフルーツ、氷、生ものは胃腸トラブルのリスクがあるため避けるのが無難。\n・レース前夜の食事は、宿で調理できるか、日本から持参するかを事前に決める。\n・主食（米・麺）は前日までに量を確保できるか、現地のスーパーで事前に確認。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・5月のダナン平均値（複数情報源）：日中最高は約32〜34°C、夜間は約24〜27°C。\n・湿度は約73〜81%、海水温は約27〜28.5°C。\n・降雨は情報源で差があり、月間57〜96mm、雨の日は3〜14日とされる。\n・UV指数は11以上（極端）とする情報あり。\n・体感温度（heat index）は平均42°Cとの推計がある。データが古い点に注意。\n・熱中症・低体温の数値基準は未確認。推測：バイクとランは熱中症対策（電解質補給、冷却、帽子）が必須。公式で要確認。",
+     "sources": [
+      "https://www.travelchinaguide.com/asia/vietnam/05.htm",
+      "https://www.weather2travel.com/vietnam/da-nang/may/",
+      "https://www.climatestotravel.com/climate/vietnam/da-nang",
+      "https://www.weather-atlas.com/en/vietnam/da-nang-weather-may",
+      "https://www.weather2visit.com/asia/vietnam/da-nang-may.htm"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・ベトナム航空：自転車は23kg以下かつ3辺合計203cm以内なら無料枠に含まれる。超過は料金が発生。\n・ゾーン別の例：45kg超や203〜330cmの場合、ゾーンにより150〜320米ドル程度（公式で要確認）。\n・ウェットスーツ・ヘルメットの機内持込可否は未確認。\n・推測：ヘルメットは機内持込が一般的だが、航空会社の規定を要確認。\n・CO2カートリッジとチューブの現地入手先は未確認。必要量を持参する前提で準備。\n・会場近くのバイクメカニックは店名を確認できず。大会前に現地ショップで要確認。",
+     "sources": [
+      "https://www.vietnamairlines.com/vn/en/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+      "https://baggagebee.com/blog/vietnam-airlines-baggage-allowance/",
+      "https://www.rollingrhodes.net/flying-with-the-bike.html"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はベトナムドン(VND)。為替レートは今回の検索で確認できず、出発前に最新レートを確認。\n・スポーツ用品店やレース受付でのカード利用可否は未確認。\n・推測：屋台、市場、小規模店、バイクタクシーは現金が必要になりやすい。\n・大会参加費や追加グッズの支払い方法は公式ページで要確認。\n・小額紙幣を多めに用意し、決済の可否は現地で都度確認する。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ：ベトナムでは健康食品に製品届出や英語・ベトナム語表示の要件があり、未承認成分は税関で止められる可能性がある。\n・対策：成分表を英語で確認し、原箱・レシートを保管、必要最小限のみ携行。\n・医薬品：処方と個人使用の範囲を示せるよう準備（要確認）。\n・CBD含有品・注射器：未確認。持込禁止の前提で事前に確認。\n・夜間・早朝の海岸沿い走行：治安と交通安全データは未確認。推測として車両との接触に注意し、反射材を使用。\n・大会日程：一部サイトは2027年大会を「完了」と表示するが、他の複数情報源は2027年5月9日としており、公式で要確認。",
+     "sources": [
+      "https://www.canibringto.com/can-i-bring/vitamins-to-vietnam/",
+      "https://www.ascentium.com/vietnam/insights/health-supplements-registration-in-vietnam",
+      "https://www.dhl.com/discover/en-vn/ship-with-dhl/export-with-dhl/restricted-items-shipping-guide",
+      "https://unbrokenclub.com/race/ironman-vietnam"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース運営の公式アプリは今回の検索で確認できず。提供される場合は必須扱いとし、公式で要確認。\n・以下は一般的に使われるアプリ。現地での利用実績は今回未検証。\n・Stravaのセグメントは、ダナンの海岸コースで利用可能か事前に確認。\n・配車・決済は現地SIMやeSIMでの通信環境を前提に準備。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・ルート確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・カメラ翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "走行記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Zalo",
+       "purpose": "現地の連絡・予約確認",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Vietnam",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   }
+  }
+ },
+ {
+  "caseId": "hyrox-singapore-fukuoka-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "HYROX Singapore",
+   "sport": "hyrox",
+   "departureCity": "福岡",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-17T19:42:13.026Z",
+  "seconds": 60.911,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 2141,
+   "cacheWriteTokens": 44842,
+   "cacheReadTokens": 34821,
+   "outputTokens": 12168,
+   "searches": 5,
+   "usd": 0.062251560000000004
+  },
+  "searches": [
+   "HYROX Singapore 2027 date registration",
+   "Singapore visa-free Japanese passport entry rules 2026",
+   "Singapore customs supplements protein powder import rules",
+   "Fukuoka to Singapore direct flight duration",
+   "Singapore May weather temperature humidity rainfall"
+  ],
+  "results": [
+   {
+    "url": "https://catalystperformance.sg/hyrox-singapore",
+    "title": "HYROX Singapore 2027: Dates, Venue and Entry"
+   },
+   {
+    "url": "https://catalystperformance.sg/blog/running-events-singapore-2027",
+    "title": "41 Running Events in Singapore for 2027: Dates and Registration Windows"
+   },
+   {
+    "url": "https://us.trip.com/events/singapore--2027-hyrox-singapore-20261207/",
+    "title": "Singapore · 2027 HYROX Singapore"
+   },
+   {
+    "url": "https://kusabi-hybrid.com/en/race/hyroxsg27/",
+    "title": "HYROX Singapore 2027 (May 14–16): dates & tickets"
+   },
+   {
+    "url": "https://www.roxradar.com/events/hyrox-singapore-national-stadium-2027",
+    "title": "HYROX Singapore 2027: 14–16 May. Tickets TBA"
+   },
+   {
+    "url": "https://www.roxradar.com/hyrox-singapore",
+    "title": "HYROX Singapore 2027 race calendar"
+   },
+   {
+    "url": "https://www.roxradar.com/",
+    "title": "HYROX Calendar 2026/27: All Races & Ticket Dates"
+   },
+   {
+    "url": "https://www.roxradar.com/hyrox-ticket-status/hyrox-singapore-national-stadium-2027",
+    "title": "HYROX Singapore National Stadium 2027"
+   },
+   {
+    "url": "https://terris.sg/blog/best-hyrox-gyms-singapore",
+    "title": "10 Best Hyrox Gyms in Singapore (December 2026)"
+   },
+   {
+    "url": "https://www.gomaterelocate.com/visa/japan-to-singapore",
+    "title": "Japan to Singapore Visa 2026 — Visa-free, 30 or 90 Days"
+   },
+   {
+    "url": "https://touristvisaservices.com/visa/japan-to-singapore",
+    "title": "Do Japanese need a visa for Singapore?"
+   },
+   {
+    "url": "https://singaporearrivalform.com/singapore-entry-requirements.php",
+    "title": "Singapore Entry Requirements 2026 — Visa, Passport & SGAC Checklist"
+   },
+   {
+    "url": "https://holidaysg.com/blogs/southeast-asia-visa-guide-japanese-2026",
+    "title": "Southeast Asia Visa Guide for Japanese Travelers 2026"
+   },
+   {
+    "url": "https://passatlas.com/visa/japan/singapore",
+    "title": "Japan to Singapore — Visa Free"
+   },
+   {
+    "url": "https://www.homejourney.sg/blog/moving-to-singapore-from-japan-complete-expat-guide-homejourney-202602170801",
+    "title": "Moving to Singapore from Japan: Complete Expat Guide 2026"
+   },
+   {
+    "url": "https://breezesingapore.com/singapore-entry-requirements-arrival-card/",
+    "title": "Singapore Entry Rules & Arrival Card"
+   },
+   {
+    "url": "https://visalist.io/singapore/visa-requirements/japan",
+    "title": "Singapore Visa for Japanese citizens 2026 - Visa List"
+   },
+   {
+    "url": "https://www.visitsvisa.com/singapore-visa/japan-citizens/",
+    "title": "Singapore Visa From Japan: Singapore Visa Requirement & Fee June 2026"
+   },
+   {
+    "url": "https://www.alibaba.com/product-insights/are-travel-sized-protein-powders-safe-to-bring-through-customs-in-southeast-asia-or-do-they-get-flagged.html",
+    "title": "Are Travel-sized Protein Powders Safe To Bring Through Customs In Southeast Asia—or Do They Get Flagged"
+   },
+   {
+    "url": "https://www.volza.com/p/protein-supplements/import/import-in-singapore/",
+    "title": "Protein Supplements Imports in Singapore - Volza"
+   },
+   {
+    "url": "https://bringonplane.com/items/protein-powder/country/singapore/",
+    "title": "Can You Bring Protein Powder to Singapore? [YES Carry-On] (2026 Customs Rules)"
+   },
+   {
+    "url": "https://forwardier.com/singapore-import-permits-customs-guide/",
+    "title": "Singapore Import Permits: Which Goods Need One? (2026 Guide) - Forwardier"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food+and+Agricultural+Import+Regulations+and+Standards+Country+Report_Singapore_Singapore_12-31-2021.pdf",
+    "title": "Usda"
+   },
+   {
+    "url": "https://4stogo.com/blog/posts/bringing-supplements-or-medicine-singapore",
+    "title": "Bringing Medicine & Supplements Into Singapore Safely"
+   },
+   {
+    "url": "https://ultimatesupsg.com/blogs/nutrition/can-i-bring-supplements-into-singapore-2026-guide",
+    "title": "Can I Bring Supplements Into Singapore? 2026 Guide"
+   },
+   {
+    "url": "https://golsolution.com/how-to-register-health-supplements-in-singapore-a-complete-guide/",
+    "title": "How to Register Health Supplements in Singapore: A Complete Guide (2026) - GOL Solution"
+   },
+   {
+    "url": "https://ebaoguo.com/en/dhl-changi-healthcare-logistics-singapore/",
+    "title": "DHL's new Singapore healthcare hub: What it means for your health supplement shipments - Ebaoguo Global Parcel Forwarding"
+   },
+   {
+    "url": "https://www.flightsfrom.com/FUK-SIN",
+    "title": "Direct (non-stop) flights from Fukuoka to Singapore - schedules - FlightsFrom.com"
+   },
+   {
+    "url": "https://www.prokerala.com/travel/flight-time/from-fukuoka/to-singapore/",
+    "title": "Flight Time Fukuoka - Singapore"
+   },
+   {
+    "url": "https://www.flightconnections.com/flights-from-fuk-to-sin",
+    "title": "Flights from Fukuoka to Singapore: FUK to SIN Flights + Flight Schedule"
+   },
+   {
+    "url": "https://www.trip.com/hot/fukuoka-to-singapore-flight-time/",
+    "title": "Fukuoka to Singapore flight time & Schedules"
+   },
+   {
+    "url": "https://www.skyscanner.com.sg/routes/fuk/sins/fukuoka-to-singapore.html",
+    "title": "Cheap flights Fukuoka to Singapore from $213*"
+   },
+   {
+    "url": "https://www.skyscanner.com.sg/routes/fuk/sin/fukuoka-to-singapore-changi.html",
+    "title": "Compare cheap flights for Fukuoka Airport (FUK) to Singapore Changi Airport (SIN) from $218"
+   },
+   {
+    "url": "https://www.trip.com/hot/flight-time-from-fukuoka-to-singapore/",
+    "title": "Schedules & Flight Time from Fukuoka to Singapore - Trip.com"
+   },
+   {
+    "url": "https://www.directflights.com/FUK-SIN",
+    "title": "Direct flights from Fukuoka to Singapore (FUK-SIN) - Directflights.com"
+   },
+   {
+    "url": "https://aviability.com/en/route/fuk-fukuoka/sin-singapore-changi",
+    "title": "Flights on Route Fukuoka"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Singapore-Changi-SIN/Fukuoka-FUK",
+    "title": "Fukuoka FUK"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Geography_of_Singapore",
+    "title": "Geography of Singapore"
+   },
+   {
+    "url": "https://www.airasia.com/blog/singapore/singapore-weather/",
+    "title": "Singapore Weather Month by Month: What to Really Expect"
+   },
+   {
+    "url": "https://wanderlog.com/weather/5015/5/singapore-weather-in-may",
+    "title": "Singapore, Singapore weather in May: average temperature & climate"
+   },
+   {
+    "url": "https://wanderlog.com/weather/7/5/singapore-weather-in-may",
+    "title": "Singapore, Singapore weather in May: average temperature & climate"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/singapore",
+    "title": "Singapore climate: temperature, rain, when to go - Climates to Travel"
+   },
+   {
+    "url": "https://singaporetravelinsider.com/singapore-weather-in-may/",
+    "title": "Wondering what to expect from the Singapore weather in May?"
+   },
+   {
+    "url": "https://gotripzi.com/destinations/singapore-sg/weather/may",
+    "title": "Weather in Singapore in May: Temperature, Rainfall & Packing Tips"
+   },
+   {
+    "url": "https://avionero.com/New-York_NYC-Singapore_SG/weather/may",
+    "title": "What's the weather like in Singapore in May?"
+   },
+   {
+    "url": "https://avionero.co.uk/London-Singapore.LON-SG/weather/may",
+    "title": "What's the weather like in Singapore in May?"
+   },
+   {
+    "url": "https://www.sunheron.com/asia/singapore-weather-may/",
+    "title": "Singapore weather in May 2027"
+   }
+  ],
+  "briefing": {
+   "raceName": "HYROX Singapore",
+   "generatedAt": "2026-12-17T19:42:13.026Z",
+   "raceMeta": {
+    "raceDate": "2027-05-14",
+    "raceDateDisplay": "2027年5月14日(金)",
+    "registrationStatus": "not_yet",
+    "raceWebsite": "https://hyrox.com/"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本パスポートはビザ不要で短期入国可。滞在日数は30日とする資料が多いが、90日や1か月と書く資料もあり、公式で要確認。\n・パスポートは入国日から6か月以上の残存有効期間が必要。\n・入国前に無料のSG Arrival Card（SGAC）を提出（渡航3日前以内が目安）。\n・ビザ不要でも入国審査で拒否される場合がある。帰国便の航空券と宿泊先を示せるよう携帯。\n【アスリート注目】プロテイン・サプリは税関で止められることがある。開封済みの粉末やラベル不明品は没収リスクがあるため、密封容器か個包装で英語表示のものを持参。医薬品は3か月分以内が目安（公式で要確認）。",
+     "sources": [
+      "https://breezesingapore.com/singapore-entry-requirements-arrival-card/",
+      "https://www.gomaterelocate.com/visa/japan-to-singapore",
+      "https://singaporearrivalform.com/singapore-entry-requirements.php",
+      "https://4stogo.com/blog/posts/bringing-supplements-or-medicine-singapore",
+      "https://ultimatesupsg.com/blogs/nutrition/can-i-bring-supplements-into-singapore-2026-guide"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・福岡(FUK)からシンガポール航空SQ655の直行便が週7便。早朝09:45発の便がある。\n・飛行時間は約6時間〜6時間35分（情報源により差あり）。時差はシンガポールが福岡より1時間遅い。\n・乗り継ぎ便もあるが、競技前後の疲労を考えると直行が無難。\n・大会日程は第三者サイトの2027年5月14〜16日を採用。公式未確認のため、航空券は日程確定後に購入するのが安全。\n【アスリート注目】ウェイトベスト・サンドバッグ等のトレーニング器具は、預け荷物の重量・サイズ制限と航空会社規定を要確認。シューズとコンプレッションは機内持ち込み推奨。補給ジェルや粉末類は手荷物検査で止められる可能性があるため、個包装と成分表示を確認（公式で要確認）。",
+     "sources": [
+      "https://www.flightsfrom.com/FUK-SIN",
+      "https://www.directflights.com/FUK-SIN",
+      "https://www.skyscanner.com.sg/routes/fuk/sins/fukuoka-to-singapore.html",
+      "https://roxradar.com/events/hyrox-singapore-national-stadium-2027"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・2027年大会は国立競技場（シンガポール・ナショナルスタジアム、Kallang地区、屋根開閉式）開催と第三者サイトに記載。2026年11月はSingapore Expo開催だったため、会場が違う点に注意。\n・推奨は会場近くのMRT駅周辺。移動時間の短さを優先し、Kallang周辺か市街中心部から公共交通で通う案を比較（所要時間は要確認）。\n・キッチン付き部屋や冷蔵庫の有無は予約前に個別確認（公式・予約サイトで要確認）。補給食の下ごしらえに使えるかが判断材料。\n・レース後の荷物保管サービスの有無は、チェックアウト後の受け取り方法も含め要確認。\n・前日は会場へのアクセス時間を計算し、早朝の移動で体力を消耗しない距離のホテルを選ぶ。",
+     "sources": [
+      "https://www.roxradar.com/events/hyrox-singapore-national-stadium-2027"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング候補：ホーカーセンターのチキンライス、ナシレマ、ミーゴレンなどの米・麺料理。ショッピングモール内のパスタ店も選択肢。\n・補給品：エネルギージェル、バナナ、スポーツドリンクは7-Eleven等のコンビニやFairPriceなどのスーパーで入手できる想定。在庫・価格は要確認。\n・食中毒リスク：屋台の生野菜、カットフルーツ、生の魚介、氷入りドリンク、作り置きの和え物は避ける。\n・水道水の直飲みは避け、ペットボトル水を購入。\n・レース前日は普段食べ慣れた米・パスタを中心にし、初めての食材は避ける。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・レース時期の5月は年間で最も暑い時期。平均最高気温は約32.3°C、平均最低気温は約25.7°C。\n・平均湿度は約82%と高く、体感温度は38°C前後になることもある。\n・降水は月に約15日、雨量は約164mm。午後の雷雨が多いため、屋外の待機時間を管理。\n・低体温の心配はほぼない。冷房の効いた屋内と屋外の温度差による体調不良に注意。\n・熱中症の一般的目安（公式要確認）：WBGT28以上は強度を落とし、31以上は中止を検討。\n・対策：レース前の補水とナトリウム補給、ネックアイスなどの冷却、ウェアは吸汗速乾素材を選ぶ。",
+     "sources": [
+      "https://www.airasia.com/blog/singapore/singapore-weather/",
+      "https://www.climatestotravel.com/climate/singapore",
+      "https://singaporetravelinsider.com/singapore-weather-in-may/",
+      "https://gotripzi.com/destinations/singapore-sg/weather/may"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・スキーエルゴ、ソリ、ウォールボール等は会場提供の想定で、持参は不要。詳細は大会公式で要確認。\n・持参推奨：レースシューズ、ニースリーブ等のコンプレッションウェア、予備の靴下。\n・シューズは機内持ち込みにし、預け荷物が紛失した場合に備える。\n・ウェイトベストやサンドバッグ等のトレーニング器具は、預け荷物の重量・サイズ制限を航空会社で要確認。\n・レース後に使う着替えとタオルは機内持ち込みの小袋にまとめておくと、会場での動きが楽になる。",
+     "sources": []
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はシンガポールドル（SGD）。為替レートは出発直前に確認（目安は要確認）。\n・大会の参加料は第三者サイトでMenがSGD196と掲載。2027年大会の正式価格は公式で要確認。\n・クレジットカードはホテルや大型店で広く使えるが、ホーカーセンターの屋台は現金またはPayNow等が必要な場合がある。\n・少額の現金を持参し、屋台や小規模店に備える（金額は要確認）。\n・受付やスポーツ用品店でのカード決済可否は大会公式と店舗で要確認。\n・海外決済手数料の低いカードを事前に用意する。",
+     "sources": [
+      "https://www.roxradar.com/hyrox-ticket-status/hyrox-singapore-national-stadium-2027"
+     ]
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリは密封容器や個包装で持参し、英語の成分表示を残す。ラベルのない粉末は税関で没収されるおそれがある。\n・シンガポール保健科学庁（HSA）の規制では、ラベルに成分とメーカーが明記された少量の個人使用は通常認められる。\n・禁止成分を含むものは不可。CBD含有品や電子タバコ（ベイプ）は持ち込み不可の可能性が高い。注射器は医師の証明書を携行（公式で要確認）。\n・治安は比較的良いが、夜間の人通りが少ない公園や川沿いは避ける。\n・レース前夜や早朝のランは、会場周辺の歩道・照明を事前確認。日の出前も高湿度のため、短時間に留める。",
+     "sources": [
+      "https://4stogo.com/blog/posts/bringing-supplements-or-medicine-singapore",
+      "https://ultimatesupsg.com/blogs/nutrition/can-i-bring-supplements-into-singapore-2026-guide",
+      "https://ebaoguo.com/en/dhl-changi-healthcare-logistics-singapore/"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・大会運営の公式アプリの有無は公式サイトで要確認。見つからない場合は、受付や案内メールの指示に従う。\n・Grabは配車とフードデリバリーの両方に使える。\n・Google Mapsは地下鉄と徒歩の経路確認に使う。\n・Stravaはランの記録用。会場周辺のセグメントの有無は要確認。\n・Google翻訳のカメラ機能で英語以外の表記を読み取る。\n・DBS PayLah!やWiseは決済・為替の用途。利用条件は要確認。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "経路・MRT確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "ラン記録・セグメント",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・カメラ読取",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Wise",
+       "purpose": "為替・海外決済",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "DBS PayLah!",
+       "purpose": "現地決済・PayNow",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "HYROX Singapore",
+    "sport": "hyrox",
+    "departureCity": "福岡",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   }
+  }
+ }
+]

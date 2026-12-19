@@ -46,7 +46,7 @@ ${sectionLines}
 
 /**
  * The travel date is left out on purpose. A plan is stored and reused by everyone who asks with
- * the same conditions (see makeKey), so nothing that depends on one person's date may be in it.
+ * the same conditions (see conditionsKey), so nothing that depends on one person's date may be in it.
  * The result page compares that date with the race itself.
  */
 export function buildBriefingPrompt(input: BriefingInput, now: Date = new Date()): string {

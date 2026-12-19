@@ -15,7 +15,9 @@
     "screenshots": "playwright test -c playwright.screenshots.config.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "flags": "node scripts/copy-flags.mjs"
+    "flags": "node scripts/copy-flags.mjs",
+    "eval": "node scripts/eval.mjs",
+    "eval:paid": "node --env-file=.env.local scripts/eval.mjs paid"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",

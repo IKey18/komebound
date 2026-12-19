@@ -1,17 +1,26 @@
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
 import os from 'os';
 import { BriefingInput, Briefing } from './types';
 import { getRedis } from './redis';
 
+/**
+ * Stored plans. Two things are kept apart:
+ * - `briefing:<id>`: the plan itself. The ID is the share link's secret: random, and not
+ *   something that can be worked out from the conditions.
+ * - `conditions:<hash>`: which plan answers these conditions, so the same question is not paid
+ *   for twice. Only the server sees this hash.
+ * Both are deleted by the store after 30 days. There is no list of plans anywhere.
+ */
+
 const TTL_SECONDS = 30 * 24 * 60 * 60; // race info changes on the scale of months
 
 interface StorageBackend {
   name: 'upstash' | 'filesystem';
   /** Resolves null for a miss; rejects when the store cannot be reached. */
-  get(key: string): Promise<Briefing | null>;
-  set(key: string, value: Briefing): Promise<void>;
+  get(key: string): Promise<unknown>;
+  set(key: string, value: object): Promise<void>;
 }
 
 function upstashBackend(): StorageBackend | null {
@@ -19,12 +28,10 @@ function upstashBackend(): StorageBackend | null {
   if (!redis) return null;
   return {
     name: 'upstash',
-    async get(key) {
-      return (await redis.get<Briefing>(`briefing:${key}`)) ?? null;
-    },
+    get: (key) => redis.get(key),
     async set(key, value) {
       try {
-        await redis.set(`briefing:${key}`, value, { ex: TTL_SECONDS });
+        await redis.set(key, value, { ex: TTL_SECONDS });
       } catch (error) {
         // A failed cache write must not fail the request, but it must be visible in the logs.
         console.error('cache write failed:', error);
@@ -38,14 +45,17 @@ const CACHE_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), 'komebound', 'briefings')
   : path.join(process.cwd(), '.cache', 'briefings');
 
+/** briefing:0123… is 0123….json; conditions:0123… is conditions-0123….json */
+const fileOf = (key: string) => path.join(CACHE_DIR, `${key.replace(/^briefing:/, '').replace(':', '-')}.json`);
+
 const filesystemBackend: StorageBackend = {
   name: 'filesystem',
   async get(key) {
     try {
-      const file = path.join(CACHE_DIR, `${key}.json`);
+      const file = fileOf(key);
       const stat = await fs.stat(file);
       if (Date.now() - stat.mtimeMs > TTL_SECONDS * 1000) return null;
-      return JSON.parse(await fs.readFile(file, 'utf-8')) as Briefing;
+      return JSON.parse(await fs.readFile(file, 'utf-8'));
     } catch {
       return null;
     }
@@ -53,7 +63,7 @@ const filesystemBackend: StorageBackend = {
   async set(key, value) {
     try {
       await fs.mkdir(CACHE_DIR, { recursive: true });
-      await fs.writeFile(path.join(CACHE_DIR, `${key}.json`), JSON.stringify(value), 'utf-8');
+      await fs.writeFile(fileOf(key), JSON.stringify(value), 'utf-8');
     } catch {
       // a failed cache write must not fail the request
     }
@@ -66,23 +76,31 @@ function getBackend(): StorageBackend {
   return backend;
 }
 
-/** IDs reach the filesystem backend as file names, so only accept the shape makeKey emits. */
+/** 128 random bits: nobody can guess one, or try them all. */
+const newBriefingId = (): string => randomBytes(16).toString('hex');
+
+/**
+ * IDs reach the filesystem backend as file names, so only accept the two shapes ever issued.
+ * The 16-digit ones were made from the conditions until 2026-12-18. Links to them keep working
+ * until the plans expire, 30 days later.
+ */
 export function isValidBriefingId(id: unknown): id is string {
-  return typeof id === 'string' && /^[0-9a-f]{16}$/.test(id);
+  return typeof id === 'string' && /^(?:[0-9a-f]{32}|[0-9a-f]{16})$/.test(id);
 }
 
 /**
  * Part of every key. Raise it when plans made earlier should not be handed out again, because
- * a rule or a prompt was wrong. Links to the old plans keep working until they expire.
+ * a rule, the prompt or the model changed. Links to the old plans keep working until they expire.
  * 2 (2026-12): venue and checked dates in raceMeta, CO2 rules, no travel date in the text.
  */
-const PLAN_VERSION = 2;
+export const PLAN_VERSION = 2;
 
 /**
- * The same conditions give the same plan, shared by everyone who asks. The travel date is not
- * one of them: it changes nothing in the text, and the plan never contains it.
+ * Everything the generated text depends on. The same conditions give the same plan, shared by
+ * everyone who asks. The travel date is not one of them: it changes nothing in the text, and
+ * the plan never contains it.
  */
-export function makeKey(input: BriefingInput): string {
+export function conditionsKey(input: BriefingInput): string {
   const norm = {
     version: PLAN_VERSION,
     raceName: input.raceName.toLowerCase().replace(/\s+/g, ' ').trim(),
@@ -91,7 +109,7 @@ export function makeKey(input: BriefingInput): string {
     sport: input.sport,
     passportCountry: input.passportCountry,
   };
-  return createHash('sha256').update(JSON.stringify(norm)).digest('hex').slice(0, 16);
+  return createHash('sha256').update(JSON.stringify(norm)).digest('hex');
 }
 
 /** One person's travel date must not reach the others who open the same plan. */
@@ -106,7 +124,7 @@ export function withTravelDate(briefing: Briefing, input: BriefingInput): Briefi
 }
 
 export type CacheLookup =
-  | { status: 'found'; briefing: Briefing }
+  | { status: 'found'; id: string; briefing: Briefing }
   | { status: 'missing' }
   | { status: 'unavailable' };
 
@@ -117,9 +135,9 @@ export type CacheLookup =
 export async function cacheLookupById(id: string): Promise<CacheLookup> {
   if (!isValidBriefingId(id)) return { status: 'missing' };
   try {
-    const briefing = await getBackend().get(id);
+    const briefing = (await getBackend().get(`briefing:${id}`)) as Briefing | null;
     // Plans stored before 2026-12-18 still carry the first reader's date.
-    return briefing ? { status: 'found', briefing: withoutTravelDate(briefing) } : { status: 'missing' };
+    return briefing ? { status: 'found', id, briefing: withoutTravelDate(briefing) } : { status: 'missing' };
   } catch (error) {
     // Say so in the logs: a silent miss looks like a working cache.
     console.error('cache read failed:', error);
@@ -127,15 +145,23 @@ export async function cacheLookupById(id: string): Promise<CacheLookup> {
   }
 }
 
-/** Reads fail soft: an unreachable store is treated as a miss. */
-export async function cacheGetById(id: string): Promise<Briefing | null> {
-  const lookup = await cacheLookupById(id);
-  return lookup.status === 'found' ? lookup.briefing : null;
+/** The plan already made for these conditions. */
+export async function cacheLookupByConditions(input: BriefingInput): Promise<CacheLookup> {
+  try {
+    const entry = (await getBackend().get(`conditions:${conditionsKey(input)}`)) as { id?: string } | null;
+    return entry?.id ? await cacheLookupById(entry.id) : { status: 'missing' };
+  } catch (error) {
+    console.error('cache read failed:', error);
+    return { status: 'unavailable' };
+  }
 }
 
-export async function cacheSetById(id: string, briefing: Briefing): Promise<void> {
-  if (!isValidBriefingId(id)) return;
-  await getBackend().set(id, withoutTravelDate(briefing));
+/** Stores a new plan under an ID of its own and returns the ID. */
+export async function cacheSave(input: BriefingInput, briefing: Briefing): Promise<string> {
+  const id = newBriefingId();
+  await getBackend().set(`briefing:${id}`, withoutTravelDate(briefing));
+  await getBackend().set(`conditions:${conditionsKey(input)}`, { id });
+  return id;
 }
 
 export function activeBackendName(): StorageBackend['name'] {
