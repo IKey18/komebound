@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-20-phase7b",
+ "createdAt": "2026-12-19T18:21:46.137Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 2,
+ "promptHash": "fe03cc1379e3",
+ "dataHash": "f3403ac558b1",
+ "commit": "200635e",
+ "note": "Phase 7Bのベースライン。現在の指示文で12ケースを1回ずつ生成した。"
+}

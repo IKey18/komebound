@@ -81,9 +81,9 @@ export const CASES: EvalCase[] = [
       raceDate: { expected: ['2027-11-20'], source: 'https://www.ironman.com/races/im-malaysia' },
       venue: { expected: ['Langkawi', 'ランカウイ'], source: 'https://www.ironman.com/races/im-malaysia' },
       registration: { expected: ['open'], source: 'https://www.ironman.com/races/im-malaysia/register', ...SOON },
-      entry: { expected: { sections: ['visa'], must: [VISA_FREE, 'MDAC'] }, source: MOFA('017') },
+      entry: { expected: { sections: ['visa'], must: [VISA_FREE, 'MDAC[^。\\n]{0,40}(必須|必要|提出|登録)'] }, source: MOFA('017') },
     },
-    tolerance: '潮の都合で11月20日に変わったと、公式に告知がある。変更前の日付は誤り。',
+    tolerance: '潮の都合で11月20日に変わったと、公式に告知がある。変更前の日付は誤り。MDACは必須なので、「要否は食い違い」と書いただけでは足りない。',
   },
   {
     id: 'vietnam-tokyo-jp',

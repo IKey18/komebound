@@ -53,7 +53,7 @@
 - ライト固定のデザインシステム（`DESIGN.md`、フォレスト＋ライム）
 
 ### ⚠️ 既知の制限
-- **現在の指示文での品質ベースラインが未取得**: 評価の仕組みはあるが、測れているのは Phase 7A の前の6件と、後の1件だけ。全12件の計測は有料（約$0.8）
+- **公式ページが検索に出ない**: 2026-12-20 のベースライン（`eval/baselines/2026-12-20-phase7b`、12件で$0.745）は誤り0。ただし公式の大会サイトが検索結果に出たのは12件中1件で、開催日の「不明」3件と出場資格の書き漏れ2件がある。指示文やモデルを変えたら、これと比べる
 - **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
 - **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時のレート制限は通す（fail-open）。費用の上限は Anthropic の利用上限で守る
 
@@ -155,7 +155,7 @@ lib/
 
 eval/                         # 品質の評価: cases（正解）/ metrics / score / report / cli。baselines はコミットし、runs はしない
 
-lib/*.test.ts                 # Vitest 単体テスト 344件（生成ループは偽クライアントで検証）
+lib/*.test.ts                 # Vitest 単体テスト 345件（生成ループは偽クライアントで検証）
 e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```

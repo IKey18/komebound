@@ -18,7 +18,7 @@ import { emptyReview, renderComparison, renderRun, Review, Run } from './report'
 const RUNS = 'eval/runs';
 const BASELINES = 'eval/baselines';
 
-/** The six generations in baselines/2026-12-18-phase6 cost $0.061 to $0.062; a little on top for long ones. */
+/** The twelve generations in baselines/2026-12-20-phase7b cost $0.061 to $0.064. */
 export const USD_PER_GENERATION = 0.065;
 const DEFAULT_MAX_USD = 1;
 

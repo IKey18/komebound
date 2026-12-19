@@ -20,7 +20,7 @@
 | `npm run eval score 名前` | 無料 | 保存した生成を採点し直し、`report.md` を書く |
 | `npm run eval compare 前 後` | 無料 | 2つの結果を比べる |
 | `npm run eval:paid` | 無料 | 生成する件数と見込みの費用を表示するだけ |
-| `npm run eval:paid ok` | **有料** | 12件を生成して採点する（約$0.8、15〜20分） |
+| `npm run eval:paid ok` | **有料** | 12件を生成して採点する（約$0.8、12〜20分） |
 
 有料の実行では、次の指定を足せる。
 

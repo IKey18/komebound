@@ -22,6 +22,8 @@
 
 - `npm run eval`: twelve cases with answers checked on official pages, metrics, and a comparison of
   two runs. The paid part is a separate command that never runs on CI
+- First baseline with the current prompt, twelve plans for $0.745: no wrong answers, three race dates
+  left open, and the rules for qualifying missing from both races that have them
 - The Berlin Marathon's official link follows its new name
 
 ## Unreleased — Accuracy fixes (Phase 7A)

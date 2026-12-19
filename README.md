@@ -134,7 +134,7 @@ flowchart TB
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
 | Rendering | SSG (56 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
-| Quality | Vitest (344 unit) / Playwright (126 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
+| Quality | Vitest (345 unit) / Playwright (126 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
 
 ---
@@ -236,7 +236,7 @@ flowchart TB
 
 | 層 | ツール | 何を保証するか |
 |---|---|---|
-| ロジック | Vitest 344件 | JSON 抽出・検証、日付の検証と曜日、検索結果と大会データの突き合わせ、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
+| ロジック | Vitest 345件 | JSON 抽出・検証、日付の検証と曜日、検索結果と大会データの突き合わせ、URL 無害化、生成ループ（偽クライアントで pause_turn / refusal / ストリーム進捗）、NDJSON 読み取り（チャンク境界・マルチバイト分割）、エラーの公開メッセージ化、時差（夏時間）・距離・時差調整プラン・準備タイムライン、保存先障害の判別・端末内のプラン保存、配色のコントラスト |
 | E2E | Playwright 126件（デスクトップ + Pixel 7） | 本番ビルドに対して、入力 → ライブ進捗 → 結果ページの全フロー、ストリーム中エラー、レート制限、`javascript:` URL が描画されないこと、大会一覧・地図、サンプルページ、メタデータ（manifest・アイコン・OG 画像）、全ページで横スクロールが出ないこと、**サーバーと別タイムゾーンのブラウザでハイドレーションエラーが出ないこと** |
 | アクセシビリティ | axe-core | 全ページ + 生成中画面で WCAG 2.2 AA の serious / critical 違反ゼロ |
 
@@ -386,8 +386,8 @@ data/
 ### Known Limitations
 - **生成に約60秒かかる**：Web 検索を含むため。待ち時間は実際の進捗をストリーミング表示して緩和
 - **生成内容の正確性**：AI の要約なので誤りがあり得る。出典リンクと「公式で要確認」の明示で補っている
-- **品質の評価はまだ途中**：12ケースの評価セットを用意したが、現在のプロンプトで全件を測った結果はまだ無い。金額や所要時間の正しさ、出典と本文の一致は、人が確かめる必要がある
-- **公的機関の出典が少ない**：手元の6件では、ビザの項目の出典に公的機関が1つも無かった（正解と比べたビザの要否と日数は合っていた）
+- **公式ページを読めていない**：[12ケースの評価](./eval/baselines/2026-12-20-phase7b/report.md)では、正解と違う記述は0件だったが、開催日の「不明」が3件、出場資格の書き漏れが2件あった。公式の大会サイトが検索結果に出たのは1件だけで、ビザの出典も民間サイトがほとんど
+- **機械の採点には限界がある**：金額や所要時間の正しさ、出典と本文の一致は、人が確かめる必要がある
 - **多言語化**：日本語のみ
 - **Race Directory**：54大会（HYROX はシンガポールのみ。70.3 系列と、IRONMAN Full Distance の一部は未収録）
 - **大会情報の鮮度**：開催月・開催地・公式リンクは2026年12月18日に公式サイトと照合した。移転や日程変更の検知は手動
@@ -398,7 +398,8 @@ data/
 - [x] ストリーミング表示で 60秒の待ち時間 UX を改善（v0.3.0）
 - [x] E2E + アクセシビリティテスト（v0.3.0）
 - [x] 生成品質の評価セット（12ケース。`npm run eval`）
-- [ ] 現在のプロンプトで全ケースのベースラインを取る
+- [x] 現在のプロンプトで全ケースのベースラインを取る
+- [ ] 公式ページの情報を使い、「不明」と出場資格の書き漏れを減らす
 - [x] レースごとの動的 OGP 画像（v0.4.0）
 - [x] 主要マラソン・ウルトラ追加（Sydney, Valencia, Comrades, Western States 等、v0.4.0）
 - [x] 時差・入国・準備タイムラインを静的データで提供（v0.4.0）
