@@ -1,0 +1,38 @@
+{
+  "id": "singapore-marathon",
+  "name": "Singapore International Marathon",
+  "nameJa": "シンガポールマラソン",
+  "formerNames": ["Standard Chartered Singapore Marathon"],
+  "discipline": "road-running",
+  "website": "https://singaporeinternationalmarathon.com/",
+  "place": { "country": "Singapore", "city": "Singapore", "cityJa": "シンガポール", "coords": [103.86, 1.29] },
+  "month": 12,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://singaporeinternationalmarathon.com/",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "暑さを避けた早朝スタートで、マリーナベイの夜明けを走る。高温多湿への暑熱対策が完走のカギ。",
+  "tagline": "Run at Dawn",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1686455746257-7f063846e3cb",
+    "page": "8QBA9JFdA9I",
+    "author": "VacationTravelInsider .com",
+    "place": "シンガポールのマリーナ湾"
+  },
+  "order": 52,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://singaporeinternationalmarathon.com/",
+        "checkedOn": "2026-12-18",
+        "note": "例年は12月の第1週末と説明している"
+      },
+      "pages": { "race": "https://singaporeinternationalmarathon.com/" }
+    }
+  ]
+}

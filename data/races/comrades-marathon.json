@@ -1,0 +1,38 @@
+{
+  "id": "comrades-marathon",
+  "name": "Comrades Marathon",
+  "nameJa": "コムラッズマラソン",
+  "discipline": "road-running",
+  "website": "https://comrades.com/",
+  "place": {
+    "country": "South Africa",
+    "city": "Durban – Pietermaritzburg",
+    "cityJa": "ダーバン〜ピーターマリッツバーグ",
+    "coords": [30.38, -29.6]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://comrades.com/", "checkedOn": "2026-12-18" },
+  "description": "1921年から続く世界最古・最大級のウルトラマラソン。年ごとに上り（アップ）と下り（ダウン）でコースの向きが入れ替わる。",
+  "tagline": "The Ultimate Human Race",
+  "order": 54,
+  "events": [
+    {
+      "id": "comrades",
+      "name": "Comrades Marathon",
+      "format": "road-ultra",
+      "distanceText": "約87–90km"
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-13" },
+        "source": "https://comrades.com/",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": { "race": "https://comrades.com/" }
+    }
+  ]
+}

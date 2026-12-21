@@ -9,6 +9,7 @@ import {
   EMPTY_QUERY,
   endedMatches,
   matchesText,
+  PAGE_SIZE,
   parseQuery,
   RaceQuery,
   relaxations,
@@ -43,6 +44,8 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
   const [query, setQuery] = useState(initial);
   const [sheetOpen, setSheetOpen] = useState(false);
   const resultsRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const firstNewRow = useRef<number | undefined>(undefined);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const written = useRef(toQueryString(initial));
 
@@ -86,7 +89,24 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
   // The list may render a moment later than the input, so typing never waits for it.
   const settled = useDeferredValue(query);
   const races = useMemo(() => searchRaces(settled, new Date(), flightHours), [settled]);
-  const rows = useMemo(() => races.map((race) => <RaceRow key={race.slug} race={race} />), [races]);
+  // How many rows to draw, for these conditions; new conditions start from the top again.
+  const settledKey = toQueryString(settled);
+  const [more, setMore] = useState({ key: '', count: PAGE_SIZE });
+  const limit = more.key === settledKey ? more.count : PAGE_SIZE;
+  const rows = useMemo(
+    () => races.slice(0, limit).map((race) => <RaceRow key={race.slug} race={race} />),
+    [races, limit],
+  );
+  const showMore = () => {
+    firstNewRow.current = limit;
+    setMore({ key: settledKey, count: limit + PAGE_SIZE });
+  };
+  // Keyboard focus goes on to the first of the rows just added.
+  useEffect(() => {
+    if (firstNewRow.current === undefined) return;
+    listRef.current?.children[firstNewRow.current]?.querySelector('a')?.focus();
+    firstNewRow.current = undefined;
+  }, [limit]);
   const chips = activeFilters(query);
   const filterCount = query.sports.length + query.regions.length + query.months.length;
 
@@ -222,7 +242,19 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
                 <span>種目・距離</span>
                 <span>日本から</span>
               </div>
-              <ul className="mt-4 border-b border-line md:mt-0">{rows}</ul>
+              <ul ref={listRef} className="mt-4 border-b border-line md:mt-0">
+                {rows}
+              </ul>
+              {races.length > limit && (
+                <div className="mt-6 flex flex-col items-center gap-2">
+                  <p className="text-sm text-muted">
+                    {races.length}大会のうち{limit}大会を表示しています
+                  </p>
+                  <button type="button" onClick={showMore} className={button('secondary')}>
+                    さらに{Math.min(PAGE_SIZE, races.length - limit)}大会を表示
+                  </button>
+                </div>
+              )}
             </>
           )}
         </section>

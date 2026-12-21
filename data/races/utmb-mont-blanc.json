@@ -1,0 +1,84 @@
+{
+  "id": "utmb-mont-blanc",
+  "name": "UTMB Mont-Blanc",
+  "nameJa": "UTMB モンブラン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://montblanc.utmb.world/",
+  "place": { "country": "France", "city": "Chamonix", "cityJa": "シャモニー", "coords": [6.87, 45.92] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://montblanc.utmb.world/", "checkedOn": "2026-12-18" },
+  "description": "アルプスを約170km・累積標高10,000m。トレイル世界最高峰、出場にRunning Stones必要。",
+  "tagline": "The Trail GOAT",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1637097142771-09880c976b1f",
+    "page": "SJnI6him8gY",
+    "author": "Raymond RUTJES",
+    "place": "フランス・シャモニーのラック・ブラン"
+  },
+  "order": 44,
+  "events": [
+    {
+      "id": "utmb",
+      "name": "UTMB",
+      "format": "trail-ultra",
+      "distanceKm": 170,
+      "climbM": 10000,
+      "distanceText": "約170km・累積標高10,000m",
+      "check": {
+        "status": "confirmed",
+        "source": "https://montblanc.utmb.world/races/UTMB",
+        "checkedOn": "2026-12-21",
+        "note": "公式の表記は「約170km・10,000m」"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-22", "end": "2027-08-28", "byEvent": { "utmb": "2027-08-25" } },
+        "source": "https://montblanc.utmb.world/",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": {
+          "state": "not_yet",
+          "methods": ["qualification", "lottery"],
+          "opensOn": "2027-01-19",
+          "closesOn": "2027-01-28"
+        },
+        "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+        "checkedOn": "2026-12-18",
+        "note": "抽選結果は2027-02-02に発表"
+      },
+      "pages": {
+        "race": "https://montblanc.utmb.world/races/UTMB",
+        "entry": "https://montblanc.utmb.world/races-runners/registrationconditions"
+      },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "過去24か月に得たRunning Stoneが1個以上と、有効なUTMB Index（100K以上）が必要" }],
+          "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+          "checkedOn": "2026-12-18"
+        },
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの受け取りに、写真つきの有効な身分証が必要" }],
+          "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+          "checkedOn": "2026-12-18"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "必携装備を全区間で携行する。天候により追加装備が指定される。品目は公式サイトの一覧で確認" }],
+          "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+          "checkedOn": "2026-12-18"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "hong-kong-marathon",
+  "name": "Standard Chartered Hong Kong Marathon",
+  "nameJa": "香港マラソン",
+  "discipline": "road-running",
+  "website": "https://www.hkmarathon.com/",
+  "place": { "country": "Hong Kong", "city": "Hong Kong", "cityJa": "香港", "coords": [114.17, 22.3] },
+  "month": 1,
+  "basics": { "status": "unverified", "note": "出典を記録する前から載せていた内容" },
+  "description": "高速道路や吊り橋を駆け抜けるアップダウンのあるコース。1月開催で気候は穏やか。",
+  "tagline": "Bridges & Tunnels",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1518599807935-37015b9cefcb",
+    "page": "WMSvsWzhM0g",
+    "author": "Ruslan Bardash",
+    "place": "香港の高層ビル街とビクトリア湾"
+  },
+  "order": 53,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-01-17" },
+        "source": "https://news.rthk.hk/rthk/en/component/k2/1868832-20260904.htm",
+        "checkedOn": "2026-12-18",
+        "note": "公式サイトで2027年大会の開催は確認。日付は報道だけ"
+      },
+      "pages": { "race": "https://www.hkmarathon.com/" }
+    }
+  ]
+}

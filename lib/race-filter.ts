@@ -1,5 +1,5 @@
-import { ACTIVE_RACES, Race, RACES, defaultDistance } from './races';
-import { countryLabel, PLACE_JA } from './race-places';
+import { ACTIVE_RACES, Race, RACES } from './races';
+import { countryLabel } from './race-places';
 import { isSport, Sport, SPORT_LABELS } from './types';
 
 /** Filtering, sorting and URL state of the race directory. No React, so it can be unit tested. */
@@ -24,7 +24,7 @@ const REGION_COUNTRIES: Record<Region, string[]> = {
   africa: ['South Africa'],
 };
 
-export function regionOf(race: Race): Region | undefined {
+export function regionOf(race: Pick<Race, 'country'>): Region | undefined {
   return (Object.keys(REGION_COUNTRIES) as Region[]).find((r) => REGION_COUNTRIES[r].includes(race.country));
 }
 
@@ -44,6 +44,12 @@ export interface RaceQuery {
   sort: Sort;
   view: 'list' | 'map';
 }
+
+/**
+ * Rows the directory draws at first and per press of "show more". A thousand rows took seconds
+ * to draw on a phone. Search engines find every race page through the sitemap.
+ */
+export const PAGE_SIZE = 60;
 
 export const EMPTY_QUERY: RaceQuery = { q: '', sports: [], months: [], regions: [], sort: 'soon', view: 'list' };
 
@@ -84,12 +90,13 @@ function haystack(race: Race): string[] {
     fields = [
       race.name,
       race.nameJa,
-      race.formerName ?? '',
+      ...(race.aliases ?? []),
+      ...(race.formerNames ?? []),
       race.country,
       countryLabel(race),
       COUNTRY_ALIASES[race.country] ?? '',
       race.city,
-      PLACE_JA[race.slug] ?? '',
+      race.cityJa,
       SPORT_LABELS[race.sport],
       region ? REGIONS[region] : '',
     ].map(searchKey);
@@ -98,9 +105,20 @@ function haystack(race: Race): string[] {
   return fields;
 }
 
+let lastQuery = '';
+let lastWords: string[] = [];
+/** The words of a query, worked out once for all races instead of once per race. */
+function wordsOf(q: string): string[] {
+  if (q !== lastQuery) {
+    lastWords = q.normalize('NFKC').split(/\s+/).map(searchKey).filter(Boolean);
+    lastQuery = q;
+  }
+  return lastWords;
+}
+
 /** Every word has to appear somewhere in the race's name, place, sport or region. */
 export function matchesText(race: Race, q: string): boolean {
-  const words = q.normalize('NFKC').split(/\s+/).map(searchKey).filter(Boolean);
+  const words = wordsOf(q);
   const fields = haystack(race);
   return words.every((word) => fields.some((f) => f.includes(word)));
 }
@@ -122,21 +140,24 @@ function matches(race: Race, query: RaceQuery, except?: FilterGroup | 'q'): bool
   return except === 'q' || matchesText(race, query.q);
 }
 
-/** Months to wait for a race in `month`. After mid-month, this month's races count as over. */
-export function monthsUntil(month: number, now: Date): number {
+/**
+ * Gives the months to wait for a race in a month. After mid-month, this month's races count
+ * as over. The date is worked out once: doing it for every comparison of a sort took seconds.
+ */
+export function monthsUntil(now: Date): (month: number) => number {
   const [current, day] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric' })
     .format(now)
     .split('/')
     .map(Number);
-  return month === current && day > 15 ? 12 : (month - current + 12) % 12;
+  return (month) => (month === current && day > 15 ? 12 : (month - current + 12) % 12);
 }
 
 export function searchRaces(query: RaceQuery, now: Date, flightHours: (race: Race) => number): Race[] {
   const found = ACTIVE_RACES.filter((r) => matches(r, query));
   if (query.sort === 'near') return found.sort((a, b) => flightHours(a) - flightHours(b));
   if (query.sort === 'month') return found.sort((a, b) => a.month - b.month);
-  const wait = new Map(found.map((r) => [r, monthsUntil(r.month, now)]));
-  return found.sort((a, b) => wait.get(a)! - wait.get(b)!);
+  const wait = monthsUntil(now);
+  return found.sort((a, b) => wait(a.month) - wait(b.month));
 }
 
 /** How many races each option would give, with the other groups' filters kept. */
@@ -229,15 +250,6 @@ export function toQueryString(query: RaceQuery): string {
 }
 
 /* ---------- Display ---------- */
-
-/** The stored distance in Japanese wording: 171km · D+10,000m → 171km・累積標高10,000m. */
-export function distanceLabel(race: Race): string {
-  if (race.distance) return race.distance.replace(/\s*·\s*D\+/, '・累積標高');
-  if (race.sport === 'triathlon') return '226km';
-  if (race.sport === 'hyrox') return '1km×8本＋8種目';
-  if (race.sport === 'ultramarathon') return '';
-  return defaultDistance(race.sport);
-}
 
 export const BADGE_LABELS: Record<string, string> = {
   WC: '世界選手権',

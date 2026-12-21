@@ -1,0 +1,65 @@
+{
+  "id": "ironman-cozumel",
+  "name": "IRONMAN Cozumel",
+  "nameJa": "アイアンマン・コスメル",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-cozumel",
+  "place": {
+    "country": "Mexico",
+    "city": "Cozumel",
+    "cityJa": "コスメル",
+    "coords": [-86.92, 20.42],
+    "timeZone": "America/Cancun"
+  },
+  "month": 11,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-cozumel",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "カリブ海の透明スイムとフラットバイク。ホノルル/カンクン経由で日本人にもアクセス良。",
+  "order": 11,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-cozumel",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高29℃・最低24℃" }],
+      "source": "https://www.ironman.com/races/im-cozumel",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均26℃" }],
+      "source": "https://www.ironman.com/races/im-cozumel",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-21" },
+        "source": "https://www.ironman.com/races/im-cozumel",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-cozumel",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-cozumel",
+        "entry": "https://www.ironman.com/races/im-cozumel/register"
+      }
+    }
+  ]
+}

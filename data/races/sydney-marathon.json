@@ -1,0 +1,24 @@
+{
+  "id": "sydney-marathon",
+  "name": "TCS Sydney Marathon",
+  "nameJa": "シドニーマラソン",
+  "discipline": "road-running",
+  "series": ["wmm"],
+  "website": "https://www.tcssydneymarathon.com/",
+  "place": { "country": "Australia", "city": "Sydney", "cityJa": "シドニー", "coords": [151.21, -33.87] },
+  "month": 8,
+  "basics": { "status": "unverified", "note": "出典を記録する前から載せていた内容" },
+  "description": "2025年にワールドマラソンメジャーズ7大会目に昇格。ハーバーブリッジを渡り、オペラハウス前でフィニッシュする。",
+  "tagline": "Harbour to House",
+  "badge": "WMM",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1624138784614-87fd1b6528f8",
+    "page": "JmuyB_LibRo",
+    "author": "Caleb",
+    "place": "シドニーのハーバーブリッジとオペラハウス"
+  },
+  "order": 46,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": []
+}

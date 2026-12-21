@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "flags": "node scripts/copy-flags.mjs",
+    "races": "node scripts/races.mjs",
     "eval": "node scripts/eval.mjs",
     "eval:paid": "node --env-file=.env.local scripts/eval.mjs paid"
   },

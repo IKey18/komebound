@@ -1,0 +1,60 @@
+{
+  "id": "ironman-frankfurt",
+  "name": "IRONMAN European Championship Frankfurt",
+  "nameJa": "アイアンマン欧州選手権フランクフルト",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-frankfurt",
+  "place": { "country": "Germany", "city": "Frankfurt", "cityJa": "フランクフルト", "coords": [8.68, 50.11] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-frankfurt",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "欧州選手権を冠する伝統大会。プロ選手も集結、欧州のコナと呼ばれる。",
+  "badge": "EC",
+  "order": 12,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは起伏あり" }],
+      "source": "https://www.ironman.com/races/im-frankfurt",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高33℃・最低20℃" }],
+      "source": "https://www.ironman.com/races/im-frankfurt",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均26℃" }],
+      "source": "https://www.ironman.com/races/im-frankfurt",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-27" },
+        "source": "https://www.ironman.com/races/im-frankfurt",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-frankfurt",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-frankfurt",
+        "entry": "https://www.ironman.com/races/im-frankfurt/register"
+      }
+    }
+  ]
+}

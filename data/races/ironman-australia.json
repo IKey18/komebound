@@ -1,0 +1,64 @@
+{
+  "id": "ironman-australia",
+  "name": "IRONMAN Australia",
+  "nameJa": "アイアンマン・オーストラリア",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-australia",
+  "place": {
+    "country": "Australia",
+    "city": "Port Macquarie",
+    "cityJa": "ポートマッコーリー",
+    "coords": [152.91, -31.43]
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-australia",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "NSW州沿岸の伝統大会。比較的アクセス良く日本人参加歴も長い。",
+  "order": 29,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは川、バイクは起伏あり、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-australia",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高24℃・最低13℃" }],
+      "source": "https://www.ironman.com/races/im-australia",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均23℃" }],
+      "source": "https://www.ironman.com/races/im-australia",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-17" },
+        "source": "https://www.ironman.com/races/im-australia",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-australia",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-australia",
+        "entry": "https://www.ironman.com/races/im-australia/register"
+      }
+    }
+  ]
+}

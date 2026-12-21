@@ -1,0 +1,64 @@
+{
+  "id": "ironman-les-sables-dolonne",
+  "name": "IRONMAN Les Sables d’Olonne",
+  "nameJa": "アイアンマン・サブルドロンヌ",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-les-sables-dolonne",
+  "place": {
+    "country": "France",
+    "city": "Les Sables d’Olonne",
+    "cityJa": "レ・サーブル・ドロンヌ",
+    "coords": [-1.78, 46.5]
+  },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-les-sables-dolonne",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "ヴァンデー・グローブで知られる海洋都市。大西洋スイムとフラットコース。",
+  "order": 27,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-les-sables-dolonne",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高30℃・最低18℃" }],
+      "source": "https://www.ironman.com/races/im-les-sables-dolonne",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均20℃" }],
+      "source": "https://www.ironman.com/races/im-les-sables-dolonne",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-27" },
+        "source": "https://www.ironman.com/races/im-les-sables-dolonne",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-les-sables-dolonne",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-les-sables-dolonne",
+        "entry": "https://www.ironman.com/races/im-les-sables-dolonne/register"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "ironman-new-zealand",
+  "name": "IRONMAN New Zealand",
+  "nameJa": "アイアンマン・ニュージーランド",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-new-zealand",
+  "place": { "country": "New Zealand", "city": "Taupo", "cityJa": "タウポ", "coords": [176.08, -38.69] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-new-zealand",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "世界で最初に夜が明けるIRONMAN。タウポ湖の絶景と火山地形のバイクが名物。",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1677124103535-3b61b500c07d",
+    "page": "Wa2oMW3GyN0",
+    "author": "Leonie Clough",
+    "place": "ニュージーランドのタウポ湖"
+  },
+  "order": 31,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-new-zealand",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高19℃・最低6℃" }],
+      "source": "https://www.ironman.com/races/im-new-zealand",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均18℃" }],
+      "source": "https://www.ironman.com/races/im-new-zealand",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-06" },
+        "source": "https://www.ironman.com/races/im-new-zealand",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-new-zealand",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-new-zealand",
+        "entry": "https://www.ironman.com/races/im-new-zealand/register"
+      }
+    }
+  ]
+}

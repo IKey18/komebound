@@ -1,0 +1,22 @@
+{
+  "id": "seoul-marathon",
+  "name": "Seoul Marathon",
+  "nameJa": "ソウルマラソン",
+  "discipline": "road-running",
+  "website": "https://seoul-marathon.com/",
+  "place": { "country": "South Korea", "city": "Seoul", "cityJa": "ソウル", "coords": [126.98, 37.57] },
+  "month": 3,
+  "basics": { "status": "unverified", "note": "出典を記録する前から載せていた内容" },
+  "description": "光化門をスタートする歴史ある大会。日本から約2時間半・時差なしで、初めての海外マラソンにも向く。",
+  "tagline": "No Jet Lag",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1601621915196-2621bfb0cd6e",
+    "page": "xVFS3meofYM",
+    "author": "Zequn Gui",
+    "place": "ソウルの街を流れる清渓川"
+  },
+  "order": 50,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": []
+}

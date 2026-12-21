@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { PLACE_JA } from './race-places';
 import {
   activeFilters,
   BADGE_LABELS,
   countOptions,
-  distanceLabel,
   EMPTY_QUERY,
   endedMatches,
   matchesText,
@@ -24,14 +22,12 @@ const search = (q: Partial<RaceQuery>) => searchRaces({ ...EMPTY_QUERY, ...q }, 
 const text = (q: string) => ACTIVE_RACES.filter((r) => matchesText(r, q)).map((r) => r.slug);
 
 describe('directory data', () => {
-  it('every race has a region, a Japanese place, a distance and a known badge', () => {
+  // Everything else about the data is checked in race-tools/data.test.ts.
+  it('every race has a region and a known badge', () => {
     for (const race of RACES) {
       expect(regionOf(race), race.slug).toBeDefined();
-      expect(PLACE_JA[race.slug], race.slug).toBeTruthy();
-      expect(distanceLabel(race), race.slug).toMatch(/\d/);
       if (race.badge) expect(BADGE_LABELS[race.badge], race.slug).toBeTruthy();
     }
-    expect(Object.keys(PLACE_JA)).toHaveLength(RACES.length);
   });
 });
 

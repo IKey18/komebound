@@ -1,0 +1,73 @@
+{
+  "id": "ironman-france",
+  "name": "IRONMAN France",
+  "nameJa": "アイアンマン・フランス",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-france",
+  "place": { "country": "France", "city": "Nice", "cityJa": "ニース", "coords": [7.27, 43.7] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-france",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "ニースの地中海で泳ぎ、アルプス前山を登るバイクが名物。コートダジュールで9月に開かれるIRONMAN。",
+  "order": 22,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは坂が多い、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-france",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高26℃・最低18℃" }],
+      "source": "https://www.ironman.com/races/im-france",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均24℃" }],
+      "source": "https://www.ironman.com/races/im-france",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-12" },
+        "source": "https://www.ironman.com/races/im-france",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-france",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-france",
+        "entry": "https://www.ironman.com/races/im-france/register"
+      },
+      "facts": {
+        "licence": {
+          "status": "confirmed",
+          "value": [{ "text": "フランス連盟の年間ライセンスか、体験ライセンスが必要" }],
+          "source": "https://www.ironman.com/races/im-france/register",
+          "checkedOn": "2026-12-18"
+        },
+        "medical": {
+          "status": "none",
+          "source": "https://www.ironman.com/races/im-france/register",
+          "checkedOn": "2026-12-18",
+          "note": "健康診断書は不要になった"
+        }
+      }
+    }
+  ]
+}

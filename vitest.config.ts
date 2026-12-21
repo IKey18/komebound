@@ -4,7 +4,7 @@ import path from 'path';
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts', 'test/**/*.test.ts', 'eval/**/*.test.ts'],
+    include: ['lib/**/*.test.ts', 'test/**/*.test.ts', 'eval/**/*.test.ts', 'race-tools/**/*.test.ts'],
     // No test may reach the paid API, whatever the shell has set.
     env: { ANTHROPIC_API_KEY: '' },
     coverage: {

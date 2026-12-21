@@ -1,0 +1,59 @@
+{
+  "id": "ironman-switzerland",
+  "name": "IRONMAN Switzerland",
+  "nameJa": "アイアンマン・スイス",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-switzerland",
+  "place": { "country": "Switzerland", "city": "Thun", "cityJa": "トゥーン", "coords": [7.63, 46.76] },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-switzerland",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "トゥーン湖と山岳バイクのスイスらしい風景。涼しい気候で夏のメインターゲット。",
+  "order": 19,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは坂が多い、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-switzerland",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高27℃・最低12℃" }],
+      "source": "https://www.ironman.com/races/im-switzerland",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均17℃" }],
+      "source": "https://www.ironman.com/races/im-switzerland",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-04" },
+        "source": "https://www.ironman.com/races/im-switzerland",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-switzerland",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-switzerland",
+        "entry": "https://www.ironman.com/races/im-switzerland/register"
+      }
+    }
+  ]
+}

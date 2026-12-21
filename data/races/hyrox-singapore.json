@@ -1,0 +1,59 @@
+{
+  "id": "hyrox-singapore",
+  "name": "HYROX Singapore",
+  "nameJa": "HYROX シンガポール",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/hyrox-singapore-2/",
+  "place": { "country": "Singapore", "city": "Singapore", "cityJa": "シンガポール", "coords": [103.82, 1.35] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://hyrox.com/event/hyrox-singapore-2/",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "8×1kmラン + 8種目の機能性ワークアウト。アジア圏で日本人も多くエントリー。",
+  "tagline": "Run · Push · Pull",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1686455746257-7f063846e3cb",
+    "page": "8QBA9JFdA9I",
+    "author": "VacationTravelInsider .com",
+    "place": "シンガポールのマリーナ湾"
+  },
+  "order": 45,
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-14", "end": "2027-05-16" },
+        "source": "https://hyrox.com/event/hyrox-singapore-2/",
+        "checkedOn": "2026-12-18"
+      },
+      "place": {
+        "status": "confirmed",
+        "value": { "venue": "Singapore National Stadium" },
+        "source": "https://hyrox.com/event/hyrox-singapore-2/",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": { "race": "https://hyrox.com/event/hyrox-singapore-2/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "選手受付で身分証が必要。代理での受け取りはできない" }],
+          "source": "https://hyrox.com/event/hyrox-singapore-2/",
+          "checkedOn": "2026-12-18"
+        }
+      }
+    }
+  ]
+}

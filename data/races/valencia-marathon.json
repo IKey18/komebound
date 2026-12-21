@@ -1,0 +1,37 @@
+{
+  "id": "valencia-marathon",
+  "name": "Valencia Marathon",
+  "nameJa": "バレンシアマラソン",
+  "discipline": "road-running",
+  "website": "https://www.valenciaciudaddelrunning.com/en/marathon/",
+  "place": { "country": "Spain", "city": "Valencia", "cityJa": "バレンシア", "coords": [-0.38, 39.47] },
+  "month": 12,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/",
+    "checkedOn": "2026-12-21"
+  },
+  "description": "世界屈指の高速コース。12月の涼しい気候と平坦な市街地で、自己ベストを狙うランナーが世界中から集まる。",
+  "tagline": "Fast & Flat",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1744611023525-7af58cd904c9",
+    "page": "xSmwVBY-RW8",
+    "author": "Domenico Adornato",
+    "place": "スペイン・バレンシアの芸術科学都市"
+  },
+  "order": 48,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-05" },
+        "source": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/",
+        "checkedOn": "2026-12-21"
+      },
+      "pages": { "race": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/" }
+    }
+  ]
+}

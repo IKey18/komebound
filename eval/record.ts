@@ -4,7 +4,6 @@ import { EFFORT, MAX_SEARCHES, MODEL } from '../lib/claude';
 import { COUNTRIES } from '../lib/countries';
 import type { GenerationUsage } from '../lib/generation-cost';
 import { buildBriefingPrompt, SYSTEM_PROMPT } from '../lib/prompts';
-import { PLACE_JA } from '../lib/race-places';
 import { RACES } from '../lib/races';
 import { Briefing, BriefingInput, SPORTS } from '../lib/types';
 
@@ -50,7 +49,7 @@ export function promptHash(): string {
 }
 
 /** Changes with the race directory and the country facts. */
-export const dataHash = (): string => hash([RACES, COUNTRIES, PLACE_JA]);
+export const dataHash = (): string => hash([RACES, COUNTRIES]);
 
 export const currentSetup = () => ({
   model: MODEL,

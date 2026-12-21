@@ -1,0 +1,50 @@
+{
+  "id": "london-marathon",
+  "name": "London Marathon",
+  "nameJa": "ロンドンマラソン",
+  "discipline": "road-running",
+  "series": ["wmm"],
+  "website": "https://www.tcslondonmarathon.com/",
+  "officialHosts": ["londonmarathonevents.co.uk"],
+  "place": { "country": "UK", "city": "London", "cityJa": "ロンドン", "coords": [-0.13, 51.51] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.londonmarathonevents.co.uk/london-marathon",
+    "checkedOn": "2026-12-21",
+    "note": "この年だけ2日間に分けて開く"
+  },
+  "description": "タワーブリッジ・国会議事堂を駆け抜ける名物コース。WMMの一つ、抽選激戦。",
+  "tagline": "Iconic & Festive",
+  "badge": "WMM",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1599676603816-0f92b2d713d2",
+    "page": "UJiIuat1hZ0",
+    "author": "Bush 'o' Graphy",
+    "place": "ロンドンのタワーブリッジ"
+  },
+  "order": 39,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "name": "TCS London Marathon",
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-24", "end": "2027-04-25" },
+        "source": "https://www.londonmarathonevents.co.uk/london-marathon",
+        "checkedOn": "2026-12-21",
+        "note": "この年だけ2日間に分けて開く"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery"] },
+        "source": "https://www.londonmarathonevents.co.uk/london-marathon",
+        "checkedOn": "2026-12-21",
+        "note": "抽選は終了。チャリティ枠と海外の旅行会社の枠の案内あり"
+      },
+      "pages": { "race": "https://www.londonmarathonevents.co.uk/london-marathon" }
+    }
+  ]
+}

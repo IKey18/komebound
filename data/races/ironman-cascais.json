@@ -1,0 +1,59 @@
+{
+  "id": "ironman-cascais",
+  "name": "IRONMAN Cascais",
+  "nameJa": "アイアンマン・カスカイス",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-cascais",
+  "place": { "country": "Portugal", "city": "Cascais", "cityJa": "カスカイス", "coords": [-9.42, 38.7] },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-cascais",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "リスボン近郊の大西洋沿岸大会。秋の地中海気候で快走可能。",
+  "order": 25,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湾、バイクは坂が多い、ランは起伏あり" }],
+      "source": "https://www.ironman.com/races/im-cascais",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高25℃・最低18℃" }],
+      "source": "https://www.ironman.com/races/im-cascais",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均17℃" }],
+      "source": "https://www.ironman.com/races/im-cascais",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-23" },
+        "source": "https://www.ironman.com/races/im-cascais",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-cascais",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-cascais",
+        "entry": "https://www.ironman.com/races/im-cascais/register"
+      }
+    }
+  ]
+}

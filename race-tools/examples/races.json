@@ -1,0 +1,73 @@
+[
+  {
+    "id": "example-trail-weekend",
+    "name": "Example Trail Weekend",
+    "nameJa": "架空のトレイル・ウィークエンド",
+    "aliases": ["ETW"],
+    "formerNames": ["Example Mountain Run"],
+    "discipline": "trail-running",
+    "organizer": "Example Sports",
+    "website": "https://trail-weekend.example/",
+    "officialHosts": ["entry.trail-weekend.invalid"],
+    "place": { "country": "Italy", "city": "Bormio", "cityJa": "ボルミオ", "coords": [10.37, 46.47] },
+    "month": 7,
+    "basics": { "status": "confirmed", "source": "https://trail-weekend.example/", "checkedOn": "2026-12-18" },
+    "events": [
+      { "id": "110k", "name": "110K", "format": "trail-ultra", "distanceKm": 110, "climbM": 6200 },
+      { "id": "30k", "name": "30K", "format": "trail-short", "distanceKm": 30, "climbM": 1500 }
+    ],
+    "editions": [
+      {
+        "year": 2026,
+        "dates": { "status": "unverified", "value": { "start": "2026-07-10", "end": "2026-07-12" } },
+        "disruption": {
+          "kind": "cancelled",
+          "note": "土砂崩れのため中止",
+          "source": "https://trail-weekend.example/news",
+          "checkedOn": "2026-12-18"
+        }
+      },
+      {
+        "year": 2027,
+        "number": 12,
+        "dates": {
+          "status": "confirmed",
+          "value": { "start": "2027-07-09", "end": "2027-07-11", "byEvent": { "110k": "2027-07-09", "30k": "2027-07-11" } },
+          "source": "https://trail-weekend.example/2027",
+          "checkedOn": "2026-12-18"
+        },
+        "place": {
+          "status": "confirmed",
+          "value": { "city": "Livigno" },
+          "source": "https://trail-weekend.example/2027",
+          "checkedOn": "2026-12-18",
+          "note": "2027年だけ隣町で開く"
+        },
+        "registration": {
+          "status": "confirmed",
+          "value": { "state": "sold_out", "byEvent": { "30k": "open" }, "methods": ["general"] },
+          "source": "https://entry.trail-weekend.invalid/",
+          "checkedOn": "2026-12-18"
+        },
+        "facts": {
+          "medical": {
+            "status": "confirmed",
+            "value": [
+              { "text": "健康診断書が必要", "for": { "events": ["110k"] } },
+              { "text": "イタリア連盟の会員は会員証でもよい", "for": { "nationalities": ["イタリア"] } }
+            ],
+            "source": "https://trail-weekend.example/rules",
+            "checkedOn": "2026-12-18"
+          },
+          "kit": {
+            "status": "conflict",
+            "claims": [
+              { "value": [{ "text": "ライト2個" }], "source": "https://trail-weekend.example/rules", "checkedOn": "2026-12-18" },
+              { "value": [{ "text": "ライト1個" }], "source": "https://trail-weekend.example/faq", "checkedOn": "2026-12-18" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

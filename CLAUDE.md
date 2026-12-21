@@ -28,6 +28,7 @@
 - 共有URL（Upstash Redis に30日保存、他人のブラウザでも開ける）
 - 生成費用の上限（1日30件・1か月300件・同時3件・IPごと1時間5件、環境変数で変更可、同じ条件の同時依頼は1回だけ生成）。仕様は `docs/COST_CONTROL.md`
 - 生成品質の評価（`npm run eval`、12ケース、正解は公式で確認）。使い方は `docs/EVALUATION.md`
+- 大会データの検査・取込・見直し（`npm run races`）。仕様は `docs/RACE_DATA_SPEC.md`
 - 54大会のレースディレクトリ（IRONMAN Full Distance 35大会〔公式の全大会ではない〕 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
 - 各レース個別ページ SSG（56 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
 - **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。26か国
@@ -135,8 +136,8 @@ lib/
   generation-cost.ts          # 料金表と費用の計算。モデルを変えたら単価を足す
   rate-limit.ts               # IP 単位の制限（Redis 無しなら素通し、障害時は reject）
   redis.ts                    # Upstash クライアント（4秒で打ち切り。cache・budget・rate-limit で共用）
-  races.ts                    # 大会シードデータ + sport tints/icons
-  race-coords.ts              # 大会の lat/lng（地図用、別ファイルで管理）
+  races.ts                    # 大会一覧（data/race-index.json を読むだけ。手で足さない）
+  race-data/                  # 大会データの型 schema / 確かさと鮮度 facts / 生成に渡す形 context（まだ未使用）/ load
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
@@ -146,16 +147,21 @@ lib/
   plan-view.ts                # 未確認の検出・出典の分類・優先事項・次にやること（React なし）
   checklist.ts                # チェック項目 + useChecklist（localStorage `checklist_<id>`、サーバーには送らない）
   race-filter.ts              # 検索・絞り込み・並び替え・URL の読み書き（React なし）
-  race-places.ts              # 開催地の日本語名
+  race-places.ts              # 国名・開催地の日本語表記
+  source-kind.ts              # 公的機関のドメインの判定（plan-view と race-data で共用）
   photos.ts                   # 写真（Unsplash）と出典。撮影地を確認できたものだけ
   upcoming.ts                 # ホームに出す「次の大会」の選び方
   sample.ts / text.ts         # サンプルプラン / previewLine / plainTitle（server でも使えるよう client ファイルから分離）
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
+data/races/<id>.json          # 大会データの正本。1大会1ファイル（出典・確認日・開催年つき）
+data/race-index.json          # 画面用の一覧。race-photos.json とともに npm run races build が作る
+race-tools/                   # 大会データの検査・取込・見直し・リンク確認（npm run races）。アプリからは読まない
+
 eval/                         # 品質の評価: cases（正解）/ metrics / score / report / cli。baselines はコミットし、runs はしない
 
-lib/*.test.ts                 # Vitest 単体テスト 345件（生成ループは偽クライアントで検証）
+lib/*.test.ts, race-tools/*.test.ts  # Vitest 単体テスト 471件（生成ループは偽クライアントで検証）
 e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
@@ -199,7 +205,8 @@ e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe 
 
 ### SSG vs SSR
 - /races は全大会を静的 HTML に含む（Suspense の fallback が無条件の `RaceBrowser`）。URL の条件はブラウザで反映
-- 大会を足すときは `races.ts` に加えて `race-coords.ts` と `race-places.ts` も（テストが漏れを検出）
+- 大会の追加・修正は `docs/RACE_DATA_SPEC.md` に従い、`data/races/` と `npm run races` で行う。`race-index.json` は手で直さない（ずれるとテストが失敗）
+- 大会データで調べていない項目は書かない。公式で「無い」と確かめたときだけ `none`。`ironman.com`・`hyrox.com`・`comrades.com` は robots.txt が自動取得を断っているので、人がブラウザで読む
 - /races/[slug] は `generateStaticParams` で全56ページ事前ビルド
 - 開催が終わった大会は消さず `ended` を付ける（URL を残すため）。一覧・地図・候補・件数・サイトマップは `ACTIVE_RACES`、ページと大会名の照合は `RACES` を使う
 - 個別レースは中身が変わらない → 静的最強
@@ -317,7 +324,7 @@ npm run build        # 本番ビルド検証
 - **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
 
 ### コスト変動あり
-- **70.3 series 追加**: IRONMAN 70.3 全80大会 → race-coords.ts 拡大
+- **70.3 series 追加**: 手順は `docs/PHASE_7C_REPORT.md` の Phase 7D
 - **マラソン追加**: ahotu.com 参考に 10,000人以上の主要 20-30 大会
 - **HYROX 全シーズン**: hyrox.com 公式から拾う
 

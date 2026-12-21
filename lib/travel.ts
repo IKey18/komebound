@@ -1,31 +1,12 @@
 import { Race, RACES } from './races';
-import { RACE_COORDS } from './race-coords';
 import { CountryInfo, countryInfo } from './countries';
 import { Sport } from './types';
-
-/** Races in countries that span several time zones; everything else uses the country's. */
-const RACE_TIME_ZONES: Record<string, string> = {
-  'ironman-world-championship-kona': 'Pacific/Honolulu',
-  'honolulu-marathon': 'Pacific/Honolulu',
-  'ironman-texas': 'America/Chicago',
-  'ironman-wisconsin': 'America/Chicago',
-  'ironman-florida': 'America/Chicago', // Panama City Beach is on Central time
-  'chicago-marathon': 'America/Chicago',
-  'ironman-arizona': 'America/Phoenix',
-  'ironman-california': 'America/Los_Angeles',
-  'western-states-100': 'America/Los_Angeles',
-  'ironman-cozumel': 'America/Cancun',
-  'ironman-lanzarote': 'Atlantic/Canary',
-  'ironman-cairns': 'Australia/Brisbane',
-  'gold-coast-marathon': 'Australia/Brisbane',
-  'ironman-western-australia': 'Australia/Perth',
-};
 
 /** Narita, the usual departure point. */
 const TOKYO: [number, number] = [140.39, 35.77];
 
 export function raceTimeZone(race: Race): string | undefined {
-  return RACE_TIME_ZONES[race.slug] ?? countryInfo(race.country)?.timeZone;
+  return race.timeZone ?? countryInfo(race.country)?.timeZone;
 }
 
 /** UTC offset in minutes of `timeZone` at `date` (DST-aware). */
@@ -112,15 +93,14 @@ export interface RaceTravel {
 export function raceTravel(race: Race, date: Date): RaceTravel {
   const country = countryInfo(race.country);
   const timeZone = raceTimeZone(race);
-  const coords = RACE_COORDS[race.slug] ?? race.coords;
-  const distanceKm = coords ? greatCircleKm(TOKYO, coords) : undefined;
-  const lag = timeZone && coords ? jetLag(hoursFromJapan(timeZone, date), coords[0]) : undefined;
+  const distanceKm = greatCircleKm(TOKYO, race.coords);
+  const lag = timeZone ? jetLag(hoursFromJapan(timeZone, date), race.coords[0]) : undefined;
   return {
     race,
     country,
     timeZone,
     distanceKm,
-    flightHours: distanceKm !== undefined ? estimateFlightHours(distanceKm) : undefined,
+    flightHours: estimateFlightHours(distanceKm),
     jetLag: lag,
     arrivalDays: lag ? recommendedArrivalDays(lag, race.sport) : 2,
   };
@@ -132,21 +112,32 @@ export function typicalRaceDate(race: Race, today: Date = new Date()): Date {
   return new Date(Date.UTC(year, race.month - 1, 15, 12));
 }
 
-const normalize = (s: string) => s.toLowerCase().replace(/[\s\-–・·.]/g, '').replace(/\d{4}/g, '');
-const knownNames = (race: Race) =>
-  [race.name, race.nameJa, race.formerName].filter((n): n is string => Boolean(n)).map(normalize);
+/** Two names with the same key are the same name to findRaceByName. */
+export const nameKey = (s: string) => s.toLowerCase().replace(/[\s\-–・·.]/g, '').replace(/\d{4}/g, '');
+const namesByRace = new WeakMap<Race, string[]>();
+function knownNames(race: Race): string[] {
+  let names = namesByRace.get(race);
+  if (!names) {
+    names = [race.name, race.nameJa, ...(race.formerNames ?? [])].map(nameKey);
+    namesByRace.set(race, names);
+  }
+  return names;
+}
 
 /**
  * Matches a free-text race name (as typed or picked in the form) to the directory, so a
  * generated plan can show the same static travel facts as the race page. Exact name match
- * first, then a directory name contained in the input ("IRONMAN Texas 2027"). Ended races are
- * matched too, so that the plan can say so.
+ * first, then a directory name contained in the input ("IRONMAN Texas 2027"). An alias has to
+ * match exactly: it may be as short as an abbreviation. Ended races are matched too, so that
+ * the plan can say so.
  */
 export function findRaceByName(name: string): Race | undefined {
-  const target = normalize(name);
+  const target = nameKey(name);
   // The directory has no half-distance races: "IRONMAN Vietnam 70.3" is not IRONMAN Vietnam.
   if (!target || /70\.3/.test(name)) return undefined;
-  const exact = RACES.find((r) => knownNames(r).includes(target));
+  const exact =
+    RACES.find((r) => knownNames(r).includes(target)) ??
+    RACES.find((r) => r.aliases?.some((alias) => nameKey(alias) === target));
   if (exact) return exact;
   return RACES.filter((r) => knownNames(r).some((name) => target.includes(name)))
     .sort((a, b) => b.name.length - a.name.length)[0];

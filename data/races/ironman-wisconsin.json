@@ -1,0 +1,65 @@
+{
+  "id": "ironman-wisconsin",
+  "name": "IRONMAN Wisconsin",
+  "nameJa": "アイアンマン・ウィスコンシン",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-wisconsin",
+  "place": {
+    "country": "USA",
+    "city": "Madison",
+    "cityJa": "ウィスコンシン州マディソン",
+    "coords": [-89.4, 43.07],
+    "timeZone": "America/Chicago"
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-wisconsin",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "マディソンの湖で泳ぎ、丘陵のバイクと市街地ランで完結する伝統の中西部レース。",
+  "order": 5,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは坂が多い" }],
+      "source": "https://www.ironman.com/races/im-wisconsin",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高28℃・最低12℃" }],
+      "source": "https://www.ironman.com/races/im-wisconsin",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均24℃" }],
+      "source": "https://www.ironman.com/races/im-wisconsin",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-12" },
+        "source": "https://www.ironman.com/races/im-wisconsin",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-wisconsin",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-wisconsin",
+        "entry": "https://www.ironman.com/races/im-wisconsin/register"
+      }
+    }
+  ]
+}

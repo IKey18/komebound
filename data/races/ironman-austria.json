@@ -1,0 +1,59 @@
+{
+  "id": "ironman-austria",
+  "name": "IRONMAN Austria",
+  "nameJa": "アイアンマン・オーストリア",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-austria",
+  "place": { "country": "Austria", "city": "Klagenfurt", "cityJa": "クラーゲンフルト", "coords": [14.31, 46.62] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-austria",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "ヴェルター湖のスイムと、湖畔からアルプスへ向かうバイク。ヨーロッパで人気の安定大会。",
+  "order": 23,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-austria",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高24℃・最低12℃" }],
+      "source": "https://www.ironman.com/races/im-austria",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均23℃" }],
+      "source": "https://www.ironman.com/races/im-austria",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-13" },
+        "source": "https://www.ironman.com/races/im-austria",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-austria",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-austria",
+        "entry": "https://www.ironman.com/races/im-austria/register"
+      }
+    }
+  ]
+}

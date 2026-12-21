@@ -2,6 +2,7 @@ import { CO2_LINKS, co2Advice, MENTIONS_CO2 } from './co2';
 import { COUNTRY_INFO_AS_OF } from './countries';
 import { daysBetween, parseDay } from './day';
 import { safeHttpUrl } from './safe-url';
+import { isPublicBody } from './source-kind';
 import { RaceTravel } from './travel';
 import { TimelineItem } from './prep-timeline';
 import { Briefing, BriefingSection, RaceMeta, SectionKey, Sport } from './types';
@@ -49,10 +50,6 @@ export function isMissing(section: BriefingSection | undefined): boolean {
 
 /* ---------- Sources ---------- */
 
-// Second-level domains that only public bodies can register.
-const GOVERNMENT =
-  /(^|\.)(gov|mil|gov\.[a-z]{2}|go\.[a-z]{2}|gob\.[a-z]{2}|gouv\.[a-z]{2}|govt\.nz|gc\.ca|gv\.at|admin\.ch|europa\.eu|bund\.de|auswaertiges-amt\.de)$/;
-
 export type SourceKind = 'government' | 'race' | 'other';
 export interface Source {
   url: string;
@@ -74,7 +71,7 @@ export function classifySources(sources: readonly unknown[] | undefined, raceSit
     .filter((url): url is string => Boolean(url))
     .map((url) => {
       const host = hostOf(url);
-      const kind: SourceKind = GOVERNMENT.test(host)
+      const kind: SourceKind = isPublicBody(host)
         ? 'government'
         : raceHost && (host === raceHost || host.endsWith(`.${raceHost}`))
           ? 'race'

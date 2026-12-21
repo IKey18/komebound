@@ -1,0 +1,73 @@
+{
+  "id": "ironman-lanzarote",
+  "name": "IRONMAN Lanzarote",
+  "nameJa": "アイアンマン・ランサローテ",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-lanzarote",
+  "place": {
+    "country": "Spain",
+    "city": "Lanzarote",
+    "cityJa": "ランサローテ島",
+    "coords": [-13.55, 28.96],
+    "timeZone": "Atlantic/Canary"
+  },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-lanzarote",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "カナリア諸島の火山島、強風と獲得標高で世界最難レベル。覚悟のいる伝統大会。",
+  "tagline": "Volcanic Brutality",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1651570888736-126a600d4b29",
+    "page": "wQNBZ7apZ38",
+    "author": "Giorgia Romiti",
+    "place": "スペイン・ランサローテ島の海岸"
+  },
+  "order": 21,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは坂が多い、ランは起伏あり" }],
+      "source": "https://www.ironman.com/races/im-lanzarote",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高25℃・最低18℃" }],
+      "source": "https://www.ironman.com/races/im-lanzarote",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均20℃" }],
+      "source": "https://www.ironman.com/races/im-lanzarote",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-15" },
+        "source": "https://www.ironman.com/races/im-lanzarote",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-lanzarote",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-lanzarote",
+        "entry": "https://www.ironman.com/races/im-lanzarote/register"
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "lavaredo-ultra-trail",
+  "name": "Lavaredo Ultra Trail",
+  "nameJa": "ラバレド・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://lavaredo.utmb.world/",
+  "place": {
+    "country": "Italy",
+    "city": "Cortina d'Ampezzo",
+    "cityJa": "コルティナ・ダンペッツォ",
+    "coords": [12.14, 46.54]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://lavaredo.utmb.world/", "checkedOn": "2026-12-21" },
+  "description": "ドロミテの名峰トレ・チーメを巡る絶景トレイル。UTMB World Series の主要大会。",
+  "tagline": "Dolomites",
+  "order": 56,
+  "events": [
+    {
+      "id": "120k",
+      "name": "Lavaredo 120K",
+      "format": "trail-ultra",
+      "distanceKm": 120,
+      "climbM": 5800,
+      "check": { "status": "confirmed", "source": "https://lavaredo.utmb.world/", "checkedOn": "2026-12-21" }
+    },
+    {
+      "id": "80k",
+      "name": "Lavaredo 80K",
+      "format": "trail-ultra",
+      "distanceKm": 80,
+      "climbM": 4600,
+      "check": { "status": "confirmed", "source": "https://lavaredo.utmb.world/", "checkedOn": "2026-12-21" }
+    },
+    {
+      "id": "50k",
+      "name": "Lavaredo 50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 2600,
+      "check": { "status": "confirmed", "source": "https://lavaredo.utmb.world/", "checkedOn": "2026-12-21" }
+    },
+    {
+      "id": "20k",
+      "name": "Lavaredo 20K",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 1000,
+      "check": { "status": "confirmed", "source": "https://lavaredo.utmb.world/", "checkedOn": "2026-12-21" }
+    },
+    {
+      "id": "10k",
+      "name": "Lavaredo 10K",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://lavaredo.utmb.world/", "checkedOn": "2026-12-21" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-23",
+          "end": "2027-06-27",
+          "byEvent": {
+            "120k": "2027-06-25",
+            "80k": "2027-06-26",
+            "50k": "2027-06-25",
+            "20k": "2027-06-24",
+            "10k": "2027-06-23"
+          }
+        },
+        "source": "https://lavaredo.utmb.world/",
+        "checkedOn": "2026-12-21"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "byEvent": { "10k": "open" } },
+        "source": "https://lavaredo.utmb.world/",
+        "checkedOn": "2026-12-21"
+      },
+      "pages": { "race": "https://lavaredo.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [
+            { "text": "全種目で、競技用の健康診断書が必須。イタリアの法令に沿うもので、発行から12か月以内、2027年6月27日に有効であること" },
+            { "text": "2027年1月10日〜5月15日に、公式の個人ページへアップロードする。間に合わないと登録は取り消され、返金も無い" }
+          ],
+          "source": "https://lavaredo.utmb.world/races-runners/runners/medical-certificate",
+          "checkedOn": "2026-12-21"
+        }
+      }
+    }
+  ]
+}

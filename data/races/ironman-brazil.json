@@ -1,0 +1,59 @@
+{
+  "id": "ironman-brazil",
+  "name": "IRONMAN Brazil",
+  "nameJa": "アイアンマン・ブラジル",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-brazil",
+  "place": { "country": "Brazil", "city": "Florianopolis", "cityJa": "フロリアノポリス", "coords": [-48.55, -27.59] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-brazil",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "フロリアノポリスの大西洋スイムと平坦なバイク。20年以上続く、ブラジルを代表するIRONMAN。",
+  "order": 36,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-brazil",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高24℃・最低16℃" }],
+      "source": "https://www.ironman.com/races/im-brazil",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均20℃" }],
+      "source": "https://www.ironman.com/races/im-brazil",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-13" },
+        "source": "https://www.ironman.com/races/im-brazil",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-brazil",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-brazil",
+        "entry": "https://www.ironman.com/races/im-brazil/register"
+      }
+    }
+  ]
+}

@@ -290,6 +290,7 @@ npm run build && npm run test:e2e # E2E + アクセシビリティ（API 不要�
 npm run screenshots               # README 用スクリーンショットを再生成
 
 npm run eval                      # 品質評価のケースと結果の一覧（無料）。有料の実行は docs/EVALUATION.md
+npm run races                     # 大会データの検査・取込・見直し（無料）。書き方は docs/RACE_DATA_SPEC.md
 ```
 
 ---
@@ -350,7 +351,8 @@ lib/
   generation-cost.ts        # 料金表と費用の計算
   rate-limit.ts             # IP 単位の制限
   redis.ts                  # Upstash クライアント（キャッシュと共用）
-  races.ts / race-coords.ts # 大会シードデータ / 地図用座標
+  races.ts                  # 大会一覧（data/race-index.json を読む）
+  race-data/                # 大会データの型・確かさ・鮮度・次の開催年の判定
   countries.ts              # 国ごとの入国条件・通貨・電源・緊急番号（日本国籍向け）
   travel.ts                 # 時差（夏時間対応）・距離・時差ボケの向き・現地入り日数
   prep-timeline.ts          # 準備タイムライン
@@ -372,7 +374,11 @@ e2e/
 
 eval/                       # 品質の評価（ケース・指標・採点・比較・ベースライン）
 
+race-tools/                 # 大会データの検査・取込・見直し・リンク確認（npm run races）
+
 data/
+  races/<id>.json           # 大会データの正本。1大会1ファイル。出典と確認日、開催年ごとの情報つき
+  race-index.json           # 画面用の一覧（race-photos.json とともに自動生成）
   sample-briefing.json      # 実際の生成結果（Gold Coast Marathon）: /sample と E2E で共用
   country-iso.json          # 国名 → ISO コード（国旗）
 ```

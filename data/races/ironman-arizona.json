@@ -1,0 +1,36 @@
+{
+  "id": "ironman-arizona",
+  "name": "IRONMAN Arizona",
+  "nameJa": "アイアンマン・アリゾナ",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-arizona",
+  "place": {
+    "country": "USA",
+    "city": "Tempe",
+    "cityJa": "アリゾナ州テンピ",
+    "coords": [-111.91, 33.42],
+    "timeZone": "America/Phoenix"
+  },
+  "month": 11,
+  "basics": { "status": "unverified", "note": "終了した大会。自身の公式ページは無い" },
+  "description": "テンピの湖と周回コースを舞台に、毎年11月に開かれていたフラットな大会。",
+  "order": 8,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "editions": [
+    {
+      "year": 2025,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2025-11-16" },
+        "source": "https://www.endurancesportswire.com/the-valley-of-the-sun-to-celebrate-its-final-edition-of-ironman-arizona-in-2025/",
+        "checkedOn": "2026-12-18"
+      }
+    }
+  ],
+  "ended": {
+    "note": "2025年11月16日の大会が最後の開催でした。次の開催は発表されていません。",
+    "source": "https://www.endurancesportswire.com/the-valley-of-the-sun-to-celebrate-its-final-edition-of-ironman-arizona-in-2025/",
+    "checkedOn": "2026-12-18"
+  }
+}

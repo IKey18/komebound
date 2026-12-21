@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ACTIVE_RACES, Race, RACES } from '@/lib/races';
-import { BADGE_LABELS, distanceLabel } from '@/lib/race-filter';
+import { BADGE_LABELS } from '@/lib/race-filter';
 import { photoUrl, RACE_PHOTOS } from '@/lib/photos';
 import { placeLabel } from '@/lib/race-places';
 import { SPORT_LABELS } from '@/lib/types';
@@ -89,7 +89,6 @@ export default async function RaceDetailPage({ params }: Props) {
 
   const related = relatedRaces(race);
   const ctaHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
-  const distance = distanceLabel(race);
   const photo = RACE_PHOTOS[race.slug];
   const sportLabel = SPORT_LABELS[race.sport];
 
@@ -121,7 +120,7 @@ export default async function RaceDetailPage({ params }: Props) {
                 { icon: 'pin', text: placeLabel(race) },
                 { icon: 'calendar', text: race.ended ? '開催終了' : `${race.month}月開催` },
                 { icon: SPORT_ICONS[race.sport], text: sportLabel },
-                ...(distance ? [{ icon: 'ruler', text: distance }] : []),
+                ...(race.distance ? [{ icon: 'ruler', text: race.distance }] : []),
               ] as { icon: IconName; text: string }[]).map((tag) => (
                 <li key={tag.text} className="flex items-center gap-2 text-sm font-bold text-ink">
                   <Icon name={tag.icon} />
@@ -130,7 +129,7 @@ export default async function RaceDetailPage({ params }: Props) {
               ))}
             </ul>
 
-            <p className="text-base text-ink leading-relaxed max-w-2xl">{race.description}</p>
+            {race.description && <p className="text-base text-ink leading-relaxed max-w-2xl">{race.description}</p>}
 
             {race.ended ? (
               <EndedNotice ended={race.ended} />

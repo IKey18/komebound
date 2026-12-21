@@ -1,0 +1,22 @@
+{
+  "id": "taipei-marathon",
+  "name": "Taipei Marathon",
+  "nameJa": "台北マラソン",
+  "discipline": "road-running",
+  "website": "https://www.taipeicitymarathon.com/",
+  "place": { "country": "Taiwan", "city": "Taipei", "cityJa": "台北", "coords": [121.56, 25.04] },
+  "month": 12,
+  "basics": { "status": "unverified", "note": "出典を記録する前から載せていた内容" },
+  "description": "台北市政府前を発着する12月の都市型マラソン。フライト約3〜4時間・時差1時間の近場遠征。",
+  "tagline": "Weekend Abroad",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1609147110688-83b5fd1288e8",
+    "page": "qhu2nFWqVEU",
+    "author": "Vas",
+    "place": "台北の街並みと台北101"
+  },
+  "order": 51,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": []
+}

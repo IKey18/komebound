@@ -1,0 +1,49 @@
+{
+  "id": "honolulu-marathon",
+  "name": "Honolulu Marathon",
+  "nameJa": "ホノルルマラソン",
+  "discipline": "road-running",
+  "website": "https://www.honolulumarathon.org/",
+  "place": {
+    "country": "USA",
+    "city": "Honolulu, Hawaii",
+    "cityJa": "ハワイ州ホノルル",
+    "coords": [-157.86, 21.31],
+    "timeZone": "Pacific/Honolulu"
+  },
+  "month": 12,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.honolulumarathon.org/",
+    "checkedOn": "2026-12-21"
+  },
+  "description": "制限時間なし・初心者歓迎の南国マラソン。日本人参加者最多の海外大会。",
+  "tagline": "Aloha Run",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1507876466758-bc54f384809c",
+    "page": "VxFQCqaI7pk",
+    "author": "AussieActive",
+    "place": "ホノルルのワイキキビーチとダイヤモンドヘッド"
+  },
+  "order": 43,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-12" },
+        "source": "https://www.honolulumarathon.org/",
+        "checkedOn": "2026-12-21"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.honolulumarathon.org/",
+        "checkedOn": "2026-12-21"
+      },
+      "pages": { "race": "https://www.honolulumarathon.org/" }
+    }
+  ]
+}

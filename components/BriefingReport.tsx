@@ -8,7 +8,6 @@ import { buildJetLagPlan } from '@/lib/jetlag-plan';
 import { criticalItems, stepProgress, withDeparture, withEntryDeadline } from '@/lib/plan-view';
 import { addDays, buildPrepTimeline } from '@/lib/prep-timeline';
 import { checkPlanRace, RaceIssue, raceSite } from '@/lib/race-check';
-import { distanceLabel } from '@/lib/race-filter';
 import { safeHttpUrl } from '@/lib/safe-url';
 import { plainTitle } from '@/lib/text';
 import { Briefing, BRIEFING_PHASES, RegistrationStatus, SECTION_TITLES, SPORT_LABELS } from '@/lib/types';
@@ -158,7 +157,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
     ...(placeText ? [{ icon: 'pin' as const, text: placeText }] : []),
     {
       icon: SPORT_ICONS[sport],
-      text: [SPORT_LABELS[sport], race && race.sport === sport ? distanceLabel(race) : ''].filter(Boolean).join(' '),
+      text: [SPORT_LABELS[sport], race?.sport === sport && race.distance].filter(Boolean).join(' '),
     },
     ...(input?.departureCity
       ? [{ icon: 'plane' as const, text: `${input.departureCity}発${departure ? `・${shortDate(departure)}出発予定` : ''}` }]

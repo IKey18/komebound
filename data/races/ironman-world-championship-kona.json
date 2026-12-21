@@ -1,0 +1,73 @@
+{
+  "id": "ironman-world-championship-kona",
+  "name": "IRONMAN World Championship",
+  "nameJa": "アイアンマン世界選手権",
+  "aliases": ["IMWC"],
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-world-championship-kona",
+  "place": {
+    "country": "USA",
+    "city": "Kona, Hawaii",
+    "cityJa": "ハワイ島コナ",
+    "coords": [-155.99, 19.64],
+    "timeZone": "Pacific/Honolulu"
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-world-championship-kona",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "トライアスロンの聖地コナ。各IRONMANで予選通過したエリートだけが立つ世界最高峰の舞台。",
+  "tagline": "The Pilgrimage",
+  "badge": "WC",
+  "order": 1,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは起伏あり" }],
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高31℃・最低24℃" }],
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均26℃" }],
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-09" },
+        "source": "https://www.ironman.com/races/im-world-championship-kona",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["qualification"] },
+        "source": "https://www.ironman.com/races/im-world-championship-kona",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im-world-championship-kona" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "IRONMANの各大会で出場枠を獲得した選手だけが出場できる" }],
+          "source": "https://www.ironman.com/races/im-world-championship-kona",
+          "checkedOn": "2026-12-18"
+        }
+      }
+    }
+  ]
+}

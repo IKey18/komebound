@@ -1,0 +1,23 @@
+{
+  "id": "ironman-world-championship-nice",
+  "name": "IRONMAN World Championship Nice",
+  "nameJa": "アイアンマン世界選手権ニース",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-world-championship-nice",
+  "place": { "country": "France", "city": "Nice", "cityJa": "ニース", "coords": [7.27, 43.7] },
+  "month": 9,
+  "basics": { "status": "unverified", "note": "終了した大会。自身の公式ページは無い" },
+  "description": "2023年から2025年まで、コナと男女の会場を入れ替えながら開かれた世界選手権。",
+  "tagline": "Côte d’Azur Championship",
+  "badge": "WC",
+  "order": 2,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "editions": [],
+  "ended": {
+    "note": "ニースでの世界選手権は2025年が最後でした。2026年からは、男女ともハワイ島コナで同じ日に開催されています。",
+    "source": "https://www.ironman.com/races/im-world-championship-kona",
+    "checkedOn": "2026-12-18",
+    "successor": "ironman-world-championship-kona"
+  }
+}

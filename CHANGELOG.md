@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — Race database (Phase 7C)
+
+- One file per race in `data/races/`, with what stays the same, each year's edition and the entry
+  requirements kept apart. Every date, entry state and requirement says where and when it was read,
+  and "not checked" is never the same as "there is none". All 56 races moved over; their URLs,
+  search, filters, map and plans work as before
+- `npm run races`: checks the data, lists what to look up next, imports CSV or JSON after showing
+  the difference, takes an import back, and finds dead links
+- An import never replaces what an official page confirmed with something weaker or older, and
+  writes nothing at all when one entry is wrong
+- UTMB is shown as about 170 km, as on its own page; it said 171 km
+- The race list shows the first 60 races and a button for 60 more, so it stays quick with a
+  thousand races. All 54 open races still fit on the first screen, and every race page is in the
+  sitemap
+
 ## Unreleased — Quality evaluation and cost control (Phase 7B)
 
 ### Spending limits

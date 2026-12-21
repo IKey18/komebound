@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import Link from 'next/link';
 import { Race } from '@/lib/races';
-import { BADGE_LABELS, distanceLabel } from '@/lib/race-filter';
+import { BADGE_LABELS } from '@/lib/race-filter';
 import { placeLabel } from '@/lib/race-places';
 import { RaceTravel, raceTravel, typicalRaceDate } from '@/lib/travel';
 import { SPORT_LABELS } from '@/lib/types';
@@ -35,7 +35,7 @@ function RaceRow({ race }: { race: Race }) {
   const offset = travel.jetLag?.offsetHours;
   const badge = race.badge && BADGE_LABELS[race.badge];
   // Skipped where the name or the description already says it.
-  const said = `${race.nameJa}${race.description}`;
+  const said = `${race.nameJa}${race.description ?? ''}`;
   const note = badge && !said.includes(badge) && !said.includes('World Marathon Majors') ? badge : undefined;
   const abroad = race.country !== 'Japan';
 
@@ -69,7 +69,7 @@ function RaceRow({ race }: { race: Race }) {
             <Icon name={SPORT_ICONS[race.sport]} size={16} />
             {SPORT_LABELS[race.sport]}
           </p>
-          <p className="font-bold text-ink">{distanceLabel(race)}</p>
+          <p className="font-bold text-ink">{race.distance}</p>
         </div>
 
         <dl className="flex flex-wrap gap-x-4 text-sm leading-6 tabular-nums md:block md:leading-7">

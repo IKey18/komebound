@@ -1,0 +1,56 @@
+{
+  "id": "western-states-100",
+  "name": "Western States 100",
+  "nameJa": "ウエスタンステーツ100",
+  "discipline": "trail-running",
+  "website": "https://www.wser.org/",
+  "place": {
+    "country": "USA",
+    "city": "Olympic Valley – Auburn, CA",
+    "cityJa": "カリフォルニア州オリンピックバレー〜オーバーン",
+    "coords": [-120.24, 39.2],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://www.wser.org/", "checkedOn": "2026-12-21" },
+  "description": "世界最古の100マイルトレイルレース。出走は抽選で倍率が非常に高い。高温の渓谷区間が最大の難所。",
+  "tagline": "Silver Buckle",
+  "order": 55,
+  "events": [
+    {
+      "id": "100m",
+      "name": "100マイル",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "distanceText": "100mi (161km)"
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-26", "end": "2027-06-27" },
+        "source": "https://www.wser.org/",
+        "checkedOn": "2026-12-21"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["qualification", "lottery"] },
+        "source": "https://www.wser.org/",
+        "checkedOn": "2026-12-21",
+        "note": "抽選は2026年12月5日に終了"
+      },
+      "pages": { "race": "https://www.wser.org/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "直近1年以内に、指定の予選大会（100km以上）を完走していること" }],
+          "source": "https://www.wser.org/",
+          "checkedOn": "2026-12-21",
+          "note": "抽選は2026年12月5日に終了"
+        }
+      }
+    }
+  ]
+}

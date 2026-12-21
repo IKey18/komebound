@@ -1,0 +1,25 @@
+{
+  "id": "nyc-marathon",
+  "name": "New York City Marathon",
+  "nameJa": "ニューヨークシティマラソン",
+  "aliases": ["NYCマラソン"],
+  "discipline": "road-running",
+  "series": ["wmm"],
+  "website": "https://www.nyrr.org/tcsnycmarathon",
+  "place": { "country": "USA", "city": "New York", "cityJa": "ニューヨーク", "coords": [-74.01, 40.71] },
+  "month": 11,
+  "basics": { "status": "unverified", "note": "出典を記録する前から載せていた内容" },
+  "description": "世界最大のマラソン。5区横断、観客200万人。お祭り感とタフな起伏で人気。",
+  "tagline": "Five Boroughs",
+  "badge": "WMM",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1467521335787-2f0fc0f0e9a0",
+    "page": "-sQ4FsomXEs",
+    "author": "Alexander Rotker",
+    "place": "ニューヨークのブルックリン橋"
+  },
+  "order": 41,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": []
+}

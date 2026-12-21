@@ -9,40 +9,9 @@ import {
   typicalRaceDate,
 } from './travel';
 import { RACES } from './races';
-import { RACE_COORDS } from './race-coords';
-import { COUNTRIES } from './countries';
 import { buildPrepTimeline } from './prep-timeline';
 
 const race = (slug: string) => RACES.find((r) => r.slug === slug)!;
-
-describe('directory data', () => {
-  it('every race has coordinates, country info and a valid time zone', () => {
-    for (const r of RACES) {
-      expect(RACE_COORDS[r.slug] ?? r.coords, r.slug).toBeDefined();
-      expect(COUNTRIES[r.country], r.country).toBeDefined();
-      const t = raceTravel(r, new Date('2027-06-15T00:00:00Z'));
-      expect(t.timeZone, r.slug).toBeDefined();
-      expect(() => new Intl.DateTimeFormat('en', { timeZone: t.timeZone })).not.toThrow();
-    }
-  });
-
-  it('slugs are unique and official sites are https', () => {
-    expect(new Set(RACES.map((r) => r.slug)).size).toBe(RACES.length);
-    for (const r of RACES) expect(r.website, r.slug).toMatch(/^https:\/\//);
-  });
-});
-
-/** Rough country boxes [west, south, east, north]: enough to catch a swapped or stale point. */
-const BOXES: Record<string, [number, number, number, number]> = {
-  Philippines: [116, 4, 127, 21],
-  'South Africa': [16, -35, 33, -22],
-  Japan: [122, 24, 146, 46],
-  France: [-5, 41, 10, 51],
-  Austria: [9, 46, 17, 49],
-  Australia: [113, -44, 154, -10],
-  Brazil: [-74, -34, -34, 5],
-  Singapore: [103.5, 1.1, 104.1, 1.5],
-};
 
 describe('races whose details were corrected in December 2026', () => {
   it.each([
@@ -56,29 +25,6 @@ describe('races whose details were corrected in December 2026', () => {
     ['hyrox-singapore', 5, 'Singapore'],
   ])('%s is in month %i at %s', (slug, month, city) => {
     expect(race(slug)).toMatchObject({ month, city });
-  });
-
-  it('month label and number agree everywhere', () => {
-    const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    for (const r of RACES) expect(r.monthLabel, r.slug).toBe(labels[r.month - 1]);
-  });
-
-  it('map points lie in the country they belong to', () => {
-    for (const r of RACES) {
-      const box = BOXES[r.country];
-      if (!box) continue;
-      const [lon, lat] = (RACE_COORDS[r.slug] ?? r.coords)!;
-      expect(lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3], `${r.slug} ${lon},${lat}`).toBe(true);
-    }
-  });
-
-  it('the clock at each race fits its longitude', () => {
-    const winter = new Date('2027-01-15T00:00:00Z');
-    for (const r of RACES) {
-      const [lon] = (RACE_COORDS[r.slug] ?? r.coords)!;
-      const utcOffset = hoursFromJapan(raceTravel(r, winter).timeZone!, winter) + 9;
-      expect(Math.abs(utcOffset - lon / 15), r.slug).toBeLessThan(3.1);
-    }
   });
 
   it('an ended race says so, with a source, and points at a race that is still held', () => {

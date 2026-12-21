@@ -1,0 +1,66 @@
+{
+  "id": "ironman-western-australia",
+  "name": "IRONMAN Western Australia",
+  "nameJa": "アイアンマン・西オーストラリア",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-western-australia",
+  "place": {
+    "country": "Australia",
+    "city": "Busselton",
+    "cityJa": "バッセルトン",
+    "coords": [115.34, -33.66],
+    "timeZone": "Australia/Perth"
+  },
+  "month": 12,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-western-australia",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "バッセルトンの長大ジェッティスイムとフラットバイク。世界最速級コースの一つ。",
+  "tagline": "World’s Fastest?",
+  "order": 30,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湾、バイクは平坦、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-western-australia",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高22℃・最低16℃" }],
+      "source": "https://www.ironman.com/races/im-western-australia",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均20℃" }],
+      "source": "https://www.ironman.com/races/im-western-australia",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-05" },
+        "source": "https://www.ironman.com/races/im-western-australia",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-western-australia",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-western-australia",
+        "entry": "https://www.ironman.com/races/im-western-australia/register"
+      }
+    }
+  ]
+}

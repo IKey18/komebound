@@ -1,0 +1,59 @@
+{
+  "id": "ironman-barcelona",
+  "name": "IRONMAN Barcelona",
+  "nameJa": "アイアンマン・バルセロナ",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-barcelona",
+  "place": { "country": "Spain", "city": "Calella", "cityJa": "バルセロナ近郊カレリャ", "coords": [2.66, 41.62] },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-barcelona",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "バルセロナ近郊カレーラ。海岸沿いフラット、エイドの食事も豊富、ヨーロッパ屈指の人気。",
+  "order": 24,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-barcelona",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高25℃・最低12℃" }],
+      "source": "https://www.ironman.com/races/im-barcelona",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均22℃" }],
+      "source": "https://www.ironman.com/races/im-barcelona",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-03" },
+        "source": "https://www.ironman.com/races/im-barcelona",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-barcelona",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-barcelona",
+        "entry": "https://www.ironman.com/races/im-barcelona/register"
+      }
+    }
+  ]
+}

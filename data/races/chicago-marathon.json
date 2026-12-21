@@ -1,0 +1,49 @@
+{
+  "id": "chicago-marathon",
+  "name": "Chicago Marathon",
+  "nameJa": "シカゴマラソン",
+  "discipline": "road-running",
+  "series": ["wmm"],
+  "website": "https://www.chicagomarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Chicago",
+    "cityJa": "シカゴ",
+    "coords": [-87.63, 41.88],
+    "timeZone": "America/Chicago"
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://www.chicagomarathon.com/", "checkedOn": "2026-12-21" },
+  "description": "高速フラットなWMMの一つ。秋の気候もPB向け、日本人参加者多数。",
+  "tagline": "Flat & Fast",
+  "badge": "WMM",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1763580929697-89f582c99e11",
+    "page": "66tN94LR_4E",
+    "author": "jewad alnabi",
+    "place": "秋のシカゴの街並み"
+  },
+  "order": 42,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "name": "Bank of America Chicago Marathon",
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-10" },
+        "source": "https://www.chicagomarathon.com/",
+        "checkedOn": "2026-12-21"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed" },
+        "source": "https://www.chicagomarathon.com/",
+        "checkedOn": "2026-12-21",
+        "note": "一般の申込は終了。公式のチャリティ枠とツアー枠の案内あり"
+      },
+      "pages": { "race": "https://www.chicagomarathon.com/" }
+    }
+  ]
+}

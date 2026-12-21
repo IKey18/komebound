@@ -1,0 +1,49 @@
+{
+  "id": "berlin-marathon",
+  "name": "Berlin Marathon",
+  "nameJa": "ベルリンマラソン",
+  "formerNames": ["BMW Berlin Marathon"],
+  "discipline": "road-running",
+  "series": ["wmm"],
+  "organizer": "SCC EVENTS",
+  "website": "https://www.generali-berlin-marathon.com/",
+  "place": { "country": "Germany", "city": "Berlin", "cityJa": "ベルリン", "coords": [13.41, 52.52] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.generali-berlin-marathon.com/en/",
+    "checkedOn": "2026-12-21"
+  },
+  "description": "世界記録量産の超高速コース。Abbott World Marathon Majorsの一角、PB狙いの定番。",
+  "tagline": "Chase the WR",
+  "badge": "WMM",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1552553302-9211bf7f7053",
+    "page": "TK5I5L5JGxY",
+    "author": "Adam Vradenburg",
+    "place": "ベルリンの森を抜ける大通りとテレビ塔"
+  },
+  "order": 38,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": [
+    {
+      "year": 2027,
+      "name": "GENERALI BERLIN-MARATHON",
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-26" },
+        "source": "https://www.generali-berlin-marathon.com/en/",
+        "checkedOn": "2026-12-21"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery"] },
+        "source": "https://www.generali-berlin-marathon.com/en/",
+        "checkedOn": "2026-12-18",
+        "note": "抽選は終了。チャリティ枠と旅行会社の枠の案内あり"
+      },
+      "pages": { "race": "https://www.generali-berlin-marathon.com/en/" }
+    }
+  ]
+}

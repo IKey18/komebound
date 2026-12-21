@@ -1,0 +1,28 @@
+{
+  "id": "gold-coast-marathon",
+  "name": "Gold Coast Marathon",
+  "nameJa": "ゴールドコーストマラソン",
+  "discipline": "road-running",
+  "website": "https://goldcoastmarathon.com.au/",
+  "place": {
+    "country": "Australia",
+    "city": "Gold Coast",
+    "cityJa": "ゴールドコースト",
+    "coords": [153.43, -28],
+    "timeZone": "Australia/Brisbane"
+  },
+  "month": 7,
+  "basics": { "status": "unverified", "note": "出典を記録する前から載せていた内容" },
+  "description": "南半球の冬・7月開催で涼しく、海沿いのフラットなコースで記録が出やすい。日本人参加者も多い定番の海外マラソン。",
+  "tagline": "Run the Coast",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1626070191915-0ae0d9089132",
+    "page": "DXj9NTl_LGE",
+    "author": "City of Gold Coast",
+    "place": "オーストラリア・ゴールドコーストの海岸"
+  },
+  "order": 47,
+  "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
+  "editions": []
+}

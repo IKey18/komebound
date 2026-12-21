@@ -1,0 +1,66 @@
+{
+  "id": "ironman-california",
+  "name": "IRONMAN California",
+  "nameJa": "アイアンマン・カリフォルニア",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-california",
+  "place": {
+    "country": "USA",
+    "city": "Sacramento",
+    "cityJa": "カリフォルニア州サクラメント",
+    "coords": [-121.49, 38.58],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-california",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "サクラメントを舞台にしたフラット高速の西海岸大会。比較的新しいIRONMAN。",
+  "order": 10,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは川、バイクは平坦、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-california",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高23℃・最低8℃" }],
+      "source": "https://www.ironman.com/races/im-california",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均18℃" }],
+      "source": "https://www.ironman.com/races/im-california",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-24" },
+        "source": "https://www.ironman.com/races/im-california",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-california",
+        "checkedOn": "2026-12-18",
+        "note": "一般枠は売り切れ。公式ページに特別枠の案内あり"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-california",
+        "entry": "https://www.ironman.com/races/im-california/register"
+      }
+    }
+  ]
+}

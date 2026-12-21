@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { PAGE_SIZE } from '../lib/race-filter';
 import { ACTIVE_RACES } from '../lib/races';
 import {
   expect,
@@ -174,9 +175,12 @@ test.describe('pages', () => {
     await expect(page.getByLabel(/レース名/)).toHaveValue('パリマラソン');
   });
 
-  test('races: every race is in the HTML without JavaScript', async ({ request }) => {
+  test('races: the first rows are in the HTML without JavaScript, every race in the sitemap', async ({ request }) => {
     const html = await (await request.get('/races')).text();
-    for (const race of ACTIVE_RACES) expect(html, race.slug).toContain(`href="/races/${race.slug}"`);
+    const linked = ACTIVE_RACES.filter((race) => html.includes(`href="/races/${race.slug}"`));
+    expect(linked).toHaveLength(Math.min(ACTIVE_RACES.length, PAGE_SIZE));
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    for (const race of ACTIVE_RACES) expect(sitemap, race.slug).toContain(`/races/${race.slug}</loc>`);
   });
 
   test('races: world map shows every race and follows the filters', async ({ page }) => {

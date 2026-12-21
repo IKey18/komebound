@@ -1,0 +1,65 @@
+{
+  "id": "ironman-lake-placid",
+  "name": "IRONMAN Lake Placid",
+  "nameJa": "アイアンマン・レイクプラシッド",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-lake-placid",
+  "place": {
+    "country": "USA",
+    "city": "Lake Placid, NY",
+    "cityJa": "ニューヨーク州レイクプラシッド",
+    "coords": [-73.98, 44.28]
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-lake-placid",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "IRONMAN北米最古参の一つ。アディロンダック山中の伝統大会、コナ予選としても人気。",
+  "order": 4,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは坂が多い、ランは起伏あり" }],
+      "source": "https://www.ironman.com/races/im-lake-placid",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高24℃・最低10℃" }],
+      "source": "https://www.ironman.com/races/im-lake-placid",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均22℃" }],
+      "source": "https://www.ironman.com/races/im-lake-placid",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-25" },
+        "source": "https://www.ironman.com/races/im-lake-placid",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-lake-placid",
+        "checkedOn": "2026-12-18",
+        "note": "一般枠は売り切れ。公式ページに特別枠の案内あり"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-lake-placid",
+        "entry": "https://www.ironman.com/races/im-lake-placid/register"
+      }
+    }
+  ]
+}

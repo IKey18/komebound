@@ -1,0 +1,60 @@
+{
+  "id": "ironman-south-hokkaido",
+  "name": "IRONMAN Japan South Hokkaido",
+  "nameJa": "アイアンマン・ジャパン 南北海道",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-south-hokkaido",
+  "place": { "country": "Japan", "city": "Hokkaido", "cityJa": "北海道", "coords": [140.74, 41.79] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-south-hokkaido",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "国内開催のフルディスタンスIRONMAN。海外勢も集まる夏の北海道の祭典。",
+  "tagline": "Made in Japan",
+  "order": 32,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-south-hokkaido",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高27℃・最低16℃" }],
+      "source": "https://www.ironman.com/races/im-south-hokkaido",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均22℃" }],
+      "source": "https://www.ironman.com/races/im-south-hokkaido",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-12" },
+        "source": "https://www.ironman.com/races/im-south-hokkaido",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-south-hokkaido",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-south-hokkaido",
+        "entry": "https://www.ironman.com/races/im-south-hokkaido/register"
+      }
+    }
+  ]
+}

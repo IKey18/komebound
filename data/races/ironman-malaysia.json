@@ -1,0 +1,81 @@
+{
+  "id": "ironman-malaysia",
+  "name": "IRONMAN Malaysia",
+  "nameJa": "アイアンマン・マレーシア",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-malaysia",
+  "place": { "country": "Malaysia", "city": "Langkawi", "cityJa": "ランカウイ", "coords": [99.81, 6.35] },
+  "month": 11,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-malaysia",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "ランカウイ島、熱帯のタフ環境とジャングルバイク。アジア有数のチャレンジング大会。",
+  "photo": {
+    "license": "Unsplash",
+    "image": "1669812849320-283db1bf8216",
+    "page": "M_JGvTZUFTY",
+    "author": "Simon Wiedensohler",
+    "place": "マレーシア・ランカウイ島の山とスカイブリッジ"
+  },
+  "order": 33,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクは坂が多い、ランは平坦" }],
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高31℃・最低25℃" }],
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均28℃" }],
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-20" },
+        "source": "https://www.ironman.com/races/im-malaysia",
+        "checkedOn": "2026-12-18",
+        "note": "当初の11月21日から、潮の状況により20日へ変更"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-malaysia",
+        "checkedOn": "2026-12-18"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-malaysia",
+        "entry": "https://www.ironman.com/races/im-malaysia/register"
+      },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "大会当日に18歳以上" }],
+          "source": "https://www.ironman.com/races/im-malaysia/register",
+          "checkedOn": "2026-12-18"
+        },
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要" }],
+          "source": "https://www.ironman.com/races/im-malaysia/register",
+          "checkedOn": "2026-12-18"
+        }
+      }
+    }
+  ]
+}

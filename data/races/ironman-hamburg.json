@@ -1,0 +1,60 @@
+{
+  "id": "ironman-hamburg",
+  "name": "IRONMAN Hamburg",
+  "nameJa": "アイアンマン・ハンブルク",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/im-hamburg",
+  "place": { "country": "Germany", "city": "Hamburg", "cityJa": "ハンブルク", "coords": [10, 53.55] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.ironman.com/races/im-hamburg",
+    "checkedOn": "2026-12-18"
+  },
+  "description": "市街地を駆け抜けるアーバンIRONMAN。観客動員数の多い欧州人気レース。",
+  "order": 13,
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクは平坦、ランは起伏あり" }],
+      "source": "https://www.ironman.com/races/im-hamburg",
+      "checkedOn": "2026-12-18"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は最高20℃・最低10℃" }],
+      "source": "https://www.ironman.com/races/im-hamburg",
+      "checkedOn": "2026-12-18"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安は平均21℃" }],
+      "source": "https://www.ironman.com/races/im-hamburg",
+      "checkedOn": "2026-12-18"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-06" },
+        "source": "https://www.ironman.com/races/im-hamburg",
+        "checkedOn": "2026-12-18"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://www.ironman.com/races/im-hamburg",
+        "checkedOn": "2026-12-18",
+        "note": "一般枠は売り切れ。公式ページに特別枠の案内あり"
+      },
+      "pages": {
+        "race": "https://www.ironman.com/races/im-hamburg",
+        "entry": "https://www.ironman.com/races/im-hamburg/register"
+      }
+    }
+  ]
+}

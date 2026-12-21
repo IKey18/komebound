@@ -7,8 +7,6 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { Race } from '@/lib/races';
 import Flag from './Flag';
-import { RACE_COORDS } from '@/lib/race-coords';
-import { distanceLabel } from '@/lib/race-filter';
 import { placeLabel } from '@/lib/race-places';
 import { Sport, SPORT_LABELS } from '@/lib/types';
 import Icon, { SPORT_ICONS } from './ui/Icon';
@@ -64,17 +62,12 @@ function countIcon(count: number): L.DivIcon {
 // Auto-fit bounds to all races on mount
 function FitBounds({ races }: { races: Race[] }) {
   const map = useMap();
-  const slugKey = races.map((r) => r.slug).join(',');
   useEffect(() => {
-    const points = slugKey
-      .split(',')
-      .map((slug) => RACE_COORDS[slug])
-      .filter(Boolean)
-      .map(([lng, lat]) => [lat, lng] as [number, number]);
+    const points = races.map(({ coords: [lng, lat] }) => [lat, lng] as [number, number]);
     if (points.length > 0) {
       map.fitBounds(points, { padding: [40, 40], maxZoom: 4 });
     }
-  }, [map, slugKey]);
+  }, [map, races]);
   return null;
 }
 
@@ -83,13 +76,12 @@ interface Props {
 }
 
 export default function WorldMapInner({ races }: Props) {
-  const placed = races.filter((r) => RACE_COORDS[r.slug]);
   // Races in the same city share one marker; stacked markers would hide all but the top one.
   const cities: Race[][] = [];
-  for (const race of placed) {
-    const [lng, lat] = RACE_COORDS[race.slug];
+  for (const race of races) {
+    const [lng, lat] = race.coords;
     const city = cities.find(([first]) => {
-      const [lng0, lat0] = RACE_COORDS[first.slug];
+      const [lng0, lat0] = first.coords;
       return Math.abs(lng - lng0) < 0.2 && Math.abs(lat - lat0) < 0.2;
     });
     if (city) city.push(race);
@@ -119,10 +111,10 @@ export default function WorldMapInner({ races }: Props) {
           />
           {/* Popups open upwards, so the bottom corner stays clear of them. */}
           <ZoomControl position="bottomleft" />
-          <FitBounds races={placed} />
+          <FitBounds races={races} />
 
           {cities.map((group) => {
-            const [lng, lat] = RACE_COORDS[group[0].slug];
+            const [lng, lat] = group[0].coords;
             return (
               <Marker
                 key={group.map((r) => r.slug).join(',')}
@@ -179,7 +171,7 @@ function MapRace({ race }: { race: Race }) {
           <Icon name={SPORT_ICONS[race.sport]} size={16} />
           {SPORT_LABELS[race.sport]}
         </span>
-        <span>{distanceLabel(race)}</span>
+        <span>{race.distance}</span>
       </div>
       <div className="mt-3 flex gap-1.5">
         <Link href={`/races/${race.slug}`} className={`${button('primary', 'sm')} flex-1 !px-2 !text-ink`}>

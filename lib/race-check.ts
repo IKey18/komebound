@@ -1,7 +1,7 @@
 import { parseDay, todayInJapan } from './day';
 import { classifySources } from './plan-view';
 import { searchKey } from './race-filter';
-import { countryLabel, PLACE_JA, placeLabel } from './race-places';
+import { countryLabel, placeLabel } from './race-places';
 import { Race } from './races';
 import { findRaceByName, RaceTravel, raceTravel, typicalRaceDate } from './travel';
 import { Briefing } from './types';
@@ -46,7 +46,7 @@ const meaningful = (key: string) => key.length >= (/[^\x00-\x7f]/.test(key) ? 2 
 /** Towns of the entry: "Durban – Pietermaritzburg" is two, "Kona, Hawaii" is Kona. */
 function townKeys(race: Race): string[] {
   const local = race.city.split(',')[0].split('–');
-  return [...local, ...(PLACE_JA[race.slug] ?? '').split('〜')].map(searchKey).filter(meaningful);
+  return [...local, ...race.cityJa.split('〜')].map(searchKey).filter(meaningful);
 }
 
 /** Whether `venue`, written as "Town, Region, Country", is the town in the directory. */
@@ -136,7 +136,7 @@ export function checkPlanRace(briefing: Briefing): PlanRace {
     race,
     ...dates,
     placeText: moved ? '開催地は要確認' : placeLabel(race),
-    booking: moved ? undefined : { label: PLACE_JA[race.slug] ?? race.city, query: bookingQuery(race) },
+    booking: moved ? undefined : { label: race.cityJa, query: bookingQuery(race) },
     travel: !moved
       ? full
       : // Entry rules, money and plugs depend on the country only.
