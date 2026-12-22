@@ -1,0 +1,58 @@
+{
+  "id": "athens-marathon",
+  "name": "Athens Marathon. The Authentic",
+  "nameJa": "アテネ・クラシック・マラソン",
+  "aliases": ["アテネ・マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.athensauthenticmarathon.gr/",
+  "place": { "country": "Greece", "city": "Athens", "cityJa": "アテネ", "coords": [23.74, 37.97] },
+  "month": 11,
+  "basics": {
+    "status": "reported",
+    "source": "https://marathon-index.com/races/athens-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "マラトンの町から、1896年の五輪会場パナシナイコ競技場まで。マラソンの起源のコースを走る。",
+  "tagline": "The original course",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://marathon-index.com/races/athens-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "11月の平均は最高19℃、最低12℃ほど" }],
+      "source": "https://marathon-index.com/races/athens-marathon/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2026-11-08" },
+        "source": "https://marathon-index.com/races/athens-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.athensauthenticmarathon.gr/" },
+      "facts": {
+        "cutoff": {
+          "status": "reported",
+          "value": [{ "text": "8時間" }],
+          "source": "https://marathon-index.com/races/athens-marathon/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "challenge-xiamen",
+  "name": "Challenge Xiamen",
+  "nameJa": "チャレンジ・厦門",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-xiamen/",
+  "place": { "country": "China", "city": "Xiamen", "cityJa": "厦門（アモイ）", "coords": [118.089, 24.48] },
+  "month": 11,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-xiamen/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "海沿いの専用道路を使う、平坦なバイクコース。",
+  "tagline": "Garden city",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-xiamen/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "olympic",
+      "name": "スタンダード",
+      "format": "triathlon-olympic",
+      "distanceKm": 51.5,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-xiamen/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは入り江、バイクの累積標高は約183m、ランは約48m" }],
+      "source": "https://challengefamily.com/races/challenge-xiamen/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約22℃" }],
+      "source": "https://challengefamily.com/races/challenge-xiamen/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約20℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-xiamen/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-06" },
+        "source": "https://challengefamily.com/races/challenge-xiamen/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://challengefamily.com/races/challenge-xiamen/" }
+    }
+  ]
+}

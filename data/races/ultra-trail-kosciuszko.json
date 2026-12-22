@@ -1,0 +1,111 @@
+{
+  "id": "ultra-trail-kosciuszko",
+  "name": "Ultra-Trail Kosciuszko by UTMB",
+  "nameJa": "ウルトラトレイル・コジオスコ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://kosciuszko.utmb.world/",
+  "place": {
+    "country": "Australia",
+    "city": "Thredbo, New South Wales",
+    "cityJa": "スレドボ（ニューサウスウェールズ州）",
+    "coords": [148.311, -36.499],
+    "timeZone": "Australia/Sydney"
+  },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://kosciuszko.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "オーストラリア大陸の最高峰コジオスコの山域を走る。",
+  "tagline": "Australia’s rooftop",
+  "events": [
+    {
+      "id": "161k",
+      "name": "KosciMiler",
+      "format": "trail-ultra",
+      "distanceKm": 160.5,
+      "climbM": 4731,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kosciuszko.utmb.world/races/kosci-miler",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "106k",
+      "name": "Kosci100",
+      "format": "trail-ultra",
+      "distanceKm": 105.6,
+      "climbM": 2973,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kosciuszko.utmb.world/races/kosci-100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "Kosci50",
+      "format": "trail-ultra",
+      "distanceKm": 50.3,
+      "climbM": 1355,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kosciuszko.utmb.world/races/kosci-50",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "33k",
+      "name": "Kosci30",
+      "format": "trail-short",
+      "distanceKm": 33,
+      "climbM": 596,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kosciuszko.utmb.world/races/kosci-30",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-11-25",
+          "end": "2027-11-27",
+          "byEvent": { "161k": "2027-11-26", "106k": "2027-11-26", "50k": "2027-11-25", "33k": "2027-11-25" }
+        },
+        "source": "https://kosciuszko.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet" },
+        "source": "https://kosciuszko.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://kosciuszko.utmb.world/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で写真つき身分証（海外からはパスポート）を提示する" }],
+          "source": "https://kosciuszko.utmb.world/runners/entry-info",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://kosciuszko.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "KosciMiler：36時間、Kosci100：28時間、Kosci50：13時間30分、Kosci30：7時間30分" }],
+          "source": "https://kosciuszko.utmb.world/races/kosci-miler",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

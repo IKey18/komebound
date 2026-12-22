@@ -1,0 +1,86 @@
+{
+  "id": "anchorage-mayors-marathon",
+  "name": "Anchorage Mayor’s Marathon",
+  "nameJa": "アンカレジ・メイヤーズ・マラソン",
+  "aliases": ["Mayor’s Midnight Sun Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.anchoragemayorsmarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Anchorage",
+    "cityJa": "アンカレジ",
+    "coords": [-149.9, 61.22],
+    "timeZone": "America/Anchorage"
+  },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.anchoragemayorsmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "夏至のころ、日の長いアラスカを走る。",
+  "tagline": "Alaskan solstice",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.anchoragemayorsmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.anchoragemayorsmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-19" },
+        "source": "https://www.anchoragemayorsmarathon.com/Race/Register/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.anchoragemayorsmarathon.com/Race/Register/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 104, "currency": "USD" }, { "amount": 84, "currency": "USD", "event": "half" }],
+        "source": "https://www.anchoragemayorsmarathon.com/Race/Register/",
+        "checkedOn": "2026-12-23",
+        "note": "2026年12月31日まで"
+      },
+      "pages": { "race": "https://www.anchoragemayorsmarathon.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは15歳以上" }],
+          "source": "https://www.anchoragemayorsmarathon.com/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは15時まで（7時30分スタート）" }],
+          "source": "https://www.anchoragemayorsmarathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

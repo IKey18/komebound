@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { countryInfo } from '../lib/countries';
+import { readRaceFiles } from './files';
 import type { RaceRecord } from '../lib/race-data/schema';
 import { checkRaces, findTwin } from './rules';
 import { syntheticRace, syntheticRaces } from './synthetic';
@@ -155,6 +157,15 @@ describe('copies', () => {
     expect(findTwin({ ...a, heldWith: [near.id] }, near)).toBeUndefined();
     expect(findTwin(a, { ...near, ended: { note: '終了', source: 'https://x.example/', checkedOn: TODAY } })).toBeUndefined();
   });
+});
+
+it('lists a race in a country without travel facts, once the time zone is known', () => {
+  const malta = readRaceFiles().get('malta-marathon') as RaceRecord;
+  const errors = (place: RaceRecord['place']) =>
+    checkRaces(new Map([[malta.id, { ...malta, place } as unknown]]), '2026-12-23').problems.filter((p) => p.level === 'error');
+  expect(countryInfo('Malta')).toBeUndefined();
+  expect(errors(malta.place)).toEqual([]);
+  expect(errors({ ...malta.place, timeZone: undefined })).toHaveLength(1);
 });
 
 describe('a thousand synthetic races', () => {

@@ -1,0 +1,62 @@
+{
+  "id": "norseman",
+  "name": "Norseman Xtreme Triathlon",
+  "nameJa": "ノースマン",
+  "aliases": ["NXTRI"],
+  "discipline": "triathlon",
+  "website": "https://nxtri.com/",
+  "place": { "country": "Norway", "city": "Eidfjord", "cityJa": "アイフィヨルド", "coords": [7.07, 60.47] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://nxtri.com/", "checkedOn": "2026-12-23" },
+  "description": "早朝のフィヨルドへフェリーから飛び込み、ガウスタ山の頂上でゴールする。エクストリーム・トライアスロンの元祖。",
+  "tagline": "Fjord to summit",
+  "events": [
+    {
+      "id": "full",
+      "name": "フルディスタンス",
+      "format": "triathlon-full",
+      "distanceKm": 226,
+      "check": { "status": "confirmed", "source": "https://nxtri.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "獲得標高は5,000m以上。サポートクルーが一日中同行する" }],
+      "source": "https://nxtri.com/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-07" },
+        "source": "https://www.nxtri.com/registration-slots",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery"] },
+        "source": "https://www.nxtri.com/registration-slots",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 550, "currency": "EUR" }],
+        "source": "https://www.nxtri.com/registration-slots",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://nxtri.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "当日18歳以上。出場の権利は抽選で決まる" }],
+          "source": "https://www.nxtri.com/registration-slots",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

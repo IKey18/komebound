@@ -1,0 +1,85 @@
+{
+  "id": "bali-marathon",
+  "name": "Maybank Marathon Bali",
+  "nameJa": "バリ・マラソン（メイバンク）",
+  "aliases": ["Maybank Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.maybankmarathon.com/",
+  "officialHosts": ["maybank.co.id"],
+  "place": {
+    "country": "Indonesia",
+    "city": "Gianyar, Bali",
+    "cityJa": "バリ島・ギャニャール",
+    "coords": [115.35, -8.56],
+    "timeZone": "Asia/Makassar"
+  },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://www.maybankmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "バリ島の田園と村をめぐる。起伏があり、早朝でも蒸し暑い。",
+  "tagline": "Village roads",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maybankmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maybankmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maybankmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-08-23" },
+        "source": "https://www.maybank.co.id/maybank-marathon/maybank-marathon-fast-runner-2026",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.maybankmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間" }],
+          "source": "https://www.maybank.co.id/maybank-marathon/tnc",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://www.maybankmarathon.com/",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトに2027年の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://www.maybankmarathon.com/" }
+    }
+  ]
+}

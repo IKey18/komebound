@@ -1,0 +1,68 @@
+{
+  "id": "ironman-canada-ottawa",
+  "name": "IRONMAN Canada-Ottawa",
+  "nameJa": "アイアンマン・カナダ・オタワ",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/races/im-canada-ottawa",
+  "place": {
+    "country": "Canada",
+    "city": "Ottawa",
+    "cityJa": "オタワ",
+    "coords": [-75.7, 45.42],
+    "timeZone": "America/Toronto"
+  },
+  "month": 8,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im-canada-ottawa",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カナダの首都オタワのフル。川を泳ぎ、起伏のあるバイクと平坦なランを走る。",
+  "tagline": "226km",
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは川、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im-canada-ottawa",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im-canada-ottawa",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は21℃" }],
+      "source": "https://findmytris.com/events/im-canada-ottawa",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "オタワ国際空港（YOW）" }],
+      "source": "https://findmytris.com/events/im-canada-ottawa",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-08-08" },
+        "source": "https://findmytris.com/events/im-canada-ottawa",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im-canada-ottawa" }
+    }
+  ]
+}

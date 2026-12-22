@@ -1,0 +1,168 @@
+{
+  "id": "zugspitz-ultratrail",
+  "name": "Zugspitz Ultra Trail by UTMB",
+  "nameJa": "ツークシュピッツェ・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://zugspitz.utmb.world/",
+  "place": {
+    "country": "Germany",
+    "city": "Garmisch-Partenkirchen",
+    "cityJa": "ガルミッシュ・パルテンキルヒェン",
+    "coords": [11.092, 47.495]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://zugspitz.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ドイツ最高峰ツークシュピッツェの山塊を巡る、国内最大級のトレイル大会。",
+  "tagline": "Germany’s highest peak",
+  "events": [
+    {
+      "id": "167k",
+      "name": "ZUT100",
+      "format": "trail-ultra",
+      "distanceKm": 167,
+      "climbM": 8205,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/zut100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "107k",
+      "name": "Ultratrail",
+      "format": "trail-ultra",
+      "distanceKm": 107,
+      "climbM": 5280,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/ultratrail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "86k",
+      "name": "Ehrwald Trail",
+      "format": "trail-ultra",
+      "distanceKm": 86,
+      "climbM": 4295,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/ehrwald-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "69k",
+      "name": "Leutasch Trail",
+      "format": "trail-ultra",
+      "distanceKm": 68.5,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/leutasch-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "44k",
+      "name": "Mittenwald Trail",
+      "format": "trail-ultra",
+      "distanceKm": 44,
+      "climbM": 2110,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/mittenwald-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "29k",
+      "name": "Garmisch-Partenkirchen Trail",
+      "format": "trail-short",
+      "distanceKm": 29,
+      "climbM": 1565,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/garmisch-partenkirchen-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "16k",
+      "name": "Grainau Trail",
+      "format": "trail-short",
+      "distanceKm": 16,
+      "climbM": 760,
+      "check": {
+        "status": "confirmed",
+        "source": "https://zugspitz.utmb.world/races/grainau-trail",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-17",
+          "end": "2027-06-20",
+          "byEvent": {
+            "167k": "2027-06-17",
+            "107k": "2027-06-18",
+            "86k": "2027-06-18",
+            "69k": "2027-06-19",
+            "44k": "2027-06-19",
+            "29k": "2027-06-18",
+            "16k": "2027-06-19"
+          }
+        },
+        "source": "https://zugspitz.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": {
+          "state": "open",
+          "byEvent": {
+            "107k": "sold_out",
+            "86k": "sold_out",
+            "69k": "sold_out",
+            "44k": "sold_out",
+            "29k": "sold_out",
+            "16k": "sold_out"
+          }
+        },
+        "source": "https://zugspitz.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://zugspitz.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://zugspitz.utmb.world/registration",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://zugspitz.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "ZUT100：42時間30分、Ultratrail：27時間、Ehrwald Trail：22時間、Leutasch Trail：16時間、Mittenwald Trail：10時間、Garmisch-Partenkirchen Trail：7時間、Grainau Trail：4時間"
+            }
+          ],
+          "source": "https://zugspitz.utmb.world/races/zut100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

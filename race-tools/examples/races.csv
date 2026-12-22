@@ -1,5 +1,5 @@
 id,name,nameJa,discipline,series,website,country,city,cityJa,lon,lat,month,format,distanceKm,year,start,end,registration,methods,opensOn,closesOn,cutoff,medical,entryPage,source,checkedOn,note
-example-half-langkawi,Example 70.3 Langkawi,架空の70.3 ランカウイ,triathlon,,https://half-langkawi.example/,Malaysia,Langkawi,ランカウイ,99.8,6.35,11,triathlon-half,113,2027,2027-11-20,,open,general,,,8時間30分,なし,https://half-langkawi.example/entry,https://half-langkawi.example/2027,2026-12-18,
+example-half-sabah,Example 70.3 Sabah,架空の70.3 サバ,triathlon,,https://half-sabah.example/,Malaysia,Kota Kinabalu,コタキナバル,116.07,5.98,11,triathlon-half,113,2027,2027-11-20,,open,general,,,8時間30分,なし,https://half-sabah.example/entry,https://half-sabah.example/2027,2026-12-18,
 example-trail-nagano,Example Trail Nagano,架空のトレイル 長野,trail-running,,https://trail-nagano.example/,Japan,Nagano,長野,138.2,36.65,6,trail-ultra,102,2027,未発表,,,,,,,,,https://trail-nagano.example/,2026-12-18,例年は6月の第2週末
 example-trail-nagano,,,,,,,,,,,,,,2027,,,not_yet,qualification|lottery,2027-01-15,2027-01-31,,,,https://trail-nagano.example/entry,2026-12-18,
 example-marathon-hannover,Example Marathon Hannover,架空のマラソン ハノーファー,road-running,,https://marathon-hannover.example/,Germany,Hannover,ハノーファー,9.73,52.37,4,marathon,42.195,2027,2027-04-11,,,,,,,,,https://news.invalid/hannover,2026-12-18,公式サイトにはまだ日付が無い

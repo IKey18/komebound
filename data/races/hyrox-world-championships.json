@@ -1,0 +1,38 @@
+{
+  "id": "hyrox-world-championships",
+  "name": "HYROX World Championships",
+  "nameJa": "HYROX 世界選手権（香港）",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/puma-hyrox-world-championships-hong-kong/",
+  "place": { "country": "Hong Kong", "city": "Hong Kong", "cityJa": "香港", "coords": [113.94, 22.32] },
+  "month": 6,
+  "basics": {
+    "status": "reported",
+    "source": "https://hybridfitnessmedia.com/2026/12/17/hyrox-2027-schedule/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "2026/27シーズンの世界選手権。アジア太平洋で開かれるのは初めて。出場には権利が必要。",
+  "tagline": "Run · Push · Pull",
+  "events": [{ "id": "hyrox", "name": "HYROX", "format": "hyrox" }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-06-10", "end": "2027-06-13" },
+        "source": "https://hybridfitnessmedia.com/2026/12/17/hyrox-2027-schedule/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hyrox.com/event/puma-hyrox-world-championships-hong-kong/" },
+      "facts": {
+        "qualification": {
+          "status": "reported",
+          "value": [{ "text": "世界選手権。シーズン中の大会で出場権を得た人だけが出られる" }],
+          "source": "https://hybridfitnessmedia.com/2026/12/17/hyrox-2027-schedule/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

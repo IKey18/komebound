@@ -1,0 +1,130 @@
+{
+  "id": "monte-rosa-walserwaeg",
+  "name": "Monte Rosa Walserwaeg by UTMB",
+  "nameJa": "モンテ・ローザ・ヴァルザーヴェーグ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://mrww.utmb.world/",
+  "place": {
+    "country": "Italy",
+    "city": "Gressoney-Saint-Jean",
+    "cityJa": "グレッソネイ・サン・ジャン",
+    "coords": [7.824, 45.777]
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://mrww.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "4,000m峰が並ぶモンテ・ローザの麓、ヴァルザーの集落を結ぶ道を走る。",
+  "tagline": "Walser villages",
+  "events": [
+    {
+      "id": "120k",
+      "name": "Les sentiers des Valdôtains",
+      "format": "trail-ultra",
+      "distanceKm": 120,
+      "climbM": 8200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mrww.utmb.world/races/SDV",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "82k",
+      "name": "Monte Rosa Trail",
+      "format": "trail-ultra",
+      "distanceKm": 82,
+      "climbM": 6300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mrww.utmb.world/races/MRT",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "43k",
+      "name": "Walserwaeg Trail",
+      "format": "trail-ultra",
+      "distanceKm": 43,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mrww.utmb.world/races/WWT",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "35k",
+      "name": "Gressoney Lys Trail",
+      "format": "trail-short",
+      "distanceKm": 35,
+      "climbM": 1800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mrww.utmb.world/races/GLT",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "15k",
+      "name": "Regina Margherita Trail",
+      "format": "trail-short",
+      "distanceKm": 15,
+      "climbM": 650,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mrww.utmb.world/races/RMT",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-15",
+          "end": "2027-07-18",
+          "byEvent": {
+            "120k": "2027-07-16",
+            "82k": "2027-07-16",
+            "43k": "2027-07-17",
+            "35k": "2027-07-16",
+            "15k": "2027-07-18"
+          }
+        },
+        "source": "https://mrww.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://mrww.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://mrww.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "健康診断書が必須。海外の選手向けの公式の様式に医師の署名・押印を受け、2027年6月17日までに公式の個人ページへアップロードする。出さないと出走できない"
+            }
+          ],
+          "source": "https://mrww.utmb.world/runners/medical-certificate",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Les sentiers des Valdôtains：36時間、Monte Rosa Trail：25時間、Walserwaeg Trail：12時間、Gressoney Lys Trail：8時間、Regina Margherita Trail：5時間"
+            }
+          ],
+          "source": "https://mrww.utmb.world/races/SDV",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

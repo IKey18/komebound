@@ -1,0 +1,128 @@
+{
+  "id": "quito-trail",
+  "name": "Quito Trail Ecuador by UTMB",
+  "nameJa": "キト・トレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://quito.utmb.world/",
+  "place": { "country": "Ecuador", "city": "Quito", "cityJa": "キト", "coords": [-78.515, -0.221] },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://quito.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "標高約2,800mの首都キトの周辺を走る。高地への順応が欠かせない。",
+  "tagline": "High in the Andes",
+  "events": [
+    {
+      "id": "76k",
+      "name": "80K Oso",
+      "format": "trail-ultra",
+      "distanceKm": 76,
+      "climbM": 4400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://quito.utmb.world/races/80k-Oso",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "53k",
+      "name": "50K Nutria",
+      "format": "trail-ultra",
+      "distanceKm": 53,
+      "climbM": 2800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://quito.utmb.world/races/50K-nutria",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "31k",
+      "name": "30K Tucán",
+      "format": "trail-short",
+      "distanceKm": 31,
+      "climbM": 1600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://quito.utmb.world/races/30k-tucan",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "20K Quinde",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 1000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://quito.utmb.world/races/20k-quinde",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "13k",
+      "name": "12K Humboldt",
+      "format": "trail-short",
+      "distanceKm": 13,
+      "climbM": 850,
+      "check": {
+        "status": "confirmed",
+        "source": "https://quito.utmb.world/races/12k-humboldt",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "7k",
+      "name": "6K Rana",
+      "format": "trail-short",
+      "distanceKm": 6.5,
+      "climbM": 300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://quito.utmb.world/races/6k-rana",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-30",
+          "end": "2027-08-01",
+          "byEvent": {
+            "76k": "2027-07-31",
+            "53k": "2027-07-31",
+            "31k": "2027-07-31",
+            "20k": "2027-08-01",
+            "13k": "2027-08-01",
+            "7k": "2027-08-01"
+          }
+        },
+        "source": "https://quito.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet" },
+        "source": "https://quito.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://quito.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "80K Oso：20時間、50K Nutria：12時間、30K Tucán：8時間30分、20K Quinde：6時間、12K Humboldt：5時間、6K Rana：3時間"
+            }
+          ],
+          "source": "https://quito.utmb.world/races/80k-Oso",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

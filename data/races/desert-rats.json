@@ -1,0 +1,99 @@
+{
+  "id": "desert-rats",
+  "name": "Desert RATS Trail Running Festival by UTMB",
+  "nameJa": "デザート・ラッツ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://desertrats.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Fruita, Colorado",
+    "cityJa": "フルータ（コロラド州）",
+    "coords": [-108.871, 39.211],
+    "timeZone": "America/Denver"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://desertrats.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "コロラド州西部の赤い岩の台地と、川沿いのトレイルを走る。",
+  "tagline": "Red rock trails",
+  "events": [
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 2050,
+      "check": {
+        "status": "confirmed",
+        "source": "https://desertrats.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "48k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 48,
+      "climbM": 1050,
+      "check": {
+        "status": "confirmed",
+        "source": "https://desertrats.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "21K",
+      "format": "trail-short",
+      "distanceKm": 21,
+      "climbM": 700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://desertrats.utmb.world/races/21k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "9k",
+      "name": "10K",
+      "format": "trail-short",
+      "distanceKm": 9,
+      "climbM": 200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://desertrats.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-08",
+          "end": "2027-04-11",
+          "byEvent": { "100k": "2027-04-10", "48k": "2027-04-10", "21k": "2027-04-11", "9k": "2027-04-11" }
+        },
+        "source": "https://desertrats.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://desertrats.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://desertrats.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100K：20時間、50K：10時間、21K：5時間、10K：3時間" }],
+          "source": "https://desertrats.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

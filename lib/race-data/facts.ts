@@ -1,4 +1,4 @@
-import { daysBetween, parseDay } from '../day';
+import { daysBetween, isoDay, parseDay } from '../day';
 import { isPublicBody } from '../source-kind';
 import type { RegistrationStatus, Sport } from '../types';
 import {
@@ -105,6 +105,21 @@ export const groupOf = (key: string): FactGroup =>
 
 export function isStale(checkedOn: Day, group: FactGroup, today: Day): boolean {
   return daysBetween(parseDay(checkedOn)!, parseDay(today)!) > RECHECK_DAYS[group];
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const shiftDay = (day: Day, days: number): Day => isoDay(new Date(parseDay(day)!.getTime() + days * DAY_MS));
+
+/** The last day isStale still says no: whoever shows the fact later can tell when it went old. */
+export const lastFreshDay = (checkedOn: Day, group: FactGroup): Day => shiftDay(checkedOn, RECHECK_DAYS[group]);
+
+/** The last day isOvertaken still says no, if its dates can ever overtake it. */
+export function lastEntryDay({ state, opensOn, closesOn }: Registration): Day | undefined {
+  const days = [
+    state === 'not_yet' && opensOn ? shiftDay(opensOn, -1) : undefined,
+    (state === 'not_yet' || state === 'open') && closesOn ? closesOn : undefined,
+  ].filter((day): day is Day => day !== undefined);
+  return days.sort()[0];
 }
 
 /** The day a fact or check was last read, if ever. The oldest one in a conflict. */

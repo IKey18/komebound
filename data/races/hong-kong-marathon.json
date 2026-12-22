@@ -28,7 +28,21 @@
         "checkedOn": "2026-12-18",
         "note": "公式サイトで2027年大会の開催は確認。日付は報道だけ"
       },
-      "pages": { "race": "https://www.hkmarathon.com/" }
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 90, "currency": "USD" }],
+        "source": "https://www.hkmarathon.com/race-information",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.hkmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間" }],
+          "source": "https://www.hkmarathon.com/race-information",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

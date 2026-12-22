@@ -1,0 +1,83 @@
+{
+  "id": "austria-triathlon-podersdorf",
+  "name": "Austria Triathlon Podersdorf",
+  "nameJa": "オーストリア・トライアスロン・ポーダースドルフ",
+  "discipline": "triathlon",
+  "website": "https://austria-triathlon.at/",
+  "place": {
+    "country": "Austria",
+    "city": "Podersdorf am See",
+    "cityJa": "ポーダースドルフ",
+    "coords": [16.84, 47.85]
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.austria-triathlon.at/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "世界遺産のノイジードル湖を泳ぎ、平坦で風の強い道を走る。",
+  "tagline": "Flat, windy, fast",
+  "events": [
+    {
+      "id": "full",
+      "name": "フルディスタンス",
+      "format": "triathlon-full",
+      "distanceKm": 226,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.austria-triathlon.at/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 113,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.austria-triathlon.at/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "平坦な周回コースで、風が強い" }],
+      "source": "https://www.austria-triathlon.at/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-03",
+          "end": "2027-09-05",
+          "byEvent": { "full": "2027-09-04", "half": "2027-09-04" }
+        },
+        "source": "https://www.austria-triathlon.at/distanz/ironman-distanz/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.austria-triathlon.at/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付に、写真つきの身分証明書とライセンスの証明を持っていく" }],
+          "source": "https://www.austria-triathlon.at/teilnehmen/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは22時まで（7時スタート）" }],
+          "source": "https://www.austria-triathlon.at/distanz/ironman-distanz/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

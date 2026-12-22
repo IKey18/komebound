@@ -1,0 +1,77 @@
+{
+  "id": "wellington-marathon",
+  "name": "Wellington Marathon",
+  "nameJa": "ウェリントン・マラソン",
+  "discipline": "road-running",
+  "website": "https://wellingtonmarathon.co.nz/",
+  "place": { "country": "New Zealand", "city": "Wellington", "cityJa": "ウェリントン", "coords": [174.78, -41.28] },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.wellingtonmarathon.co.nz/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "首都ウェリントンの湾沿いを往復する、平坦な冬の大会。2027年は40周年。",
+  "tagline": "Harbour capital",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.wellingtonmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.wellingtonmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.wellingtonmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-04" },
+        "source": "https://www.wellingtonmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.wellingtonmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.wellingtonmarathon.co.nz/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは1周目（22km）を11時までに終える。道路の規制は13時まで" }],
+          "source": "https://www.wellingtonmarathon.co.nz/race-info",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

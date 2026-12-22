@@ -1,0 +1,39 @@
+{
+  "id": "hyrox-chicago",
+  "name": "HYROX Chicago",
+  "nameJa": "HYROX シカゴ",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://usa.hyrox.com/event/hyrox-chicago-season-26-27-jdc8lw",
+  "place": {
+    "country": "USA",
+    "city": "Chicago",
+    "cityJa": "シカゴ",
+    "coords": [-87.6, 41.89],
+    "timeZone": "America/Chicago"
+  },
+  "month": 2,
+  "basics": { "status": "confirmed", "source": "https://usa.hyrox.com/support", "checkedOn": "2026-12-23" },
+  "description": "ミシガン湖に突き出たネイビーピアが会場の、5日間の大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-11", "end": "2027-02-15" },
+        "source": "https://usa.hyrox.com/support",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://usa.hyrox.com/event/hyrox-chicago-season-26-27-jdc8lw" }
+    }
+  ]
+}

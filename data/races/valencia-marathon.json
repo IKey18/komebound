@@ -31,7 +31,27 @@
         "source": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/",
         "checkedOn": "2026-12-21"
       },
-      "pages": { "race": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/" }
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["lottery"] },
+        "source": "https://www.valenciaciudaddelrunning.com/en/marathon/registration-info/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 180, "currency": "EUR" }],
+        "source": "https://www.valenciaciudaddelrunning.com/en/marathon/reglamento-42k-valencia-2027/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "5時間30分。25km地点は13時10分までに通過する" }],
+          "source": "https://www.valenciaciudaddelrunning.com/en/marathon/reglamento-42k-valencia-2027/",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

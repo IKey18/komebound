@@ -1,0 +1,67 @@
+{
+  "id": "antarctic-ice-marathon",
+  "name": "Antarctic Ice Marathon",
+  "nameJa": "南極アイスマラソン",
+  "discipline": "road-running",
+  "website": "https://www.icemarathon.com/",
+  "place": {
+    "country": "Antarctica",
+    "city": "Union Glacier",
+    "cityJa": "ユニオン氷河",
+    "coords": [-83.32, -79.76],
+    "timeZone": "America/Punta_Arenas"
+  },
+  "month": 12,
+  "basics": { "status": "confirmed", "source": "https://www.icemarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "南緯80度近い氷の上を走る。チリのプンタ・アレーナスから専用機で渡る。",
+  "tagline": "80° South",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.icemarathon.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://www.icemarathon.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-12", "end": "2027-12-14" },
+        "source": "https://www.icemarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.icemarathon.com/registration",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 24000, "currency": "USD" }],
+        "source": "https://www.icemarathon.com/registration",
+        "checkedOn": "2026-12-23",
+        "note": "早期の一括払いは23,400ドル"
+      },
+      "pages": { "race": "https://www.icemarathon.com/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "極地へ渡るための書類（健康情報、個人情報、免責、規約への同意）を出す" }],
+          "source": "https://www.icemarathon.com/registration",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

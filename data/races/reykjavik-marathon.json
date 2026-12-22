@@ -1,0 +1,61 @@
+{
+  "id": "reykjavik-marathon",
+  "name": "Reykjavik Marathon",
+  "nameJa": "レイキャビク・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.rmi.is/en",
+  "place": { "country": "Iceland", "city": "Reykjavík", "cityJa": "レイキャビク", "coords": [-21.94, 64.146] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://www.rmi.is/en", "checkedOn": "2026-12-23" },
+  "description": "世界でもっとも北にある首都で、涼しい8月に走る。街の文化祭と同じ日。",
+  "tagline": "Cool in August",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.rmi.is/en", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://www.rmi.is/en", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://www.rmi.is/en", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-21" },
+        "source": "https://www.rmi.is/en/faq",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.rmi.is/en",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.rmi.is/en" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間30分" }],
+          "source": "https://www.rmi.is/en/faq",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

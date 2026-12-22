@@ -1,0 +1,62 @@
+{
+  "id": "linz-marathon",
+  "name": "Oberbank Linz Donau Marathon",
+  "nameJa": "リンツ・ドナウ・マラソン",
+  "aliases": ["Linz Danube Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.linzmarathon.at/",
+  "place": { "country": "Austria", "city": "Linz", "cityJa": "リンツ", "coords": [14.29, 48.31] },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://www.linzmarathon.at/en/", "checkedOn": "2026-12-23" },
+  "description": "ドナウ川の橋を渡る、平坦で記録を狙いやすいコース。2027年は25回目。",
+  "tagline": "Danube fast course",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.linzmarathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.linzmarathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-11" },
+        "source": "https://www.linzmarathon.at/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "half": "sold_out" }, "methods": ["general"] },
+        "source": "https://www.linzmarathon.at/en/competitions/orlen-half-marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 110, "currency": "EUR" }],
+        "source": "https://www.linzmarathon.at/en/registration",
+        "checkedOn": "2026-12-23",
+        "note": "残っている最後の枠の参加費"
+      },
+      "pages": { "race": "https://www.linzmarathon.at/en/" }
+    }
+  ]
+}

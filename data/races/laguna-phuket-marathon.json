@@ -1,0 +1,75 @@
+{
+  "id": "laguna-phuket-marathon",
+  "name": "Laguna Phuket Marathon",
+  "nameJa": "ラグーナ・プーケット・マラソン",
+  "aliases": ["Phuket Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.phuketmarathon.com/",
+  "place": { "country": "Thailand", "city": "Phuket", "cityJa": "プーケット", "coords": [98.29, 8] },
+  "month": 6,
+  "basics": {
+    "status": "reported",
+    "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "リゾート地ラグーナ・プーケットの大会。フルは夜明け前の午前3時に始まる。",
+  "tagline": "Island sunrise run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "reported",
+        "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "ほぼ平坦で、獲得標高は約180m" }],
+      "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-06-12", "end": "2027-06-13" },
+        "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "reported",
+        "value": [{ "amount": 105, "currency": "USD" }],
+        "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.phuketmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "reported",
+          "value": [{ "text": "フルは7時間30分、ハーフは4時間" }],
+          "source": "https://fatmarathoner.com/laguna-phuket-marathon/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "tarawera-ultra-trail",
+  "name": "Tarawera Ultra-Trail by UTMB",
+  "nameJa": "タラウェラ・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://tarawera.utmb.world/",
+  "place": { "country": "New Zealand", "city": "Rotorua", "cityJa": "ロトルア", "coords": [176.253, -38.132] },
+  "month": 2,
+  "basics": { "status": "confirmed", "source": "https://tarawera.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "温泉と湖の町ロトルアの森を走る。日本が冬の2月に、時差の小さい夏のニュージーランドで開かれる。",
+  "tagline": "Rotorua lakes",
+  "events": [
+    {
+      "id": "163k",
+      "name": "TMiler",
+      "format": "trail-ultra",
+      "distanceKm": 163,
+      "climbM": 3800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tarawera.utmb.world/races/t-miler",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "102k",
+      "name": "T102",
+      "format": "trail-ultra",
+      "distanceKm": 102,
+      "climbM": 2300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tarawera.utmb.world/races/t-102",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "52k",
+      "name": "T50",
+      "format": "trail-ultra",
+      "distanceKm": 52,
+      "climbM": 1150,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tarawera.utmb.world/races/t-50",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "23k",
+      "name": "T21",
+      "format": "trail-short",
+      "distanceKm": 23,
+      "climbM": 400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tarawera.utmb.world/races/t-21",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "14k",
+      "name": "T14",
+      "format": "trail-short",
+      "distanceKm": 14,
+      "climbM": 161,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tarawera.utmb.world/races/t-14",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-02-13",
+          "end": "2027-02-14",
+          "byEvent": {
+            "163k": "2027-02-13",
+            "102k": "2027-02-13",
+            "52k": "2027-02-13",
+            "23k": "2027-02-13",
+            "14k": "2027-02-14"
+          }
+        },
+        "source": "https://tarawera.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://tarawera.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://tarawera.utmb.world/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で写真つき身分証（海外からはパスポート）を提示する" }],
+          "source": "https://tarawera.utmb.world/runners/entry-info",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://tarawera.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "TMiler：36時間、T102：30時間、T50：14時間、T21：7時間、T14：4時間" }],
+          "source": "https://tarawera.utmb.world/races/t-miler",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

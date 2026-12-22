@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-malaga",
+  "name": "IRONMAN 70.3 Málaga",
+  "nameJa": "アイアンマン70.3・マラガ",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-malaga",
+  "place": {
+    "country": "Spain",
+    "city": "Málaga",
+    "cityJa": "マラガ",
+    "coords": [-4.42, 36.72],
+    "timeZone": "Europe/Madrid"
+  },
+  "month": 10,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-malaga",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "コスタ・デル・ソルの街マラガの70.3。ヨーロッパのシーズンの終わりに開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-malaga",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-malaga",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は20℃" }],
+      "source": "https://findmytris.com/events/im703-malaga",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "マラガ空港（AGP）" }],
+      "source": "https://findmytris.com/events/im703-malaga",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-10-31" },
+        "source": "https://findmytris.com/events/im703-malaga",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-malaga" }
+    }
+  ]
+}

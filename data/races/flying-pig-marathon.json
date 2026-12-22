@@ -1,0 +1,58 @@
+{
+  "id": "flying-pig-marathon",
+  "name": "Flying Pig Marathon",
+  "nameJa": "フライング・ピッグ・マラソン",
+  "discipline": "road-running",
+  "website": "https://flyingpigmarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Cincinnati",
+    "cityJa": "シンシナティ",
+    "coords": [-84.51, 39.1],
+    "timeZone": "America/New_York"
+  },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.flyingpigmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "空飛ぶブタが目印の、にぎやかな市民マラソン。上りは前半の9マイルに集まる。",
+  "tagline": "When pigs fly",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.flyingpigmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.flyingpigmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-02" },
+        "source": "https://flyingpigmarathon.com/flying-pig-marathon-weekend/event/5k",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.flyingpigmarathon.com/" }
+    }
+  ]
+}

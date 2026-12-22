@@ -1,0 +1,41 @@
+{
+  "id": "manchester-marathon",
+  "name": "Manchester Marathon",
+  "nameJa": "マンチェスター・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.manchestermarathon.co.uk/",
+  "place": { "country": "UK", "city": "Manchester", "cityJa": "マンチェスター", "coords": [-2.29, 53.46] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.manchestermarathon.co.uk/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "平坦で走りやすいコースで知られる、イギリスで2番目に大きいマラソン。",
+  "tagline": "Flat and friendly",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.manchestermarathon.co.uk/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-18" },
+        "source": "https://www.manchestermarathon.co.uk/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.manchestermarathon.co.uk/" }
+    }
+  ]
+}

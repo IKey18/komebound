@@ -1,0 +1,42 @@
+{
+  "id": "milan-marathon",
+  "name": "Milano Marathon",
+  "nameJa": "ミラノ・マラソン",
+  "aliases": ["Milan Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.milanomarathon.it/en/",
+  "place": { "country": "Italy", "city": "Milan", "cityJa": "ミラノ", "coords": [9.19, 45.464] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.milanomarathon.it/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ドゥオーモの近くでゴールする、平坦な市街地コース。",
+  "tagline": "Fast city course",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.milanomarathon.it/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-04" },
+        "source": "https://www.milanomarathon.it/en/relay-marathon-en/practical-info/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.milanomarathon.it/en/" }
+    }
+  ]
+}

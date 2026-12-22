@@ -1,0 +1,125 @@
+{
+  "id": "puerto-vallarta-trail",
+  "name": "Puerto Vallarta by UTMB",
+  "nameJa": "プエルト・バジャルタ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://puerto-vallarta.utmb.world/",
+  "place": {
+    "country": "Mexico",
+    "city": "Puerto Vallarta",
+    "cityJa": "プエルト・バジャルタ",
+    "coords": [-105.226, 20.623],
+    "timeZone": "America/Mexico_City"
+  },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://puerto-vallarta.utmb.world/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "シエラ・マドレの山から太平洋岸のリゾートへ向かうトレイル。",
+  "tagline": "Sierra to sea",
+  "events": [
+    {
+      "id": "81k",
+      "name": "Hikuri 81K",
+      "format": "trail-ultra",
+      "distanceKm": 81,
+      "climbM": 3900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://puerto-vallarta.utmb.world/races/Hikuri",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "53k",
+      "name": "Nakawé 53K",
+      "format": "trail-ultra",
+      "distanceKm": 53,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://puerto-vallarta.utmb.world/races/Nakawe",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "37k",
+      "name": "Haramara 37K",
+      "format": "trail-short",
+      "distanceKm": 37,
+      "climbM": 1600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://puerto-vallarta.utmb.world/races/Haramara",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "Ereno 20K",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 1050,
+      "check": {
+        "status": "confirmed",
+        "source": "https://puerto-vallarta.utmb.world/races/Ereno",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "5k",
+      "name": "Pata Salada 5K",
+      "format": "trail-short",
+      "distanceKm": 5,
+      "climbM": 200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://puerto-vallarta.utmb.world/races/PataSalada",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-03-04",
+          "end": "2027-03-06",
+          "byEvent": {
+            "81k": "2027-03-05",
+            "53k": "2027-03-05",
+            "37k": "2027-03-06",
+            "20k": "2027-03-06",
+            "5k": "2027-03-06"
+          }
+        },
+        "source": "https://puerto-vallarta.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://puerto-vallarta.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://puerto-vallarta.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Hikuri 81K：20時間30分、Nakawé 53K：13時間30分、Haramara 37K：9時間、Ereno 20K：5時間30分、Pata Salada 5K：2時間30分"
+            }
+          ],
+          "source": "https://puerto-vallarta.utmb.world/races/Hikuri",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

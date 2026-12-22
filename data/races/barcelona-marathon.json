@@ -1,0 +1,56 @@
+{
+  "id": "barcelona-marathon",
+  "name": "Barcelona Marathon",
+  "nameJa": "バルセロナ・マラソン",
+  "aliases": ["Zurich Marató Barcelona"],
+  "discipline": "road-running",
+  "website": "https://www.zurichmaratobarcelona.es/en/",
+  "place": { "country": "Spain", "city": "Barcelona", "cityJa": "バルセロナ", "coords": [2.173, 41.387] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.zurichmaratobarcelona.es/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "サグラダ・ファミリアや海岸を通る、観光を兼ねやすい春の大会。",
+  "tagline": "Gaudí’s city",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.zurichmaratobarcelona.es/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-14" },
+        "source": "https://www.zurichmaratobarcelona.es/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://zurichmaratobarcelona.es/en/2026/11/01/zurich-marato-de-barcelona-makes-history-with-37000-entries-sold-becoming-spains-most-popular-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.zurichmaratobarcelona.es/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間（最後の選手がスタートしてから）" }],
+          "source": "https://zurichmaratobarcelona.es/en/i-am-a-runner/regulation/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

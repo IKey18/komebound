@@ -1,0 +1,1805 @@
+[
+ {
+  "caseId": "kona-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN World Championship",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T15:02:21.112Z",
+  "raceContext": {
+   "id": "ironman-world-championship-kona",
+   "name": "IRONMAN World Championship",
+   "nameJa": "アイアンマン世界選手権",
+   "otherNames": [
+    "IMWC"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "USA",
+    "city": "Kona, Hawaii",
+    "cityJa": "ハワイ島コナ"
+   },
+   "usualMonth": 10,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN World Championship",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-world-championship-kona"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-10-09",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Kona, Hawaii, USA",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "参加方法：資格制",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは起伏あり、ランは起伏あり",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高31℃・最低24℃",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均26℃",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "IRONMANの各大会で出場枠を獲得した選手だけが出場できる",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "trust": "unknown",
+     "text": ""
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-world-championship-kona",
+    "https://www.ironman.com/im-world-championship-kona"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-10-09",
+     "end": "2027-10-09",
+     "main": "2027-10-09"
+    },
+    "entry": {
+     "status": "unknown"
+    }
+   }
+  },
+  "seconds": 61.493,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4530,
+   "cacheWriteTokens": 49529,
+   "cacheReadTokens": 3280,
+   "outputTokens": 12831,
+   "searches": 5,
+   "usd": 0.06309242500000001
+  },
+  "searches": [
+   "IRONMAN World Championship Kona 2027 registration qualifying",
+   "IRONMAN World Championship Kona athlete requirements medical certificate license documents",
+   "ESTA Japan passport requirement 2026",
+   "Narita Honolulu Kona bike transport fee airline",
+   "CO2 cartridges airline rules United States flights",
+   "Kona Hawaii October weather humidity rainfall"
+  ],
+  "results": [
+   {
+    "url": "https://www.trainerroad.com/blog/how-to-qualify-for-kona-2027/",
+    "title": "How to Qualify for Kona in 2027: Kona Standard, Slots, and What It Takes"
+   },
+   {
+    "url": "https://www.trirating.com/kona-2027/",
+    "title": "Kona 2027"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Ironman_World_Championship",
+    "title": "Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2016_Ironman_World_Championship",
+    "title": "2016 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2014_Ironman_World_Championship",
+    "title": "2014 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2015_Ironman_World_Championship",
+    "title": "2015 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2013_Ironman_World_Championship",
+    "title": "2013 Ironman World Championship"
+   },
+   {
+    "url": "https://www.triathlongold.com/post/how-to-qualify-for-kona-2027",
+    "title": "How to Qualify for the 2027 IRONMAN World Championship in Kona: 10 Things You Need to Get Right"
+   },
+   {
+    "url": "https://www.kona-metrics.com/blog/how-to-qualify-for-kona",
+    "title": "How to Qualify for Kona 2027: Slots, Times & Best Races"
+   },
+   {
+    "url": "https://en.triatlonnoticias.com/ironman/kona-2027-pruebas-clasificatorias-slots/",
+    "title": "IRONMAN Kona 2027: Qualifying Races and Slots"
+   },
+   {
+    "url": "https://fliphtml5.com/kamn/mhfa",
+    "title": "2014 IRONMAN World Championship Athlete Guide - Flipbook by Ironman"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2011_Ironman_World_Championship",
+    "title": "2011 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2015_Ironman_World_Championship",
+    "title": "2015 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2008_Ironman_World_Championship",
+    "title": "2008 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2009_Ironman_World_Championship",
+    "title": "2009 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2016_Ironman_World_Championship",
+    "title": "2016 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2014_Ironman_World_Championship",
+    "title": "2014 Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2010_Ironman_World_Championship",
+    "title": "2010 Ironman World Championship"
+   },
+   {
+    "url": "https://fitcertify.com/guide-to-getting-a-medical-certificate-for-ironman/",
+    "title": "IRONMAN Medical Certificate 2027: Doctor-Signed Online"
+   },
+   {
+    "url": "https://medicalcertificate.in/blog/how-to-get-your-sports-medical-certificate-for-an-international-ironman-event/",
+    "title": "Sports Certificate for Ironman Events - Step"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Japanese_citizens",
+    "title": "Visa requirements for Japanese citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_Waiver_Program",
+    "title": "Visa Waiver Program"
+   },
+   {
+    "url": "https://usestavisa.com/esta-for-japanese-citizens/",
+    "title": "ESTA for Japanese Citizens 2026 - Requirements & Guide"
+   },
+   {
+    "url": "https://www.yadori-japan.com/japan-visa",
+    "title": "Do I need a visa for Japan? Requirements 2026"
+   },
+   {
+    "url": "https://selfguidejapan.com/blog/japan-jesta-2026",
+    "title": "Japan JESTA 2026: What Self-Guided Travelers Actually Need to Know"
+   },
+   {
+    "url": "https://douceurjapon.com/en/before-you-go/japan-entry-2026/",
+    "title": "Entering Japan in 2026: visas, JESTA and entry requirements — Douceur Japon"
+   },
+   {
+    "url": "https://japanesta.jp/",
+    "title": "JESTA Japan: Launch Date, Rules and Entry Guide"
+   },
+   {
+    "url": "https://entry.com/insights/japan-visa-and-entry-requirements-2026-the-ultimate-intelligence-guide",
+    "title": "Japan Visa and Entry Requirements 2026: The Ultimate Intelligence Guide"
+   },
+   {
+    "url": "https://gaijinblog.com/posts/jesta-japan-travel-authorization",
+    "title": "JESTA Japan: New Travel Authorization Explained (2026)"
+   },
+   {
+    "url": "http://www.anthonytravel.com/pdf/bikeshipment-ironman.pdf",
+    "title": "TRAVELING WITH YOUR BIKE"
+   },
+   {
+    "url": "https://forum.slowtwitch.com/t/bringing-bike-to-kona-from-honolulu/668958",
+    "title": "Bringing Bike to Kona from Honolulu - Triathlon Forum - Slowtwitch Forum"
+   },
+   {
+    "url": "https://www.mobilebikerepairhawaii.com/home/bike-transport",
+    "title": "mobilebikerepairhawaii.com - Bike Transport"
+   },
+   {
+    "url": "https://forum.slowtwitch.com/t/getting-bike-to-hawaii/680340",
+    "title": "Getting Bike to Hawaii - Triathlon Forum - Slowtwitch Forum"
+   },
+   {
+    "url": "https://www.zipair.net/en/service/baggage",
+    "title": "Regarding Baggage"
+   },
+   {
+    "url": "https://parkingday.org/what-are-the-baggage-fees-on-hawaiian-air-for-bicycles/",
+    "title": "What are the baggage fees on Hawaiian Air for bicycles? - Park(ing) Day"
+   },
+   {
+    "url": "https://www.orucase.com/blogs/airline-guides/flying-with-a-bike-on-hawaiian-airlines",
+    "title": "Flying with a Bike on Hawaiian Airlines"
+   },
+   {
+    "url": "https://www.triathlete.com/culture/travel/which-airline-has-the-best-bike-fees/",
+    "title": "Updated for 2026: Which Airline Has the Best Bike Fees?"
+   },
+   {
+    "url": "https://www.airline-baggage-fees.com/sports/bikes/hawaiian-airlines.html",
+    "title": "Hawaiian Airlines Bikes - Bike Fees and Policies"
+   },
+   {
+    "url": "https://sportfactoryproshop.com/blog/fly-with-co2-cartridges",
+    "title": "Cyclists: Fly with CO2 Cartridges Without Confiscation on U.S. Flights - The Sport Factory"
+   },
+   {
+    "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list",
+    "title": "Complete List (Alphabetical)"
+   },
+   {
+    "url": "https://caniflywiththis.com/item/co2-cartridges",
+    "title": "Can I bring co2 cartridges on a plane? — Carry-on Rules"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/United_Air_Lines_Flight_624",
+    "title": "United Air Lines Flight 624"
+   },
+   {
+    "url": "https://canicarryit.com/can-i-bring/co2-cartridges/",
+    "title": "Can You Bring CO₂ Cartridges on a Plane? TSA Rules (2026)"
+   },
+   {
+    "url": "https://checkin-carryon.com/can-co2-cartridges-fly-in-checked-luggage/",
+    "title": "Can CO₂ Cartridges Fly In Checked Luggage?"
+   },
+   {
+    "url": "https://www.nationaltraveller.com/can-sodastream-cylinders-be-in-luggage/",
+    "title": "Can SodaStream Cylinders Be In Luggage"
+   },
+   {
+    "url": "https://psawear.com/flying-with-sports-gear-tsa-rules-for-bikes-bats-and-co2-cartridges/",
+    "title": "Flying With Gear: TSA Rules for Bikes & Bats"
+   },
+   {
+    "url": "https://travelgoeat.com/can-i-bring-co2-cartridges-on-a-plane/",
+    "title": "Can I Bring CO2 Cartridges On A Plane?"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN World Championship",
+   "generatedAt": "2026-12-21T15:02:21.112Z",
+   "raceMeta": {
+    "raceDate": "2027-10-09",
+    "raceDateSource": "https://www.ironman.com/races/im-world-championship-kona",
+    "venue": "Kailua-Kona, Hawaii, USA",
+    "registrationStatus": "unknown",
+    "raceWebsite": "https://www.ironman.com/races/im-world-championship-kona"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本旅券での米国（ハワイ含む）渡航はビザ免除プログラム対象。事前にESTAの承認が必要（公式で要確認）。\n・ESTAの有効期間は2年または旅券失効日まで。手数料は$40.62程度と案内する非公式サイトあり（公式で要確認）。\n・申請は出発72時間前までが目安。公式サイト以外での申請は避ける。\n・旅券はICチップ付き（生体認証対応）で、滞在中有効であることが必要。\n・ESTA承認に影響しうる渡航歴（イラン・イラク・北朝鮮など）は要注意。\n・サプリ・プロテイン粉末・注射薬の持ち込み規制は確認できていない。米国入国時の申告要否は税関で要確認。\n**大会の参加条件**\n・出場資格：2027年の出場枠は各IRONMAN大会での獲得が前提。所属大会の結果と枠の有無を早めに公式で確認。\n・必要書類：枠を受諾するにはロールダウン式典への出席、所定書類の提出、正式登録が必要（詳細は公式で要確認）。",
+     "sources": [
+      "https://usestavisa.com/esta-for-japanese-citizens/",
+      "https://en.wikipedia.org/wiki/Visa_Waiver_Program",
+      "https://triatlonnoticias.com/ironman/kona-2027-pruebas-clasificatorias-slots/",
+      "https://www.ironman.com/races/im-world-championship-kona"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・一般的な経路は東京（成田）→ホノルル→コナ空港（KOA）。ホノルルからコナへは国内線で乗り継ぐ（便数・所要時間は公式で要確認）。\n・バイク料金は情報が食い違う：Hawaiian航空は2025年1月8日以降、バイクを通常の受託手荷物扱いとする案内がある一方、Triathlete記事は本土〜島間$100、島間$25と記載。\n・旧情報では本土〜島間の片道$150とする記載もある。予約前に航空会社サイトで最新料金を確認。\n・成田〜ホノルル路線は格安航空（ZIPAIR等）の手荷物料金が路線・時期で変わるため、予約時に確認。\n・ハードケースは安全だが、Hawaiian航空は軟質ケース・段ボールも受け入れ対象（寸法上限は115インチ）。\n・往路の梱包寸法は、乗り継ぎ便すべてで再確認する。",
+     "sources": [
+      "https://www.triathlete.com/culture/travel/which-airline-has-the-best-bike-fees/",
+      "https://www.airline-baggage-fees.com/sports/bikes/hawaiian-airlines.html",
+      "https://www.orucase.com/blogs/airline-guides/flying-with-a-bike-on-hawaiian-airlines",
+      "https://parkingday.org/what-are-the-baggage-fees-on-hawaiian-air-for-bicycles/",
+      "https://www.zipair.net/en/service/baggage"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・会場周辺の目安はKailua Pier付近。過去大会（2014年）の資料では医療テントがKailua Pierの競技後エリアに置かれていた。2027年の会場配置は公式で要確認。\n・バイク配送の注意：Tri Bike Transportは、Kailua-Kona内のコンドミニアムの個室には配送できないと案内（一例）。宿の住所タイプを事前に確認。\n・キッチン付き部屋の可否は確認できていない。補食の調理が必要なら予約前に宿へ直接確認。\n・荷物保管サービス（レース後の預かり）は確認できていない。チェックアウト後の保管可否を事前に確認。",
+     "sources": [
+      "https://fliphtml5.com/kamn/mhfa",
+      "http://www.anthonytravel.com/pdf/bikeshipment-ironman.pdf"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング向けのレストラン・店舗名は、今回の検索では確認できていない。\n・現地で手に入る米・パスタ系の食品、エネルギージェル・バナナを買えるコンビニ・スーパー名は確認できていない。\n・食中毒リスクの高い食品も確認できていない。\n・対策の目安：日本から使い慣れた補食を持参する場合、量と成分を事前に米国税関の規則で確認（公式で要確認）。\n・レース当日の朝食は、宿の朝食時間が早いかを予約前に確認しておくと安全。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・公式の目安は最高31℃・最低24℃（公式サイトで確認（2026-12-18時点））。\n・水温は平均26℃の目安（同じく公式サイトで確認（2026-12-18時点））。\n・コースはスイムが海、バイクとランは起伏ありと案内（同）。\n・湿度・降水傾向は確認できていない。\n・熱中症リスクの具体的な数値基準は確認できていない。推測として、気温と水温が高いため補水計画と体冷却の準備が必要（公式で要確認）。\n・現地アスリートの補給戦略・アクセサリーは確認できていない。",
+     "sources": [
+      "https://www.ironman.com/races/im-world-championship-kona"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・バイク料金は航空会社で食い違いがあるため、往路・復路ともに最新条件を公式で要確認（フライト欄参照）。\n・CO2カートリッジ（米国）：TSAは空のボンベ以外を機内に持ち込めないとし、救命胴衣に装着されたCO2のみ例外（装着2本＋予備2本まで）。\n・ルース（バラ）のCO2は機内・預け入れとも不可とする解説が多い。\n・往路（成田発）・乗り継ぎ・復路の各航空会社で個別に確認（推測・公式で要確認）。\n・代替策：携帯ポンプを機内に持ち込むか、コナ到着後に現地で購入。\n・ウェットスーツ・ヘルメットの機内持込可否は確認できていない。\n・コナ周辺の輸送事業者の一例：空港〜市内で$50（要確認）。修理shopの一覧は確認できていない。",
+     "sources": [
+      "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list",
+      "https://psawear.com/flying-with-sports-gear-tsa-rules-for-bikes-bats-and-co2-cartridges/",
+      "https://www.mobilebikerepairhawaii.com/home/bike-transport",
+      "https://www.triathlete.com/culture/travel/which-airline-has-the-best-bike-fees/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・現地通貨は米ドル（USD）。ハワイ州も米国の通貨圏。\n・為替レートの目安は確認できていない。出発前に最新レートを公式の銀行・カード会社で要確認。\n・スポーツ用品店やレース受付でのカード利用可否は確認できていない。\n・市場・屋台・交通機関で現金が必要な場面は確認できていない。\n・推測として、大手カードは広く使えると見られるが、レース受付でのカード決済は公式で要確認。\n・海外事務手数料がかかるカードの有無を出発前に確認すると安心。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ・CBD含有品・注射器の持ち込み規制は確認できていない。米国の連邦法・州法で扱いが異なる可能性があるため、出発前に公式で要確認。\n・ESTAは、過去の渡航先によって承認に影響する場合がある。申請前に渡航歴を確認。\n・治安エリア情報は確認できていない。\n・レース前夜・早朝のトレーニング走行の安全性は確認できていない。日の出前の走行は明るいルートと反射材の準備を推奨（推測）。\n・レース運営の注意事項（道路封鎖・バイク走行ルール）は公式サイトで要確認。",
+     "sources": [
+      "https://usestavisa.com/esta-for-japanese-citizens/"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース運営の公式アプリの有無は確認できていない。公式サイトで要確認。\n・地図・経路確認にはGoogle Maps、練習記録の共有・セグメント比較にはStravaが使える。\n・英語の案内・店頭表示の翻訳にはGoogle翻訳を用意。\n・渋滞回避のナビとしてWazeも候補。\n・現地のアスリートコミュニティ向けアプリは確認できていない。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "練習記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "英語の表示・会話の翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Waze",
+       "purpose": "渋滞回避のナビ",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN World Championship",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-world-championship-kona",
+    "name": "IRONMAN World Championship",
+    "nameJa": "アイアンマン世界選手権",
+    "otherNames": [
+     "IMWC"
+    ],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "USA",
+     "city": "Kona, Hawaii",
+     "cityJa": "ハワイ島コナ"
+    },
+    "usualMonth": 10,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN World Championship",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-world-championship-kona"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-10-09",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Kona, Hawaii, USA",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "参加方法：資格制",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは起伏あり、ランは起伏あり",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高31℃・最低24℃",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均26℃",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "text": "IRONMANの各大会で出場枠を獲得した選手だけが出場できる",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "trust": "unknown",
+      "text": ""
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-world-championship-kona",
+     "https://www.ironman.com/im-world-championship-kona"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-10-09",
+      "end": "2027-10-09",
+      "main": "2027-10-09"
+     },
+     "entry": {
+      "status": "unknown"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "italy-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Italy Emilia-Romagna",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T15:03:22.608Z",
+  "raceContext": {
+   "id": "ironman-emilia-romagna",
+   "name": "IRONMAN Italy Emilia-Romagna",
+   "nameJa": "アイアンマン・イタリア",
+   "otherNames": [],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "Italy",
+    "city": "Cervia",
+    "cityJa": "チェルビア"
+   },
+   "usualMonth": 9,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN Italy Emilia-Romagna",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-emilia-romagna",
+     "entry": "https://www.ironman.com/races/im-emilia-romagna/register"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-09-18",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Cervia, Italy",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "売り切れ、参加方法：先着",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは平坦、ランは平坦",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高24℃・最低15℃",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均22℃",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "text": "全選手に必要。各国のトライアスロン連盟の年間ライセンスか、イタリア連盟（FITRI）の1日ライセンス。案内されている規則の文書は2026年版",
+     "source": "https://www.ironman.com/races/im-emilia-romagna/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "trust": "unknown",
+     "text": ""
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-emilia-romagna",
+    "https://www.ironman.com/races/im-emilia-romagna/register",
+    "https://www.ironman.com/im-emilia-romagna"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-09-18",
+     "end": "2027-09-18",
+     "main": "2027-09-18"
+    },
+    "entry": {
+     "status": "closed"
+    }
+   }
+  },
+  "seconds": 63.227,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4608,
+   "cacheWriteTokens": 48969,
+   "cacheReadTokens": 49402,
+   "outputTokens": 13209,
+   "searches": 5,
+   "usd": 0.11840222500000001
+  },
+  "searches": [
+   "IRONMAN Italy Emilia-Romagna 2027 registration",
+   "Italy visa Japanese passport Schengen ETIAS 2026",
+   "IRONMAN Emilia-Romagna athlete guide medical certificate required documents",
+   "Italy customs sports supplements protein import rules travelers",
+   "Japan Airlines ANA bicycle oversize fee international 2026"
+  ],
+  "results": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Ironman_70.3",
+    "title": "Ironman 70.3"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Emilia_Romagna_motorcycle_Grand_Prix",
+    "title": "Emilia Romagna motorcycle Grand Prix"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2026_Italian_GT_Championship",
+    "title": "2026 Italian GT Championship"
+   },
+   {
+    "url": "https://worldracecalendar.com/event/ironman-italy-emilia-romagna/",
+    "title": "IRONMAN Italy Emilia Romagna"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2023_TCR_Italy_Touring_Car_Championship",
+    "title": "2023 TCR Italy Touring Car Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2011_Ironman_70.3_World_Championship",
+    "title": "2011 Ironman 70.3 World Championship"
+   },
+   {
+    "url": "https://cannockchasedc.gov.uk/node/4866",
+    "title": "IRONMAN® 70.3® STAFFORDSHIRE TO WELCOME BIGGEST FIELD IN EVENT’S SEVEN YEAR HISTORY"
+   },
+   {
+    "url": "https://www.komoot.com/highlight/5334089",
+    "title": "www.komoot.com"
+   },
+   {
+    "url": "https://www.bolton.gov.uk/news/article/1292/registration-set-to-open-for-night-run-and-the-biggest-ever-ironkids",
+    "title": "Published: Thursday, 28th Oct 2021"
+   },
+   {
+    "url": "https://www.visititaly.eu/latest-news/visa-to-travel-to-italy-updated-guide",
+    "title": "Italy Visa Requirements: 2026 updated guide"
+   },
+   {
+    "url": "https://www.expatica.com/it/visa-requirements/jp-to-it/",
+    "title": "Visa requirements from Japan to Italy (2026)"
+   },
+   {
+    "url": "https://canivisit.com/from/jp/to/it/",
+    "title": "Japan to Italy visa requirements - canivisit.com"
+   },
+   {
+    "url": "https://europe-visa.eu/etias-for-japanese-citizens/",
+    "title": "ETIAS for Japanese Citizens 2026"
+   },
+   {
+    "url": "https://europe-visa.eu/blog/etias-for-japanese-citizens/",
+    "title": "ETIAS for Japanese Citizens 2026: Travel Guide"
+   },
+   {
+    "url": "https://embassyinformation.com/visa/jp/italy/",
+    "title": "Italy Visa for Japanese Passport Holders: The Real Answer"
+   },
+   {
+    "url": "https://visarun.ai/b2c/italy/japanese",
+    "title": "Italy Visa-Free: Japanese Citizens"
+   },
+   {
+    "url": "https://www.etiasvisa.com/etias-requirements/japanese",
+    "title": "ETIAS for the Japanese"
+   },
+   {
+    "url": "https://www.etiasitaly.com/requirements/japan",
+    "title": "ETIAS Requirements for Japanese citizens"
+   },
+   {
+    "url": "https://entrybrief.com/jp-passport/it/",
+    "title": "Italy Entry Requirements for Japanese Citizens — No Visa Needed"
+   },
+   {
+    "url": "https://cdn1.sportngin.com/attachments/document/1c16-2504266/2023_Athlete_Guide___IRONMAN_Emilia_Romagna_ENG__1_.pdf",
+    "title": "Sportngin"
+   },
+   {
+    "url": "https://cdn1.sportngin.com/attachments/document/f482-2515070/2023_Athlete_Guide_5i50_Cervia_ENG.pdf",
+    "title": "Sportngin"
+   },
+   {
+    "url": "https://fitcertify.com/ironman-emilia-romagna-medical-certificate/",
+    "title": "IRONMAN Emilia Romagna 70.3: Doctor-Signed Medical Certificate"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_multisport_and_triathlon_fatalities",
+    "title": "List of multisport and triathlon fatalities"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Medical_certificate",
+    "title": "Medical certificate"
+   },
+   {
+    "url": "https://www.redalyc.org/pdf/554/55446795014.pdf",
+    "title": "www.redalyc.org"
+   },
+   {
+    "url": "https://www.scribd.com/document/736469310/SCREENING-CHECKLIST",
+    "title": "0% found this document useful (0 votes)"
+   },
+   {
+    "url": "https://www.slideshare.net/slideshow/1-documentary-requirements-of-athletes-pptx/276102001",
+    "title": "www.slideshare.net"
+   },
+   {
+    "url": "https://anteaters365.athletics.uci.edu/sports-medicine/healthy-roster-instructions",
+    "title": "Healthy Roster Required Documents:"
+   },
+   {
+    "url": "https://ssvvostc.ac.in/profile/pain-relief-remedies-italy7943/",
+    "title": "11 \"Faux Pas\" You're Actually Able To Do With Your Buy Supplements Italy by Noemi's Profile Page"
+   },
+   {
+    "url": "https://darsenizami.academy/profile/buy-weight-loss-tablets-italy9352/",
+    "title": "Buy Supplements Italy: A Simple Definition by Jani's Profile Page"
+   },
+   {
+    "url": "https://starteducation.co.uk/profile/best-pain-killers-italy8410/",
+    "title": "Creative Gym"
+   },
+   {
+    "url": "https://heroesofhumanity.org/profile/online-pharmacy-italy3728/",
+    "title": "Why We Do We Love Buy Supplements Italy (And You Should Too!) by Donnie's Profile Page"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/supplements-from-germany-to-italy",
+    "title": "Vitamins & supplements Germany to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-shake-from-usa-to-italy",
+    "title": "Protein shake United States to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-usa-to-italy",
+    "title": "Protein powder United States to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://tagmunch.com/profile/where-to-buy-weight-loss-pills-italy4906/",
+    "title": "Blog - TagMunch"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-france-to-italy",
+    "title": "Protein powder France to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-germany-to-italy",
+    "title": "Protein powder Germany to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/bicycle/",
+    "title": "Bicycles and Sporting Equipment (International Flights)|International flights|ANA"
+   },
+   {
+    "url": "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/domestic/bicycle/",
+    "title": "Bicycles and Sporting Equipment|Domestic Flights|ANA"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/ANA_Wings",
+    "title": "ANA Wings"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Air_Japan",
+    "title": "Air Japan"
+   },
+   {
+    "url": "https://deeparrival.com/airlines/ana/baggage-fees/",
+    "title": "ANA Baggage Allowance & Fees (2026): Carry-On & Checked"
+   },
+   {
+    "url": "https://aifly.one/guides/all-nippon-airways-baggage-allowance/",
+    "title": "All Nippon Airways (ANA) Baggage Allowance 2026: Carry-On, Checked & Fees"
+   },
+   {
+    "url": "https://baggagebee.com/blog/ana-baggage-allowance/",
+    "title": "ANA Baggage Allowance 2026 - Carry-on Baggage Updates"
+   },
+   {
+    "url": "https://baggagepolicies.com/ana-baggage-rules/",
+    "title": "ANA Baggage Rules 2026: Fees, Sizes & Allowances"
+   },
+   {
+    "url": "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/baggage-over-ex/",
+    "title": "Examples of Excess Baggage Charges|International flights|ANA"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Italy Emilia-Romagna",
+   "generatedAt": "2026-12-21T15:03:22.608Z",
+   "raceMeta": {
+    "raceDate": "2027-09-18",
+    "raceDateSource": "https://www.ironman.com/races/im-emilia-romagna",
+    "venue": "Cervia, Emilia-Romagna, Italy",
+    "registrationStatus": "closed",
+    "raceWebsite": "https://www.ironman.com/races/im-emilia-romagna/register"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本パスポートは観光目的であればビザ不要。シェンゲン圏全体で180日中90日までで、他国での滞在日数も合算される\n・ETIAS（事前渡航認証）は2026年後半の導入予定と複数の情報源が書くが、開始日と手数料は公式で要確認。出発前に必ず公式を確認\n・パスポートは出国予定日から3か月以上の残存期間が必要\n・入国時に指紋・顔写真を登録するEES（国境管理システム）が適用される場合がある\n**大会の参加条件**\n・競技ライセンス：日本の年間ライセンスを持つなら有効期限と大会日時点の有効性を確認。持たない場合はイタリア連盟の1日ライセンスの手続きを出発前に済ませる\n・健康診断書：2023年の70.3向け選手案内では、イタリア人医師発行の競技用証明が必要とされていた。全距離版の2026年案内と同じか公式で要確認。医師への依頼を早めに行う\n・必要書類：同案内では、書類をFITRI事務局へメール送付し、確認メールを大会の登録システムにアップロードする流れだった。最新の手順は大会前に公式で確認",
+     "sources": [
+      "https://www.expatica.com/it/visa-requirements/jp-to-it/",
+      "https://canivisit.com/from/jp/to/it/",
+      "https://www.visititaly.eu/latest-news/visa-to-travel-to-italy-updated-guide",
+      "https://cdn1.sportngin.com/attachments/document/f482-2515070/2023_Athlete_Guide_5i50_Cervia_ENG.pdf",
+      "https://www.ironman.com/races/im-emilia-romagna/register"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京（成田・羽田）からイタリアへは直行便が限られ、欧州の主要空港で乗り継ぐ経路が中心。所要時間と便数は公式・航空会社サイトで要確認\n・会場に近い空港はボローニャ（BLQ）が想定される。空港から会場までの移動時間と費用は未確認\n・バイクはANAで預け手荷物として扱われ、規定内なら無料。超過の例はハネダ–パリで重量超過6,000円、サイズ超過2万円\n・292cmを超える荷物は預け入れ不可。輪行袋とハードケースの外寸を事前に測り、航空会社の上限と照合\n・ハードケースは保護性が高いが重量超過になりやすい。輪行袋は軽いが破損時の補償条件を事前確認\n・往路・復路・乗り継ぎの各社で規定が異なるため、予約前に全区間を公式で確認",
+     "sources": [
+      "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/bicycle/",
+      "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/baggage-over-ex/"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・会場周辺の推奨エリア、キッチン付き部屋の有無、レース前後の荷物保管サービスは今回の確認で得られず、公式で要確認\n・補給食を作るなら、冷蔵庫・電子レンジ・湯沸かしの有無を予約前に問い合わせる\n・早朝スタートの場合、会場までの移動手段（徒歩・タクシー・大会シャトル）を事前に決める\n・前夜の移動を短くするため、会場に近い宿を優先する（一般論）\n・バイクの保管場所（室内・鍵付き）の可否も宿に確認する（一般論）\n・2027年大会の宿泊は早期に埋まりやすいと見込み、エントリーの確定後すぐ手配する（一般論）",
+     "sources": []
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング向けの具体的な店名は今回確認できず、公式で要確認\n・米・パスタ・パンはイタリアのスーパーで入手しやすい炭水化物源。店舗ごとの在庫は現地で確認\n・エネルギージェルやバナナを買える店（コンビニ・スーパー名）は未確認。不足時に備え、持ち込み分を基本にする\n・生ハムや生魚など加熱不十分な食品は食中毒リスクがあるため、レース前後は避ける（一般論）\n・試食は前日までに済ませ、当日の食事は普段の内容に近づける（一般論）\n・水の飲用は現地の水質表示を確認し、不安があればボトル水を使う（一般論）",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・公式の目安は開催時期の最高24℃・最低15℃、水温は平均22℃（公式サイトで確認、2026-12-18時点）\n・別の情報源では平均気温21.8℃と表示されている\n・湿度と降水確率は今回確認できず、公式で要確認\n・水温22℃はスイム後の体温低下に注意。ウェットスーツ使用の可否は大会規則を公式で確認\n・日中のバイク後半は日射による熱ストレスが大きいため、発汗量を事前に測って補給量の目安を立てる（一般論）\n・現地アスリートの暑さ対策や補給戦略は今回確認できず、公式で要確認",
+     "sources": [
+      "https://www.ironman.com/races/im-emilia-romagna",
+      "https://worldracecalendar.com/event/ironman-italy-emilia-romagna/"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・バイクの追加料金はANAの例で、重量超過は6,000円、サイズ超過は2万円程度（ハネダ–パリの例、他区間は要確認）\n・ウェットスーツとヘルメットの機内持ち込み可否は今回確認できず、往路・復路・乗り継ぎの各社で公式要確認\n・CO2カートリッジは国・航空会社・便で扱いが異なり、承認が必要な場合や中身入りを認めない国もある。預け入れで運べると断定せず、全区間で確認\n・代わりの手段として、現地購入（バイクショップ）か携帯ポンプを用意\n・現地のCO2・チューブの入手先と、レース会場近くのメカニックは未確認。公式で要確認\n・輸送前に空気を抜き、分解手順を写真で残す（一般論）",
+     "sources": [
+      "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/bicycle/",
+      "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/baggage-over-ex/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・現地通貨はユーロ（EUR）。為替レートは今回確認しておらず、出発前に銀行・カード会社で要確認\n・クレジットカードは都市部で広く使えるが、スポーツ用品店やレース受付での対応は未確認。公式で要確認\n・市場、屋台、小規模店、一部の交通機関では現金が必要になる場合がある（一般論）\n・海外事務手数料の低いカードを1枚持ち、予備として現金を少額用意する（一般論）\n・レース前後の買い足しに備え、現金は前日までに準備（一般論）",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・プロテイン粉末は個人使用の範囲なら入国時に通常問題ないとされるが、大量の場合は申告や再検査の対象になる可能性あり（第三者サイトの情報、公式で要確認）\n・粉末は100ml液体ルールの対象外とされる。ただし大型容器は再検査される場合がある\n・処方薬、CBD含有品、注射器の持ち込みは規制対象になり得るため、出発前に公式で確認\n・補給サプリはEUの成分規制に合わないと、現地で没収や遅延の可能性がある（一般論）\n・地域別の治安情報は今回確認できず、外務省などの公式情報で要確認\n・レース前夜や早朝の走行は、交通量と歩道の状態を事前に確認し、明るい時間帯と反射材を使う（一般論）",
+     "sources": [
+      "https://liquidlimits.com/can-i-take/protein-powder-from-usa-to-italy"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・大会の公式アプリの有無は今回確認できず、公式で要確認。あれば必須として出発前に導入する\n・Stravaで現地のセグメントやコミュニティを確認する\n・Googleマップは会場周辺のオフライン地図を事前保存する\n・Google翻訳はイタリア語のオフライン翻訳を事前にダウンロードする\n・Trenitaliaで鉄道の時刻と乗車券を確認する",
+     "sources": [],
+     "items": [
+      {
+       "name": "Strava",
+       "purpose": "練習ルート・現地セグメント確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google マップ",
+       "purpose": "オフライン地図・経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google 翻訳",
+       "purpose": "伊語のオフライン翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Trenitalia",
+       "purpose": "鉄道の時刻・乗車券",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Italy Emilia-Romagna",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-emilia-romagna",
+    "name": "IRONMAN Italy Emilia-Romagna",
+    "nameJa": "アイアンマン・イタリア",
+    "otherNames": [],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "Italy",
+     "city": "Cervia",
+     "cityJa": "チェルビア"
+    },
+    "usualMonth": 9,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN Italy Emilia-Romagna",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-emilia-romagna",
+      "entry": "https://www.ironman.com/races/im-emilia-romagna/register"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-09-18",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Cervia, Italy",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "売り切れ、参加方法：先着",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは平坦、ランは平坦",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高24℃・最低15℃",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均22℃",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "text": "全選手に必要。各国のトライアスロン連盟の年間ライセンスか、イタリア連盟（FITRI）の1日ライセンス。案内されている規則の文書は2026年版",
+      "source": "https://www.ironman.com/races/im-emilia-romagna/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "trust": "unknown",
+      "text": ""
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-emilia-romagna",
+     "https://www.ironman.com/races/im-emilia-romagna/register",
+     "https://www.ironman.com/im-emilia-romagna"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-09-18",
+      "end": "2027-09-18",
+      "main": "2027-09-18"
+     },
+     "entry": {
+      "status": "closed"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "utmb-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "UTMB Mont-Blanc",
+   "sport": "ultramarathon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T15:04:25.838Z",
+  "raceContext": {
+   "id": "utmb-mont-blanc",
+   "name": "UTMB Mont-Blanc",
+   "nameJa": "UTMB モンブラン",
+   "otherNames": [],
+   "series": [
+    "UTMB World Series"
+   ],
+   "events": [
+    {
+     "name": "UTMB",
+     "format": "トレイルのウルトラマラソン",
+     "distanceKm": 170,
+     "climbM": 10000
+    }
+   ],
+   "place": {
+    "country": "France",
+    "city": "Chamonix",
+    "cityJa": "シャモニー"
+   },
+   "usualMonth": 8,
+   "edition": {
+    "year": 2027,
+    "name": "UTMB Mont-Blanc",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://montblanc.utmb.world/races/UTMB",
+     "entry": "https://montblanc.utmb.world/races-runners/registrationconditions"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-08-22〜2027-08-28（UTMBは2027-08-25）",
+     "source": "https://montblanc.utmb.world/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Chamonix, France",
+     "source": "https://montblanc.utmb.world/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "受付前、参加方法：資格制・抽選、受付開始：2027-01-19、締切：2027-01-28。抽選結果は2027-02-02に発表",
+     "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "過去24か月に得たRunning Stoneが1個以上と、有効なUTMB Index（100K以上）が必要",
+     "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "text": "ゼッケンの受け取りに、写真つきの有効な身分証が必要",
+     "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "kit",
+     "label": "必携装備",
+     "text": "必携装備を全区間で携行する。天候により追加装備が指定される。品目は公式サイトの一覧で確認",
+     "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    }
+   ],
+   "officialUrls": [
+    "https://montblanc.utmb.world/races/UTMB",
+    "https://montblanc.utmb.world/races-runners/registrationconditions",
+    "https://montblanc.utmb.world/"
+   ],
+   "officialHosts": [
+    "montblanc.utmb.world",
+    "utmb.world"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-08-22",
+     "end": "2027-08-28",
+     "main": "2027-08-25"
+    },
+    "entry": {
+     "status": "not_yet",
+     "closesOn": "2027-01-28"
+    }
+   }
+  },
+  "seconds": 91.776,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4367,
+   "cacheWriteTokens": 46283,
+   "cacheReadTokens": 6560,
+   "outputTokens": 20328,
+   "searches": 5,
+   "usd": 0.066451675
+  },
+  "searches": [
+   "UTMB Mont-Blanc 2027 registration medical certificate",
+   "ETIAS launch date 2026 Japanese passport",
+   "Geneva airport to Chamonix transfer time",
+   "Chamonix August temperature rain UTMB weather",
+   "Tokyo to Geneva flight airlines duration",
+   "UTMB Mont-Blanc mandatory equipment list trekking poles airline"
+  ],
+  "results": [
+   {
+    "url": "https://www.marathonmontblanc.fr/en/coureurs/reglement-des-courses",
+    "title": "2027 Race regulations"
+   },
+   {
+    "url": "https://www.cimalp.com/en/blogs/the-cimalp-blog/how-to-register-for-the-utmb",
+    "title": "UTMB® registration: requirements, schedule and prices"
+   },
+   {
+    "url": "https://montblanc.utmb.world/races-runners/registrationconditions?__hstc=136963631.73bd3bee6fa385653ecd7c9674ba06f0.1705363202311.1705363202312.1705363202313.1&amp%3Bamp%3B__hssc=136963631.1.1705363202314&amp%3Bamp%3B__hsfp=3772749594",
+    "title": "Registration Conditions"
+   },
+   {
+    "url": "https://pdf.utmb.world/image/upload/v1789495361/lavaredo/files/2027/UTMB_WS_ITA_Medical_certificate_2027_09ce408aa0.pdf.pdf",
+    "title": "Medical Certificate 2027 Competitive sport activity (ONLY CAPITAL LETTERS)"
+   },
+   {
+    "url": "https://lavaredo.utmb.world/races-runners/runners/medical-certificate",
+    "title": "Medical Certificate"
+   },
+   {
+    "url": "https://mrww.utmb.world/runners/medical-certificate",
+    "title": "MEDICAL CERTIFICATE"
+   },
+   {
+    "url": "https://chianti.utmb.world/runners/medical-certificate",
+    "title": "MEDICAL CERTIFICATE"
+   },
+   {
+    "url": "https://trailruntemple.com/en/races/francia/auvernia-rodano-alpes/utmb-mont-blanc/",
+    "title": "UTMB Mont-Blanc 2027: dates, distances (UTMB, TDS, CCC, OCC), registration and gear"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Vincent_Bouillard",
+    "title": "Vincent Bouillard"
+   },
+   {
+    "url": "https://cibtvisas.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://visacentral.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://abriggs.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://www.eeas.europa.eu/eeas/coming-visa-free-country-and-travelling-europe_en",
+    "title": "Information on the European Travel Information and Authorisation System (ETIAS)"
+   },
+   {
+    "url": "https://myflightoffers.com/travel-tips/etias-2026-what-travelers-need-to-know-before-flying-to-europe/",
+    "title": "ETIAS 2026: What Travelers Need to Know Before Flying to Europe"
+   },
+   {
+    "url": "https://schengentraveler.com/etias-japanese/",
+    "title": "ETIAS for Japanese Citizens 2026"
+   },
+   {
+    "url": "https://schengentraveler.com/etias-launch-date/",
+    "title": "ETIAS Launch Date: Planned for Q2 2027, No Exact Date"
+   },
+   {
+    "url": "https://www.etiasvisa.com/etias-requirements/japanese",
+    "title": "ETIAS for the Japanese"
+   },
+   {
+    "url": "https://www.etiasvisa.eu.com/etias-countries/japan/",
+    "title": "ETIAS Visa Waiver for Japanese Citizens"
+   },
+   {
+    "url": "https://www.alps2alps.com/geneva-airport/geneva-to-chamonix-transfer/",
+    "title": "Geneva to Chamonix Transfers"
+   },
+   {
+    "url": "https://www.alps2alps.com/blog/which-airport-for-chamonix",
+    "title": "Which Airport for Chamonix? 2026/27 Transfer Guide"
+   },
+   {
+    "url": "https://www.mountaindropoffs.com/geneva-to-chamonix-transfer/",
+    "title": "Geneva to Chamonix Transfer"
+   },
+   {
+    "url": "https://www.ski-lifts.com/transfers/chamonix/",
+    "title": "Geneva to Chamonix Transfer"
+   },
+   {
+    "url": "https://alpinefleet.com/destinations/chamonix/",
+    "title": "Geneva to Chamonix Transfers - Airport Transfers from £21 / €25"
+   },
+   {
+    "url": "https://www.alpytransfers.com/transfers/geneva-chamonix",
+    "title": "Geneva Airport to Chamonix Transfer from €9.90 - www.alpytransfers.com"
+   },
+   {
+    "url": "https://transferbnb.com/blog/geneva-to-chamonix-transfer-the-complete-2026-guide-to-routes-costs-and-booking",
+    "title": "Geneva to Chamonix Transfer: Times, Costs and Options (2026)"
+   },
+   {
+    "url": "https://booktransfer.com/routes/gva-to-chamonix",
+    "title": "Geneva Airport to Chamonix Transfer"
+   },
+   {
+    "url": "https://www.suncompare.com/destinations/france/chamonix-resort-guide/geneva-to-chamonix-transfers",
+    "title": "Geneva Airport to Chamonix Transfers"
+   },
+   {
+    "url": "https://transferbnb.com/blog/geneva-airport-to-chamonix-transfer-cost-route-border-crossing-and-what-to-expect",
+    "title": "Geneva Airport to Chamonix Transfer: Cost, Route, Border Crossing and What to Expect"
+   },
+   {
+    "url": "https://www.cimalp.com/en/blogs/the-cimalp-blog/weather-in-chamonix-in-august",
+    "title": "Chamonix weather in August for the UTMB®: what to expect"
+   },
+   {
+    "url": "https://run247.com/race-guides/ultra-trail-mont-blanc-route-tracking-enter-kit-list-record-times",
+    "title": "Ultra Trail du Mont Blanc (UTMB): Route, contenders and live tracking"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/france/chamonix-weather-august",
+    "title": "August weather - Summer 2025 - Chamonix, France"
+   },
+   {
+    "url": "https://weather-and-climate.com/chamonix-mont-blanc-August-averages",
+    "title": "Chamonix-Mont-Blanc Weather in August: Temperature & Rainfall"
+   },
+   {
+    "url": "https://en.climate-data.org/europe/france/rhone-alpes/chamonix-mont-blanc-66184/t/august-8/",
+    "title": "Weather Chamonix-Mont-Blanc in August 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.faroway.ai/tools/best-time-to-visit/chamonix",
+    "title": "Best Time to Visit Chamonix — Monthly Guide"
+   },
+   {
+    "url": "https://www.easeweather.com/europe/france/auvergne-rhone-alpes/haute-savoie/chamonix-mont-blanc/august",
+    "title": "August 2026 Weather - Chamonix-Mont-Blanc"
+   },
+   {
+    "url": "https://nomadseason.com/weather/france/auvergne-rhone-alpes/chamonix-mont-blanc-august.html",
+    "title": "August Weather in Chamonix-Mont-Blanc: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://www.weather25.com/europe/france/auvergne-rhone-alpes/chamonix?page=month&month=August",
+    "title": "Chamonix weather in August 2026"
+   },
+   {
+    "url": "https://www.emirates.com/english/destinations/nrt/gva/flights-from-tokyo-narita-to-geneva/",
+    "title": "Flights from Tokyo Narita (NRT) to Geneva (GVA)"
+   },
+   {
+    "url": "https://www.emirates.com/english/destinations/hnd/gva/flights-from-tokyo-haneda-to-geneva/",
+    "title": "Flights from Tokyo Haneda (HND) to Geneva (GVA)"
+   },
+   {
+    "url": "https://www.google.com/travel/flights/flights-from-tokyo-to-geneva.html",
+    "title": "Find Cheap Flights from Tokyo to Geneva (TYO - GVA) - Google Flights"
+   },
+   {
+    "url": "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-ch-geneva.html",
+    "title": "Book cheap flights from Tokyo to Geneva (TYO"
+   },
+   {
+    "url": "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-ch-geneva.html?label=gen173nr-1BEhpmbGlnaHRzLXJvdXRlLWNpdHktdG8tY2l0eSgsOOgHSA1YBGiyAogBAZgBMbgBF8gBDNgBAegBAYgCAagCA7gCnvK2uQbAAgHSAiQ2ZmNlYTcwZS1mYjhmLTQxMTgtOTllMi0zMTI3MmQ1YWY5ZTfYAgXgAgE&sid=45ecdfd36a645c4181ff984f0cdc0349&keep_landing=1",
+    "title": "Book cheap flights from Tokyo to Geneva (TYO"
+   },
+   {
+    "url": "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-ch-geneva.html?label=gen173nr-1BEhpmbGlnaHRzLXJvdXRlLWNpdHktdG8tY2l0eSgsOOgHSBVYBGiyAogBAZgBMbgBF8gBDNgBAegBAYgCAagCA7gC9_6IvQbAAgHSAiQwOTVkMjMzMS0zNWRlLTQwMzItOGRiZi1mMjhjZDAzN2NlYjTYAgXgAgE&sid=c1035f309915797df6aa142b9081a302&keep_landing=1",
+    "title": "Book cheap flights from Tokyo to Geneva (TYO"
+   },
+   {
+    "url": "https://www.travelmath.com/flying-time/from/Tokyo,+Japan/to/Geneva,+Switzerland",
+    "title": "Flight Time from Tokyo, Japan to Geneva, Switzerland"
+   },
+   {
+    "url": "https://www.prokerala.com/travel/flight-time/from-tokyo/to-geneva/",
+    "title": "Flight Time Tokyo - Geneva"
+   },
+   {
+    "url": "https://www.trabber.co.uk/flights-tokyo-geneva-tyo-gva/",
+    "title": "Cheap flights Tokyo - Geneva, Switzerland - Trabber"
+   },
+   {
+    "url": "https://www.flightroutes.com/HND-GVA",
+    "title": "Flights from Tokyo to Geneva (HND to GVA)"
+   }
+  ],
+  "briefing": {
+   "raceName": "UTMB Mont-Blanc",
+   "generatedAt": "2026-12-21T15:04:25.838Z",
+   "raceMeta": {
+    "raceDate": "2027-08-25",
+    "raceDateSource": "https://montblanc.utmb.world/",
+    "venue": "Chamonix-Mont-Blanc, Auvergne-Rhône-Alpes, France",
+    "registrationStatus": "not_yet",
+    "registrationDeadline": "2027-01-28",
+    "raceWebsite": "https://montblanc.utmb.world/races-runners/registrationconditions"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・ビザ：日本旅券ならシェンゲン圏でビザなし滞在が可能。180日間で合計90日までが上限日本旅券の場合、180日の期間内で最大90日までシェンゲン圏に滞在できる。\n・ETIAS：導入は未確定。2026年11月時点で開始日は発表されていない。導入後は渡航に使う旅券と同じ旅券で申請が必要。\n・旅券：出国予定日から3か月以上の残存期間が必要。\n・税関：サプリ・プロテイン・処方薬は各国の規定で要確認。処方薬は英文の処方箋を携行（一般論）。\n\n**大会の参加条件**\n・出場資格：過去24か月に取得したRunning Stoneと、有効なUTMB Index（100K以上）を、受付開始の2027-01-19前までに手元で確かめる（公式サイトで確認（2026-12-18時点））。\n・健康診断書：2027年の規約では、問診に一つでも該当すると、6か月以内の医師証明書（FFA承認）が必要。未提出だとゼッケンを受け取れない。問診の回答を先に確認し、該当すれば医療機関を早めに予約。提出期限は2027-05-31。\n・必要書類：写真つきの有効な身分証（パスポート）が必要（公式サイトで確認（2026-12-18時点））。ゼッケン受取日まで有効期限が残るか、出発前に確認。",
+     "sources": [
+      "https://www.marathonmontblanc.fr/en/coureurs/reglement-des-courses",
+      "https://abriggs.com/etias-for-japanese",
+      "https://schengentraveler.com/etias-launch-date/",
+      "https://www.etiasvisa.com/etias-requirements/japanese",
+      "https://montblanc.utmb.world/races-runners/registrationconditions",
+      "https://montblanc.utmb.world/races-runners/other-information/regulation"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・直行便はなし。乗り継ぎを含む平均所要時間は約19時間13分（予約サイトの集計）。\n・経由地：フランクフルトやコペンハーゲンなど欧州の空港経由が多い。\n・航空会社：ANA、JAL、ルフトハンザ、スイス航空、エールフランス、エミレーツ、ターキッシュなどが運航。\n・空港移動：ジュネーブ空港から約88km・高速1本・国境1か所。私用送迎で約1時間15分、UTMB週は最大1時間45分。\n・鉄道：サン＝ジェルヴェで乗り換えると2.5〜3時間。\n・アスリート注目：トレールシューズは泥を落として受託が無難。ポールの機内持ち込み可否は航空会社の規定で要確認（一般論）。",
+     "sources": [
+      "https://www.google.com/travel/flights/flights-from-tokyo-to-geneva.html",
+      "https://www.booking.com/flights/route/city-to-city/jp-tokyo-to-ch-geneva.html",
+      "https://www.flightroutes.com/HND-GVA",
+      "https://transferbnb.com/blog/geneva-airport-to-chamonix-transfer-cost-route-border-crossing-and-what-to-expect",
+      "https://transferbnb.com/blog/geneva-to-chamonix-transfer-the-complete-2026-guide-to-routes-costs-and-booking"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・開催日：公式サイトでは2027-08-25（2026-12-18時点）。ただし第三者サイトはUTMBが金曜スタートとしており、日程は公式で要確認。\n・推奨エリア：シャモニー中心部のほか、レ・ゼュッシュ、アルジャンティエール、ル・トゥールなど谷沿い。\n・送迎の差：中心部を基準にすると、アルジャンティエールは約10分長く、レ・ゼュッシュは約5分短い。\n・キッチン付き部屋・荷物保管：確認できていない。予約前に「キッチン利用」「スタート前の荷物預かり」を宿へ問い合わせる。\n・早朝移動：スタート地点までの移動手段は、前日に公式案内で要確認。",
+     "sources": [
+      "https://trailruntemple.com/en/races/francia/auvergne-rhodano-alpes/utmb-mont-blanc/",
+      "https://transferbnb.com/blog/geneva-airport-to-chamonix-transfer-cost-route-border-crossing-and-what-to-expect",
+      "https://www.mountaindropoffs.com/geneva-to-chamonix-transfer/",
+      "https://montblanc.utmb.world/"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・炭水化物：パスタ・米・パンは一般的なレストランやスーパーで入手しやすい（店舗名は確認できていない）。大会前週は混雑と売り切れを想定し、早めに買う。\n・カーボローディング用の店：具体名は確認できていない。宿周辺の営業時間は公式・店舗情報で要確認。\n・補給食：エネルギーゼリーやバナナの購入店は確認できていない。必要量を日本から持参し、現地では代替品を探す。\n・食中毒リスク：生ハム・生の魚介・未殺菌チーズは、レース前後の数日は避ける（一般論）。\n・エイド食：現地の具体的な調達先は確認できていない。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・UTMB週の谷底：最高気温は平均約26℃、日中平均は約21℃、夜は約10℃で、低い年は6℃近くまで下がる。\n・標高差：標高が1000m上がるごとに約6.5℃下がる。\n・2025年の参考：谷底12〜19℃、2000mで4〜9℃、2500mで1〜6℃。\n・雨と寒さ：2025年はほぼ連続の雨が数日続き、高所の体感は-7℃。ルートの一部も変更された。\n・気候データの食い違い：8月の平均最高気温を16.8℃とする資料もあり、情報源で数値が異なる。\n・対策：谷底の暑さと山頂の冷えの両方を想定し、重ね着と防水シェルを用意（一般論）。",
+     "sources": [
+      "https://www.cimalp.com/en/blogs/the-cimalp-blog/weather-in-chamonix-in-august",
+      "https://run247.com/race-guides/ultra-trail-mont-blanc-route-tracking-enter-kit-list-record-times",
+      "https://www.weather-atlas.com/en/france/chamonix-weather-august"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・必携装備の準備：公式サイトの一覧（2026-12-18時点で確認）の品目を出発2〜3週間前に手持ち品と照合し、不足品は現地調達の可否も確認。全区間携行なので、機内持ち込みと受託に分けて一つのバッグにまとめる。\n・機内持ち込み：ヘッドライト・ホイッスル・緊急シートなどは可否を航空会社の規定で要確認。電池類は機内持ち込みが一般的（一般論）。\n・トレッキングポール：受託が必要な場合がある。ハードケースに入れ、分解して収納し、受託料金も要確認。\n・補給食：現地調達先は確認できていない。日本から持参し、税関申告の要否を要確認。\n・追加装備：天候で指定される品目は、レース直前の公式案内で確認。",
+     "sources": [
+      "https://montblanc.utmb.world/races-runners/other-information/regulation"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨：フランスはユーロ（EUR）。ジュネーブ空港のあるスイスはスイスフラン（CHF）で、店ごとの受け取り可否は要確認（一般論）。\n・決済：大手カードが基本だが、山小屋・屋台・小規模店は現金が必要になることがある（一般論）。\n・受付・スポーツ用品店：カード利用の可否は大会公式の案内で要確認。\n・交通：バスや鉄道の切符で現金・カードのどちらが使えるかは事前確認（公式で要確認）。\n・分散管理：カードは2枚以上、現金は少額を複数の場所に分けて携行（一般論）。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・持ち込み禁止物：サプリ・CBD含有品・注射器は各国の規定で要確認。成分表示と禁止物質の一覧を事前に確認（一般論）。\n・治安：エリア別の治安情報は確認できていない。外務省の海外安全情報で最新状況を確認。\n・前夜・早朝の走行：コース外の山道は標高差と天候急変の危険がある。夜明け前はヘッドライトと反射材を使う。\n・過去事例：2025年はコースの一部が変更された。前夜の走行前に、コース変更の告知を大会案内で確認。\n・低体温：標高の高い区間は急に冷えるため、防寒着を減らさない。",
+     "sources": [
+      "https://www.cimalp.com/en/blogs/the-cimalp-blog/weather-in-chamonix-in-august"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・Google Maps：オフライン地図で、コース外の道や宿までの経路を確認。\n・Strava：GPS記録。セグメントの有無は要確認。\n・MyUTMB：大会登録と書類提出のポータル。\n・SNCF Connect：フランス国内の鉄道・バス時刻の確認。\n・Wise：為替・海外決済。\n・公式アプリ：レース運営の公式アプリは確認できていない。大会公式で要確認。",
+     "sources": [
+      "https://www.cimalp.com/en/blogs/the-cimalp-blog/how-to-register-for-the-utmb"
+     ],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "オフライン地図・経路",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "GPS記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "MyUTMB",
+       "purpose": "大会登録・書類提出",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "SNCF Connect",
+       "purpose": "仏国内の鉄道・バス時刻",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Wise",
+       "purpose": "為替・海外決済",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "UTMB Mont-Blanc",
+    "sport": "ultramarathon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "utmb-mont-blanc",
+    "name": "UTMB Mont-Blanc",
+    "nameJa": "UTMB モンブラン",
+    "otherNames": [],
+    "series": [
+     "UTMB World Series"
+    ],
+    "events": [
+     {
+      "name": "UTMB",
+      "format": "トレイルのウルトラマラソン",
+      "distanceKm": 170,
+      "climbM": 10000
+     }
+    ],
+    "place": {
+     "country": "France",
+     "city": "Chamonix",
+     "cityJa": "シャモニー"
+    },
+    "usualMonth": 8,
+    "edition": {
+     "year": 2027,
+     "name": "UTMB Mont-Blanc",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://montblanc.utmb.world/races/UTMB",
+      "entry": "https://montblanc.utmb.world/races-runners/registrationconditions"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-08-22〜2027-08-28（UTMBは2027-08-25）",
+      "source": "https://montblanc.utmb.world/",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Chamonix, France",
+      "source": "https://montblanc.utmb.world/",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "受付前、参加方法：資格制・抽選、受付開始：2027-01-19、締切：2027-01-28。抽選結果は2027-02-02に発表",
+      "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "text": "過去24か月に得たRunning Stoneが1個以上と、有効なUTMB Index（100K以上）が必要",
+      "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "text": "ゼッケンの受け取りに、写真つきの有効な身分証が必要",
+      "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "kit",
+      "label": "必携装備",
+      "text": "必携装備を全区間で携行する。天候により追加装備が指定される。品目は公式サイトの一覧で確認",
+      "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     }
+    ],
+    "officialUrls": [
+     "https://montblanc.utmb.world/races/UTMB",
+     "https://montblanc.utmb.world/races-runners/registrationconditions",
+     "https://montblanc.utmb.world/"
+    ],
+    "officialHosts": [
+     "montblanc.utmb.world",
+     "utmb.world"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-08-22",
+      "end": "2027-08-28",
+      "main": "2027-08-25"
+     },
+     "entry": {
+      "status": "not_yet",
+      "closesOn": "2027-01-28"
+     }
+    }
+   }
+  }
+ }
+]

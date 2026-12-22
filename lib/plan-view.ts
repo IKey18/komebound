@@ -1,5 +1,5 @@
 import { CO2_LINKS, co2Advice, MENTIONS_CO2 } from './co2';
-import { COUNTRY_INFO_AS_OF } from './countries';
+import { COUNTRY_INFO_AS_OF, MOFA_URL } from './countries';
 import { daysBetween, parseDay } from './day';
 import { safeHttpUrl } from './safe-url';
 import { isPublicBody } from './source-kind';
@@ -124,7 +124,7 @@ export function criticalItems(
     return pattern ? lines.find((l) => pattern.test(l.text)) : lines[0];
   };
   const fromPlan = (
-    item: Pick<CriticalItem, 'id' | 'title' | 'level'>,
+    item: Pick<CriticalItem, 'id' | 'title' | 'level' | 'links'>,
     key: SectionKey,
     line: ContentLine | undefined,
   ) => {
@@ -141,6 +141,8 @@ export function criticalItems(
   };
 
   const entry = japanesePassport ? travel?.country?.entry : undefined;
+  // Without checked entry rules, name the place that has them.
+  const links = japanesePassport ? [{ label: '外務省の海外安全ホームページ', url: MOFA_URL }] : undefined;
   if (entry) {
     items.push({
       id: 'entry',
@@ -152,7 +154,7 @@ export function criticalItems(
       links: [{ label: '公的機関のサイトで確認', url: entry.url }],
       section: 'visa',
     });
-  } else if (!fromPlan({ id: 'entry', title: '入国・渡航認証', level: 'legal' }, 'visa', quote(visa))) {
+  } else if (!fromPlan({ id: 'entry', title: '入国・渡航認証', level: 'legal', links }, 'visa', quote(visa))) {
     // Never leave this one out: a missing line would read as "nothing to do".
     items.push({
       id: 'entry',
@@ -161,6 +163,7 @@ export function criticalItems(
       text: 'ビザや渡航認証の情報を集められませんでした。渡航先の大使館や入国管理局のサイトで、必要な手続きを確認してください。',
       unverified: true,
       basis: '情報なし',
+      links,
     });
   }
 

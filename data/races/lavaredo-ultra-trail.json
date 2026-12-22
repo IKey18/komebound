@@ -92,6 +92,23 @@
           ],
           "source": "https://lavaredo.utmb.world/races-runners/runners/medical-certificate",
           "checkedOn": "2026-12-21"
+        },
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンは本人だけが受け取れる。有効な身分証が必要" }],
+          "source": "https://lavaredo.utmb.world/it/races-runners/info/bib-numbers-collection",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "ザック、長袖の上着、長ズボンかタイツ、帽子かバンダナ、防寒・防水の手袋、水1L以上、15cl以上のカップ、サバイバルブランケット、笛、携帯電話、フード付き防水ジャケット（耐水圧10,000以上）、予備電池付きのヘッドランプ、携行食、20ユーロ以上の現金、伸縮包帯、山道用の靴。変更は出発の12時間前まで知らされる",
+              "for": { "events": ["120k", "80k"] }
+            }
+          ],
+          "source": "https://lavaredo.utmb.world/races-runners/info/mandatory-equipment",
+          "checkedOn": "2026-12-23"
         }
       }
     }

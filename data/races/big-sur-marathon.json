@@ -1,0 +1,64 @@
+{
+  "id": "big-sur-marathon",
+  "name": "Big Sur International Marathon",
+  "nameJa": "ビッグサー国際マラソン",
+  "discipline": "road-running",
+  "website": "https://www.bigsurmarathon.org/",
+  "place": {
+    "country": "USA",
+    "city": "Big Sur, California",
+    "cityJa": "ビッグサー（カリフォルニア州）",
+    "coords": [-121.81, 36.25],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://www.bigsurmarathon.org/", "checkedOn": "2026-12-23" },
+  "description": "太平洋の断崖に沿う州道1号線を封鎖して走る。片道コースで坂が多い。",
+  "tagline": "Highway 1 closed for you",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.bigsurmarathon.org/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-25" },
+        "source": "https://www.bigsurmarathon.org/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["lottery"] },
+        "source": "https://www.bigsurmarathon.org/races/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 325, "currency": "USD" }],
+        "source": "https://www.bigsurmarathon.org/races/marathon",
+        "checkedOn": "2026-12-23",
+        "note": "抽選で当たった人の参加費"
+      },
+      "pages": { "race": "https://www.bigsurmarathon.org/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間。24.5km地点に10時30分、34km地点に11時50分の関門がある" }],
+          "source": "https://www.bigsurmarathon.org/races/marathon",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

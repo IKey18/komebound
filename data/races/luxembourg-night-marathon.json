@@ -1,0 +1,68 @@
+{
+  "id": "luxembourg-night-marathon",
+  "name": "ING Night Marathon Luxembourg",
+  "nameJa": "ルクセンブルク・ナイトマラソン",
+  "aliases": ["ING Night Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.luxembourg-marathon.lu/",
+  "officialHosts": ["ing-night-marathon.lu"],
+  "place": {
+    "country": "Luxembourg",
+    "city": "Luxembourg City",
+    "cityJa": "ルクセンブルク",
+    "coords": [6.13, 49.63]
+  },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.luxembourg-marathon.lu/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "夕方にスタートし、灯りのともる旧市街を夜に走る。",
+  "tagline": "City of lights",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.luxembourg-marathon.lu/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.luxembourg-marathon.lu/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-08" },
+        "source": "https://www.luxembourg-marathon.lu/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.luxembourg-marathon.lu/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://www.luxembourg-marathon.lu/",
+        "entry": "https://www.ing-night-marathon.lu/anmeldung/anmeldung.html"
+      }
+    }
+  ]
+}

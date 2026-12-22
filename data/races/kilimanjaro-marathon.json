@@ -1,0 +1,58 @@
+{
+  "id": "kilimanjaro-marathon",
+  "name": "Kilimanjaro Marathon",
+  "nameJa": "キリマンジャロ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.kilimanjaromarathon.com/",
+  "place": { "country": "Tanzania", "city": "Moshi", "cityJa": "モシ", "coords": [37.34, -3.35] },
+  "month": 2,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.kilimanjaromarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アフリカ最高峰の麓の町モシで開かれる。登山と組み合わせる人も多い。",
+  "tagline": "Under Kilimanjaro",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.kilimanjaromarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.kilimanjaromarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-07" },
+        "source": "https://www.kilimanjaromarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.kilimanjaromarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.kilimanjaromarathon.com/" }
+    }
+  ]
+}

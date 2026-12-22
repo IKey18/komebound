@@ -1,0 +1,39 @@
+{
+  "id": "hyrox-san-diego",
+  "name": "HYROX San Diego",
+  "nameJa": "HYROX サンディエゴ",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/hyrox-san-diego-26-27/",
+  "place": {
+    "country": "USA",
+    "city": "San Diego",
+    "cityJa": "サンディエゴ",
+    "coords": [-117.16, 32.71],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://usa.hyrox.com/support", "checkedOn": "2026-12-23" },
+  "description": "カリフォルニア南部で初めて開かれる大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-13", "end": "2027-05-16" },
+        "source": "https://usa.hyrox.com/support",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hyrox.com/event/hyrox-san-diego-26-27/" }
+    }
+  ]
+}

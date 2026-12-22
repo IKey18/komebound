@@ -1,0 +1,33 @@
+{
+  "id": "hyrox-incheon",
+  "name": "HYROX Incheon",
+  "nameJa": "HYROX 仁川",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/hyrox-incheon/",
+  "place": { "country": "South Korea", "city": "Incheon", "cityJa": "仁川", "coords": [126.65, 37.39] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://korea.hyrox.com/support", "checkedOn": "2026-12-23" },
+  "description": "仁川空港に近い松島コンベンシアが会場。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-13", "end": "2027-05-16" },
+        "source": "https://korea.hyrox.com/support",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hyrox.com/event/hyrox-incheon/" }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "great-wall-marathon",
+  "name": "Great Wall Marathon",
+  "nameJa": "万里の長城マラソン",
+  "aliases": ["グレートウォールマラソン"],
+  "discipline": "road-running",
+  "website": "https://great-wall-marathon.com/",
+  "place": {
+    "country": "China",
+    "city": "Huangyaguan, Tianjin",
+    "cityJa": "黄崖関（天津市）",
+    "coords": [117.44, 40.24]
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://great-wall-marathon.com/", "checkedOn": "2026-12-23" },
+  "description": "黄崖関の長城の上を走り、数千段の石段を上り下りする。走る距離よりも階段が厳しい。",
+  "tagline": "5,164 steps",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://great-wall-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://great-wall-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-15" },
+        "source": "https://great-wall-marathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://great-wall-marathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://great-wall-marathon.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "申し込みは、主催者のパッケージ（宿泊や送迎を含む）で受け付ける" }],
+          "source": "https://great-wall-marathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

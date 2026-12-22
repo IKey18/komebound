@@ -1,0 +1,85 @@
+{
+  "id": "amazing-thailand-marathon-bangkok",
+  "name": "Amazing Thailand Marathon Bangkok",
+  "nameJa": "アメージング・タイランド・マラソン・バンコク",
+  "discipline": "road-running",
+  "website": "https://www.amazingthailandmarathon.com/",
+  "place": { "country": "Thailand", "city": "Bangkok", "cityJa": "バンコク", "coords": [100.53, 13.746] },
+  "month": 11,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.amazingthailandmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "バンコクの中心部と寺院をめぐる。暑さを避けて午前2時にスタートする。",
+  "tagline": "Bangkok before dawn",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.amazingthailandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.amazingthailandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.amazingthailandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2026-11-28",
+          "end": "2026-11-29",
+          "byEvent": { "half": "2026-11-28", "marathon": "2026-11-29", "10k": "2026-11-29" }
+        },
+        "source": "https://www.amazingthailandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.amazingthailandmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間（午前2時スタート）" }],
+          "source": "https://www.amazingthailandmarathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://www.amazingthailandmarathon.com/",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトに2027年の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://www.amazingthailandmarathon.com/" }
+    }
+  ]
+}

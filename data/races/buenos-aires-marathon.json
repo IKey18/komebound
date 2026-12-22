@@ -1,0 +1,62 @@
+{
+  "id": "buenos-aires-marathon",
+  "name": "Maratón Internacional de Buenos Aires",
+  "nameJa": "ブエノスアイレス・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.maratondebuenosaires.com/",
+  "place": {
+    "country": "Argentina",
+    "city": "Buenos Aires",
+    "cityJa": "ブエノスアイレス",
+    "coords": [-58.44, -34.56],
+    "timeZone": "America/Argentina/Buenos_Aires"
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.maratondebuenosaires.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "南米でもっとも速いといわれる平坦なコース。",
+  "tagline": "Fast and flat",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratondebuenosaires.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-19" },
+        "source": "https://www.maratondebuenosaires.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 120, "currency": "USD" }],
+        "source": "https://www.maratondebuenosaires.com/",
+        "checkedOn": "2026-12-23",
+        "note": "海外からの参加者の参加費"
+      },
+      "pages": { "race": "https://www.maratondebuenosaires.com/" },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "9月17日 11〜20時、18日 9〜16時。会場は Parque Sarmiento" }],
+          "source": "https://www.maratondebuenosaires.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

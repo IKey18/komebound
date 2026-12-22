@@ -1,0 +1,147 @@
+{
+  "id": "julian-alps-trail-run",
+  "name": "Julian Alps Trail Run by UTMB",
+  "nameJa": "ジュリアン・アルプス・トレイルラン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://julianalps.utmb.world/",
+  "place": {
+    "country": "Slovenia",
+    "city": "Kranjska Gora",
+    "cityJa": "クランスカ・ゴーラ",
+    "coords": [13.785, 46.485]
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://julianalps.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ブレッド湖とトリグラウ国立公園の一帯を走る、スロベニア最大のトレイル大会。",
+  "tagline": "Lake Bled and Triglav",
+  "events": [
+    {
+      "id": "120k",
+      "name": "I FEEL SLOVENIA 120 KM",
+      "format": "trail-ultra",
+      "distanceKm": 120,
+      "climbM": 5700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "80k",
+      "name": "BLED 80 KM",
+      "format": "trail-ultra",
+      "distanceKm": 80,
+      "climbM": 3866,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "69k",
+      "name": "JAT 65 KM",
+      "format": "trail-ultra",
+      "distanceKm": 69,
+      "climbM": 3600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "55k",
+      "name": "KARAVANKE 50 KM",
+      "format": "trail-ultra",
+      "distanceKm": 55,
+      "climbM": 2828,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "KRANJSKA GORA 25 KM",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 1090,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "17k",
+      "name": "INTERSPORT 15 KM",
+      "format": "trail-short",
+      "distanceKm": 17,
+      "climbM": 583,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "11k",
+      "name": "VITRANC 10 KM",
+      "format": "trail-short",
+      "distanceKm": 11,
+      "climbM": 329,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "11kb",
+      "name": "NG 10 KM",
+      "format": "trail-short",
+      "distanceKm": 11,
+      "climbM": 329,
+      "check": {
+        "status": "confirmed",
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-16",
+          "end": "2027-09-19",
+          "byEvent": {
+            "120k": "2027-09-17",
+            "80k": "2027-09-18",
+            "69k": "2027-09-19",
+            "55k": "2027-09-17",
+            "25k": "2027-09-19",
+            "17k": "2027-09-19",
+            "11k": "2027-09-19",
+            "11kb": "2027-09-19"
+          }
+        },
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://julianalps.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://julianalps.utmb.world/" }
+    }
+  ]
+}

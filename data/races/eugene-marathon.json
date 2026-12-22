@@ -1,0 +1,68 @@
+{
+  "id": "eugene-marathon",
+  "name": "Eugene Marathon",
+  "nameJa": "ユージーン・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.eugenemarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Eugene",
+    "cityJa": "ユージーン（オレゴン州）",
+    "coords": [-123.07, 44.04],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://www.eugenemarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "陸上競技の聖地ヘイワード・フィールドでゴールする。",
+  "tagline": "TrackTown finish",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.eugenemarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.eugenemarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-25" },
+        "source": "https://www.eugenemarathon.com/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.eugenemarathon.com/pricing",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.eugenemarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間、ハーフは3時間30分" }],
+          "source": "https://www.eugenemarathon.com/faq",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

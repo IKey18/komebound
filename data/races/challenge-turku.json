@@ -1,0 +1,62 @@
+{
+  "id": "challenge-turku",
+  "name": "Challenge Turku",
+  "nameJa": "チャレンジ・トゥルク",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-turku/",
+  "place": { "country": "Finland", "city": "Turku", "cityJa": "トゥルク", "coords": [22.267, 60.452] },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-turku/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "フィンランドの古都トゥルクの中心部が会場。宿から歩ける。",
+  "tagline": "Finnish riverside",
+  "events": [
+    {
+      "id": "half",
+      "name": "ミドルディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 113,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-turku/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは川、バイクの累積標高は約126m（ミドル）、ランは約28m" }],
+      "source": "https://challengefamily.com/races/challenge-turku/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約22℃" }],
+      "source": "https://challengefamily.com/races/challenge-turku/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約23℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-turku/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://challengefamily.com/races/challenge-turku/",
+        "checkedOn": "2026-12-23",
+        "note": "公式の表示は「to be confirmed」（未定）"
+      },
+      "pages": { "race": "https://challengefamily.com/races/challenge-turku/" }
+    }
+  ]
+}

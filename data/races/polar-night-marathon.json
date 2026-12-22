@@ -1,0 +1,61 @@
+{
+  "id": "polar-night-marathon",
+  "name": "Polar Night Marathon",
+  "nameJa": "ポーラーナイト・マラソン",
+  "discipline": "road-running",
+  "website": "https://msm.no/en/polar-night-marathon/",
+  "place": { "country": "Norway", "city": "Tromsø", "cityJa": "トロムソ", "coords": [18.96, 69.651] },
+  "month": 1,
+  "basics": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" },
+  "description": "太陽の昇らない1月のトロムソを走る。オーロラの季節と重なる。",
+  "tagline": "Run in the dark",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-09" },
+        "source": "https://msm.no/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://msm.no/en/polarnightmarathon/pamelding-morketidslopet/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://msm.no/en/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは、過去2年以内に公認のマラソンを4時間未満で完走した記録を示す必要がある", "for": { "events": ["marathon"] } }],
+          "source": "https://msm.no/en/polarnightmarathon/praktisk-info-morketidslopet/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

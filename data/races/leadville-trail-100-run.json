@@ -1,0 +1,83 @@
+{
+  "id": "leadville-trail-100-run",
+  "name": "Leadville Trail 100 Run",
+  "nameJa": "レッドビル・トレイル100",
+  "aliases": ["LT100", "Leadville 100"],
+  "discipline": "trail-running",
+  "website": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+  "place": {
+    "country": "USA",
+    "city": "Leadville",
+    "cityJa": "レッドビル（コロラド州）",
+    "coords": [-106.29, 39.25],
+    "timeZone": "America/Denver"
+  },
+  "month": 8,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "標高約3,100mの町から、ホープ峠を2回越える100マイル。高地に慣れる時間が要る。",
+  "tagline": "Race across the sky",
+  "events": [
+    {
+      "id": "100m",
+      "name": "100マイル",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "climbM": 4572,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "最高地点は標高12,500フィート（約3,810m）" }],
+      "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-21" },
+        "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery", "qualification"] },
+        "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 495, "currency": "USD" }],
+        "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "当日18歳以上。枠は抽選（12月1〜15日に受付、2027年1月6日に発表）か、対象の大会などで得る" }],
+          "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "30時間" }],
+          "source": "https://www.leadvilleraceseries.com/run/leadvilletrail100run/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

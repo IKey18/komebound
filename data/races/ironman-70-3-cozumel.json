@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-cozumel",
+  "name": "IRONMAN 70.3 Cozumel",
+  "nameJa": "アイアンマン70.3・コスメル",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-cozumel",
+  "place": {
+    "country": "Mexico",
+    "city": "Cozumel",
+    "cityJa": "コスメル",
+    "coords": [-86.95, 20.51],
+    "timeZone": "America/Cancun"
+  },
+  "month": 9,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-cozumel",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カリブ海の島コスメルの70.3。透明度の高い海を泳ぐ。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-cozumel",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は29℃" }],
+      "source": "https://findmytris.com/events/im703-cozumel",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は29℃" }],
+      "source": "https://findmytris.com/events/im703-cozumel",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "コスメル国際空港（CZM）" }],
+      "source": "https://findmytris.com/events/im703-cozumel",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-09-26" },
+        "source": "https://findmytris.com/events/im703-cozumel",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-cozumel" }
+    }
+  ]
+}

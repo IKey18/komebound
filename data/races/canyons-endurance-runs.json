@@ -1,0 +1,83 @@
+{
+  "id": "canyons-endurance-runs",
+  "name": "Canyons Endurance Runs by UTMB",
+  "nameJa": "キャニオンズ・エンデュランス・ランズ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://canyons.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Auburn, California",
+    "cityJa": "オーバーン（カリフォルニア州）",
+    "coords": [-121.069, 38.9],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://canyons.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ウエスタンステイツの舞台として知られるオーバーン周辺の渓谷を走る。",
+  "tagline": "Western States country",
+  "events": [
+    {
+      "id": "161k",
+      "name": "100M",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "climbM": 5550,
+      "check": { "status": "confirmed", "source": "https://canyons.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 3750,
+      "check": { "status": "confirmed", "source": "https://canyons.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "50k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 1700,
+      "check": { "status": "confirmed", "source": "https://canyons.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "25k",
+      "name": "25K",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 850,
+      "check": { "status": "confirmed", "source": "https://canyons.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-22",
+          "end": "2027-04-25",
+          "byEvent": { "161k": "2027-04-23", "100k": "2027-04-24", "50k": "2027-04-24", "25k": "2027-04-23" }
+        },
+        "source": "https://canyons.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://canyons.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://canyons.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100M：35時間、100K：20時間、50K：10時間、25K：5時間" }],
+          "source": "https://canyons.utmb.world/races/100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

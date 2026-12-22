@@ -1,0 +1,47 @@
+{
+  "id": "twin-cities-marathon",
+  "name": "Medtronic Twin Cities Marathon",
+  "nameJa": "ツインシティーズ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.tcmevents.org/",
+  "place": {
+    "country": "USA",
+    "city": "Minneapolis–Saint Paul",
+    "cityJa": "ミネアポリス・セントポール",
+    "coords": [-93.2, 44.96],
+    "timeZone": "America/Chicago"
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://www.tcmevents.org/", "checkedOn": "2026-12-23" },
+  "description": "湖と紅葉の並木を抜けて、2つの街を結ぶ。ゴールはミネソタ州議事堂前。",
+  "tagline": "Lakes and autumn leaves",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.tcmevents.org/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-16", "end": "2027-10-17", "byEvent": { "marathon": "2027-10-17" } },
+        "source": "https://www.tcmevents.org/alleventsandraces/medtronictwincitiesmarathonweekend",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.tcmevents.org/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "スタートラインが閉まってから6時間30分" }],
+          "source": "https://www.tcmevents.org/alleventsandraces/medtronictwincitiesmarathonweekend",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

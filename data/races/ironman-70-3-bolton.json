@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-bolton",
+  "name": "IRONMAN 70.3 Bolton",
+  "nameJa": "アイアンマン70.3・ボルトン",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-bolton",
+  "place": { "country": "UK", "city": "Bolton", "cityJa": "ボルトン", "coords": [-2.49, 53.58] },
+  "month": 6,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-bolton",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "マンチェスターの北西、起伏の続く道を走る70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-bolton",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は13℃" }],
+      "source": "https://findmytris.com/events/im703-bolton",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-bolton",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "マンチェスター空港（MAN）" }],
+      "source": "https://findmytris.com/events/im703-bolton",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-06-06" },
+        "source": "https://findmytris.com/events/im703-bolton",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-bolton" }
+    }
+  ]
+}

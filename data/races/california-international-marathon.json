@@ -1,0 +1,47 @@
+{
+  "id": "california-international-marathon",
+  "name": "California International Marathon",
+  "nameJa": "カリフォルニア国際マラソン",
+  "aliases": ["CIM"],
+  "discipline": "road-running",
+  "website": "https://runcim.org/",
+  "place": {
+    "country": "USA",
+    "city": "Sacramento",
+    "cityJa": "サクラメント",
+    "coords": [-121.49, 38.58],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 12,
+  "basics": { "status": "confirmed", "source": "https://runcim.org/", "checkedOn": "2026-12-23" },
+  "description": "フォルサムから州議事堂へゆるやかに下る。アメリカの市民ランナーが記録を狙う大会。",
+  "tagline": "Fast to the Capitol",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://runcim.org/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "opensOn": "2026-12-10" },
+        "source": "https://runcim.org/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 243, "currency": "USD" }],
+        "source": "https://runcim.org/registration/",
+        "checkedOn": "2026-12-23",
+        "note": "手数料は別"
+      },
+      "pages": { "race": "https://runcim.org/" }
+    }
+  ]
+}

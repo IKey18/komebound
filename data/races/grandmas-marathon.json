@@ -1,0 +1,76 @@
+{
+  "id": "grandmas-marathon",
+  "name": "Grandma’s Marathon",
+  "nameJa": "グランマズ・マラソン",
+  "aliases": ["Grandma's Marathon"],
+  "discipline": "road-running",
+  "website": "https://grandmasmarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Duluth, Minnesota",
+    "cityJa": "ダルース（ミネソタ州）",
+    "coords": [-92.1, 46.787],
+    "timeZone": "America/Chicago"
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://grandmasmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "スペリオル湖の岸を走る、平坦で速いコース。小さな町全体が大会を支える。",
+  "tagline": "Lake Superior shore",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://grandmasmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://grandmasmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-19" },
+        "source": "https://grandmasmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://grandmasmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 185, "currency": "USD" }],
+        "source": "https://grandmasmarathon.com/the-marathon/grandmas-marathon/",
+        "checkedOn": "2026-12-23",
+        "note": "3月31日まで"
+      },
+      "pages": { "race": "https://grandmasmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "7時間" }],
+          "source": "https://grandmasmarathon.com/the-marathon/grandmas-marathon/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

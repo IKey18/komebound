@@ -1,0 +1,73 @@
+{
+  "id": "everest-marathon",
+  "name": "Tenzing Hillary Everest Marathon",
+  "nameJa": "エベレスト・マラソン",
+  "discipline": "trail-running",
+  "website": "https://www.everestmarathon.com/",
+  "place": { "country": "Nepal", "city": "Namche Bazaar", "cityJa": "ナムチェ・バザール", "coords": [86.714, 27.806] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://www.everestmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "エベレストのベースキャンプから、ナムチェ・バザールまで下る。開始前に約2週間かけて高度に慣れる。",
+  "tagline": "From Base Camp",
+  "events": [
+    {
+      "id": "42k",
+      "name": "フルマラソン",
+      "format": "trail-short",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.everestmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "70k",
+      "name": "UTME 70km",
+      "format": "trail-ultra",
+      "distanceKm": 70,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.everestmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "ハーフマラソン",
+      "format": "trail-short",
+      "distanceKm": 21,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.everestmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-29" },
+        "source": "https://www.everestmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.everestmarathon.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "申し込みは現地での行程を含むパッケージ。必要な書類は2027年4月30日までに送る" }],
+          "source": "https://www.everestmarathon.com/registration-payment",
+          "checkedOn": "2026-12-23"
+        },
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "健康で高所の大会に参加できることを示す、医師の診断書が必要" }],
+          "source": "https://www.everestmarathon.com/registration-payment",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

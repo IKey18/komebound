@@ -1,0 +1,139 @@
+{
+  "id": "torrencial-chile",
+  "name": "Torrencial Chile by UTMB",
+  "nameJa": "トレンシアル・チリ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://torrencial.utmb.world/",
+  "place": { "country": "Chile", "city": "Valdivia", "cityJa": "バルディビア", "coords": [-73.258, -39.805] },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://torrencial.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "チリ南部、雨の多いバルディビアの温帯雨林を走る。",
+  "tagline": "Rainforest running",
+  "events": [
+    {
+      "id": "101k",
+      "name": "PILOLCURA 100K",
+      "format": "trail-ultra",
+      "distanceKm": 101,
+      "climbM": 4100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://torrencial.utmb.world/races/PILOLCURA100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "65k",
+      "name": "ONCOL 65K",
+      "format": "trail-ultra",
+      "distanceKm": 65,
+      "climbM": 2600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://torrencial.utmb.world/races/ONCOL65K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "45k",
+      "name": "LLANCAHUE 45K",
+      "format": "trail-ultra",
+      "distanceKm": 45,
+      "climbM": 1600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://torrencial.utmb.world/races/LLANCAHUE45K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "COLLICO 20K",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://torrencial.utmb.world/races/COLLICO20K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "12k",
+      "name": "CAU CAU 12K NOCTURNO",
+      "format": "trail-short",
+      "distanceKm": 12,
+      "climbM": 400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://torrencial.utmb.world/races/CAUCAU12K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "7k",
+      "name": "ISLA TEJA 6K",
+      "format": "trail-short",
+      "distanceKm": 6.5,
+      "climbM": 200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://torrencial.utmb.world/races/TEJA6K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-24",
+          "end": "2027-06-27",
+          "byEvent": {
+            "101k": "2027-06-24",
+            "65k": "2027-06-25",
+            "45k": "2027-06-27",
+            "20k": "2027-06-27",
+            "12k": "2027-06-26",
+            "7k": "2027-06-26"
+          }
+        },
+        "source": "https://torrencial.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://torrencial.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://torrencial.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "100kmと65kmは健康診断書が必須。申し込みのときにアップロードする。公式規約に様式の見本がある",
+              "for": { "events": ["101k", "65k"] }
+            }
+          ],
+          "source": "https://torrencial.utmb.world/runners/regulations",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "PILOLCURA 100K：22時間、ONCOL 65K：14時間、LLANCAHUE 45K：9時間、COLLICO 20K：6時間、CAU CAU 12K NOCTURNO：3時間30分、ISLA TEJA 6K：2時間"
+            }
+          ],
+          "source": "https://torrencial.utmb.world/races/PILOLCURA100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "houston-marathon",
+  "name": "Chevron Houston Marathon",
+  "nameJa": "ヒューストン・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.chevronhoustonmarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Houston, Texas",
+    "cityJa": "ヒューストン（テキサス州）",
+    "coords": [-95.363, 29.76],
+    "timeZone": "America/Chicago"
+  },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.chevronhoustonmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "1月に開かれる、全米でも有数の平坦で速いコース。",
+  "tagline": "Fast January course",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.chevronhoustonmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.chevronhoustonmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-17" },
+        "source": "https://www.chevronhoustonmarathon.com/schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.chevronhoustonmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.chevronhoustonmarathon.com/" }
+    }
+  ]
+}

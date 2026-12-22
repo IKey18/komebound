@@ -1,0 +1,113 @@
+{
+  "id": "vietnam-highlands-trail",
+  "name": "Vietnam Highlands Trail by UTMB",
+  "nameJa": "ベトナム・ハイランズ・トレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://vietnamhighlands.utmb.world/",
+  "place": { "country": "Vietnam", "city": "Da Lat", "cityJa": "ダラット", "coords": [108.444, 11.939] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://vietnamhighlands.utmb.world/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "標高約1,500mの高原の町ダラットの山と松林を走る。最長は約100km。",
+  "tagline": "Da Lat highlands",
+  "events": [
+    {
+      "id": "101k",
+      "name": "100K LANGBIANG",
+      "format": "trail-ultra",
+      "distanceKm": 101,
+      "climbM": 5700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://vietnamhighlands.utmb.world/races/100Klangbiang",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "54k",
+      "name": "50K ELEPHANT",
+      "format": "trail-ultra",
+      "distanceKm": 54.3,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://vietnamhighlands.utmb.world/races/50Kelephant",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "22k",
+      "name": "20K PINHATT",
+      "format": "trail-short",
+      "distanceKm": 22.2,
+      "climbM": 1200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://vietnamhighlands.utmb.world/races/20Kpinhatt",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "11k",
+      "name": "10K TUYENLAM",
+      "format": "trail-short",
+      "distanceKm": 10.9,
+      "climbM": 550,
+      "check": {
+        "status": "confirmed",
+        "source": "https://vietnamhighlands.utmb.world/races/10Ktuyenlam",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-01-07",
+          "end": "2027-01-10",
+          "byEvent": { "101k": "2027-01-09", "54k": "2027-01-09", "22k": "2027-01-09", "11k": "2027-01-09" }
+        },
+        "source": "https://vietnamhighlands.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "byEvent": { "11k": "open" } },
+        "source": "https://vietnamhighlands.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://vietnamhighlands.utmb.world/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で写真つき身分証（海外からはパスポート）を提示する" }],
+          "source": "https://vietnamhighlands.utmb.world/runners/entry-info",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://vietnamhighlands.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "100K LANGBIANG：29時間、50K ELEPHANT：18時間30分、20K PINHATT：9時間30分、10K TUYENLAM：5時間"
+            }
+          ],
+          "source": "https://vietnamhighlands.utmb.world/races/100Klangbiang",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

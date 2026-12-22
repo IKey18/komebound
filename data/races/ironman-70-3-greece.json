@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-greece",
+  "name": "IRONMAN 70.3 Costa Navarino",
+  "nameJa": "アイアンマン70.3・ギリシャ・コスタナバリノ",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-greece",
+  "place": { "country": "Greece", "city": "Costa Navarino", "cityJa": "コスタ・ナバリノ", "coords": [21.66, 37] },
+  "month": 10,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-greece",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ペロポネソス半島のリゾート地で、秋に開かれる70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-greece",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-greece",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im703-greece",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "カラマタ空港（KLX）" }],
+      "source": "https://findmytris.com/events/im703-greece",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-10-31" },
+        "source": "https://findmytris.com/events/im703-greece",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-greece" }
+    }
+  ]
+}

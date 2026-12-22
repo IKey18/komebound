@@ -1,0 +1,99 @@
+{
+  "id": "grindstone",
+  "name": "Grindstone Trail Running Festival by UTMB",
+  "nameJa": "グラインドストーン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://grindstone.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Mount Solon, Virginia",
+    "cityJa": "マウント・ソロン（バージニア州）",
+    "coords": [-79.083, 38.359],
+    "timeZone": "America/New_York"
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://grindstone.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "アパラチアの森を走る100マイルが看板の大会。",
+  "tagline": "Appalachian classic",
+  "events": [
+    {
+      "id": "167k",
+      "name": "100M",
+      "format": "trail-ultra",
+      "distanceKm": 167.4,
+      "climbM": 6400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://grindstone.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 3350,
+      "check": {
+        "status": "confirmed",
+        "source": "https://grindstone.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 1550,
+      "check": {
+        "status": "confirmed",
+        "source": "https://grindstone.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "21K",
+      "format": "trail-short",
+      "distanceKm": 21,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://grindstone.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-23",
+          "end": "2027-09-26",
+          "byEvent": { "167k": "2027-09-24", "100k": "2027-09-25", "50k": "2027-09-25", "21k": "2027-09-25" }
+        },
+        "source": "https://grindstone.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://grindstone.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://grindstone.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100M：36時間、100K：18時間、50K：9時間、21K：6時間" }],
+          "source": "https://grindstone.utmb.world/races/100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

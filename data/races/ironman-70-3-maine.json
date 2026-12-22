@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-maine",
+  "name": "IRONMAN 70.3 Maine",
+  "nameJa": "アイアンマン70.3・メイン",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-maine",
+  "place": {
+    "country": "USA",
+    "city": "Augusta",
+    "cityJa": "オーガスタ（メイン州）",
+    "coords": [-69.78, 44.31],
+    "timeZone": "America/New_York"
+  },
+  "month": 7,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-maine",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "メイン州の州都オーガスタの、川を泳ぐ70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは川、バイクは起伏あり、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-maine",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im703-maine",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は24℃" }],
+      "source": "https://findmytris.com/events/im703-maine",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ポートランド空港（メイン州、PWM）" }],
+      "source": "https://findmytris.com/events/im703-maine",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-07-25" },
+        "source": "https://findmytris.com/events/im703-maine",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-maine" }
+    }
+  ]
+}

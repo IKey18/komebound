@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-cascais",
+  "name": "IRONMAN 70.3 Portugal-Cascais",
+  "nameJa": "アイアンマン70.3・ポルトガル・カスカイス",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-cascais",
+  "place": {
+    "country": "Portugal",
+    "city": "Cascais",
+    "cityJa": "カスカイス",
+    "coords": [-9.42, 38.7],
+    "timeZone": "Europe/Lisbon"
+  },
+  "month": 10,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-cascais",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "リスボン近郊の海辺の街カスカイスの70.3。フルのIRONMANと同じ週末に開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湾、バイクは上りが多い、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-cascais",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im703-cascais",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は17℃" }],
+      "source": "https://findmytris.com/events/im703-cascais",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "リスボン空港（LIS）" }],
+      "source": "https://findmytris.com/events/im703-cascais",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-10-23" },
+        "source": "https://findmytris.com/events/im703-cascais",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-cascais" }
+    }
+  ]
+}

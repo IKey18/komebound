@@ -1,0 +1,96 @@
+{
+  "id": "christchurch-marathon",
+  "name": "Christchurch Marathon",
+  "nameJa": "クライストチャーチ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.christchurchmarathon.co.nz/",
+  "place": {
+    "country": "New Zealand",
+    "city": "Christchurch",
+    "cityJa": "クライストチャーチ",
+    "coords": [172.636, -43.532]
+  },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.christchurchmarathon.co.nz/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "南島最大の都市で開かれる、平坦なコースの大会。",
+  "tagline": "Flat garden city",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.christchurchmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.christchurchmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.christchurchmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-18" },
+        "source": "https://www.christchurchmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.christchurchmarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [
+          { "amount": 159, "currency": "NZD" },
+          { "amount": 119, "currency": "NZD", "event": "half" },
+          { "amount": 84, "currency": "NZD", "event": "10k" }
+        ],
+        "source": "https://www.christchurchmarathon.co.nz/pricing",
+        "checkedOn": "2026-12-23",
+        "note": "2027年1月22日までの早期料金"
+      },
+      "pages": {
+        "race": "https://www.christchurchmarathon.co.nz/",
+        "entry": "https://www.christchurchmarathon.co.nz/entry-info-1"
+      },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で使うQRコードが、大会の1週間前と、受付の24時間前にメールで届く" }],
+          "source": "https://www.christchurchmarathon.co.nz/faqs",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "translantau",
+  "name": "TransLantau by UTMB",
+  "nameJa": "トランスランタオ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://translantau.utmb.world/",
+  "place": {
+    "country": "Hong Kong",
+    "city": "Lantau Island",
+    "cityJa": "ランタオ島",
+    "coords": [113.998, 22.267]
+  },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://translantau.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "香港国際空港のあるランタオ島を一周する。日本から近く、街にも泊まれる。",
+  "tagline": "Lantau Island",
+  "events": [
+    {
+      "id": "104k",
+      "name": "TransLantau100",
+      "format": "trail-ultra",
+      "distanceKm": 104,
+      "climbM": 4500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://translantau.utmb.world/races/tl100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "45k",
+      "name": "TransLantau50",
+      "format": "trail-ultra",
+      "distanceKm": 45,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://translantau.utmb.world/races/tl50",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "27k",
+      "name": "TransLantau25",
+      "format": "trail-short",
+      "distanceKm": 27,
+      "climbM": 1100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://translantau.utmb.world/races/tl25",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "15k",
+      "name": "TransLantau15",
+      "format": "trail-short",
+      "distanceKm": 15,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://translantau.utmb.world/races/tl15",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2026-11-13",
+          "end": "2026-11-15",
+          "byEvent": { "104k": "2026-11-13", "45k": "2026-11-14", "27k": "2026-11-15", "15k": "2026-11-15" }
+        },
+        "source": "https://translantau.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": {
+          "state": "closed",
+          "byEvent": { "45k": "sold_out", "27k": "sold_out", "15k": "sold_out" }
+        },
+        "source": "https://translantau.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://translantau.utmb.world/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://translantau.utmb.world/races-runners/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "TransLantau100：27時間、TransLantau50：11時間、TransLantau25：6時間、TransLantau15：4時間" }],
+          "source": "https://translantau.utmb.world/races/tl100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://utmb.world/utmb-world-series-events",
+        "checkedOn": "2026-12-23",
+        "note": "公式の年間カレンダーに、次の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://translantau.utmb.world/" }
+    }
+  ]
+}

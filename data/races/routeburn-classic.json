@@ -1,0 +1,53 @@
+{
+  "id": "routeburn-classic",
+  "name": "Routeburn Classic",
+  "nameJa": "ルートバーン・クラシック",
+  "discipline": "trail-running",
+  "website": "https://www.routeburnclassic.co.nz/",
+  "place": { "country": "New Zealand", "city": "Glenorchy", "cityJa": "グレノーキー", "coords": [168.386, -44.85] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.routeburnclassic.co.nz/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "2つの国立公園を結ぶルートバーン・トラック32kmを走る。人気が高く、早く売り切れる。",
+  "tagline": "Two national parks",
+  "events": [
+    {
+      "id": "32k",
+      "name": "Routeburn Classic",
+      "format": "trail-short",
+      "distanceKm": 32,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.routeburnclassic.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-17" },
+        "source": "https://www.routeburnclassic.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.routeburnclassic.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 475, "currency": "NZD" }],
+        "source": "https://www.routeburnclassic.co.nz/race-information",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.routeburnclassic.co.nz/" }
+    }
+  ]
+}

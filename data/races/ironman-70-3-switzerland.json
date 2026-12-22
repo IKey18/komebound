@@ -1,0 +1,67 @@
+{
+  "id": "ironman-70-3-switzerland",
+  "name": "IRONMAN 70.3 Switzerland",
+  "nameJa": "アイアンマン70.3・スイス",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-switzerland",
+  "place": {
+    "country": "Switzerland",
+    "city": "Rapperswil-Jona",
+    "cityJa": "ラッパースヴィル＝ヨーナ",
+    "coords": [8.82, 47.23]
+  },
+  "month": 6,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-switzerland",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "チューリッヒ湖の東の端にある、古い街ラッパースヴィルの70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは上りが多い、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-switzerland",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-switzerland",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は17℃" }],
+      "source": "https://findmytris.com/events/im703-switzerland",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "チューリッヒ空港（ZRH）" }],
+      "source": "https://findmytris.com/events/im703-switzerland",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-06-06" },
+        "source": "https://findmytris.com/events/im703-switzerland",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-switzerland" }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-pucon",
+  "name": "IRONMAN 70.3 Pucón",
+  "nameJa": "アイアンマン70.3・プコン",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-pucon",
+  "place": {
+    "country": "Chile",
+    "city": "Pucón",
+    "cityJa": "プコン",
+    "coords": [-71.96, -39.28],
+    "timeZone": "America/Santiago"
+  },
+  "month": 1,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-pucon",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ビジャリカ火山のふもとの湖で開かれる、南米で最も歴史のある70.3のひとつ。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは上りが多い" }],
+      "source": "https://findmytris.com/events/im703-pucon",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は16℃" }],
+      "source": "https://findmytris.com/events/im703-pucon",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は20℃" }],
+      "source": "https://findmytris.com/events/im703-pucon",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ラ・アラウカニア国際空港（ZCO）" }],
+      "source": "https://findmytris.com/events/im703-pucon",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-01-10" },
+        "source": "https://findmytris.com/events/im703-pucon",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-pucon" }
+    }
+  ]
+}

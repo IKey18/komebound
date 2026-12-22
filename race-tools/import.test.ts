@@ -277,8 +277,12 @@ describe('an import into a folder', () => {
 });
 
 describe('the examples in the specification', () => {
+  // Compared with the real data, so on a day no earlier than its last check.
+  const LAST_CHECK = [...readRaceFiles().values()]
+    .flatMap((race) => [...JSON.stringify(race).matchAll(/"checkedOn":"([\d-]+)"/g)].map((m) => m[1]))
+    .reduce((a, b) => (a > b ? a : b), TODAY);
   const example = (name: string) =>
-    planImport(name, readFileSync(`race-tools/examples/${name}`, 'utf8'), readRaceFiles(), TODAY);
+    planImport(name, readFileSync(`race-tools/examples/${name}`, 'utf8'), readRaceFiles(), LAST_CHECK);
 
   it.each(['races.csv', 'races.json'])('%s is valid except for its made-up addresses', (name) => {
     const { errors, records } = example(name);
@@ -289,7 +293,7 @@ describe('the examples in the specification', () => {
   it('the table gives each kind of certainty', () => {
     const { records } = example('races.csv');
     const edition = (id: string) => records.find((r) => r.id === id)!.editions[0];
-    expect(edition('example-half-langkawi')).toMatchObject({
+    expect(edition('example-half-sabah')).toMatchObject({
       dates: { status: 'confirmed' },
       facts: { cutoff: { status: 'confirmed' }, medical: { status: 'none' } },
     });

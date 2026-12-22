@@ -1,0 +1,44 @@
+{
+  "id": "gobi-march",
+  "name": "Gobi March",
+  "nameJa": "ゴビ・マーチ",
+  "aliases": ["RacingThePlanet Gobi March"],
+  "discipline": "trail-running",
+  "website": "https://www.racingtheplanet.com/mongolia/gobi-march/course",
+  "place": {
+    "country": "Mongolia",
+    "city": "Karakorum",
+    "cityJa": "カラコルム",
+    "coords": [102.84, 47.2],
+    "timeZone": "Asia/Ulaanbaatar"
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://www.racingtheplanet.com/", "checkedOn": "2026-12-23" },
+  "description": "モンゴルの草原と砂丘を、6ステージ・約250kmで走る。食料と装備を自分で背負う。",
+  "tagline": "Self-supported steppe",
+  "events": [
+    {
+      "id": "250k",
+      "name": "6ステージ",
+      "format": "trail-ultra",
+      "distanceKm": 250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.racingtheplanet.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-20", "end": "2027-06-26" },
+        "source": "https://www.racingtheplanet.com/mongolia/gobi-march/course",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.racingtheplanet.com/" }
+    }
+  ]
+}

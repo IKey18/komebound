@@ -1,0 +1,62 @@
+{
+  "id": "deauville-triathlon",
+  "name": "Triathlon International de Deauville",
+  "nameJa": "ドーヴィル・トライアスロン",
+  "discipline": "triathlon",
+  "website": "https://www.triathlondeauville.com/",
+  "place": { "country": "France", "city": "Deauville", "cityJa": "ドーヴィル", "coords": [0.07, 49.36] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.triathlondeauville.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "パリから近いノルマンディーの海辺のリゾートで、3日間開かれる。",
+  "tagline": "Normandy beach tri",
+  "events": [
+    {
+      "id": "half",
+      "name": "ハーフディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 113,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.triathlondeauville.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "olympic",
+      "name": "オリンピックディスタンス",
+      "format": "triathlon-olympic",
+      "distanceKm": 51.5,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.triathlondeauville.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-18",
+          "end": "2027-06-20",
+          "byEvent": { "half": "2027-06-19", "olympic": "2027-06-20" }
+        },
+        "source": "https://www.triathlondeauville.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.triathlondeauville.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.triathlondeauville.com/en/" }
+    }
+  ]
+}

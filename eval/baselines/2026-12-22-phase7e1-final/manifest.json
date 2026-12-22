@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-22-phase7e1-final",
+ "createdAt": "2026-12-21T19:51:56.935Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 3,
+ "promptHash": "a9ef06b8f9e3",
+ "dataHash": "5300f10b8c03",
+ "commit": "7db776d+",
+ "note": "Phase 7E.1の最終の指示文（確認済みでない参加条件は検索も記載もさせない）で12ケースを1回ずつ生成しようとした。7件目までは生成でき、8件目（HYROX）からAPIの利用上限（Claude Consoleで設定した支出の上限）に達して止まった。残りの5件（HYROX、UTMB、ネパール、アリゾナ、開催日未発表のシンガポール）は生成していない。7件とも、未確認の参加条件は本文のどこにも無く、確認済みの条件が無いベルリン2件は見出しを置かなかった。"
+}

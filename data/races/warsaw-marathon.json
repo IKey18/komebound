@@ -1,0 +1,52 @@
+{
+  "id": "warsaw-marathon",
+  "name": "Warsaw Marathon",
+  "nameJa": "ワルシャワ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.warsawmarathon.com/",
+  "officialHosts": ["maratonwarszawski.com"],
+  "place": { "country": "Poland", "city": "Warsaw", "cityJa": "ワルシャワ", "coords": [21.012, 52.23] },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://www.warsawmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "毎年9月の最後の日曜に、王宮の道から走り出すポーランド最古のマラソン。",
+  "tagline": "Royal route",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.warsawmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://www.warsawmarathon.com/",
+        "checkedOn": "2026-12-23",
+        "note": "2027年の開催日は、確認したページに書かれていない（毎年9月の最後の日曜）"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.warsawmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.warsawmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間30分" }],
+          "source": "https://maratonwarszawski.com/en/info-marathon/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

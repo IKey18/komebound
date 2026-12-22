@@ -1,0 +1,81 @@
+{
+  "id": "miami-marathon",
+  "name": "Life Time Miami Marathon",
+  "nameJa": "マイアミ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.themiamimarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Miami",
+    "cityJa": "マイアミ",
+    "coords": [-80.19, 25.78],
+    "timeZone": "America/New_York"
+  },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.themiamimarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "マイアミビーチと高層ビル街を結ぶ、1月の大会。",
+  "tagline": "Beach to downtown",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.themiamimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.themiamimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-31" },
+        "source": "https://www.themiamimarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.themiamimarathon.com/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [
+          { "amount": 225, "currency": "USD" },
+          { "amount": 190, "currency": "USD", "event": "half" }
+        ],
+        "source": "https://www.themiamimarathon.com/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.themiamimarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "7時間" }],
+          "source": "https://www.themiamimarathon.com/faqs/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

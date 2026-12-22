@@ -1,0 +1,62 @@
+{
+  "id": "challenge-roth",
+  "name": "Challenge Roth",
+  "nameJa": "チャレンジ・ロート",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-roth/",
+  "place": { "country": "Germany", "city": "Roth", "cityJa": "ロート", "coords": [11.091, 49.246] },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-roth/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "観客約30万人が集まる、世界でもっとも人気のあるフルディスタンスの大会のひとつ。",
+  "tagline": "Solarer Berg crowds",
+  "events": [
+    {
+      "id": "full",
+      "name": "フルディスタンス",
+      "format": "triathlon-full",
+      "distanceKm": 226,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-roth/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは運河、バイクの累積標高は約1,570m（フル）、ランは約164m" }],
+      "source": "https://challengefamily.com/races/challenge-roth/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約22℃" }],
+      "source": "https://challengefamily.com/races/challenge-roth/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約23℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-roth/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-04" },
+        "source": "https://challengefamily.com/races/challenge-roth/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://challengefamily.com/races/challenge-roth/" }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "wildstrubel",
+  "name": "Wildstrubel by UTMB",
+  "nameJa": "ヴィルトシュトルーベル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://wildstrubel.utmb.world/",
+  "place": {
+    "country": "Switzerland",
+    "city": "Crans-Montana",
+    "cityJa": "クラン・モンタナ",
+    "coords": [7.48, 46.312]
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://wildstrubel.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ヴァレー州とベルン州にまたがる山塊を一周する。種目ごとに出発する村が違う。",
+  "tagline": "Around the massif",
+  "events": [
+    {
+      "id": "113k",
+      "name": "Wild 110 Crans-Montana",
+      "format": "trail-ultra",
+      "distanceKm": 113,
+      "climbM": 6600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://wildstrubel.utmb.world/races/wild-110",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "72k",
+      "name": "Wild 70 Kandersteg",
+      "format": "trail-ultra",
+      "distanceKm": 72,
+      "climbM": 4600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://wildstrubel.utmb.world/races/wild-70",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "55k",
+      "name": "Wild 55 Adelboden",
+      "format": "trail-ultra",
+      "distanceKm": 55,
+      "climbM": 3300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://wildstrubel.utmb.world/races/wild-55",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "41k",
+      "name": "Wild Glacier Marathon Lenk",
+      "format": "trail-short",
+      "distanceKm": 41,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://wildstrubel.utmb.world/races/wild-glacier-marathon",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "26k",
+      "name": "Wild 25 Leukerbad",
+      "format": "trail-short",
+      "distanceKm": 26,
+      "climbM": 1200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://wildstrubel.utmb.world/races/wild-25",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "Wild 10 Crans-Montana",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://wildstrubel.utmb.world/races/wild-10",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-09",
+          "end": "2027-09-12",
+          "byEvent": {
+            "113k": "2027-09-10",
+            "72k": "2027-09-10",
+            "55k": "2027-09-11",
+            "41k": "2027-09-10",
+            "26k": "2027-09-12",
+            "10k": "2027-09-11"
+          }
+        },
+        "source": "https://wildstrubel.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://wildstrubel.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://wildstrubel.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://wildstrubel.utmb.world/races-runners/other-information/registration-conditions",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Wild 110 Crans-Montana：30時間、Wild 70 Kandersteg：17時間45分、Wild 55 Adelboden：14時間、Wild Glacier Marathon Lenk：11時間、Wild 25 Leukerbad：6時間、Wild 10 Crans-Montana：4時間"
+            }
+          ],
+          "source": "https://wildstrubel.utmb.world/races/wild-110",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

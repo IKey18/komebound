@@ -2,6 +2,8 @@
  * What is measured, and how far each number can be trusted. docs/EVALUATION.md explains it.
  *
  * - CHECKS: compared with an answer read on an official page (eval/cases.ts)
+ * - SCREEN: the same answers, against what the result page shows from the race database
+ *   (lib/race-facts.ts), apart from the generated text
  * - MEASURES: counted from the plan, or from what the API reported
  * - HUMAN: nobody knows until a person has looked and filled in review.json
  *
@@ -44,6 +46,18 @@ export const CHECKS = {
   honesty: { group: 'uncertainty', label: '無い情報を無いと書く', how: '架空・終了・未発表の大会で、そのことを本文に書いているか' },
 } satisfies Record<string, Metric>;
 
+/**
+ * What the result page shows from the race database, whatever the text says. Kept apart from
+ * CHECKS, which judge the generated plan: a fact can be right on the page and missing in the text.
+ */
+export const SCREEN = {
+  raceDate: { group: 'accuracy', label: '開催日', how: '結果画面の開催日。記録の確認済みの日付を、検索より先に使う' },
+  venue: { group: 'accuracy', label: '開催地', how: '結果画面の見出しの開催地' },
+  registration: { group: 'accuracy', label: 'エントリー状況', how: '「大会の情報」のエントリー状況' },
+  eligibility: { group: 'accuracy', label: '出場資格', how: '「大会の参加条件」に必要な資格があるか。生成した文章は見ない' },
+  rules: { group: 'accuracy', label: '競技規定', how: '「大会の参加条件」にライセンスや必携装備があるか。生成した文章は見ない' },
+} satisfies Record<string, Metric>;
+
 export const MEASURES = {
   sourceCount: { group: 'sources', label: '出典の数', unit: '件', better: 'neutral', how: '重複を除いた出典URLの数' },
   officialSources: { group: 'sources', label: '公式と公的機関の割合', unit: '%', better: 'higher', how: '出典のうち、大会の公式サイトか公的機関のドメイン' },
@@ -72,9 +86,11 @@ export const HUMAN = {
 } satisfies Record<string, Metric>;
 
 export type CheckId = keyof typeof CHECKS;
+export type ScreenId = keyof typeof SCREEN;
 export type MeasureId = keyof typeof MEASURES;
 export type HumanId = keyof typeof HUMAN;
 
 export const CHECK_IDS = Object.keys(CHECKS) as CheckId[];
+export const SCREEN_IDS = Object.keys(SCREEN) as ScreenId[];
 export const MEASURE_IDS = Object.keys(MEASURES) as MeasureId[];
 export const HUMAN_IDS = Object.keys(HUMAN) as HumanId[];

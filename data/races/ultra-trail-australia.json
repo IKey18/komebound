@@ -1,0 +1,109 @@
+{
+  "id": "ultra-trail-australia",
+  "name": "Ultra-Trail Australia by UTMB",
+  "nameJa": "ウルトラトレイル・オーストラリア",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://uta.utmb.world/",
+  "place": {
+    "country": "Australia",
+    "city": "Katoomba, New South Wales",
+    "cityJa": "カトゥーンバ（ニューサウスウェールズ州）",
+    "coords": [150.3, -33.729],
+    "timeZone": "Australia/Sydney"
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://uta.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産ブルー・マウンテンズの崖と階段を走る。シドニーから列車で行ける。",
+  "tagline": "Blue Mountains",
+  "events": [
+    {
+      "id": "161k",
+      "name": "UTAMiler",
+      "format": "trail-ultra",
+      "distanceKm": 161.1,
+      "climbM": 7200,
+      "check": { "status": "confirmed", "source": "https://uta.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "101k",
+      "name": "UTA100",
+      "format": "trail-ultra",
+      "distanceKm": 101,
+      "climbM": 4400,
+      "check": { "status": "confirmed", "source": "https://uta.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "51k",
+      "name": "UTA50",
+      "format": "trail-ultra",
+      "distanceKm": 51,
+      "climbM": 2400,
+      "check": { "status": "confirmed", "source": "https://uta.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "22k",
+      "name": "UTA22",
+      "format": "trail-short",
+      "distanceKm": 22,
+      "climbM": 1200,
+      "check": { "status": "confirmed", "source": "https://uta.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "11k",
+      "name": "UTA11",
+      "format": "trail-short",
+      "distanceKm": 11.4,
+      "climbM": 731,
+      "check": { "status": "confirmed", "source": "https://uta.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-05-13",
+          "end": "2027-05-16",
+          "byEvent": {
+            "161k": "2027-05-14",
+            "101k": "2027-05-15",
+            "51k": "2027-05-15",
+            "22k": "2027-05-14",
+            "11k": "2027-05-13"
+          }
+        },
+        "source": "https://uta.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://uta.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://uta.utmb.world/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で写真つき身分証（海外からはパスポート）を提示する" }],
+          "source": "https://uta.utmb.world/runners/entry-info",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://uta.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "UTAMiler：44時間30分、UTA100：28時間、UTA50：14時間30分、UTA22：7時間、UTA11：4時間30分" }],
+          "source": "https://uta.utmb.world/races/UTAMiler",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

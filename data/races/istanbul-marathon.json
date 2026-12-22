@@ -1,0 +1,49 @@
+{
+  "id": "istanbul-marathon",
+  "name": "Türkiye İş Bankası Istanbul Marathon",
+  "nameJa": "イスタンブール・マラソン",
+  "discipline": "road-running",
+  "website": "https://maraton.istanbul/",
+  "place": { "country": "Turkey", "city": "Istanbul", "cityJa": "イスタンブール", "coords": [28.98, 41.02] },
+  "month": 11,
+  "basics": {
+    "status": "reported",
+    "source": "https://marathon-index.com/races/istanbul-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アジア側をスタートし、ボスポラス海峡の橋を渡ってヨーロッパ側でゴールする。",
+  "tagline": "Two continents",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://marathon-index.com/races/istanbul-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "11月の平均は最高15℃、最低9℃ほど" }],
+      "source": "https://marathon-index.com/races/istanbul-marathon/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2026-11-01" },
+        "source": "https://marathon-index.com/races/istanbul-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://maraton.istanbul/" }
+    }
+  ]
+}

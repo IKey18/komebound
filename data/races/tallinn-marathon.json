@@ -1,0 +1,40 @@
+{
+  "id": "tallinn-marathon",
+  "name": "Swedbank Tallinn Marathon",
+  "nameJa": "タリン・マラソン",
+  "discipline": "road-running",
+  "website": "https://jooks.ee/en/",
+  "place": { "country": "Estonia", "city": "Tallinn", "cityJa": "タリン", "coords": [24.75, 59.44] },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://www.jooks.ee/en/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産の旧市街とバルト海沿いを走る、エストニア最大の大会。",
+  "tagline": "Baltic old town",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.jooks.ee/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://www.jooks.ee/en/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-10", "end": "2027-09-12" },
+        "source": "https://www.jooks.ee/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.jooks.ee/en/" }
+    }
+  ]
+}

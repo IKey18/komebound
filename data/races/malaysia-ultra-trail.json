@@ -1,0 +1,94 @@
+{
+  "id": "malaysia-ultra-trail",
+  "name": "Malaysia Ultra-Trail by UTMB",
+  "nameJa": "マレーシア・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://malaysia.utmb.world/",
+  "place": {
+    "country": "Malaysia",
+    "city": "Taiping, Perak",
+    "cityJa": "タイピン（ペラ州）",
+    "coords": [100.742, 4.852]
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://malaysia.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "雨の多い町タイピンの丘と熱帯雨林を走る。暑さと湿気への備えが要る。",
+  "tagline": "Rainforest hills",
+  "events": [
+    {
+      "id": "98k",
+      "name": "MYULTRA100",
+      "format": "trail-ultra",
+      "distanceKm": 97.7,
+      "climbM": 4802,
+      "check": { "status": "confirmed", "source": "https://malaysia.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "55k",
+      "name": "MYULTRA50",
+      "format": "trail-ultra",
+      "distanceKm": 54.5,
+      "climbM": 1977,
+      "check": { "status": "confirmed", "source": "https://malaysia.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "26k",
+      "name": "MYULTRA25",
+      "format": "trail-short",
+      "distanceKm": 25.9,
+      "climbM": 1012,
+      "check": { "status": "confirmed", "source": "https://malaysia.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "14k",
+      "name": "MYULTRA13",
+      "format": "trail-short",
+      "distanceKm": 13.9,
+      "climbM": 382,
+      "check": { "status": "confirmed", "source": "https://malaysia.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-04",
+          "end": "2027-09-05",
+          "byEvent": { "98k": "2027-09-04", "55k": "2027-09-04", "26k": "2027-09-04", "14k": "2027-09-04" }
+        },
+        "source": "https://malaysia.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://malaysia.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://malaysia.utmb.world/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で写真つき身分証（海外からはパスポート）を提示する" }],
+          "source": "https://malaysia.utmb.world/runners/entry-info",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://malaysia.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "MYULTRA100：30時間、MYULTRA50：16時間、MYULTRA25：9時間、MYULTRA13：4時間" }],
+          "source": "https://malaysia.utmb.world/races/MYULTRA100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "patagonia-bariloche",
+  "name": "Patagonia Bariloche by UTMB",
+  "nameJa": "パタゴニア・バリローチェ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://bariloche.utmb.world/",
+  "place": {
+    "country": "Argentina",
+    "city": "San Carlos de Bariloche",
+    "cityJa": "サン・カルロス・デ・バリローチェ",
+    "coords": [-71.31, -41.134],
+    "timeZone": "America/Argentina/Salta"
+  },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://bariloche.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "湖と針峰に囲まれた、パタゴニア北部の町バリローチェで開かれる。",
+  "tagline": "Lakes of Patagonia",
+  "events": [
+    {
+      "id": "131k",
+      "name": "TRONADOR",
+      "format": "trail-ultra",
+      "distanceKm": 131,
+      "climbM": 6580,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bariloche.utmb.world/races/TRONADOR",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "91k",
+      "name": "FREY",
+      "format": "trail-ultra",
+      "distanceKm": 91,
+      "climbM": 4900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bariloche.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "57k",
+      "name": "PONTONEROS",
+      "format": "trail-ultra",
+      "distanceKm": 57,
+      "climbM": 3000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bariloche.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "36k",
+      "name": "NAHUEL HUAPI",
+      "format": "trail-short",
+      "distanceKm": 36,
+      "climbM": 1500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bariloche.utmb.world/races/NAHUELHUAPI",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "22k",
+      "name": "CERRO LINDO",
+      "format": "trail-short",
+      "distanceKm": 22,
+      "climbM": 985,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bariloche.utmb.world/races/CERROLINDO",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "13k",
+      "name": "OTTO",
+      "format": "trail-short",
+      "distanceKm": 12.7,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bariloche.utmb.world/races/OTTO",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-11-17",
+          "end": "2027-11-22",
+          "byEvent": {
+            "131k": "2027-11-20",
+            "91k": "2027-11-21",
+            "57k": "2027-11-19",
+            "36k": "2027-11-20",
+            "22k": "2027-11-21",
+            "13k": "2027-11-20"
+          }
+        },
+        "source": "https://bariloche.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://bariloche.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://bariloche.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "TRONADOR：33時間30分、FREY：22時間、PONTONEROS：15時間、NAHUEL HUAPI：10時間、CERRO LINDO：7時間、OTTO：3時間"
+            }
+          ],
+          "source": "https://bariloche.utmb.world/races/TRONADOR",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

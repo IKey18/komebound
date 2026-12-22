@@ -1,0 +1,66 @@
+{
+  "id": "polar-circle-marathon",
+  "name": "Polar Circle Marathon",
+  "nameJa": "ポーラーサークル・マラソン",
+  "discipline": "road-running",
+  "website": "https://polar-circle-marathon.com/",
+  "place": {
+    "country": "Greenland",
+    "city": "Kangerlussuaq",
+    "cityJa": "カンゲルルススアーク",
+    "coords": [-50.69, 67.01],
+    "timeZone": "America/Nuuk"
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://polar-circle-marathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "グリーンランドの氷床の端と、凍ったツンドラの道を走る。",
+  "tagline": "Ice sheet run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://polar-circle-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://polar-circle-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-28", "end": "2027-10-29" },
+        "source": "https://polar-circle-marathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://polar-circle-marathon.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "宿泊と航空券を含むパッケージなどで申し込む" }],
+          "source": "https://polar-circle-marathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

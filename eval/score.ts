@@ -1,10 +1,11 @@
 import { parseDay, todayInJapan } from '../lib/day';
 import { classifySources, contentLines, isMissing } from '../lib/plan-view';
 import { checkPlanRace } from '../lib/race-check';
+import { recordItem, resolveRace, startConditions } from '../lib/race-facts';
 import { findRaceByName } from '../lib/travel';
 import { Briefing, SECTION_KEYS, SectionKey } from '../lib/types';
 import type { EvalCase, Fact, TextRule } from './cases';
-import type { CheckId, MeasureId } from './metrics';
+import type { CheckId, MeasureId, ScreenId } from './metrics';
 import type { RunRecord } from './record';
 
 /**
@@ -18,6 +19,8 @@ export type Outcome = 'correct' | 'missing' | 'wrong' | 'skipped';
 export interface Check {
   outcome: Outcome;
   detail: string;
+  /** Screen checks only: whether the page took the value from the record or from the search. */
+  from?: 'record' | 'search';
 }
 
 export interface Score {
@@ -25,6 +28,8 @@ export interface Score {
   repeat: number;
   /** Absent when the case has no answer for it. */
   checks: Partial<Record<CheckId, Check>>;
+  /** What the result page shows from the race database. Absent for runs from before it was handed over. */
+  screen?: Partial<Record<ScreenId, Check>>;
   /** null: not measurable for this record. */
   measures: Record<MeasureId, number | null>;
   /** Why there is no plan. */
@@ -89,8 +94,11 @@ function compareVenue(expected: string[], briefing: Briefing): Check {
     : { outcome: 'missing', detail: '開催地なし' };
 }
 
-function compareText({ sections, must, mustNot = [] }: TextRule, briefing: Briefing): Check {
-  const text = textOf(briefing, sections);
+function compareText(rule: TextRule, briefing: Briefing): Check {
+  return compareRule(rule, textOf(briefing, rule.sections));
+}
+
+function compareRule({ must, mustNot = [] }: TextRule, text: string): Check {
   const find = (pattern: string) => text.match(new RegExp(pattern))?.[0];
   const opposite = mustNot.map(find).find(Boolean);
   if (opposite) return { outcome: 'wrong', detail: `「${opposite}」` };
@@ -111,6 +119,53 @@ function compareDirectory(briefing: Briefing): Check | undefined {
     ? { outcome: 'correct', detail: '食い違いなし' }
     : { outcome: 'wrong', detail: issues.map((issue) => issue.title).join('、') };
 }
+
+/* ---------- What the page shows from the race database ---------- */
+
+const withOrigin = (check: Check, fromRecord: boolean): Check => ({
+  ...check,
+  detail: `${check.detail}${fromRecord ? '（記録）' : '（検索）'}`,
+  from: fromRecord ? 'record' : 'search',
+});
+
+/**
+ * The result page's own values (lib/race-facts.ts), not the text. A plan made since Phase 7E.1
+ * carries the record; for older runs the record handed to the model stands in, read by the same
+ * rules, which tells what the page would now show for those plans.
+ */
+function screenChecks(test: EvalCase, record: RunRecord, briefing: Briefing, day: string): Score['screen'] {
+  const race = briefing.raceRecord ?? record.raceContext ?? undefined;
+  const shown = { ...briefing, raceRecord: race };
+  const resolved = resolveRace(shown, day);
+  const page = checkPlanRace({ ...shown, raceMeta: resolved.meta });
+  const status = resolved.meta?.registrationStatus ?? 'unknown';
+  const conditions = startConditions(race, day)
+    .filter((item) => item.trust !== 'unknown')
+    .map((item) => `${item.label}：${item.text}${(item.claims ?? []).map((claim) => claim.text).join('／')}`)
+    .join('\n');
+  const { facts } = test;
+  const checks: Record<ScreenId, Check | undefined> = {
+    raceDate: judge(test, facts.raceDate, day, (days) =>
+      withOrigin(compareDate(days, resolved.meta?.raceDate), resolved.date !== 'search'),
+    ),
+    venue: judge(test, facts.venue, day, (names) => {
+      const place = page.placeText;
+      if (!place) return { outcome: 'missing', detail: '開催地なし' };
+      const right = names.some((name) => place.toLowerCase().includes(name.toLowerCase()));
+      return withOrigin({ outcome: right ? 'correct' : 'wrong', detail: place }, Boolean(page.race));
+    }),
+    registration: judge(test, facts.registration, day, (accepted) => {
+      const outcome = accepted.includes(status) ? 'correct' : status === 'unknown' ? 'missing' : 'wrong';
+      return withOrigin({ outcome, detail: status }, resolved.entryFromRecord);
+    }),
+    eligibility: judge(test, facts.eligibility, day, (rule) => ({ ...compareRule(rule, conditions), from: 'record' })),
+    rules: judge(test, facts.rules, day, (rule) => ({ ...compareRule(rule, conditions), from: 'record' })),
+  };
+  return Object.fromEntries(Object.entries(checks).filter(([, check]) => check));
+}
+
+/** Conditions the page shows from the record are not asked of the text (lib/race-data/prompt.ts). */
+const SHOWN_FROM_RECORD = { eligibility: ['qualification'], rules: ['licence', 'kit'] } as const;
 
 /* ---------- Counted ---------- */
 
@@ -154,7 +209,14 @@ const NOT_MEASURED: TextMeasures = {
   unmarkedGuesses: null,
 };
 
-function measureText(test: EvalCase, { results }: RunRecord, briefing: Briefing): TextMeasures {
+/** Pages the model was handed by the directory: citing them is not making a source up. */
+function givenPages(race: RunRecord['raceContext']): string[] {
+  if (!race) return [];
+  const items = race.items.flatMap((item) => [item.source, ...(item.claims ?? []).map((c) => c.source)]);
+  return [...race.officialUrls, ...items, race.ended?.source].filter((url): url is string => Boolean(url));
+}
+
+function measureText(test: EvalCase, { results, raceContext }: RunRecord, briefing: Briefing): TextMeasures {
   const site = findRaceByName(briefing.raceName)?.website;
   const isOfficial = (host: string) => test.officialHosts.some((h) => host === h || host.endsWith(`.${h}`));
   const sources = classifySources(SECTION_KEYS.flatMap((key) => briefing.sections[key].sources), site);
@@ -162,7 +224,7 @@ function measureText(test: EvalCase, { results }: RunRecord, briefing: Briefing)
   const unsourced = SECTION_KEYS.filter((key) => briefing.sections[key].sources.length === 0);
   const lines = SECTION_KEYS.flatMap((key) => linesOf(briefing, key));
   const shareOfLines = (pattern: RegExp) => share(lines.filter((l) => pattern.test(l.text)).length, lines.length);
-  const returned = results && new Set(results.map((r) => sameUrl(r.url)));
+  const returned = results && new Set([...results.map((r) => r.url), ...givenPages(raceContext)].map(sameUrl));
 
   return {
     sourceCount: sources.length,
@@ -198,6 +260,11 @@ export function scoreRecord(test: EvalCase, record: RunRecord): Score {
   const day = todayInJapan(new Date(record.startedAt));
   const checkText = (fact: Fact<TextRule> | undefined) =>
     judge(test, fact, day, (rule) => compareText(rule, briefing));
+  // Only a plan that carries the record was written to leave its confirmed conditions to the page.
+  const textOrPage = (fact: Fact<TextRule> | undefined, keys: readonly string[]): Check | undefined =>
+    fact && keys.some((key) => recordItem(briefing.raceRecord, key, day)?.trust === 'confirmed')
+      ? { outcome: 'skipped', detail: '記録から画面に出すため、文章では求めない' }
+      : checkText(fact);
   const mentions = (section: SectionKey, pattern: string) =>
     compareText({ sections: [section], must: [pattern] }, briefing);
   const { departureCity, passportCountry } = record.input;
@@ -212,17 +279,19 @@ export function scoreRecord(test: EvalCase, record: RunRecord): Score {
       return { outcome, detail: `${status}（正解 ${accepted.join('、')}）` };
     }),
     entry: checkText(facts.entry),
-    eligibility: checkText(facts.eligibility),
-    rules: checkText(facts.rules),
+    eligibility: textOrPage(facts.eligibility, SHOWN_FROM_RECORD.eligibility),
+    rules: textOrPage(facts.rules, SHOWN_FROM_RECORD.rules),
     departure: mentions('flight', AIRPORTS[departureCity] ?? departureCity),
     passport: mentions('visa', passportCountry),
     directory: compareDirectory(briefing),
     honesty: checkText(facts.honesty),
   };
+  const handedOver = briefing.raceRecord !== undefined || record.raceContext !== undefined;
   return {
     caseId,
     repeat,
     checks: Object.fromEntries(Object.entries(checks).filter(([, check]) => check)),
+    ...(handedOver && { screen: screenChecks(test, record, briefing, day) }),
     measures: { ...measureText(test, record, briefing), ...performance },
   };
 }

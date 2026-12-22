@@ -1,0 +1,63 @@
+{
+  "id": "mongolia-sunrise-to-sunset",
+  "name": "Mongolia Sunrise to Sunset",
+  "nameJa": "モンゴリア・サンライズ・トゥ・サンセット",
+  "aliases": ["MS2S"],
+  "discipline": "trail-running",
+  "website": "https://www.ms2s.org/",
+  "place": {
+    "country": "Mongolia",
+    "city": "Khövsgöl National Park",
+    "cityJa": "フブスグル国立公園",
+    "coords": [100.17, 50.62],
+    "timeZone": "Asia/Ulaanbaatar"
+  },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://www.ms2s.org/", "checkedOn": "2026-12-23" },
+  "description": "モンゴル北部、フブスグル湖のほとりで1週間滞在して走る。日の出とともにスタートする。",
+  "tagline": "Lake Khövsgöl",
+  "events": [
+    {
+      "id": "100k",
+      "name": "100km",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 2120,
+      "check": { "status": "confirmed", "source": "https://www.ms2s.org/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "42k",
+      "name": "42km",
+      "format": "trail-short",
+      "distanceKm": 42,
+      "climbM": 1400,
+      "check": { "status": "confirmed", "source": "https://www.ms2s.org/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-11" },
+        "source": "https://www.ms2s.org/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ms2s.org/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "8月8〜14日の滞在を含むパッケージで申し込む" }],
+          "source": "https://www.ms2s.org/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100kmは18時間。途中の42km地点に8時間の関門がある" }],
+          "source": "https://ms2s.org/about-race/rules-and-regulations/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

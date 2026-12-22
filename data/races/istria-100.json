@@ -1,0 +1,97 @@
+{
+  "id": "istria-100",
+  "name": "Istria 100 by UTMB",
+  "nameJa": "イストリア100",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://istria.utmb.world/",
+  "place": { "country": "Croatia", "city": "Umag", "cityJa": "ウマグ", "coords": [13.523, 45.432] },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://istria.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "アドリア海に突き出たイストリア半島を横断し、海辺の町ウマグでゴールする。",
+  "tagline": "Adriatic crossing",
+  "events": [
+    {
+      "id": "168k",
+      "name": "168K",
+      "format": "trail-ultra",
+      "distanceKm": 168,
+      "climbM": 6800,
+      "check": { "status": "confirmed", "source": "https://istria.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "111k",
+      "name": "110K",
+      "format": "trail-ultra",
+      "distanceKm": 111,
+      "climbM": 4200,
+      "check": { "status": "confirmed", "source": "https://istria.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "70k",
+      "name": "69K",
+      "format": "trail-ultra",
+      "distanceKm": 69.6,
+      "climbM": 2400,
+      "check": { "status": "confirmed", "source": "https://istria.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "42k",
+      "name": "42K",
+      "format": "trail-short",
+      "distanceKm": 42,
+      "climbM": 1000,
+      "check": { "status": "confirmed", "source": "https://istria.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "22k",
+      "name": "21K",
+      "format": "trail-short",
+      "distanceKm": 21.5,
+      "climbM": 157,
+      "check": { "status": "confirmed", "source": "https://istria.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-01",
+          "end": "2027-04-04",
+          "byEvent": {
+            "168k": "2027-04-02",
+            "111k": "2027-04-03",
+            "70k": "2027-04-03",
+            "42k": "2027-04-03",
+            "22k": "2027-04-04"
+          }
+        },
+        "source": "https://istria.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "70k": "sold_out", "42k": "sold_out", "22k": "sold_out" } },
+        "source": "https://istria.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://istria.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://istria.utmb.world/registration",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "168K：45時間、110K：28時間、69K：15時間、42K：8時間、21K：4時間" }],
+          "source": "https://istria.utmb.world/races/168K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "moorea-marathon",
+  "name": "Moorea Marathon",
+  "nameJa": "モーレア・マラソン",
+  "aliases": ["タヒチ・マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.mooreamarathon.com/",
+  "place": {
+    "country": "French Polynesia",
+    "city": "Moorea",
+    "cityJa": "モーレア島",
+    "coords": [-149.83, -17.53],
+    "timeZone": "Pacific/Tahiti"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://www.mooreamarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "タヒチの隣、モーレア島のラグーン沿いを走る。",
+  "tagline": "South Pacific lagoon",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.mooreamarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.mooreamarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.mooreamarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-03", "end": "2027-04-04" },
+        "source": "https://www.mooreamarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.mooreamarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [
+          { "amount": 8500, "currency": "XPF" },
+          { "amount": 8000, "currency": "XPF", "event": "half" },
+          { "amount": 6500, "currency": "XPF", "event": "10k" }
+        ],
+        "source": "https://www.mooreamarathon.com/types-course/marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.mooreamarathon.com/" }
+    }
+  ]
+}

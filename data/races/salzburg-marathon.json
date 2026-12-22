@@ -1,0 +1,69 @@
+{
+  "id": "salzburg-marathon",
+  "name": "PUMA Salzburg Marathon",
+  "nameJa": "ザルツブルク・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.salzburg-marathon.at/",
+  "place": { "country": "Austria", "city": "Salzburg", "cityJa": "ザルツブルク", "coords": [13.05, 47.8] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.salzburg-marathon.at/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "モーツァルトの生地で、世界遺産の旧市街と並木道を走る。",
+  "tagline": "Mozart’s city",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.salzburg-marathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.salzburg-marathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.salzburg-marathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-23" },
+        "source": "https://www.salzburg-marathon.at/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.salzburg-marathon.at/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.salzburg-marathon.at/en/" }
+    }
+  ]
+}

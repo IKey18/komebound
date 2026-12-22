@@ -1,0 +1,101 @@
+{
+  "id": "skyline-scotland",
+  "name": "Skyline Scotland by UTMB",
+  "nameJa": "スカイライン・スコットランド",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://skylinescotland.utmb.world/",
+  "place": { "country": "UK", "city": "Fort William", "cityJa": "フォート・ウィリアム", "coords": [-5.095, 56.822] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://skylinescotland.utmb.world/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "英国最高峰ベン・ネビスの周辺を走る。稜線を登はんする種目もある。",
+  "tagline": "Around Ben Nevis",
+  "events": [
+    {
+      "id": "103k",
+      "name": "Grand Tour of The Ben 100K",
+      "format": "trail-ultra",
+      "distanceKm": 103,
+      "climbM": 3925,
+      "check": {
+        "status": "confirmed",
+        "source": "https://skylinescotland.utmb.world/races/Grand-Tour-of-the-Ben-100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "69k",
+      "name": "Tour of the Ben 50K",
+      "format": "trail-ultra",
+      "distanceKm": 69,
+      "climbM": 2350,
+      "check": {
+        "status": "confirmed",
+        "source": "https://skylinescotland.utmb.world/races/Tour-of-The-Ben-50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "38k",
+      "name": "Ben Nevis Skyline",
+      "format": "trail-short",
+      "distanceKm": 38,
+      "climbM": 2100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://skylinescotland.utmb.world/races/Ben-Nevis-Skyline",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "Aonach Mòr Anarchy",
+      "format": "trail-short",
+      "distanceKm": 21,
+      "climbM": 917,
+      "check": {
+        "status": "confirmed",
+        "source": "https://skylinescotland.utmb.world/races/Aonach-Mor-Anarchy",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-17",
+          "end": "2027-09-19",
+          "byEvent": { "103k": "2027-09-18", "69k": "2027-09-18", "38k": "2027-09-18", "21k": "2027-09-19" }
+        },
+        "source": "https://skylinescotland.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://skylinescotland.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://skylinescotland.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Grand Tour of The Ben 100K：22時間、Tour of the Ben 50K：14時間、Ben Nevis Skyline：9時間、Aonach Mòr Anarchy：4時間30分"
+            }
+          ],
+          "source": "https://skylinescotland.utmb.world/races/Grand-Tour-of-the-Ben-100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

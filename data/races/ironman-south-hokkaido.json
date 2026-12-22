@@ -34,6 +34,12 @@
       "value": [{ "text": "公式の目安は平均22℃" }],
       "source": "https://www.ironman.com/races/im-south-hokkaido",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "函館空港（HKD）" }],
+      "source": "https://findmytris.com/events/im-south-hokkaido",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

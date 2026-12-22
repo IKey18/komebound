@@ -1,0 +1,55 @@
+{
+  "id": "lisbon-marathon",
+  "name": "EDP Lisbon Marathon",
+  "nameJa": "リスボン・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.maratonaclubedeportugal.com/en/",
+  "place": { "country": "Portugal", "city": "Lisbon", "cityJa": "リスボン", "coords": [-9.137, 38.707] },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.maratonaclubedeportugal.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カルカヴェロスの海辺から、海岸沿いにリスボンのコメルシオ広場まで走る。",
+  "tagline": "Atlantic coast to city",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratonaclubedeportugal.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-09" },
+        "source": "https://maratonaclubedeportugal.com/en/prova/edp-mini-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://maratonaclubedeportugal.com/en/prova/edp-lisbon-marathon-2026/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.maratonaclubedeportugal.com/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間" }],
+          "source": "https://maratonaclubedeportugal.com/en/prova/edp-lisbon-marathon-2026/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

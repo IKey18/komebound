@@ -1,0 +1,66 @@
+{
+  "id": "kauai-marathon",
+  "name": "The Kauai Marathon",
+  "nameJa": "カウアイ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.thekauaimarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Poipu, Kauai, Hawaii",
+    "cityJa": "カウアイ島・ポイプ（ハワイ州）",
+    "coords": [-159.457, 21.88],
+    "timeZone": "Pacific/Honolulu"
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.thekauaimarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ハワイの「庭園の島」カウアイを走る小さな大会。起伏が多い。",
+  "tagline": "Garden Isle",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.thekauaimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.thekauaimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-05" },
+        "source": "https://www.thekauaimarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.thekauaimarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは16歳以上。11マイル地点に8時50分の関門がある" }],
+          "source": "https://thekauaimarathon.com/the-race/faqs/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

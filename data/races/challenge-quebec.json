@@ -1,0 +1,82 @@
+{
+  "id": "challenge-quebec",
+  "name": "Challenge Québec",
+  "nameJa": "チャレンジ・ケベック",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-quebec/",
+  "place": {
+    "country": "Canada",
+    "city": "Québec City",
+    "cityJa": "ケベック・シティ",
+    "coords": [-71.208, 46.813],
+    "timeZone": "America/Toronto"
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-quebec/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "世界遺産の旧市街を走り、セントローレンス川の港でゴールする。",
+  "tagline": "Old Québec",
+  "events": [
+    {
+      "id": "half",
+      "name": "ミドルディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 113,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-quebec/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "olympic",
+      "name": "スタンダード",
+      "format": "triathlon-olympic",
+      "distanceKm": 51.5,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-quebec/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは港、バイクの累積標高は約126m（ミドル）、ランは約28m" }],
+      "source": "https://challengefamily.com/races/challenge-quebec/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約25℃" }],
+      "source": "https://challengefamily.com/races/challenge-quebec/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約23℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-quebec/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-25" },
+        "source": "https://challengefamily.com/races/challenge-quebec/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-quebec/",
+        "entry": "https://raceroster.com/events/2027/130644/challenge-quebec"
+      }
+    }
+  ]
+}

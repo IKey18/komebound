@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均17℃" }],
       "source": "https://www.ironman.com/races/im-switzerland",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ベルン空港（BRN）" }],
+      "source": "https://findmytris.com/events/im-switzerland",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

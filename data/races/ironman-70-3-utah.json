@@ -1,0 +1,56 @@
+{
+  "id": "ironman-70-3-utah",
+  "name": "IRONMAN 70.3 Utah",
+  "nameJa": "アイアンマン70.3・ユタ",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-utah",
+  "place": {
+    "country": "USA",
+    "city": "Orem",
+    "cityJa": "オレム",
+    "coords": [-111.69, 40.3],
+    "timeZone": "America/Denver"
+  },
+  "month": 8,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-utah",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "プロボ渓谷を通るユタ州の70.3。2027年に加わった新しい大会。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは貯水池、バイクは上りが多い、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-utah",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は29℃" }],
+      "source": "https://findmytris.com/events/im703-utah",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im703-utah",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-08-21" },
+        "source": "https://findmytris.com/events/im703-utah",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-utah" }
+    }
+  ]
+}

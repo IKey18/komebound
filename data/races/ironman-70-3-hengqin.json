@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-hengqin",
+  "name": "IRONMAN 70.3 Hengqin",
+  "nameJa": "アイアンマン70.3・横琴",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-hengqin",
+  "place": { "country": "China", "city": "Zhuhai", "cityJa": "珠海（横琴）", "coords": [113.54, 22.13] },
+  "month": 3,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-hengqin",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "マカオの対岸、横琴島の70.3。2027年に加わった新しい大会。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは港、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-hengqin",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は20℃" }],
+      "source": "https://findmytris.com/events/im703-hengqin",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は21℃" }],
+      "source": "https://findmytris.com/events/im703-hengqin",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "マカオ国際空港（MFM）" }],
+      "source": "https://findmytris.com/events/im703-hengqin",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-03-14" },
+        "source": "https://findmytris.com/events/im703-hengqin",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-hengqin" }
+    }
+  ]
+}

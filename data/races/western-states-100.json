@@ -25,6 +25,14 @@
       "distanceText": "100mi (161km)"
     }
   ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "オリンピックバレーからオーバーンまでの片道。上り約5,500m、下り約7,000m" }],
+      "source": "https://www.wser.org/participant-guide/",
+      "checkedOn": "2026-12-23"
+    }
+  },
   "editions": [
     {
       "year": 2027,
@@ -41,6 +49,12 @@
         "checkedOn": "2026-12-21",
         "note": "抽選は2026年12月5日に終了"
       },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 575, "currency": "USD" }],
+        "source": "https://www.wser.org/entry-process/",
+        "checkedOn": "2026-12-23"
+      },
       "pages": { "race": "https://www.wser.org/" },
       "facts": {
         "qualification": {
@@ -49,6 +63,12 @@
           "source": "https://www.wser.org/",
           "checkedOn": "2026-12-21",
           "note": "抽選は2026年12月5日に終了"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "30時間" }],
+          "source": "https://www.wser.org/participant-guide/",
+          "checkedOn": "2026-12-23"
         }
       }
     }

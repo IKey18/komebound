@@ -1,3 +1,5 @@
+import type { RaceContext } from './race-data/context';
+
 export const SPORTS = ['triathlon', 'marathon', 'hyrox', 'ultramarathon', 'other'] as const;
 export type Sport = (typeof SPORTS)[number];
 
@@ -64,6 +66,12 @@ export interface Briefing {
   raceMeta?: RaceMeta;
   sections: BriefingSections;
   input?: BriefingInput;
+  /**
+   * What the race database knew when the plan was made, for a listed race. The page shows its
+   * facts as they are (lib/race-facts.ts); kept with the plan so that a shared plan never takes
+   * on facts that came after it. Plans made before 2026-12-21 have none.
+   */
+  raceRecord?: RaceContext;
 }
 
 export interface GenerateResponse {

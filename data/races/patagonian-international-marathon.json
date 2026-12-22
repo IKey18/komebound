@@ -1,0 +1,90 @@
+{
+  "id": "patagonian-international-marathon",
+  "name": "Patagonian International Marathon",
+  "nameJa": "パタゴニアン国際マラソン",
+  "discipline": "road-running",
+  "website": "https://www.patagonianinternationalmarathon.com/en/",
+  "place": {
+    "country": "Chile",
+    "city": "Torres del Paine",
+    "cityJa": "トーレス・デル・パイネ",
+    "coords": [-72.35, -51.25],
+    "timeZone": "America/Punta_Arenas"
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.patagonianinternationalmarathon.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "トーレス・デル・パイネの岩峰と湖の間を走る。9月は風が強く、寒い。",
+  "tagline": "Torres del Paine",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.patagonianinternationalmarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.patagonianinternationalmarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.patagonianinternationalmarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-04",
+          "end": "2027-09-05",
+          "byEvent": { "marathon": "2027-09-04", "half": "2027-09-04", "10k": "2027-09-04" }
+        },
+        "source": "https://www.patagonianinternationalmarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.patagonianinternationalmarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://www.patagonianinternationalmarathon.com/en/",
+        "entry": "https://www.patagonianinternationalmarathon.com/en/registration-2027"
+      },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "希望する距離を走れる健康状態であることを示す診断書が必要。公式の様式がある" }],
+          "source": "https://www.patagonianinternationalmarathon.com/en/rules",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

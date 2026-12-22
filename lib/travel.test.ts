@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import { countryNameJa } from './countries';
 import {
   estimateFlightHours,
   findRaceByName,
+  isRaceItself,
   greatCircleKm,
   hoursFromJapan,
   jetLag,
@@ -79,6 +81,9 @@ describe('jetLag', () => {
   });
   it('ignores a gap of an hour or less', () => {
     expect(jetLag(-1, 103.8)).toMatchObject({ direction: 'none', shiftHours: 0 });
+    // West of Greenwich but still reached by flying west: Dublin, Reykjavik.
+    expect(jetLag(-9, -6.3)).toMatchObject({ direction: 'delay' });
+    expect(jetLag(-9, -21.9)).toMatchObject({ direction: 'delay' });
     expect(jetLag(0, 127)).toMatchObject({ direction: 'none' });
   });
 });
@@ -87,6 +92,14 @@ describe('raceTravel', () => {
   it('uses per-race zones in multi-zone countries', () => {
     expect(raceTravel(race('ironman-world-championship-kona'), new Date()).timeZone).toBe('Pacific/Honolulu');
     expect(raceTravel(race('ironman-lanzarote'), new Date()).timeZone).toBe('Atlantic/Canary');
+  });
+
+  it('works out time and distance for a country without travel facts', () => {
+    const t = raceTravel(race('malta-marathon'), new Date('2027-02-21T00:00:00Z'));
+    expect(t.country).toBeUndefined();
+    expect(t.timeZone).toBe('Europe/Malta');
+    expect(t.distanceKm).toBeGreaterThan(9000);
+    expect(countryNameJa('Malta')).toBe('マルタ');
   });
 
   it('asks a triathlete to arrive earlier for a long-haul race', () => {
@@ -120,6 +133,45 @@ describe('findRaceByName', () => {
     expect(findRaceByName('Standard Chartered Singapore Marathon 2027')?.slug).toBe('singapore-marathon');
     expect(findRaceByName('IRONMAN 70.3 Vietnam')).toBeUndefined();
     expect(findRaceByName('IRONMAN Vietnam 70.3')).toBeUndefined();
+    expect(findRaceByName('IRONMAN 70.3 Da Nang 2027')?.slug).toBe('ironman-70-3-da-nang');
+    expect(findRaceByName('アイアンマン70.3 ケアンズ')?.slug).toBe('ironman-70-3-cairns');
+    expect(findRaceByName('IRONMAN Cairns')?.slug).not.toBe('ironman-70-3-cairns');
+  });
+
+  it('tells the race itself from another event under its name', () => {
+    const itself = (name: string) => isRaceItself(findRaceByName(name)!, name);
+    for (const name of [
+      'IRONMAN Vietnam',
+      'IRONMAN Vietnam 2027 (Da Nang)',
+      'IMWC',
+      'IRONMAN World Championship Kona',
+      'IRONMAN World Championship Nice',
+      'BMW Berlin Marathon 2027',
+      '第53回 ベルリンマラソン 2027年大会',
+      'IRONMAN Malaysia ランカウイ',
+      'Standard Chartered Singapore Marathon 2027',
+    ]) {
+      expect(itself(name), name).toBe(true);
+    }
+    for (const name of [
+      'IRONMAN Vietnam 5150',
+      'IRONMAN Vietnam Sprint',
+      'IRONMAN Malaysia ハーフ',
+      'Berlin Marathon Inline Skating',
+      'UTMB Mont-Blanc OCC',
+    ]) {
+      expect(itself(name), name).toBe(false);
+    }
+  });
+
+  it('knows every listed race by all of its names', () => {
+    for (const race of RACES) {
+      for (const name of [race.name, race.nameJa, ...(race.aliases ?? []), ...(race.formerNames ?? [])]) {
+        const found = findRaceByName(name);
+        expect(found?.slug, name).toBe(race.slug);
+        expect(isRaceItself(race, name), name).toBe(true);
+      }
+    }
   });
 
   it('returns nothing for races outside the directory', () => {

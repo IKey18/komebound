@@ -1,0 +1,42 @@
+{
+  "id": "hyrox-ottawa",
+  "name": "HYROX Ottawa",
+  "nameJa": "HYROX オタワ",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": {
+    "country": "Canada",
+    "city": "Ottawa",
+    "cityJa": "オタワ",
+    "coords": [-75.7, 45.42],
+    "timeZone": "America/Toronto"
+  },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=CA",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カナダの首都オタワの大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-21", "end": "2027-04-25" },
+        "source": "https://support.hyrox.com/?country=CA",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

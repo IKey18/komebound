@@ -1,0 +1,140 @@
+{
+  "id": "paznaun-ischgl-ultratrail",
+  "name": "Paznaun Ischgl Ultra Trail by UTMB",
+  "nameJa": "パツナウン・イシュグル・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://piut.utmb.world/",
+  "place": { "country": "Austria", "city": "Ischgl", "cityJa": "イシュグル", "coords": [10.291, 47.012] },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://piut.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "スキーリゾートのイシュグルを中心に、チロルの谷と稜線を走る。",
+  "tagline": "Tyrolean ridges",
+  "events": [
+    {
+      "id": "100k",
+      "name": "PIUT 100",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 6300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://piut.utmb.world/races/piut100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "85k",
+      "name": "PIUT 85",
+      "format": "trail-ultra",
+      "distanceKm": 85,
+      "climbM": 5200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://piut.utmb.world/races/piut85",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "PIUT 50",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://piut.utmb.world/races/piut50",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "30k",
+      "name": "PIUT 30",
+      "format": "trail-short",
+      "distanceKm": 30,
+      "climbM": 1540,
+      "check": {
+        "status": "confirmed",
+        "source": "https://piut.utmb.world/races/piut30",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "PIUT 20",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 1300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://piut.utmb.world/races/piut20",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "PIUT TEN",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 94,
+      "check": {
+        "status": "confirmed",
+        "source": "https://piut.utmb.world/races/piut-ten",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-09",
+          "end": "2027-07-10",
+          "byEvent": {
+            "100k": "2027-07-09",
+            "85k": "2027-07-09",
+            "50k": "2027-07-10",
+            "30k": "2027-07-10",
+            "20k": "2027-07-10",
+            "10k": "2027-07-10"
+          }
+        },
+        "source": "https://piut.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://piut.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://piut.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://piut.utmb.world/runners/registration",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://piut.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "PIUT 100：23時間、PIUT 85：23時間、PIUT 50：16時間、PIUT 30：13時間30分、PIUT 20：10時間、PIUT TEN：8時間"
+            }
+          ],
+          "source": "https://piut.utmb.world/races/piut100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

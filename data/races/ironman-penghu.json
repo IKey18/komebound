@@ -1,0 +1,62 @@
+{
+  "id": "ironman-penghu",
+  "name": "IRONMAN Penghu",
+  "nameJa": "アイアンマン・澎湖",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/races/im-penghu",
+  "place": { "country": "Taiwan", "city": "Penghu", "cityJa": "澎湖", "coords": [119.57, 23.57] },
+  "month": 4,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im-penghu",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "台湾の離島、澎湖のフル。風の強い島のバイクで知られる。",
+  "tagline": "226km",
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im-penghu",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は27℃" }],
+      "source": "https://findmytris.com/events/im-penghu",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は23℃" }],
+      "source": "https://findmytris.com/events/im-penghu",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "澎湖空港（MZG）" }],
+      "source": "https://findmytris.com/events/im-penghu",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-04-11" },
+        "source": "https://findmytris.com/events/im-penghu",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im-penghu" }
+    }
+  ]
+}

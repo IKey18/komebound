@@ -1,0 +1,65 @@
+{
+  "id": "motatapu",
+  "name": "Motatapu",
+  "nameJa": "モタタプ",
+  "aliases": ["Motatapu Ultra"],
+  "discipline": "trail-running",
+  "website": "https://www.motatapu.com/",
+  "place": { "country": "New Zealand", "city": "Arrowtown", "cityJa": "アロータウン", "coords": [168.83, -44.94] },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://www.motatapu.com/", "checkedOn": "2026-12-23" },
+  "description": "ワナカからアロータウンへ、ふだんは入れない高地の牧場を抜けるトレイル。クイーンズタウンに近い。",
+  "tagline": "High-country crossing",
+  "events": [
+    {
+      "id": "ultra",
+      "name": "ウルトラ 52km",
+      "format": "trail-ultra",
+      "distanceKm": 52,
+      "climbM": 3000,
+      "check": { "status": "confirmed", "source": "https://www.motatapu.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "42k",
+      "name": "トレイルマラソン",
+      "format": "trail-short",
+      "distanceKm": 42,
+      "climbM": 1050,
+      "check": { "status": "confirmed", "source": "https://www.motatapu.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "15k",
+      "name": "マイナーズトレイル",
+      "format": "trail-short",
+      "distanceKm": 15,
+      "climbM": 837,
+      "check": { "status": "confirmed", "source": "https://www.motatapu.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-06" },
+        "source": "https://www.motatapu.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.motatapu.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.motatapu.com/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "ウルトラは必携装備があり、受付で確かめる。持っていないとスタートできない" }],
+          "source": "https://www.motatapu.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

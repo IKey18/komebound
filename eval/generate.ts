@@ -1,4 +1,4 @@
-import { generateBriefing, MessagesClient } from '../lib/claude';
+import { generateBriefing, lookUpRace, MessagesClient } from '../lib/claude';
 import { GenerationUsage } from '../lib/generation-cost';
 import type { EvalCase } from './cases';
 import type { RunRecord } from './record';
@@ -29,10 +29,12 @@ export async function recordCase(
   };
 
   const start = new Date();
-  const record = { caseId: test.id, repeat, input: test.input, startedAt: start.toISOString() };
+  const race = (await lookUpRace(test.input.raceName, start)) ?? null;
+  const record = { caseId: test.id, repeat, input: test.input, startedAt: start.toISOString(), raceContext: race };
   const outcome = await generateBriefing(test.input, {
     client: { messages } as MessagesClient,
     now: start,
+    race,
     timeoutMs,
     onUsage: (spent) => (usage = spent),
     onProgress: (progress) => {

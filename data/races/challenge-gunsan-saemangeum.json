@@ -1,0 +1,77 @@
+{
+  "id": "challenge-gunsan-saemangeum",
+  "name": "Challenge Gunsan-Saemangeum",
+  "nameJa": "チャレンジ・群山セマングム",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+  "place": { "country": "South Korea", "city": "Gunsan", "cityJa": "群山（クンサン）", "coords": [126.55, 35.97] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "全長33.9kmのセマングム防潮堤を走る、韓国西海岸の大会。",
+  "tagline": "Longest seawall",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "olympic",
+      "name": "スタンダード",
+      "format": "triathlon-olympic",
+      "distanceKm": 51.5,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクの累積標高は約618m（ミドル）、ランは約52m" }],
+      "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約25℃" }],
+      "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約22℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-30" },
+        "source": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-gunsan-saemangeum/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=97808223"
+      }
+    }
+  ]
+}

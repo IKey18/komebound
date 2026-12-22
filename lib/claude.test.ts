@@ -3,6 +3,18 @@ import type Anthropic from '@anthropic-ai/sdk';
 import { generateBriefing, GenerationError, MODEL } from './claude';
 import type { BriefingInput } from './types';
 
+const lookup = vi.hoisted(() => ({ fails: false }));
+vi.mock('./race-data/context', async (original) => {
+  const real = await original<typeof import('./race-data/context')>();
+  return {
+    ...real,
+    findRaceContext: async (...args: Parameters<typeof real.findRaceContext>) => {
+      if (lookup.fails) throw new Error('a broken race file');
+      return real.findRaceContext(...args);
+    },
+  };
+});
+
 const input: BriefingInput = {
   raceName: 'IRONMAN Texas',
   departureCountry: '日本',
@@ -77,6 +89,48 @@ describe('generateBriefing', () => {
     const { client, create } = fakeClient(reply('end_turn', briefingJson));
     await generateBriefing(input, { client, now });
     expect(create.mock.calls[0][0].messages[0].content).toContain('2026-12-07');
+  });
+
+  describe('the race directory', () => {
+    const promptOf = async (raceName: string, options: Parameters<typeof generateBriefing>[1] = {}) => {
+      const { client, create } = fakeClient(reply('end_turn', briefingJson));
+      await generateBriefing({ ...input, raceName }, { client, now, ...options });
+      return create.mock.calls[0][0].messages[0].content as string;
+    };
+
+    it('hands the model what the directory knows about a listed race', async () => {
+      const prompt = await promptOf('IRONMAN Texas');
+      expect(prompt).toContain('# KomeBoundの大会データベースの記録');
+      expect(prompt).toContain('「IRONMAN Texas」について');
+    });
+
+    it('keeps what it handed over with the plan, for the page to show as it is', async () => {
+      const { client } = fakeClient(reply('end_turn', briefingJson));
+      const listed = await generateBriefing({ ...input, raceName: 'IRONMAN Texas' }, { client, now });
+      expect(listed.raceRecord).toMatchObject({ id: 'ironman-texas', name: 'IRONMAN Texas' });
+      expect(listed.raceRecord?.items.length).toBeGreaterThan(0);
+
+      const other = fakeClient(reply('end_turn', briefingJson));
+      const unlisted = await generateBriefing({ ...input, raceName: 'IRONMAN Kathmandu Nepal' }, { client: other.client, now });
+      expect(unlisted).not.toHaveProperty('raceRecord');
+    });
+
+    it('writes without it for a race the directory does not list, or when told to', async () => {
+      expect(await promptOf('IRONMAN Kathmandu Nepal')).not.toContain('大会データベース');
+      expect(await promptOf('IRONMAN Texas', { race: null })).not.toContain('大会データベース');
+    });
+
+    it('still writes the plan when the directory cannot be read', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      lookup.fails = true;
+      try {
+        expect(await promptOf('IRONMAN Texas')).not.toContain('大会データベース');
+        expect(console.error).toHaveBeenCalledWith('race record lookup failed:', expect.any(Error));
+      } finally {
+        lookup.fails = false;
+        vi.restoreAllMocks();
+      }
+    });
   });
 
   it('resumes after pause_turn by sending the paused turn back', async () => {

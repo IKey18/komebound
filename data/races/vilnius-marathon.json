@@ -1,0 +1,77 @@
+{
+  "id": "vilnius-marathon",
+  "name": "Vilnius Marathon",
+  "nameJa": "ヴィリニュス・マラソン",
+  "discipline": "road-running",
+  "website": "https://vilniausmaratonas.lt/en/",
+  "place": {
+    "country": "Lithuania",
+    "city": "Vilnius",
+    "cityJa": "ヴィリニュス",
+    "coords": [25.28, 54.69],
+    "timeZone": "Europe/Vilnius"
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.vilniausmaratonas.lt/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "世界遺産の旧市街を走る、リトアニア最大の大会。",
+  "tagline": "Baltic old town",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vilniausmaratonas.lt/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vilniausmaratonas.lt/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vilniausmaratonas.lt/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-12" },
+        "source": "https://www.vilniausmaratonas.lt/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.vilniausmaratonas.lt/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは5時間30分（1周目は3時間）、ハーフは3時間" }],
+          "source": "https://www.vilniausmaratonas.lt/en/informacija/nuostatai/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

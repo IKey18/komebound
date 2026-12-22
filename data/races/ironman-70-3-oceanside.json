@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-oceanside",
+  "name": "IRONMAN 70.3 Oceanside",
+  "nameJa": "アイアンマン70.3・オーシャンサイド",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-oceanside",
+  "place": {
+    "country": "USA",
+    "city": "Oceanside",
+    "cityJa": "オーシャンサイド",
+    "coords": [-117.38, 33.2],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 4,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-oceanside",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カリフォルニア南部の海辺の70.3。4月のはじめに開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湾、バイクは上りが多い、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-oceanside",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は14℃" }],
+      "source": "https://findmytris.com/events/im703-oceanside",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は16℃" }],
+      "source": "https://findmytris.com/events/im703-oceanside",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "サンディエゴ国際空港（SAN）" }],
+      "source": "https://findmytris.com/events/im703-oceanside",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-04-03" },
+        "source": "https://findmytris.com/events/im703-oceanside",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-oceanside" }
+    }
+  ]
+}

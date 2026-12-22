@@ -1,0 +1,105 @@
+{
+  "id": "ultra-trail-mogan",
+  "name": "Ultra-Trail Mogan by UTMB",
+  "nameJa": "ウルトラトレイル莫干山",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://mogan.utmb.world/",
+  "place": {
+    "country": "China",
+    "city": "Deqing, Zhejiang",
+    "cityJa": "徳清（浙江省）",
+    "coords": [119.898, 30.602]
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "竹林と茶畑で知られる莫干山を走る。上海や杭州から行きやすい。",
+  "tagline": "Bamboo mountain",
+  "events": [
+    {
+      "id": "96k",
+      "name": "DMG",
+      "format": "trail-ultra",
+      "distanceKm": 96,
+      "climbM": 5000,
+      "check": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "67k",
+      "name": "CMG",
+      "format": "trail-ultra",
+      "distanceKm": 67,
+      "climbM": 3400,
+      "check": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "52k",
+      "name": "MMG",
+      "format": "trail-ultra",
+      "distanceKm": 52,
+      "climbM": 2900,
+      "check": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "36k",
+      "name": "NMG",
+      "format": "trail-short",
+      "distanceKm": 36,
+      "climbM": 1900,
+      "check": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "23k",
+      "name": "EMG",
+      "format": "trail-short",
+      "distanceKm": 23,
+      "climbM": 1200,
+      "check": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10K",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 300,
+      "check": { "status": "confirmed", "source": "https://mogan.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-16",
+          "end": "2027-04-18",
+          "byEvent": {
+            "96k": "2027-04-16",
+            "67k": "2027-04-17",
+            "52k": "2027-04-16",
+            "36k": "2027-04-17",
+            "23k": "2027-04-18",
+            "10k": "2027-04-18"
+          }
+        },
+        "source": "https://mogan.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://mogan.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://mogan.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "DMG：28時間、CMG：19時間、MMG：15時間、NMG：11時間、EMG：7時間、10K：3時間30分" }],
+          "source": "https://mogan.utmb.world/races/DMG",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

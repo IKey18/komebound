@@ -47,6 +47,12 @@
       "value": [{ "text": "公式の目安は平均20℃" }],
       "source": "https://www.ironman.com/races/im-lanzarote",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ランサローテ空港（ACE）" }],
+      "source": "https://findmytris.com/events/im-lanzarote",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

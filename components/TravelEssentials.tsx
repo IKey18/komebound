@@ -1,4 +1,4 @@
-import { COUNTRY_INFO_AS_OF } from '@/lib/countries';
+import { COUNTRY_INFO_AS_OF, MOFA_URL } from '@/lib/countries';
 import { RaceTravel } from '@/lib/travel';
 import Icon, { IconName } from './ui/Icon';
 import { link } from './ui/styles';
@@ -30,6 +30,21 @@ function Tile({ icon, label, value, note, wide }: TileProps) {
         {note && <span className="mt-1 block text-sm font-normal leading-relaxed text-muted">{note}</span>}
       </dd>
     </div>
+  );
+}
+
+
+function OfficialLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${link} inline-flex min-h-[44px] items-center gap-1 sm:min-h-[32px]`}
+    >
+      {children}
+      <Icon name="external" size={14} />
+    </a>
   );
 }
 
@@ -91,6 +106,22 @@ export default function TravelEssentials({ travel, whenLabel, fromJapan = true, 
             note="カードは国際ブランド2枚（Visa / Mastercard）が安心"
           />
         )}
+        {!country && (
+          <Tile
+            icon="passport"
+            label="入国・通貨・電源"
+            wide
+            value="この国の渡航情報は、まだ確認していません"
+            note={
+              <>
+                {japanesePassport
+                  ? 'ビザや渡航認証が不要という意味ではありません。申し込む前に確かめてください。'
+                  : 'お持ちのパスポートでの入国条件は、渡航先の大使館で確かめてください。'}
+                {japanesePassport && <OfficialLink href={MOFA_URL}>外務省の海外安全ホームページで確認</OfficialLink>}
+              </>
+            }
+          />
+        )}
         {country && japanesePassport && (
           <Tile
             icon="passport"
@@ -98,15 +129,7 @@ export default function TravelEssentials({ travel, whenLabel, fromJapan = true, 
             wide
             value={country.entry.summary}
             note={
-              <a
-                href={country.entry.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${link} inline-flex min-h-[44px] items-center gap-1 sm:min-h-[32px]`}
-              >
-                公式サイトで確認
-                <Icon name="external" size={14} />
-              </a>
+              <OfficialLink href={country.entry.url}>公式サイトで確認</OfficialLink>
             }
           />
         )}
@@ -130,7 +153,18 @@ export default function TravelEssentials({ travel, whenLabel, fromJapan = true, 
         {country && <Tile icon="tip" label="チップ" value={country.tipping} wide />}
       </dl>
       <p className="mt-3 text-xs text-muted">
-        {COUNTRY_INFO_AS_OF}時点の目安です。入国条件は変わることがあるため、出発前に必ず公式サイトで確認してください。
+        {country
+          ? `${COUNTRY_INFO_AS_OF}時点の目安です。入国条件は変わることがあるため、出発前に必ず公式サイトで確認してください。`
+          : '時差と移動は、開催地の位置から計算した目安です。'}
+        {race.country !== 'Japan' && country && (
+          <>
+            危険情報は同じ国でも地域ごとに違います。開催地の情報は
+            <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              外務省の海外安全ホームページ
+            </a>
+            で確認してください。
+          </>
+        )}
       </p>
     </div>
   );

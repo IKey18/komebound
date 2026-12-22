@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-lake-george",
+  "name": "IRONMAN 70.3 Lake George",
+  "nameJa": "アイアンマン70.3・レイクジョージ",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-lake-george",
+  "place": {
+    "country": "USA",
+    "city": "Lake George",
+    "cityJa": "レイクジョージ",
+    "coords": [-73.71, 43.43],
+    "timeZone": "America/New_York"
+  },
+  "month": 6,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-lake-george",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ニューヨーク州北部の湖の70.3。2027年に加わった新しい大会。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-lake-george",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は17℃" }],
+      "source": "https://findmytris.com/events/im703-lake-george",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-lake-george",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-06-13" },
+        "source": "https://findmytris.com/events/im703-lake-george",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-lake-george" }
+    }
+  ]
+}

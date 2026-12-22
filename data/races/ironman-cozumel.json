@@ -39,6 +39,12 @@
       "value": [{ "text": "公式の目安は平均26℃" }],
       "source": "https://www.ironman.com/races/im-cozumel",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "コスメル国際空港（CZM）" }],
+      "source": "https://findmytris.com/events/im-cozumel",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

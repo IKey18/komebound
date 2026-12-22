@@ -1,0 +1,198 @@
+[
+ {
+  "caseId": "malaysia-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "vietnam-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "philippines-osaka-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "kona-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "italy-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "berlin-tokyo-jp",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ },
+ {
+  "caseId": "berlin-tokyo-in",
+  "repeat": 1,
+  "reviewer": "",
+  "reviewedOn": "",
+  "answers": {
+   "raceIdentity": {
+    "ok": null,
+    "note": ""
+   },
+   "details": {
+    "ok": null,
+    "note": ""
+   },
+   "supported": {
+    "ok": null,
+    "note": ""
+   },
+   "tasks": {
+    "ok": null,
+    "note": ""
+   },
+   "guessOrFact": {
+    "ok": null,
+    "note": ""
+   }
+  }
+ }
+]

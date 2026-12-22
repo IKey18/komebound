@@ -74,9 +74,13 @@
         },
         "kit": {
           "status": "confirmed",
-          "value": [{ "text": "必携装備を全区間で携行する。天候により追加装備が指定される。品目は公式サイトの一覧で確認" }],
-          "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
-          "checkedOn": "2026-12-18"
+          "value": [
+            {
+              "text": "必携装備を全区間で携行する。水の備え、フード付き防水ジャケット、ライト、サバイバルブランケット、スマートフォンのどれかを持っていないと失格になる。全品目は公式サイトの一覧で確認"
+            }
+          ],
+          "source": "https://montblanc.utmb.world/es/races-runners/other-information/regulation",
+          "checkedOn": "2026-12-23"
         }
       }
     }

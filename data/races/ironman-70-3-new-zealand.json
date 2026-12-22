@@ -1,0 +1,63 @@
+{
+  "id": "ironman-70-3-new-zealand",
+  "name": "IRONMAN 70.3 New Zealand",
+  "nameJa": "アイアンマン70.3・ニュージーランド",
+  "aliases": ["IRONMAN 70.3 Taupo"],
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-new-zealand",
+  "place": { "country": "New Zealand", "city": "Taupō", "cityJa": "タウポ", "coords": [176.07, -38.69] },
+  "month": 3,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-new-zealand",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "タウポ湖の70.3。同じ日にフルのIRONMAN New Zealandも開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-new-zealand",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は13℃" }],
+      "source": "https://findmytris.com/events/im703-new-zealand",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-new-zealand",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "タウポ空港（TUO）" }],
+      "source": "https://findmytris.com/events/im703-new-zealand",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-03-06" },
+        "source": "https://findmytris.com/events/im703-new-zealand",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-new-zealand" }
+    }
+  ]
+}

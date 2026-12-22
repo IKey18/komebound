@@ -1,0 +1,54 @@
+{
+  "id": "seattle-marathon",
+  "name": "Seattle Marathon",
+  "nameJa": "シアトル・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.seattlemarathon.org/",
+  "place": {
+    "country": "USA",
+    "city": "Seattle",
+    "cityJa": "シアトル",
+    "coords": [-122.35, 47.62],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://www.seattlemarathon.org/", "checkedOn": "2026-12-23" },
+  "description": "感謝祭の週末に開かれる、日本から直行便のあるシアトルの大会。",
+  "tagline": "Thanksgiving weekend",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.seattlemarathon.org/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.seattlemarathon.org/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-28" },
+        "source": "https://www.seattlemarathon.org/faq",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.seattlemarathon.org/" }
+    }
+  ]
+}

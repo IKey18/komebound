@@ -1,0 +1,68 @@
+{
+  "id": "ho-chi-minh-city-marathon",
+  "name": "Eximbank HCMC Marathon",
+  "nameJa": "ホーチミン・マラソン",
+  "aliases": ["HCMC Marathon", "サイゴン・マラソン"],
+  "discipline": "road-running",
+  "website": "https://hcmcmarathon.com/",
+  "place": { "country": "Vietnam", "city": "Ho Chi Minh City", "cityJa": "ホーチミン", "coords": [106.7, 10.78] },
+  "month": 1,
+  "basics": { "status": "confirmed", "source": "https://hcmcmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "ベトナム最大の都市の中心部を、夜明け前から走る。発着は統一会堂前の公園。",
+  "tagline": "Saigon before dawn",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://hcmcmarathon.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://hcmcmarathon.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://hcmcmarathon.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-17" },
+        "source": "https://hcmcmarathon.com/42km/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["general"] },
+        "source": "https://hcmcmarathon.com/42km/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hcmcmarathon.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは大会当日に18歳以上" }],
+          "source": "https://hcmcmarathon.com/42km/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間（午前2時30分スタート）" }],
+          "source": "https://hcmcmarathon.com/42km/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

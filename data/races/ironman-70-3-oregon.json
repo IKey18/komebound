@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-oregon",
+  "name": "IRONMAN 70.3 Oregon",
+  "nameJa": "アイアンマン70.3・オレゴン",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-oregon",
+  "place": {
+    "country": "USA",
+    "city": "Salem",
+    "cityJa": "セイラム",
+    "coords": [-123.04, 44.94],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 7,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-oregon",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "川を泳ぎ、バイクもランも平坦なオレゴンの70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは川、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-oregon",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im703-oregon",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-oregon",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ポートランド国際空港（PDX）" }],
+      "source": "https://findmytris.com/events/im703-oregon",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-07-18" },
+        "source": "https://findmytris.com/events/im703-oregon",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-oregon" }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "challenge-shanghai",
+  "name": "Challenge Shanghai",
+  "nameJa": "チャレンジ・上海",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-shanghai/",
+  "place": { "country": "China", "city": "Shanghai", "cityJa": "上海", "coords": [121.47, 30.84] },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-shanghai/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "上海南部、海湾の森林公園が会場。日本から直行便で行ける。",
+  "tagline": "Coastal forest",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-shanghai/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "olympic",
+      "name": "スタンダード",
+      "format": "triathlon-olympic",
+      "distanceKm": 51.5,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-shanghai/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクの累積標高は約56m、ランは約8m" }],
+      "source": "https://challengefamily.com/races/challenge-shanghai/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約23℃" }],
+      "source": "https://challengefamily.com/races/challenge-shanghai/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約22℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-shanghai/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://challengefamily.com/races/challenge-shanghai/",
+        "checkedOn": "2026-12-23",
+        "note": "公式の表示は「to be confirmed」（未定）"
+      },
+      "pages": { "race": "https://challengefamily.com/races/challenge-shanghai/" }
+    }
+  ]
+}

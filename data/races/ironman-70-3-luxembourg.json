@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-luxembourg",
+  "name": "IRONMAN 70.3 Luxembourg",
+  "nameJa": "アイアンマン70.3・ルクセンブルク",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-luxembourg",
+  "place": { "country": "Luxembourg", "city": "Remich", "cityJa": "レーミッヒ", "coords": [6.37, 49.54] },
+  "month": 7,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-luxembourg",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "モーゼル川を泳ぎ、ぶどう畑の中を走る70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは川、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-luxembourg",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は22℃" }],
+      "source": "https://findmytris.com/events/im703-luxembourg",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は20℃" }],
+      "source": "https://findmytris.com/events/im703-luxembourg",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ルクセンブルク空港（LUX）" }],
+      "source": "https://findmytris.com/events/im703-luxembourg",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-07-11" },
+        "source": "https://findmytris.com/events/im703-luxembourg",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-luxembourg" }
+    }
+  ]
+}

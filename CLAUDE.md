@@ -29,9 +29,10 @@
 - 生成費用の上限（1日30件・1か月300件・同時3件・IPごと1時間5件、環境変数で変更可、同じ条件の同時依頼は1回だけ生成）。仕様は `docs/COST_CONTROL.md`
 - 生成品質の評価（`npm run eval`、12ケース、正解は公式で確認）。使い方は `docs/EVALUATION.md`
 - 大会データの検査・取込・見直し（`npm run races`）。仕様は `docs/RACE_DATA_SPEC.md`
-- 54大会のレースディレクトリ（IRONMAN Full Distance 35大会〔公式の全大会ではない〕 + WMM + アジア・オセアニアのマラソン + Comrades / WSER / UTMB / Lavaredo + HYROX Singapore）
-- 各レース個別ページ SSG（56 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
-- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。26か国
+- 383大会のレースディレクトリ（ロードマラソン128、トレイル・ウルトラ91、IRONMAN 70.3 54、IRONMAN Full 42、HYROX 34、Challenge 23、その他のトライアスロン11）。`ironman.com` などが自動での閲覧を断っている大会は第三者の情報（`reported`、画面では「要再確認」）。人が公式で確かめる一覧は `docs/RACE_HAND_CHECKS.md`、内訳は `docs/PHASE_7D2_REPORT.md`
+- 国の渡航情報が無くても大会は載せられる（`lib/countries.ts` の `NAMES_ONLY` に日本語名、大会に `timeZone`）。画面は「まだ確認していません」と外務省へのリンクを出す
+- 各レース個別ページ SSG（385 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、大会の情報（開催日・エントリー・参加費など、記録から直接）、参加条件、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
+- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。60か国・地域。大会のある残り9は未整備
 - **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
 - **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
 - `/sample`: 実際の生成結果（`data/sample-briefing.json`、E2E と共用）をプリレンダー。生成コストゼロで出力例を見せる
@@ -54,7 +55,8 @@
 - ライト固定のデザインシステム（`DESIGN.md`、フォレスト＋ライム）
 
 ### ⚠️ 既知の制限
-- **公式ページが検索に出ない**: 2026-12-20 のベースライン（`eval/baselines/2026-12-20-phase7b`、12件で$0.745）は誤り0。ただし公式の大会サイトが検索結果に出たのは12件中1件で、開催日の「不明」3件と出場資格の書き漏れ2件がある。指示文やモデルを変えたら、これと比べる
+- **公式ページが検索に出ない**: 2026-12-20 のベースライン（`eval/baselines/2026-12-20-phase7b`、12件で$0.745）は誤り0。ただし公式の大会サイトが検索結果に出たのは12件中1件で、開催日の「不明」3件と出場資格の書き漏れ2件があった（7E で大会データベースの記録を渡して解消）
+- **検索で書いた参加条件は正しいとは限らない**: 未確認の参加条件をモデルが検索して書くと、別の大会の規約や裏付けの無い内容が混ざった（UTMB の健康診断書。`docs/PHASE_7E1_REPORT.md` §9）。そのため、確認済みでない条件は検索させず、本文にも書かせない（画面が「未確認」と公式サイトへのリンクを出す）。12件の比較の基準は `eval/baselines/2026-12-22-phase7e1-all`（12件で$0.759、12件とも生成。指示文はこのあと条件の部分だけ変え、`2026-12-22-phase7e1-confirmed-only` の3件で確認）。指示文やモデルを変えたら、これと比べる
 - **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
 - **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時のレート制限は通す（fail-open）。費用の上限は Anthropic の利用上限で守る
 
@@ -102,7 +104,10 @@ components/
   PlanSection.tsx             # プランの1項目。閉じても DOM に残し、印刷には全文を出す
   PlanNav.tsx                 # 目次（PC は左、スマホは固定タブ + シート）
   NextStep.tsx                # 次にやること（完了にするとチェックリストに反映）
-  CriticalInfo.tsx            # 優先して確認すること
+  CriticalInfo.tsx            # 優先して確認すること（先頭に、記録から出す「大会の参加条件」）
+  RecordFact.tsx              # 記録の事実1件（状態・確認日・出典）と条件の一覧。結果ページと大会ページで共用
+  RaceDetails.tsx             # 大会ページの「大会の情報」。開催日・エントリー・参加費・コース・気温・空港を記録から出す
+  RaceConditions.tsx          # 大会ページの「大会の参加条件」。ビルド後も開いた日で古さを計算し直す
   SourceChips.tsx             # 出典リンク（safeHttpUrl を通ったものだけ表示）
   AppList.tsx                 # 現地アプリの一覧（Store 検索リンク）
   RaceFeature.tsx             # ホームの写真付き大会
@@ -125,8 +130,8 @@ components/
   ui/                         # Icon（自作SVG）, Logo, Sheet（下から開くパネル）, styles.ts（button / field / toggle / card などのクラス定義）
 
 lib/
-  claude.ts                   # Claude 呼び出し（pause_turn 再開, refusal/max_tokens → GenerationError, client 注入可）
-  prompts.ts                  # プロンプト定義（今日の日付, raceMeta + 9 sections + apps.items, 競技別指示）
+  claude.ts                   # Claude 呼び出し（大会の記録を引いて指示文へ、プランにも保存, pause_turn 再開, refusal/max_tokens → GenerationError, client 注入可）
+  prompts.ts                  # プロンプト定義（今日の日付, 大会データベースの記録, raceMeta + 9 sections + apps.items, 競技別指示）
   briefing-parse.ts           # 出力テキストから JSON 抽出 → 検証・正規化（URL/enum/日付/欠損セクション）
   briefing-input.ts           # リクエスト body の検証とサニタイズ（ルートで1回だけ）
   safe-url.ts                 # http(s) 以外の URL を落とす
@@ -137,11 +142,12 @@ lib/
   rate-limit.ts               # IP 単位の制限（Redis 無しなら素通し、障害時は reject）
   redis.ts                    # Upstash クライアント（4秒で打ち切り。cache・budget・rate-limit で共用）
   races.ts                    # 大会一覧（data/race-index.json を読むだけ。手で足さない）
-  race-data/                  # 大会データの型 schema / 確かさと鮮度 facts / 生成に渡す形 context（まだ未使用）/ load
+  race-data/                  # 大会データの型 schema / 確かさと鮮度 facts / 生成に渡す形 context / その文章 prompt / load
   countries.ts                # 国別の静的渡航情報（日本国籍向け）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
   race-check.ts               # 検索結果と大会データの突き合わせ（開催地・開催月・終了）、公式リンクの選び方（React なし）
+  race-facts.ts               # 結果画面が記録から直接出すもの：参加条件、開催日・エントリー（記録が優先、食い違いは知らせる）、開いた日での古さ（React なし）
   day.ts                      # 日付の検証・曜日の計算・日本の今日
   co2.ts                      # CO2カートリッジの案内と出典
   plan-view.ts                # 未確認の検出・出典の分類・優先事項・次にやること（React なし）
@@ -161,8 +167,8 @@ race-tools/                   # 大会データの検査・取込・見直し・
 
 eval/                         # 品質の評価: cases（正解）/ metrics / score / report / cli。baselines はコミットし、runs はしない
 
-lib/*.test.ts, race-tools/*.test.ts  # Vitest 単体テスト 471件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/*.test.ts, race-tools/*.test.ts  # Vitest 単体テスト 539件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 140件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -173,7 +179,7 @@ e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe 
 ### Claude Haiku を選んだ理由（現在 Haiku 5.5）
 - 調べた内容を構造化日本語にまとめる作業で、深い推論は要らない。ユーザーはコストに敏感
 - Haiku 5.5 はトークン単価が 4.5 の約1/10。費用の大半は Web 検索料（最大5回）
-- Haiku 5.5 移行で変わった点: adaptive thinking がデフォルトONで max_tokens を消費（16000 に）、`effort` を明示（medium）、temperature/prefill は 400、`refusal` 停止がある（Haiku はサーバー側 fallback なし）
+- Haiku 5.5 移行で変わった点: adaptive thinking がデフォルトONで max_tokens を消費（16000 に。Phase 7E.1 で UTMB が超えたため 24000 に）、`effort` を明示（medium）、temperature/prefill は 400、`refusal` 停止がある（Haiku はサーバー側 fallback なし）
 - dynamic filtering 付きの `web_search_20260209` は Haiku では使えない → `web_search_20250305` のまま
 
 ### prompt caching + max_uses で API コスト抑制
@@ -192,7 +198,7 @@ e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe 
 
 ### キャッシュ多層化
 - 大会情報は数ヶ月単位で変化しない → TTL 30 日
-- `briefing:<乱数ID>` にプラン、`conditions:<SHA-256(PLAN_VERSION×レース×出発×競技×パスポート)>` に ID を保存する。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
+- `briefing:<乱数ID>` にプラン、`conditions:<SHA-256(PLAN_VERSION×レース×出発×競技×パスポート×大会の記録の版)>` に ID を保存する。大会の記録が変われば（ファイルの修正、確認から日が経った）同じ条件でも作り直す。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
 - 出発予定日は、プロンプト・キー・保存内容のどれにも入れない（プランは他人と共用）。API の応答にだけ本人の日付を付け、画面側で大会日と突き合わせる
 - バックエンド優先順位:
   1. **Upstash Redis** (env vars 設定時) → 共有URL本格化
@@ -207,7 +213,7 @@ e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe 
 - /races は全大会を静的 HTML に含む（Suspense の fallback が無条件の `RaceBrowser`）。URL の条件はブラウザで反映
 - 大会の追加・修正は `docs/RACE_DATA_SPEC.md` に従い、`data/races/` と `npm run races` で行う。`race-index.json` は手で直さない（ずれるとテストが失敗）
 - 大会データで調べていない項目は書かない。公式で「無い」と確かめたときだけ `none`。`ironman.com`・`hyrox.com`・`comrades.com` は robots.txt が自動取得を断っているので、人がブラウザで読む
-- /races/[slug] は `generateStaticParams` で全56ページ事前ビルド
+- /races/[slug] は `generateStaticParams` で全385ページ事前ビルド
 - 開催が終わった大会は消さず `ended` を付ける（URL を残すため）。一覧・地図・候補・件数・サイトマップは `ACTIVE_RACES`、ページと大会名の照合は `RACES` を使う
 - 個別レースは中身が変わらない → 静的最強
 - /briefing/[id] は動的（生成内容ごと違う）
@@ -216,6 +222,7 @@ e2e/*.spec.ts                 # Playwright E2E 126件（desktop + Pixel 7、axe 
 - Claude が `<cite>` タグを混入 → 自動 strip
 - 出力テキストから `sections` を持つ最初の JSON を抽出（検索中の前置き文や別の `{}` を飛ばす）
 - 大会データと検索結果が食い違うときは `lib/race-check.ts` が判定。どちらも無条件には優先せず、画面で知らせて、開催地に依存する情報と予約リンクを止める
+- 大会データベースの記録（プランに保存した `raceRecord`）の確認済みの開催日・エントリー・参加条件は、`lib/race-facts.ts` が文章とは別に画面へ出す。検索の値で上書きしない（違えば両方を示す）。確認期限を過ぎたものは開いた日に「要再確認」へ落とす
 - 日付は `lib/day.ts` で検証。曜日はモデルに書かせず計算する。過ぎた `raceDate` は `lastRaceDate`（前回）に回す
 - `normalizeBriefing` で検証・正規化。欠けたセクションはプレースホルダ、全部空なら拒否してキャッシュしない
 - `pause_turn` は assistant の content をそのまま積んで再送（最大3回）
@@ -256,8 +263,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 196 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。86 E2E（API 不要）
+npm test             # 539 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。140 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```
@@ -324,9 +331,7 @@ npm run build        # 本番ビルド検証
 - **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
 
 ### コスト変動あり
-- **70.3 series 追加**: 手順は `docs/PHASE_7C_REPORT.md` の Phase 7D
-- **マラソン追加**: ahotu.com 参考に 10,000人以上の主要 20-30 大会
-- **HYROX 全シーズン**: hyrox.com 公式から拾う
+- **参加費・ウェットスーツなどの実用情報を埋める**: 記録率は `docs/PHASE_7D2_REPORT.md` の5
 
 ### 信頼性
 - **Sentry / Logflare 連携**: 本番エラー追跡

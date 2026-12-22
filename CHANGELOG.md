@@ -1,5 +1,66 @@
 # Changelog
 
+## Unreleased — More races, and keeping them up to date (Phase 7D-2)
+
+- 383 active races (271 before): more road and trail races, HYROX in Europe and the Americas,
+  IRONMAN 70.3, and well-known independent triathlons
+- 14 HYROX races that rested on third parties are confirmed on official pages
+- A race can be listed before its country has travel facts. The page says they have not been checked
+  and links the foreign ministry; time difference and distance are worked out from the place
+- More fees, entry states and cut-off times, checked against the official pages
+- `npm run races review` lists pages by urgency, `manual` writes what a person has to confirm,
+  `seen` records that nothing has changed, `workload` estimates the hours
+
+## Unreleased — More races, and their facts on the race page (Phase 7D-1)
+
+- The directory grows from 54 to 271 active races: road marathons, IRONMAN full and 70.3, Challenge
+  Family, UTMB World Series, HYROX, and races worth the trip for the place. 34 more countries and
+  regions have travel facts
+- Race pages show the date, entry, fee, course, climate and nearest airport from the race database,
+  each with the day it was read and its source, without generating a plan
+- Conditions for starting: what is known comes first. What nobody has checked is named in one line
+  instead of a row of warnings, except where the race usually asks for it (a place to be earned,
+  proof of health in France and Italy). What check-in usually asks for is said for every race
+- Facts from third parties (70.3 and HYROX, whose sites refuse automated reading) are marked
+- A name with "70.3" finds the 70.3 race and never the full distance of the same place
+- Fix: for places just west of Greenwich (Ireland, Iceland, Portugal, most of the UK), the jet lag
+  plan told people flying from Japan to shift the wrong way
+
+## Unreleased — Race facts shown as they are (Phase 7E.1)
+
+- The plan page shows the race's conditions for starting (qualification, licence, medical
+  certificate, documents, mandatory kit, cut-off) straight from the race database, with the day
+  each was read and its source, first in "check first" and apart from visa rules. They stay on the
+  page even when the generated text leaves them out
+- The confirmed date and entry status come from the database too. When the search found something
+  else, both are shown and the reader is asked to check the official site; the database is never
+  overwritten by the search
+- A fact past its re-check day is shown as "check again", worked out on the day the page is opened
+- The record is kept with the plan, so a shared plan never takes on facts that came later
+- Race pages list the conditions for starting as well
+- The evaluation judges what the page shows apart from what the text says
+- The plan text lists, under "大会の参加条件", what to prepare for each confirmed condition, without
+  repeating what the page already shows. Conditions nobody has confirmed are not searched for or
+  written about: the page marks them and links the official site (searched lines had picked up
+  another race's rules)
+- A name that adds something to a listed race ("IRONMAN Vietnam 5150", "Berlin Marathon Inline
+  Skating") no longer gets that race's record, so another event is never shown with its confirmed
+  date and conditions
+- When the API's spending limit is reached, the message says that no new plans can be made and when
+  they can again, instead of "try again later"
+- Long plans (UTMB) no longer stop half-way: the output ceiling is 24,000 tokens instead of 16,000
+
+## Unreleased — Plans use the race database (Phase 7E)
+
+- A plan for a listed race is written with what the race database confirmed: the date, the town,
+  entry, qualification, licence and kit rules, each with the day it was read on the official page.
+  Confirmed items need no new search, so the searches go to the rest of the plan
+- What nobody has checked is passed on as "not checked", never as "not needed"; facts that are
+  old or from a third party are marked for another look; disagreeing sources are both shown
+- A race that has ended is told as ended, with its source
+- A stored plan is no longer handed out once the race's record changes
+- Races not in the database are planned exactly as before
+
 ## Unreleased — Race database (Phase 7C)
 
 - One file per race in `data/races/`, with what stays the same, each year's edition and the entry

@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-shanghai",
+  "name": "HYROX Shanghai",
+  "nameJa": "HYROX 上海",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "China", "city": "Shanghai", "cityJa": "上海", "coords": [121.47, 31.23] },
+  "month": 2,
+  "basics": {
+    "status": "reported",
+    "source": "https://hybridfitnessmedia.com/2026/12/17/hyrox-2027-schedule/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "日本から直行便の多い上海の大会。延期の情報もあったので、日程は公式で確かめたい。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-02-26", "end": "2027-02-28" },
+        "source": "https://hybridfitnessmedia.com/2026/12/17/hyrox-2027-schedule/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

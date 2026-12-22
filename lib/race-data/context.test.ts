@@ -96,6 +96,9 @@ describe('the races of the quality benchmark', () => {
 
   it('is empty for a race that is not listed', async () => {
     expect(await findRaceContext('IRONMAN Kathmandu Nepal', NOW)).toBeUndefined();
+    // Another event under the name of a listed race: its date and conditions are not these.
+    expect(await findRaceContext('IRONMAN Vietnam 5150', NOW)).toBeUndefined();
+    expect(await findRaceContext('Berlin Marathon Inline Skating', NOW)).toBeUndefined();
   });
 });
 
@@ -121,6 +124,35 @@ describe('trust', () => {
     });
     expect(dates({ status: 'unverified', value })).toMatchObject({ trust: 'verify', reason: '出典の記録が無い' });
     expect(dates(undefined)).toEqual({ key: 'dates', label: '開催日', trust: 'unknown', text: '' });
+  });
+
+  it('says until when a confirmed fact holds, so a plan opened later can tell it went old', () => {
+    const dates = item(of({ dates: { status: 'confirmed', value, ...SEEN } }), 'dates');
+    expect(dates).toMatchObject({ validThrough: '2027-03-18', expiry: '確認から日が経っている' });
+    // The day isStale turns.
+    expect(isStale('2026-12-18', 'dates', '2027-03-18')).toBe(false);
+    expect(isStale('2026-12-18', 'dates', '2027-03-19')).toBe(true);
+    expect(item(of({}), 'place')).toMatchObject({ trust: 'confirmed', validThrough: '2027-12-18' });
+
+    // A lottery that opens on 10 January is not "before opening" any more on that day.
+    const entry = { state: 'not_yet' as const, methods: ['lottery' as const], opensOn: '2027-01-10', closesOn: '2027-01-20' };
+    const c = of({ registration: { status: 'confirmed', value: entry, ...SEEN } });
+    expect(item(c, 'registration')).toMatchObject({ validThrough: '2027-01-09', expiry: '受付の日付を過ぎている' });
+    expect(c.values?.entry).toEqual({ status: 'not_yet', closesOn: '2027-01-20' });
+    expect(item(of({ registration: { status: 'confirmed', value: entry, ...SEEN } }, '2027-01-10'), 'registration')).toMatchObject({
+      trust: 'verify',
+      reason: '受付の日付を過ぎている',
+    });
+  });
+
+  it('gives the days as values, the first event standing for the race', () => {
+    const week = { start: '2027-08-23', end: '2027-08-29', byEvent: { main: '2027-08-27' } };
+    expect(of({ dates: { status: 'confirmed', value: week, ...SEEN } }).values?.dates).toEqual({
+      start: '2027-08-23',
+      end: '2027-08-29',
+      main: '2027-08-27',
+    });
+    expect(of({ dates: { status: 'none', ...SEEN } }).values?.dates).toBeUndefined();
   });
 
   it('a conflict has both sides and no winner', () => {

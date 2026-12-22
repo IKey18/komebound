@@ -1,0 +1,87 @@
+{
+  "id": "snowbasin-trail",
+  "name": "Snowbasin by UTMB",
+  "nameJa": "スノーベイスン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://snowbasin.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Huntsville, Utah",
+    "cityJa": "ハンツビル（ユタ州）",
+    "coords": [-111.853, 41.212],
+    "timeZone": "America/Denver"
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://snowbasin.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "2002年冬季五輪の会場になったスキー場を拠点に、ワサッチ山脈を走る。",
+  "tagline": "Wasatch autumn",
+  "events": [
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 2792,
+      "check": {
+        "status": "confirmed",
+        "source": "https://snowbasin.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 1317,
+      "check": {
+        "status": "confirmed",
+        "source": "https://snowbasin.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "29k",
+      "name": "28K",
+      "format": "trail-short",
+      "distanceKm": 29,
+      "climbM": 769,
+      "check": {
+        "status": "confirmed",
+        "source": "https://snowbasin.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-16",
+          "end": "2027-09-18",
+          "byEvent": { "100k": "2027-09-18", "50k": "2027-09-18", "29k": "2027-09-17" }
+        },
+        "source": "https://snowbasin.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://snowbasin.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://snowbasin.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100K：20時間、50K：12時間、28K：7時間" }],
+          "source": "https://snowbasin.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

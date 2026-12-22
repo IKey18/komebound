@@ -1,0 +1,134 @@
+{
+  "id": "jujuy-fuerza-sagrada",
+  "name": "Jujuy Fuerza Sagrada by UTMB",
+  "nameJa": "フフイ・フエルサ・サグラダ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://jujuy.utmb.world/",
+  "place": {
+    "country": "Argentina",
+    "city": "Purmamarca",
+    "cityJa": "プルママルカ",
+    "coords": [-65.498, -23.746],
+    "timeZone": "America/Argentina/Jujuy"
+  },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://jujuy.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "アルゼンチン北西部、色とりどりの地層で知られるウマワカ渓谷の一帯を走る。標高が高い。",
+  "tagline": "Andean colours",
+  "events": [
+    {
+      "id": "87k",
+      "name": "INTI 88K",
+      "format": "trail-ultra",
+      "distanceKm": 87.2,
+      "climbM": 5101,
+      "check": {
+        "status": "confirmed",
+        "source": "https://jujuy.utmb.world/races/INTI",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "KUNTUR 50K",
+      "format": "trail-ultra",
+      "distanceKm": 50.3,
+      "climbM": 2754,
+      "check": {
+        "status": "confirmed",
+        "source": "https://jujuy.utmb.world/races/KUNTUR",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "34k",
+      "name": "HUAYRA 35K",
+      "format": "trail-short",
+      "distanceKm": 34,
+      "climbM": 1826,
+      "check": {
+        "status": "confirmed",
+        "source": "https://jujuy.utmb.world/races/HUAYRA",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "AMARU 21K",
+      "format": "trail-short",
+      "distanceKm": 21.3,
+      "climbM": 884,
+      "check": {
+        "status": "confirmed",
+        "source": "https://jujuy.utmb.world/races/AMARU",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "12k",
+      "name": "RUMI 12K",
+      "format": "trail-short",
+      "distanceKm": 11.9,
+      "climbM": 723,
+      "check": {
+        "status": "confirmed",
+        "source": "https://jujuy.utmb.world/races/RUMI",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "5k",
+      "name": "PUKARA 5K",
+      "format": "trail-short",
+      "distanceKm": 4.5,
+      "climbM": 175,
+      "check": {
+        "status": "confirmed",
+        "source": "https://jujuy.utmb.world/races/PUKARA",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-03-31",
+          "end": "2027-04-04",
+          "byEvent": {
+            "87k": "2027-04-03",
+            "50k": "2027-04-03",
+            "34k": "2027-04-02",
+            "21k": "2027-04-02",
+            "12k": "2027-04-04",
+            "5k": "2027-04-04"
+          }
+        },
+        "source": "https://jujuy.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://jujuy.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://jujuy.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "INTI 88K：23時間30分、KUNTUR 50K：12時間30分、HUAYRA 35K：10時間、AMARU 21K：6時間30分、RUMI 12K：3時間、PUKARA 5K：1時間"
+            }
+          ],
+          "source": "https://jujuy.utmb.world/races/INTI",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

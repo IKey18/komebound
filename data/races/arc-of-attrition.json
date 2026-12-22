@@ -1,0 +1,97 @@
+{
+  "id": "arc-of-attrition",
+  "name": "Arc of Attrition by UTMB",
+  "nameJa": "アーク・オブ・アトリション",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://arcofattrition.utmb.world/",
+  "place": { "country": "UK", "city": "Perranporth", "cityJa": "ペランポース", "coords": [-5.184, 50.328] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://arcofattrition.utmb.world/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "イングランド南西端コーンウォールの海岸線をたどる、真冬の100マイル。海風と夜の長さとの戦いになる。",
+  "tagline": "Cornwall coast",
+  "events": [
+    {
+      "id": "174k",
+      "name": "Arc 100M",
+      "format": "trail-ultra",
+      "distanceKm": 174.4,
+      "climbM": 5534,
+      "check": {
+        "status": "confirmed",
+        "source": "https://arcofattrition.utmb.world/races/Arc100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "84k",
+      "name": "Arc 100K",
+      "format": "trail-ultra",
+      "distanceKm": 83.8,
+      "climbM": 2738,
+      "check": {
+        "status": "confirmed",
+        "source": "https://arcofattrition.utmb.world/races/Arc100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "47k",
+      "name": "Arc 50K",
+      "format": "trail-ultra",
+      "distanceKm": 47.3,
+      "climbM": 1370,
+      "check": {
+        "status": "confirmed",
+        "source": "https://arcofattrition.utmb.world/races/Arc50k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "24k",
+      "name": "Arc 20K",
+      "format": "trail-short",
+      "distanceKm": 24.4,
+      "climbM": 826,
+      "check": {
+        "status": "confirmed",
+        "source": "https://arcofattrition.utmb.world/races/Arc20k",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-01-22",
+          "end": "2027-01-24",
+          "byEvent": { "174k": "2027-01-22", "84k": "2027-01-23", "47k": "2027-01-24", "24k": "2027-01-24" }
+        },
+        "source": "https://arcofattrition.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "84k": "sold_out", "47k": "sold_out", "24k": "sold_out" } },
+        "source": "https://arcofattrition.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://arcofattrition.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Arc 100M：37時間、Arc 100K：16時間、Arc 50K：9時間、Arc 20K：4時間30分" }],
+          "source": "https://arcofattrition.utmb.world/races/Arc100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

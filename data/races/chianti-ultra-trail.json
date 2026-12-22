@@ -1,0 +1,130 @@
+{
+  "id": "chianti-ultra-trail",
+  "name": "Chianti Ultra Trail by UTMB",
+  "nameJa": "キャンティ・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://chianti.utmb.world/",
+  "place": {
+    "country": "Italy",
+    "city": "Radda in Chianti",
+    "cityJa": "ラッダ・イン・キャンティ",
+    "coords": [11.375, 43.487]
+  },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://chianti.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ブドウ畑と中世の村が続くトスカーナの丘を走る。10kmのワインランから約120kmまである。",
+  "tagline": "Tuscan hills",
+  "events": [
+    {
+      "id": "123k",
+      "name": "Ultra Trail Chianti Castles",
+      "format": "trail-ultra",
+      "distanceKm": 123,
+      "climbM": 5200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chianti.utmb.world/races/UTCC",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "73k",
+      "name": "Chianti Ultra Trail",
+      "format": "trail-ultra",
+      "distanceKm": 73,
+      "climbM": 3000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chianti.utmb.world/races/CUT",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "46k",
+      "name": "Chianti Marathon Trail",
+      "format": "trail-ultra",
+      "distanceKm": 46,
+      "climbM": 1650,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chianti.utmb.world/races/CMT",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "Chianti Half Trail",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 920,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chianti.utmb.world/races/CHT",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "Chianti Wine Run",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chianti.utmb.world/races/CWR",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-03-18",
+          "end": "2027-03-21",
+          "byEvent": {
+            "123k": "2027-03-20",
+            "73k": "2027-03-20",
+            "46k": "2027-03-19",
+            "20k": "2027-03-21",
+            "10k": "2027-03-21"
+          }
+        },
+        "source": "https://chianti.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "byEvent": { "10k": "open" } },
+        "source": "https://chianti.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://chianti.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "健康診断書が必須。イタリアの法令に沿う検査（運動負荷心電図、尿検査、肺活量など）と、医師の署名・押印が要る。海外の選手向けの公式の様式があり、2027年2月27日までに公式の個人ページへアップロードする。出さないと出走できない"
+            }
+          ],
+          "source": "https://chianti.utmb.world/runners/medical-certificate",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Ultra Trail Chianti Castles：26時間30分、Chianti Ultra Trail：16時間、Chianti Marathon Trail：9時間、Chianti Half Trail：4時間、Chianti Wine Run：2時間"
+            }
+          ],
+          "source": "https://chianti.utmb.world/races/UTCC",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

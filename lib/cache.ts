@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
 import os from 'os';
+import type { RaceContext } from './race-data/context';
 import { BriefingInput, Briefing } from './types';
 import { getRedis } from './redis';
 
@@ -92,17 +93,28 @@ export function isValidBriefingId(id: unknown): id is string {
  * Part of every key. Raise it when plans made earlier should not be handed out again, because
  * a rule, the prompt or the model changed. Links to the old plans keep working until they expire.
  * 2 (2026-12): venue and checked dates in raceMeta, CO2 rules, no travel date in the text.
+ * 3 (2026-12): the race directory's record is part of the prompt.
  */
-export const PLAN_VERSION = 2;
+export const PLAN_VERSION = 3;
+
+/**
+ * Which record of the race directory a plan was written from. When the record changes (a date is
+ * announced, a fact grows old) the plans written from the old one are no longer handed out.
+ * Undefined for a race the directory does not list.
+ */
+export function raceDataVersion(race: RaceContext | undefined): string | undefined {
+  return race && createHash('sha256').update(JSON.stringify(race)).digest('hex').slice(0, 16);
+}
 
 /**
  * Everything the generated text depends on. The same conditions give the same plan, shared by
  * everyone who asks. The travel date is not one of them: it changes nothing in the text, and
- * the plan never contains it.
+ * the plan never contains it. `raceData` is raceDataVersion() of the record given to the model.
  */
-export function conditionsKey(input: BriefingInput): string {
+export function conditionsKey(input: BriefingInput, raceData?: string): string {
   const norm = {
     version: PLAN_VERSION,
+    raceData: raceData ?? null,
     raceName: input.raceName.toLowerCase().replace(/\s+/g, ' ').trim(),
     departureCountry: input.departureCountry.trim(),
     departureCity: input.departureCity.toLowerCase().trim(),
@@ -146,9 +158,9 @@ export async function cacheLookupById(id: string): Promise<CacheLookup> {
 }
 
 /** The plan already made for these conditions. */
-export async function cacheLookupByConditions(input: BriefingInput): Promise<CacheLookup> {
+export async function cacheLookupByConditions(input: BriefingInput, raceData?: string): Promise<CacheLookup> {
   try {
-    const entry = (await getBackend().get(`conditions:${conditionsKey(input)}`)) as { id?: string } | null;
+    const entry = (await getBackend().get(`conditions:${conditionsKey(input, raceData)}`)) as { id?: string } | null;
     return entry?.id ? await cacheLookupById(entry.id) : { status: 'missing' };
   } catch (error) {
     console.error('cache read failed:', error);
@@ -157,10 +169,10 @@ export async function cacheLookupByConditions(input: BriefingInput): Promise<Cac
 }
 
 /** Stores a new plan under an ID of its own and returns the ID. */
-export async function cacheSave(input: BriefingInput, briefing: Briefing): Promise<string> {
+export async function cacheSave(input: BriefingInput, briefing: Briefing, raceData?: string): Promise<string> {
   const id = newBriefingId();
   await getBackend().set(`briefing:${id}`, withoutTravelDate(briefing));
-  await getBackend().set(`conditions:${conditionsKey(input)}`, { id });
+  await getBackend().set(`conditions:${conditionsKey(input, raceData)}`, { id });
   return id;
 }
 

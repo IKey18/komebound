@@ -1,0 +1,72 @@
+{
+  "id": "marathon-du-mont-blanc",
+  "name": "Marathon du Mont-Blanc",
+  "nameJa": "マラソン・デュ・モンブラン",
+  "discipline": "trail-running",
+  "website": "https://www.marathonmontblanc.fr/en",
+  "place": { "country": "France", "city": "Chamonix", "cityJa": "シャモニー", "coords": [6.869, 45.923] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.marathonmontblanc.fr/en",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "6月のシャモニーで開かれる山岳マラソン。8月の UTMB とは別の大会。",
+  "tagline": "Chamonix in June",
+  "events": [
+    {
+      "id": "42k",
+      "name": "42km du Mont-Blanc",
+      "format": "trail-short",
+      "distanceKm": 42,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.marathonmontblanc.fr/en",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "90k",
+      "name": "90km du Mont-Blanc",
+      "format": "trail-ultra",
+      "distanceKm": 90,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.marathonmontblanc.fr/en",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-24", "end": "2027-06-27" },
+        "source": "https://www.marathonmontblanc.fr/en",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery"] },
+        "source": "https://www.marathonmontblanc.fr/en",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.marathonmontblanc.fr/en" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "PPS（フランス陸連の健康予防講習、発行から12か月有効）の証明か、同連盟のライセンスが必要" }],
+          "source": "https://www.marathonmontblanc.fr/en/coureurs/reglement-des-courses",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "90kmは24時間、42kmは10時間、23kmは6時間" }],
+          "source": "https://www.marathonmontblanc.fr/en/coureurs/reglement-des-courses",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

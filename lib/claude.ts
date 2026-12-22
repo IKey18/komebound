@@ -4,12 +4,15 @@ import { buildBriefingPrompt, SYSTEM_PROMPT } from './prompts';
 import { extractBriefingJson, normalizeBriefing } from './briefing-parse';
 import { addTurn, addUnfinishedTurn, emptyUsage, GenerationUsage } from './generation-cost';
 import { GenerationProgress, SectionTracker } from './generate-events';
+import { findRaceContext, RaceContext } from './race-data/context';
 
 export const MODEL = 'claude-haiku-5-5';
 
 // Thinking is adaptive by default on Haiku 5.5 and counts toward max_tokens, so leave
-// room for it on top of nine sections of Japanese JSON.
-const MAX_TOKENS = 16000;
+// room for it on top of nine sections of Japanese JSON. Plans reached 16,000 in the 7B and 7E
+// evaluations and one UTMB plan went past it (docs/PHASE_7E1_REPORT.md §9); output is billed
+// only as used, so the higher ceiling costs at most about $0.004 more per plan.
+const MAX_TOKENS = 24000;
 
 // A long web-search turn can stop with `pause_turn`; it resumes when the paused content is
 // sent back. Bounded so a misbehaving turn cannot loop forever.
@@ -50,17 +53,33 @@ interface GenerateOptions {
   onUsage?: (usage: GenerationUsage) => void;
   /** Cuts the whole generation off, retries and continuations included. */
   timeoutMs?: number;
+  /**
+   * What the race directory knows about this race. Left out, it is looked up here; null means
+   * "write the plan without it". The API route passes the one its cache key was made from.
+   */
+  race?: RaceContext | null;
+}
+
+/** The directory helps; a plan can still be written without it. */
+export async function lookUpRace(raceName: string, now: Date): Promise<RaceContext | undefined> {
+  try {
+    return await findRaceContext(raceName, now);
+  } catch (error) {
+    console.error('race record lookup failed:', error);
+    return undefined;
+  }
 }
 
 export async function generateBriefing(
   input: BriefingInput,
-  { client = getClient(), now = new Date(), onProgress, onUsage, timeoutMs }: GenerateOptions = {},
+  { client = getClient(), now = new Date(), onProgress, onUsage, timeoutMs, race }: GenerateOptions = {},
 ): Promise<Briefing> {
+  const record = race === undefined ? await lookUpRace(input.raceName, now) : (race ?? undefined);
   let usage = emptyUsage();
   const abort = new AbortController();
   const timer = timeoutMs === undefined ? undefined : setTimeout(() => abort.abort(), timeoutMs);
   try {
-    return await runGeneration(input, client, now, abort.signal, onProgress, (update) => {
+    return await runGeneration(input, record, client, now, abort.signal, onProgress, (update) => {
       usage = update(usage);
     });
   } catch (error) {
@@ -74,6 +93,7 @@ export async function generateBriefing(
 
 async function runGeneration(
   input: BriefingInput,
+  race: RaceContext | undefined,
   client: MessagesClient,
   now: Date,
   signal: AbortSignal,
@@ -81,7 +101,7 @@ async function runGeneration(
   updateUsage: (update: (usage: GenerationUsage) => GenerationUsage) => void,
 ): Promise<Briefing> {
   const messages: Anthropic.MessageParam[] = [
-    { role: 'user', content: buildBriefingPrompt(input, now) },
+    { role: 'user', content: buildBriefingPrompt(input, now, race) },
   ];
   const report = (progress: GenerationProgress) => {
     // Progress is cosmetic: a failing listener must never break generation.
@@ -163,6 +183,7 @@ async function runGeneration(
       raceMeta,
       sections,
       input,
+      ...(race && { raceRecord: race }),
     };
   }
 

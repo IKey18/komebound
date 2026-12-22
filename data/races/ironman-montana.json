@@ -1,0 +1,56 @@
+{
+  "id": "ironman-montana",
+  "name": "IRONMAN Montana",
+  "nameJa": "アイアンマン・モンタナ",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/races/im-montana",
+  "place": {
+    "country": "USA",
+    "city": "Great Falls",
+    "cityJa": "グレートフォールズ（モンタナ州）",
+    "coords": [-111.3, 47.5],
+    "timeZone": "America/Denver"
+  },
+  "month": 8,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im-montana",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ミズーリ川を泳ぎ、ロッキー山脈を望む道を走るフル。2027年に加わった新しい大会。",
+  "tagline": "226km",
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは川、バイクは起伏あり、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im-montana",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im-montana",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は20℃" }],
+      "source": "https://findmytris.com/events/im-montana",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-08-15" },
+        "source": "https://findmytris.com/events/im-montana",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im-montana" }
+    }
+  ]
+}

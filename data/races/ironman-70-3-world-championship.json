@@ -1,0 +1,35 @@
+{
+  "id": "ironman-70-3-world-championship",
+  "name": "IRONMAN 70.3 World Championship",
+  "nameJa": "アイアンマン70.3・世界選手権（チャタヌーガ）",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races",
+  "place": {
+    "country": "USA",
+    "city": "Chattanooga",
+    "cityJa": "チャタヌーガ",
+    "coords": [-85.31, 35.05],
+    "timeZone": "America/New_York"
+  },
+  "month": 8,
+  "basics": {
+    "status": "reported",
+    "source": "https://www.slowtwitch.com/triathlon/ironman-releases-full-2027-american-and-canadian-race-schedule/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "70.3の世界選手権。開催地は年ごとに変わり、2027年はテネシー州チャタヌーガ。出場には権利が必要。",
+  "tagline": "70.3 Worlds",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-08-28", "end": "2027-08-29" },
+        "source": "https://www.slowtwitch.com/triathlon/ironman-releases-full-2027-american-and-canadian-race-schedule/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

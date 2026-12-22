@@ -1,0 +1,46 @@
+{
+  "id": "ostseeman",
+  "name": "OstseeMan",
+  "nameJa": "オストゼーマン",
+  "discipline": "triathlon",
+  "website": "https://ostseeman.de/",
+  "place": { "country": "Germany", "city": "Glücksburg", "cityJa": "グリュックスブルク", "coords": [9.55, 54.83] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://www.ostseeman.de/", "checkedOn": "2026-12-23" },
+  "description": "バルト海の入り江を泳ぐ、ドイツ最北部のフルディスタンス。",
+  "tagline": "Baltic Sea full",
+  "events": [
+    {
+      "id": "full",
+      "name": "フルディスタンス",
+      "format": "triathlon-full",
+      "distanceKm": 226,
+      "check": { "status": "confirmed", "source": "https://www.ostseeman.de/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 113,
+      "check": { "status": "confirmed", "source": "https://www.ostseeman.de/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-01" },
+        "source": "https://www.ostseeman.de/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.ostseeman.de/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ostseeman.de/" }
+    }
+  ]
+}

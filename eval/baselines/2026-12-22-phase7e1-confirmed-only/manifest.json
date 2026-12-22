@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-22-phase7e1-confirmed-only",
+ "createdAt": "2026-12-21T19:25:51.443Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 3,
+ "promptHash": "a9ef06b8f9e3",
+ "dataHash": "5300f10b8c03",
+ "commit": "7db776d+",
+ "note": "Phase 7E.1の案2。確認済みでない参加条件は検索も記載もさせず、確認済みの条件の準備だけを書かせた。Kona・イタリア・UTMBを1回ずつ生成した。3件とも、本文は確認済みの条件の準備だけを書き、未確認の条件はどのセクションにも書かなかった。"
+}

@@ -38,6 +38,12 @@
       "value": [{ "text": "公式の目安は平均20℃" }],
       "source": "https://www.ironman.com/races/im-les-sables-dolonne",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ナント・アトランティック空港（NTE）" }],
+      "source": "https://findmytris.com/events/im-les-sables-dolonne",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

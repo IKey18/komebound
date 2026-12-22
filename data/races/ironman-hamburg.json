@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均21℃" }],
       "source": "https://www.ironman.com/races/im-hamburg",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ハンブルク空港（HAM）" }],
+      "source": "https://findmytris.com/events/im-hamburg",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

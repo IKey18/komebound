@@ -13,7 +13,8 @@ import { Briefing } from './types';
  */
 
 export interface RaceIssue {
-  kind: 'ended' | 'venue' | 'month';
+  /** date and entry: the search against the race database (lib/race-facts.ts). */
+  kind: 'ended' | 'venue' | 'month' | 'date' | 'entry';
   title: string;
   text: string;
 }

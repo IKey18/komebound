@@ -1,0 +1,62 @@
+{
+  "id": "ultra-pirineu",
+  "name": "Salomon Ultra Pirineu",
+  "nameJa": "ウルトラ・ピリネウ",
+  "discipline": "trail-running",
+  "website": "https://ultrapirineu.com/en/",
+  "place": {
+    "country": "Spain",
+    "city": "Bagà",
+    "cityJa": "バガ",
+    "coords": [1.86, 42.25],
+    "timeZone": "Europe/Madrid"
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://ultrapirineu.com/en/registration/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "バルセロナの北、カディ＝モシェロ自然公園の山々を回る100km。",
+  "tagline": "Pyrenean ridgelines",
+  "events": [
+    {
+      "id": "100k",
+      "name": "100km",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 6600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ultrapirineu.com/en/registration/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-01", "end": "2027-10-03", "byEvent": { "100k": "2027-10-02" } },
+        "source": "https://ultrapirineu.com/en/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.ultrapirineu.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://ultrapirineu.com/en/registration/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100kmは翌10月3日の8時まで（2日5時30分スタート）" }],
+          "source": "https://ultrapirineu.com/en/races/ultra-pirineu-100k/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

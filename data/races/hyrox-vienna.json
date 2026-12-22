@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-vienna",
+  "name": "HYROX Vienna",
+  "nameJa": "HYROX ウィーン",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "Austria", "city": "Vienna", "cityJa": "ウィーン", "coords": [16.37, 48.21] },
+  "month": 2,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=AT",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "オーストリアの首都ウィーンの大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-19", "end": "2027-02-21" },
+        "source": "https://support.hyrox.com/?country=AT",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

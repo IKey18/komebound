@@ -1,0 +1,67 @@
+{
+  "id": "vermont-100",
+  "name": "Vermont 100 Endurance Race",
+  "nameJa": "バーモント100",
+  "discipline": "trail-running",
+  "website": "https://vermont100.com/",
+  "place": {
+    "country": "USA",
+    "city": "West Windsor",
+    "cityJa": "ウェストウィンザー（バーモント州）",
+    "coords": [-72.5, 43.48],
+    "timeZone": "America/New_York"
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://www.vermont100.com/", "checkedOn": "2026-12-23" },
+  "description": "馬と人が同じコースを走る、歴史ある100マイル。",
+  "tagline": "Runners and horses",
+  "events": [
+    {
+      "id": "100m",
+      "name": "100マイル",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "climbM": 5182,
+      "check": { "status": "confirmed", "source": "https://www.vermont100.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "100k",
+      "name": "100km",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "check": { "status": "confirmed", "source": "https://www.vermont100.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-16", "end": "2027-07-18" },
+        "source": "https://www.vermont100.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 450, "currency": "USD" }],
+        "source": "https://vermont100.com/race-entry/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.vermont100.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "100マイルは、2年以内に対象の大会を完走していることが条件。6月1日までに届け出る" }],
+          "source": "https://vermont100.com/faqs/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100マイルは30時間" }],
+          "source": "https://vermont100.com/race-details/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

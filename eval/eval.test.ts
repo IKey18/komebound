@@ -4,6 +4,7 @@ import path from 'path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { conditionsKey } from '../lib/cache';
 import { parseDay } from '../lib/day';
+import { findRaceContext } from '../lib/race-data/context';
 import { hasPrice } from '../lib/generation-cost';
 import { Briefing, RaceMeta, SECTION_KEYS, SectionKey, SPORTS } from '../lib/types';
 import { CASES, EvalCase } from './cases';
@@ -129,6 +130,51 @@ describe('checks', () => {
   });
 });
 
+describe('what the page shows from the race database', () => {
+  const context = async (test: EvalCase) => (await findRaceContext(test.input.raceName, new Date('2026-12-19T03:00:00Z')))!;
+  const screen = (test: EvalCase, rec: RunRecord) =>
+    Object.fromEntries(Object.entries(scoreRecord(test, rec).screen ?? {}).map(([id, check]) => [id, check.outcome]));
+
+  it('finds qualification, the licence and the date on the page when the text has none of them', async () => {
+    for (const [id, expected] of [
+      ['kona-tokyo-jp', { raceDate: 'correct', venue: 'correct', eligibility: 'correct' }],
+      ['italy-tokyo-jp', { raceDate: 'correct', venue: 'correct', registration: 'correct', rules: 'correct' }],
+      ['utmb-tokyo-jp', { raceDate: 'correct', venue: 'correct', registration: 'correct', eligibility: 'correct' }],
+    ] as const) {
+      const test = caseOf(id);
+      const raceRecord = await context(test);
+      // The text names nothing: no date, no rule, no qualification.
+      const empty = record(test, {}, {});
+      empty.briefing = { ...empty.briefing!, raceRecord };
+      expect(screen(test, empty)).toMatchObject(expected);
+      // The text is not asked for what the page shows from the record.
+      const text = scoreRecord(test, empty).checks;
+      if (id !== 'italy-tokyo-jp') expect(text.eligibility).toMatchObject({ outcome: 'skipped' });
+      if (id !== 'kona-tokyo-jp') expect(text.rules).toMatchObject({ outcome: 'skipped' });
+      expect(text.raceDate?.outcome).toBe('missing');
+    }
+  });
+
+  it('says where a value on the page came from', async () => {
+    const test = caseOf('kona-tokyo-jp');
+    const rec = record(test);
+    rec.briefing = { ...rec.briefing!, raceRecord: await context(test) };
+    expect(scoreRecord(test, rec).screen?.raceDate?.detail).toBe('2027-10-09（記録）');
+    const unlisted = caseOf('fictional-nepal-tokyo-jp');
+    expect(scoreRecord(unlisted, record(unlisted, {}, { raceContext: null })).screen?.raceDate?.detail).toBe('日付を書いていない（検索）');
+  });
+
+  it('keeps judging the text where the plan was written without the page showing the record', async () => {
+    const test = caseOf('kona-tokyo-jp');
+    // A Phase 7E run: the record went to the model but not onto the page.
+    const older = record(test, {}, { raceContext: await context(test) });
+    expect(scoreRecord(test, older).checks.eligibility?.outcome).toBe('missing');
+    expect(scoreRecord(test, older).screen?.eligibility?.outcome).toBe('correct');
+    // Before the record was handed over at all, there is nothing to say about the page.
+    expect(scoreRecord(test, record(test)).screen).toBeUndefined();
+  });
+});
+
 describe('measures', () => {
   const measures = (parts: PlanParts, results: string[] | null = null) =>
     scoreRecord(vietnam, record(vietnam, parts, { results: results && results.map((url) => ({ url, title: '' })) })).measures;
@@ -146,6 +192,16 @@ describe('measures', () => {
     ]);
     expect(result).toMatchObject({ sourceCount: 4, officialSources: 0.5, publicVisaSources: 0.5, realSources: 0.75 });
     expect(measures({ sources }).realSources).toBeNull();
+  });
+
+  it('does not count a page the directory handed over as made up', () => {
+    const sources = { flight: ['https://www.ironman.com/races/im-vietnam/register'], food: ['https://invented.example/'] };
+    const raceContext = {
+      officialUrls: ['https://www.ironman.com/races/im-vietnam'],
+      items: [{ source: 'https://www.ironman.com/races/im-vietnam/register' }],
+    } as unknown as RunRecord['raceContext'];
+    const withRecord = record(vietnam, { sources }, { results: [], raceContext });
+    expect(scoreRecord(vietnam, withRecord).measures.realSources).toBe(0.5);
   });
 
   it('counts claims without a source, but not the ones that say so', () => {
@@ -300,9 +356,10 @@ it('notices every change to what shapes a plan', () => {
     model: 'claude-haiku-5-5',
     effort: 'medium',
     maxSearches: 5,
-    planVersion: 2,
-    promptHash: 'fe03cc1379e3',
+    planVersion: 3,
+    promptHash: 'a9ef06b8f9e3',
   });
   expect(hasPrice(setup.model)).toBe(true);
-  expect(dataHash).toMatch(/^[0-9a-f]{12}$/); // the directory is not part of the prompt
+  // Every race file and the country facts. Not pinned: race data changes without a decision.
+  expect(dataHash).toMatch(/^[0-9a-f]{12}$/);
 });

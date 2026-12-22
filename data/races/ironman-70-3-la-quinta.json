@@ -1,0 +1,69 @@
+{
+  "id": "ironman-70-3-la-quinta",
+  "name": "IRONMAN 70.3 La Quinta",
+  "nameJa": "アイアンマン70.3・ラキンタ",
+  "aliases": ["IRONMAN 70.3 Indian Wells-La Quinta"],
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-la-quinta",
+  "place": {
+    "country": "USA",
+    "city": "La Quinta",
+    "cityJa": "ラキンタ",
+    "coords": [-116.31, 33.66],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 12,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-la-quinta",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カリフォルニアの砂漠のリゾート、12月の70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは平坦、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-la-quinta",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は16℃" }],
+      "source": "https://findmytris.com/events/im703-la-quinta",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は16℃" }],
+      "source": "https://findmytris.com/events/im703-la-quinta",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "パームスプリングス国際空港（PSP）" }],
+      "source": "https://findmytris.com/events/im703-la-quinta",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-12-05" },
+        "source": "https://findmytris.com/events/im703-la-quinta",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-la-quinta" }
+    }
+  ]
+}

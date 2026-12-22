@@ -1,0 +1,66 @@
+{
+  "id": "challenge-gdansk",
+  "name": "Challenge Gdańsk",
+  "nameJa": "チャレンジ・グダニスク",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-gdansk/",
+  "place": { "country": "Poland", "city": "Gdańsk", "cityJa": "グダニスク", "coords": [18.646, 54.352] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-gdansk/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "バルト海の港町で開かれる、平坦なコースの大会。",
+  "tagline": "Baltic pier finish",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-gdansk/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクの累積標高は約68m（ミドル）、ランは約8m" }],
+      "source": "https://challengefamily.com/races/challenge-gdansk/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約20℃" }],
+      "source": "https://challengefamily.com/races/challenge-gdansk/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約17℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-gdansk/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-20" },
+        "source": "https://challengefamily.com/races/challenge-gdansk/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-gdansk/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=97909519"
+      }
+    }
+  ]
+}

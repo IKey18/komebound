@@ -1,0 +1,147 @@
+{
+  "id": "paraty-brazil",
+  "name": "Paraty Brazil by UTMB",
+  "nameJa": "パラチー・ブラジル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://paraty.utmb.world/",
+  "place": {
+    "country": "Brazil",
+    "city": "Paraty",
+    "cityJa": "パラチー",
+    "coords": [-44.713, -23.218],
+    "timeZone": "America/Sao_Paulo"
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://paraty.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産の港町パラチーと、背後の大西洋岸森林を走る。",
+  "tagline": "Colonial port, green hills",
+  "events": [
+    {
+      "id": "101k",
+      "name": "PTR 100",
+      "format": "trail-ultra",
+      "distanceKm": 101,
+      "climbM": 4850,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/ptr100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "53k",
+      "name": "PTR 55",
+      "format": "trail-ultra",
+      "distanceKm": 53,
+      "climbM": 3200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/ptr55",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "34k",
+      "name": "PTR 34",
+      "format": "trail-short",
+      "distanceKm": 34,
+      "climbM": 1100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/ptr34",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "PTR 25",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 750,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/ptr25",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "17k",
+      "name": "PTR 17",
+      "format": "trail-short",
+      "distanceKm": 17,
+      "climbM": 550,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/ptr17",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "NIGHT 10",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 270,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/night10",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "7k",
+      "name": "RUN 7",
+      "format": "trail-short",
+      "distanceKm": 7,
+      "climbM": 50,
+      "check": {
+        "status": "confirmed",
+        "source": "https://paraty.utmb.world/races/run7",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-23",
+          "end": "2027-09-26",
+          "byEvent": {
+            "101k": "2027-09-24",
+            "53k": "2027-09-25",
+            "34k": "2027-09-25",
+            "25k": "2027-09-25",
+            "17k": "2027-09-25",
+            "10k": "2027-09-25",
+            "7k": "2027-09-26"
+          }
+        },
+        "source": "https://paraty.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://paraty.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://paraty.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "PTR 100：30時間、PTR 55：16時間30分、PTR 34：9時間、PTR 25：6時間、PTR 17：4時間30分、NIGHT 10：3時間、RUN 7：2時間"
+            }
+          ],
+          "source": "https://paraty.utmb.world/races/ptr100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

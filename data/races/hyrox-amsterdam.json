@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-amsterdam",
+  "name": "HYROX Amsterdam",
+  "nameJa": "HYROX アムステルダム",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "Netherlands", "city": "Amsterdam", "cityJa": "アムステルダム", "coords": [4.89, 52.34] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=NL",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "10日間にわたって開かれる、オランダの首都の大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-22", "end": "2027-01-31" },
+        "source": "https://support.hyrox.com/?country=NL",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

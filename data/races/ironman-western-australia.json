@@ -40,6 +40,12 @@
       "value": [{ "text": "公式の目安は平均20℃" }],
       "source": "https://www.ironman.com/races/im-western-australia",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "バッセルトン空港（BQB）" }],
+      "source": "https://findmytris.com/events/im-western-australia",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

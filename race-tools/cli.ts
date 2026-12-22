@@ -1,20 +1,31 @@
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { todayInJapan } from '../lib/day';
 import { raceContext } from '../lib/race-data/context';
 import { RaceRecord } from '../lib/race-data/schema';
 import { readRaceFiles, writeIndex, writeRace } from './files';
-import { applyImport, planImport, undoImport } from './import';
+import { applyImport, ImportPlan, planImport, undoImport } from './import';
 import { checkLinks, LINK_STATES, linksOf, LinkState } from './links';
 import { Change } from './merge';
-import { REASONS, review, ReviewItem } from './review';
+import { handChecks } from './manual';
+import { byPage, REASONS, review, ReviewItem } from './review';
 import { checkRaces, Problem } from './rules';
+import { seenPatch } from './seen';
+import { MINUTES, workload } from './workload';
 
 /** Started by scripts/races.mjs; docs/RACE_DATA_SPEC.md says how to use it. */
 
 const HELP = `大会データの管理（docs/RACE_DATA_SPEC.md）
 
   npm run races check                  誤りと、人が見たほうがよい点を探す
-  npm run races review [all]           次に確認する情報の一覧
+  npm run races review [件数]          先に見るページ。急ぐ順（既定は10ページ）
+  npm run races review all             確認する情報のすべて。理由ごと
+  npm run races manual <file.md>       第三者の情報しか無い項目を、人が公式で確かめるための表にする
+  npm run races seen <id …>            見に行って、変わっていなかったと記録する（書き込まない）
+  npm run races seen <id …> ok         記録する
+        fields=<項目,…>    basics・dates・registration・fee・cutoff など。既定はすべて
+        page=<URL>         そのページで読んだ項目だけ。id を省くと全大会
+        official=<URL>     同じ内容を公式のページで確かめた。第三者の情報は確認済みになる
+  npm run races workload               確認にかかる月あたりの作業量の試算
   npm run races show <id>              1大会の内容を、信頼度つきで表示
   npm run races import <file>          取り込むとどう変わるかを見る（書き込まない）
   npm run races import <file> ok       取り込む
@@ -28,6 +39,9 @@ const HELP = `大会データの管理（docs/RACE_DATA_SPEC.md）
 const COMMANDS: Record<string, (args: string[]) => void | Promise<void>> = {
   check,
   review: reviewList,
+  manual,
+  seen,
+  workload: workloadTable,
   show,
   import: importFile,
   undo,
@@ -71,18 +85,66 @@ function check() {
   if (problems.length === 0) console.log('誤りも、確かめる点も無い');
 }
 
-function reviewList([all]: string[]) {
+const itemLine = ({ race, what, checkedOn, raceDay }: ReviewItem) =>
+  `${race}  ${what}${raceDay ? `（開催 ${raceDay}）` : ''}${checkedOn ? `［${checkedOn}確認］` : ''}`;
+
+function reviewList([how = '10']: string[]) {
   const items = review(load(), today());
-  const groups = Map.groupBy(items, (i) => i.reason);
   if (items.length === 0) return console.log('確認する情報は無い');
+  const groups = Map.groupBy(items, (i) => i.reason);
+  const pages = byPage(items);
   console.log([...groups].map(([reason, list]) => `${REASONS[reason]}：${list.length}件`).join('\n'));
-  const line = ({ race, what, url, checkedOn, raceDay }: ReviewItem) =>
-    `  ${race}  ${what}${raceDay ? `（開催 ${raceDay}）` : ''}${checkedOn ? `［${checkedOn}確認］` : ''}\n    ${url}`;
-  const limit = all === 'all' ? Infinity : 5;
-  for (const [reason, list] of groups) {
-    console.log(`\n■ ${REASONS[reason]}`);
-    console.log(list.slice(0, limit).map(line).join('\n'));
-    if (list.length > limit) console.log(`  ほか${list.length - limit}件（npm run races review all）`);
+  if (how === 'all') {
+    for (const [reason, list] of groups) {
+      console.log(`\n■ ${REASONS[reason]}\n${list.map((i) => `  ${itemLine(i)}\n    ${i.url}`).join('\n')}`);
+    }
+    return;
+  }
+  const limit = Number(how);
+  if (!Number.isInteger(limit) || limit < 1) throw new Error(`件数か all を書く：${how}`);
+  console.log(`\n先に見るページ（全${pages.length}ページのうち${Math.min(limit, pages.length)}）`);
+  for (const [n, page] of pages.slice(0, limit).entries()) {
+    console.log(`\n${n + 1}. ${page.url}`);
+    for (const item of page.items.slice(0, 8)) console.log(`   ${REASONS[item.reason]}：${itemLine(item)}`);
+    if (page.items.length > 8) console.log(`   ほか${page.items.length - 8}件`);
+  }
+}
+
+function manual([file]: string[]) {
+  if (!file) throw new Error('書き出すファイル名が要る（例：checks.md）');
+  const { text, races, facts } = handChecks(load(), today());
+  writeFileSync(file, text);
+  console.log(`${races}大会の${facts}項目を ${file} に書いた`);
+}
+
+function seen(args: string[]) {
+  const option = (name: string) => args.find((a) => a.startsWith(`${name}=`))?.slice(name.length + 1);
+  const unknown = args.filter((a) => a.includes('=') && !/^(fields|page|official)=./.test(a));
+  if (unknown.length > 0) throw new Error(`知らない指定：${unknown.join(' ')}`);
+  const ids = args.filter((a) => !a.includes('=') && a !== 'ok');
+  const [fields, page, official] = ['fields', 'page', 'official'].map(option);
+  if (ids.length === 0 && !page) throw new Error('大会の id か page=<URL> が要る');
+  const now = new Date();
+  const races = load();
+  const missing = ids.filter((id) => !races.some((r) => r.id === id));
+  if (missing.length > 0) throw new Error(`無い大会：${missing.join(', ')}`);
+  const patches = races
+    .filter((r) => !r.ended && (ids.length === 0 || ids.includes(r.id)))
+    .flatMap((r) => seenPatch(r, todayInJapan(now), { fields: fields ? new Set(fields.split(',')) : undefined, page, official }) ?? []);
+  if (patches.length === 0) return console.log('当てはまる項目が無い');
+  const plan = planImport('seen.json', JSON.stringify(patches), readRaceFiles(), todayInJapan(now));
+  apply(plan, 'seen.json', now, args.includes('ok'));
+}
+
+function workloadTable() {
+  const races = load();
+  console.log(`前提：既知のページを1つ見直すのに${MINUTES.recheck}分、次の開催年の入力に${MINUTES.newEdition}分。1年を週ごとに計算した月平均\n`);
+  for (const [policy, name] of [['schedule', 'いまの間隔（開催日とエントリー状況で変える）'], ['fixed', '参加受付は30日、日程は90日ごとに全大会']] as const) {
+    console.log(name);
+    for (const count of [300, 500, 1000]) {
+      const w = workload(races, count, today(), policy);
+      console.log(`  ${count}大会：見直し ${w.rechecks}ページ、次の開催年 ${w.newEditions}大会、約${Math.round(w.minutes / 60)}時間`);
+    }
   }
 }
 
@@ -134,6 +196,11 @@ function importFile([file, ...words]: string[]) {
     replace: option('replace'),
     distinct: option('distinct'),
   });
+  apply(plan, file, now, words.includes('ok'));
+}
+
+/** Shows what an import changes, and writes it when told to. */
+function apply(plan: ImportPlan, file: string, now: Date, ok: boolean) {
   for (const [race, changes] of Map.groupBy(plan.changes, (c) => c.race)) {
     console.log(`\n${race}`);
     for (const { kind, at, before, after, reason } of changes) {
@@ -156,7 +223,7 @@ function importFile([file, ...words]: string[]) {
     throw new Error(`\n誤り ${plan.errors.length}件。何も書き込まない：\n${plan.errors.map((e) => `  ${e}`).join('\n')}`);
   }
   if (plan.records.length === 0) return console.log('変わるものは無い');
-  if (!words.includes('ok')) return console.log('まだ書き込んでいない。よければ末尾に ok を付けて実行する');
+  if (!ok) return console.log('まだ書き込んでいない。よければ末尾に ok を付けて実行する');
   applyImport(plan, file, now);
   console.log('書き込んだ。元に戻すときは npm run races undo');
 }

@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateBriefing } from '@/lib/claude';
+import { generateBriefing, lookUpRace } from '@/lib/claude';
 import { describeGenerationError, LIMIT_MESSAGES, wasRefusedUnpaid } from '@/lib/api-errors';
-import { cacheLookupByConditions, cacheSave, conditionsKey, withTravelDate } from '@/lib/cache';
+import { cacheLookupByConditions, cacheSave, conditionsKey, raceDataVersion, withTravelDate } from '@/lib/cache';
 import { parseBriefingInput } from '@/lib/briefing-input';
 import { GenerationResult, isGenerating, recordReuse, reserveGeneration } from '@/lib/generation-budget';
 import { emptyUsage } from '@/lib/generation-cost';
 import { generationLimits } from '@/lib/generation-limits';
 import { clientIdentifier, limitGeneration } from '@/lib/rate-limit';
 import { GenerateEvent, NDJSON_CONTENT_TYPE } from '@/lib/generate-events';
+import type { RaceContext } from '@/lib/race-data/context';
 import { BriefingInput } from '@/lib/types';
 
 // A generation with web search takes 50–100 s; GENERATION_TIMEOUT_SECONDS ends a slow one first.
@@ -19,6 +20,13 @@ const WAIT_POLL_MS = 3_000;
 interface Connection {
   send(event: GenerateEvent): void;
   isOpen(): boolean;
+}
+
+/** The conditions as asked, and the directory's record the plan is written from. */
+interface PlanRequest {
+  input: BriefingInput;
+  race: RaceContext | undefined;
+  raceData: string | undefined;
 }
 
 /**
@@ -39,10 +47,13 @@ export async function POST(req: NextRequest) {
   const parsed = parseBriefingInput(body);
   if (!parsed.ok) return refuse(400, parsed.error);
   const { input } = parsed;
-  const conditions = conditionsKey(input);
+  // Looked up once: the plan is written from this record and stored under its version.
+  const race = await lookUpRace(input.raceName, new Date());
+  const request: PlanRequest = { input, race, raceData: raceDataVersion(race) };
+  const conditions = conditionsKey(input, request.raceData);
 
   try {
-    const cached = await cacheLookupByConditions(input);
+    const cached = await cacheLookupByConditions(input, request.raceData);
     if (cached.status === 'unavailable') return refuse(503, LIMIT_MESSAGES.unavailable, 300);
     if (cached.status === 'found') {
       await recordReuse().catch((error) => console.error('usage record failed:', error));
@@ -50,7 +61,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ status: 'success', id, briefing: withTravelDate(briefing, input), fromCache: true });
     }
 
-    if (await isGenerating(conditions)) return stream((to) => waitForPlan(input, conditions, to));
+    if (await isGenerating(conditions)) return stream((to) => waitForPlan(request, conditions, to));
 
     // Only uncached generations spend API credits, so only they count against the limits.
     const limits = generationLimits();
@@ -61,9 +72,9 @@ export async function POST(req: NextRequest) {
     }
 
     const booking = await reserveGeneration(conditions, limits);
-    if (booking.status === 'running') return stream((to) => waitForPlan(input, conditions, to));
+    if (booking.status === 'running') return stream((to) => waitForPlan(request, conditions, to));
     if (booking.status !== 'ok') return refuse(503, LIMIT_MESSAGES[booking.status], booking.retryAfterSeconds);
-    return stream((to) => makePlan(input, limits.timeoutSeconds, booking.finish, to));
+    return stream((to) => makePlan(request, limits.timeoutSeconds, booking.finish, to));
   } catch (error) {
     console.error('Generation limits could not be checked:', error);
     return refuse(503, LIMIT_MESSAGES.unavailable, 300);
@@ -78,7 +89,7 @@ function refuse(status: number, error: string, retryAfterSeconds?: number) {
 }
 
 async function makePlan(
-  input: BriefingInput,
+  { input, race, raceData }: PlanRequest,
   timeoutSeconds: number,
   finish: (result: GenerationResult) => Promise<void>,
   to: Connection,
@@ -89,12 +100,13 @@ async function makePlan(
   let free = false;
   try {
     const briefing = await generateBriefing(input, {
+      race: race ?? null,
       onProgress: to.send,
       onUsage: (total) => (usage = total),
       timeoutMs: timeoutSeconds * 1000,
     });
     // Saved before the booking ends, so that whoever waits for this plan finds it.
-    const id = await cacheSave(input, briefing);
+    const id = await cacheSave(input, briefing, raceData);
     ok = true;
     to.send({ type: 'done', id, briefing: withTravelDate(briefing, input) });
   } catch (error) {
@@ -111,12 +123,12 @@ async function makePlan(
 }
 
 /** Somebody else is making this very plan: wait for theirs instead of paying for a second one. */
-async function waitForPlan(input: BriefingInput, conditions: string, to: Connection) {
+async function waitForPlan({ input, raceData }: PlanRequest, conditions: string, to: Connection) {
   while (to.isOpen()) {
     await new Promise((resolve) => setTimeout(resolve, WAIT_POLL_MS));
     // Asked in this order: a plan saved in between is then found, not missed.
     const stillRunning = await isGenerating(conditions).catch(() => false);
-    const found = await cacheLookupByConditions(input);
+    const found = await cacheLookupByConditions(input, raceData);
     if (found.status === 'found') {
       return to.send({ type: 'done', id: found.id, briefing: withTravelDate(found.briefing, input) });
     }

@@ -1,0 +1,63 @@
+{
+  "id": "ironman-70-3-lapu-lapu",
+  "name": "IRONMAN 70.3 Lapu-Lapu",
+  "nameJa": "アイアンマン70.3・ラプラプ（セブ）",
+  "aliases": ["IRONMAN 70.3 Cebu", "IRONMAN 70.3 Philippines"],
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-cebu-philippines",
+  "place": { "country": "Philippines", "city": "Lapu-Lapu", "cityJa": "ラプラプ（セブ）", "coords": [123.95, 10.3] },
+  "month": 8,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-cebu-philippines",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "セブ島の隣、マクタン島の70.3。空港のある島がそのまま会場になる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-cebu-philippines",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は30℃" }],
+      "source": "https://findmytris.com/events/im703-cebu-philippines",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は28℃" }],
+      "source": "https://findmytris.com/events/im703-cebu-philippines",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "マクタン・セブ国際空港（CEB）" }],
+      "source": "https://findmytris.com/events/im703-cebu-philippines",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-08-08" },
+        "source": "https://findmytris.com/events/im703-cebu-philippines",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-cebu-philippines" }
+    }
+  ]
+}

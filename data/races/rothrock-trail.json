@@ -1,0 +1,67 @@
+{
+  "id": "rothrock-trail",
+  "name": "Rothrock by UTMB",
+  "nameJa": "ロスロック",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://rothrock.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "State College, Pennsylvania",
+    "cityJa": "ステートカレッジ（ペンシルベニア州）",
+    "coords": [-77.86, 40.793],
+    "timeZone": "America/New_York"
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://rothrock.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "岩の多いアパラチアの森を走る。50kmと25kmの2種目。",
+  "tagline": "Rocky forest",
+  "events": [
+    {
+      "id": "53k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 53.3,
+      "climbM": 1550,
+      "check": { "status": "confirmed", "source": "https://rothrock.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "27k",
+      "name": "25K",
+      "format": "trail-short",
+      "distanceKm": 26.9,
+      "climbM": 1188,
+      "check": { "status": "confirmed", "source": "https://rothrock.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-05-14",
+          "end": "2027-05-16",
+          "byEvent": { "53k": "2027-05-15", "27k": "2027-05-16" }
+        },
+        "source": "https://rothrock.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://rothrock.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://rothrock.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "50K：12時間、25K：7時間" }],
+          "source": "https://rothrock.utmb.world/races/50K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

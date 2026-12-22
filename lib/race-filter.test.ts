@@ -34,32 +34,34 @@ describe('directory data', () => {
 describe('text search', () => {
   it('finds races by the Japanese country name', () => {
     expect(text('ドイツ')).toEqual(ACTIVE_RACES.filter((r) => r.country === 'Germany').map((r) => r.slug));
-    expect(text('韓国')).toEqual(['seoul-marathon']);
+    expect(text('韓国')).toEqual(ACTIVE_RACES.filter((r) => r.country === 'South Korea').map((r) => r.slug));
     expect(text('英国')).toEqual(text('イギリス'));
   });
 
   it('finds races by place, in either language', () => {
-    expect(text('ハワイ').sort()).toEqual(['honolulu-marathon', 'ironman-world-championship-kona']);
-    expect(text('ダナン')).toEqual(['ironman-vietnam']);
+    expect(text('ハワイ')).toEqual(expect.arrayContaining(['honolulu-marathon', 'ironman-world-championship-kona']));
+    expect(text('ダナン')).toEqual(expect.arrayContaining(['ironman-vietnam', 'ironman-70-3-da-nang']));
     expect(text('Kona')).toEqual(['ironman-world-championship-kona']);
   });
 
   it('ignores kana type, width, case, spacing, dots and accents', () => {
-    for (const q of ['ベルリン', 'べるりん', 'ﾍﾞﾙﾘﾝ', 'BERLIN', ' berlin ']) expect(text(q), q).toEqual(['berlin-marathon']);
+    for (const q of ['ベルリン', 'べるりん', 'ﾍﾞﾙﾘﾝ', 'BERLIN', ' berlin ']) expect(text(q), q).toEqual(['berlin-marathon', 'hyrox-berlin']);
     expect(text('アイアンマンジャパン')).toEqual(['ironman-south-hokkaido']);
-    expect(text('ヴァレンシア')).toEqual(['valencia-marathon']);
+    expect(text('ヴァレンシア')).toEqual(['valencia-marathon', 'ironman-70-3-valencia']);
     expect(text("d'ampezzo")).toEqual(text('dampezzo'));
   });
 
   it('needs every word to match', () => {
     const both = text('スペイン マラソン');
-    expect(both).toEqual(['valencia-marathon']);
+    expect(both).toContain('valencia-marathon');
+    expect(both).toEqual(text('スペイン').filter((slug) => text('マラソン').includes(slug)));
+    expect(both.length).toBeLessThan(text('スペイン').length);
     expect(text('スペイン　マラソン')).toEqual(both);
   });
 
   it('tells Austria and Australia apart, and returns nothing for an unknown race', () => {
-    expect(text('オーストリア')).toEqual(['ironman-austria']);
-    expect(text('パリマラソン')).toEqual([]);
+    expect(text('オーストリア')).toEqual(ACTIVE_RACES.filter((r) => r.country === 'Austria').map((r) => r.slug));
+    expect(text('架空の大会')).toEqual([]);
   });
 });
 
@@ -68,7 +70,7 @@ describe('races that moved or ended', () => {
     const october = search({ months: [10] }).map((r) => r.slug);
     expect(october).toContain('ironman-australia');
     expect(october).not.toContain('ironman-philippines');
-    expect(text('ダバオ')).toEqual(['ironman-philippines']);
+    expect(text('ダバオ')).toEqual(expect.arrayContaining(['ironman-philippines', 'ironman-70-3-davao']));
     expect(text('スービック')).toEqual([]);
     expect(text('モッセルベイ')).toEqual(['ironman-south-africa']);
   });
@@ -77,7 +79,7 @@ describe('races that moved or ended', () => {
     const slugs = search({}).map((r) => r.slug);
     expect(slugs).toHaveLength(ACTIVE_RACES.length);
     for (const ended of ['ironman-world-championship-nice', 'ironman-arizona']) expect(slugs).not.toContain(ended);
-    expect(text('arizona')).toEqual([]);
+    expect(text('arizona')).not.toContain('ironman-arizona');
     expect(endedMatches('arizona').map((r) => r.slug)).toEqual(['ironman-arizona']);
     expect(endedMatches('ベルリン')).toEqual([]);
     expect(endedMatches(' ')).toEqual([]);
@@ -91,7 +93,9 @@ describe('races that moved or ended', () => {
 describe('filters and sorting', () => {
   it('combines groups with AND and values in a group with OR', () => {
     const found = search({ sports: ['marathon'], months: [9, 10] });
-    expect(found.map((r) => r.slug).sort()).toEqual(['amsterdam-marathon', 'berlin-marathon', 'chicago-marathon']);
+    expect(found.map((r) => r.slug)).toEqual(expect.arrayContaining(['amsterdam-marathon', 'berlin-marathon', 'chicago-marathon']));
+    expect(found.every((r) => [9, 10].includes(r.month))).toBe(true);
+    expect(found).toHaveLength(search({ sports: ['marathon'], months: [9] }).length + search({ sports: ['marathon'], months: [10] }).length);
   });
 
   it('sorts the soonest first, treating this month as over after the 15th', () => {
@@ -105,8 +109,9 @@ describe('filters and sorting', () => {
   it('sorts by flight time from Japan', () => {
     const found = search({ sort: 'near' });
     expect(found[0].country).toBe('Japan');
-    expect(found[1].slug).toBe('seoul-marathon');
-    expect(found.at(-1)!.slug).toBe('ironman-brazil');
+    const km = found.map((r) => hours(r));
+    expect(km).toEqual([...km].sort((a, b) => a - b));
+    expect(found.find((r) => r.country !== 'Japan')!.country).toBe('South Korea');
   });
 
   it('option counts match what picking the option returns', () => {
@@ -130,7 +135,7 @@ describe('filters and sorting', () => {
     const query: RaceQuery = { ...EMPTY_QUERY, q: 'ソウル', months: [9] };
     expect(search(query)).toEqual([]);
     expect(relaxations(query).map((r) => [r.key, r.count])).toEqual([
-      ['months', 1],
+      ['months', text('ソウル').length],
       ['q', ACTIVE_RACES.filter((r) => r.month === 9).length],
     ]);
   });

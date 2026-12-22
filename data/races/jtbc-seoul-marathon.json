@@ -1,0 +1,64 @@
+{
+  "id": "jtbc-seoul-marathon",
+  "name": "JTBC Seoul Marathon",
+  "nameJa": "JTBCソウルマラソン",
+  "discipline": "road-running",
+  "website": "https://marathon.jtbc.com/",
+  "place": { "country": "South Korea", "city": "Seoul", "cityJa": "ソウル", "coords": [126.977, 37.572] },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://marathon.jtbc.com/", "checkedOn": "2026-12-23" },
+  "description": "光化門広場からオリンピック公園まで、秋のソウルを走る。春のソウルマラソンとは別の大会。",
+  "tagline": "Autumn in Seoul",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://marathon.jtbc.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://marathon.jtbc.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-11-01" },
+        "source": "https://marathon.jtbc.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 150, "currency": "USD" }, { "amount": 120, "currency": "USD", "event": "10k" }],
+        "source": "https://marathon.jtbc.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://marathon.jtbc.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは5時間以内に完走できる、18歳以上の人が対象" }],
+          "source": "https://marathon.jtbc.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://marathon.jtbc.com/",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトに2027年の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://marathon.jtbc.com/" }
+    }
+  ]
+}

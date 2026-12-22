@@ -1,0 +1,81 @@
+{
+  "id": "kackar-ultra-trail",
+  "name": "Kaçkar by UTMB",
+  "nameJa": "カチカル・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://kackar.utmb.world/",
+  "place": { "country": "Turkey", "city": "Ayder, Rize", "cityJa": "アイデル（リゼ県）", "coords": [41.113, 40.952] },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://kackar.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "黒海に面したカチカル山脈の、緑の濃い高原を走る。",
+  "tagline": "Above the Black Sea",
+  "events": [
+    {
+      "id": "82k",
+      "name": "KAÇKAR 100K",
+      "format": "trail-ultra",
+      "distanceKm": 82,
+      "climbM": 5600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kackar.utmb.world/races/100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "44k",
+      "name": "KAÇKAR 50K",
+      "format": "trail-ultra",
+      "distanceKm": 44,
+      "climbM": 3000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kackar.utmb.world/races/50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "KAÇKAR 20K",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 1400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kackar.utmb.world/races/20K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-09-10",
+          "end": "2027-09-12",
+          "byEvent": { "82k": "2027-09-11", "44k": "2027-09-11", "20k": "2027-09-11" }
+        },
+        "source": "https://kackar.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://kackar.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://kackar.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "KAÇKAR 100K：24時間、KAÇKAR 50K：12時間30分、KAÇKAR 20K：6時間" }],
+          "source": "https://kackar.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "grand-raid-reunion",
+  "name": "Grand Raid Réunion – Diagonale des Fous",
+  "nameJa": "グラン・レイド・レユニオン",
+  "aliases": ["Diagonale des Fous", "ディアゴナル・デ・フ"],
+  "discipline": "trail-running",
+  "website": "https://www.grandraid-reunion.com/",
+  "place": {
+    "country": "Réunion",
+    "city": "Saint-Pierre",
+    "cityJa": "サン＝ピエール",
+    "coords": [55.48, -21.34],
+    "timeZone": "Indian/Reunion"
+  },
+  "month": 10,
+  "basics": {
+    "status": "reported",
+    "source": "https://www.journaldutrail.com/news/grand-raid-2027-rendez-vous-du-14-au-17-octobre-a-la-reunion.html",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "インド洋の火山の島を、南から北へ縦断する。世界でも特に厳しいトレイルのひとつ。",
+  "tagline": "Diagonal of the mad",
+  "events": [
+    {
+      "id": "diagonale",
+      "name": "ディアゴナル・デ・フ",
+      "format": "trail-ultra",
+      "distanceKm": 180.8,
+      "climbM": 10191,
+      "check": {
+        "status": "reported",
+        "source": "https://www.journaldutrail.com/news/grand-raid-2027-rendez-vous-du-14-au-17-octobre-a-la-reunion.html",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-10-14", "end": "2027-10-17" },
+        "source": "https://www.journaldutrail.com/news/grand-raid-2027-rendez-vous-du-14-au-17-octobre-a-la-reunion.html",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.grandraid-reunion.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "reported",
+          "value": [{ "text": "66時間（2026年の値）" }],
+          "source": "https://www.journaldutrail.com/news/grand-raid-2027-rendez-vous-du-14-au-17-octobre-a-la-reunion.html",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

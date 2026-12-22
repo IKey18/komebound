@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均20℃" }],
       "source": "https://www.ironman.com/races/im-brazil",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "フロリアノポリス国際空港（FLN）" }],
+      "source": "https://findmytris.com/events/im-brazil",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

@@ -1,0 +1,90 @@
+{
+  "id": "bologna-marathon",
+  "name": "Termal Bologna Marathon",
+  "nameJa": "ボローニャ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.bolognamarathon.run/en/",
+  "place": { "country": "Italy", "city": "Bologna", "cityJa": "ボローニャ", "coords": [11.34, 44.49] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.bolognamarathon.run/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "柱廊の街ボローニャの中心部を走る。フルのほか30kmもある。",
+  "tagline": "City of porticoes",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.bolognamarathon.run/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "30k",
+      "name": "30km",
+      "format": "road-other",
+      "distanceKm": 30,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.bolognamarathon.run/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.bolognamarathon.run/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-07" },
+        "source": "https://www.bolognamarathon.run/en/maratona",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "closesOn": "2027-02-21" },
+        "source": "https://www.bolognamarathon.run/en/maratona",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 75, "currency": "EUR" }],
+        "source": "https://www.bolognamarathon.run/en/maratona",
+        "checkedOn": "2026-12-23",
+        "note": "2027年1月10日まで"
+      },
+      "pages": { "race": "https://www.bolognamarathon.run/en/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "20歳以上（フル）" }],
+          "source": "https://www.bolognamarathon.run/en/maratona",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "5時間30分" }],
+          "source": "https://www.bolognamarathon.run/en/regolamento",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

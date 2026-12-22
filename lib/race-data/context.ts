@@ -1,5 +1,5 @@
 import { todayInJapan } from '../day';
-import { findRaceByName } from '../travel';
+import { findRaceByName, isRaceItself } from '../travel';
 import {
   checkedOn,
   EditionState,
@@ -8,11 +8,15 @@ import {
   isOvertaken,
   isStale,
   lastEdition,
+  lastEntryDay,
+  lastFreshDay,
   nextEdition,
   officialHosts,
+  planStatus,
   topicsFor,
 } from './facts';
 import { loadRaceRecord } from './load';
+import type { RegistrationStatus } from '../types';
 import {
   Day,
   Edition,
@@ -34,8 +38,8 @@ import {
 
 /**
  * Everything the directory knows about a race, sorted by how far it can be relied on: the
- * input for writing a plan. Nothing calls it yet; the plan is still written from the search
- * alone.
+ * input for writing a plan. lib/claude.ts hands it to the model as text (./prompt.ts), next to
+ * what the search finds.
  *
  * The directory is not the latest word. Whoever uses this has to state "confirmed" items with
  * their date, look the "verify" ones up again, and say that "unknown" ones are not known.
@@ -60,6 +64,17 @@ export interface ContextItem {
   checkedOn?: Day;
   reason?: string;
   claims?: ({ text: string } & Evidence)[];
+  /**
+   * Last day a confirmed or "none" item counts as such. Past it, whoever shows the item later
+   * (a plan opened weeks after it was made) has to treat it as one to check again, for `expiry`.
+   */
+  validThrough?: Day;
+  expiry?: string;
+  /**
+   * Unknown, but this race is of a kind that usually asks for it: say so in full, instead of
+   * naming it among what nobody has checked.
+   */
+  likely?: boolean;
 }
 
 export interface RaceContext {
@@ -83,6 +98,15 @@ export interface RaceContext {
   officialUrls: string[];
   /** Sites whose word counts as official. */
   officialHosts: string[];
+  /**
+   * The dates and the entry as values, for code that compares them with a plan. How far they
+   * can be trusted is up to the "dates" and "registration" items.
+   */
+  values?: {
+    /** `main` is the day of the race's first event, the one that stands for the race. */
+    dates?: { start: Day; end: Day; main: Day };
+    entry?: { status: RegistrationStatus; closesOn?: Day };
+  };
 }
 
 /* ---------- Values in words ---------- */
@@ -135,6 +159,8 @@ function item<T>(
   text: (value: T) => string,
   today: Day,
   overtaken = false,
+  /** Registration only: the last day its state can hold, set by its own dates. */
+  entryUntil?: Day,
 ): ContextItem {
   if (!fact) return { key, label, trust: 'unknown', text: '' };
   if (fact.status === 'conflict') {
@@ -157,18 +183,36 @@ function item<T>(
     source: fact.source,
     checkedOn: fact.checkedOn,
   };
-  if (overtaken) return { ...base, trust: 'verify', reason: '受付の日付を過ぎている' };
-  if (isStale(fact.checkedOn, groupOf(key), today)) return { ...base, trust: 'verify', reason: '確認から日が経っている' };
+  if (overtaken) return { ...base, trust: 'verify', reason: OVERTAKEN };
+  if (isStale(fact.checkedOn, groupOf(key), today)) return { ...base, trust: 'verify', reason: OLD };
   if (fact.status === 'reported') return { ...base, trust: 'verify', reason: '公式ではなく第三者の情報' };
-  return { ...base, trust: fact.status };
+  const fresh = lastFreshDay(fact.checkedOn, groupOf(key));
+  const until =
+    entryUntil !== undefined && entryUntil < fresh
+      ? { validThrough: entryUntil, expiry: OVERTAKEN }
+      : { validThrough: fresh, expiry: OLD };
+  return { ...base, trust: fact.status, ...until };
+}
+
+const OLD = '確認から日が経っている';
+const OVERTAKEN = '受付の日付を過ぎている';
+
+/** Countries whose athletics federation asks foreign runners for proof of health. */
+const HEALTH_PROOF = ['France', 'Italy'];
+
+function isLikely(id: string, race: RaceRecord, entry?: Registration): boolean {
+  if (id === 'qualification') return Boolean(entry?.methods?.some((m) => m === 'qualification' || m === 'invitation'));
+  if (id === 'medical') return HEALTH_PROOF.includes(race.place.country);
+  return false;
 }
 
 export function raceContext(race: RaceRecord, today: Day): RaceContext {
   const edition = nextEdition(race, today);
   const previous = lastEdition(race, today);
   const registration = edition?.registration;
-  const overtaken =
-    registration !== undefined && 'value' in registration && isOvertaken(registration.value, today);
+  const entry = registration && 'value' in registration ? registration.value : undefined;
+  const overtaken = entry !== undefined && isOvertaken(entry, today);
+  const dates = edition?.dates && 'value' in edition.dates ? edition.dates.value : undefined;
 
   const items: ContextItem[] = race.ended
     ? []
@@ -178,13 +222,15 @@ export function raceContext(race: RaceRecord, today: Day): RaceContext {
         edition?.place
           ? item('place', '開催地', edition.place, (v) => placeText(v, race), today)
           : basicsItem(race, today),
-        item('registration', 'エントリー', registration, (v) => registrationText(v, race), today, overtaken),
+        item('registration', 'エントリー', registration, (v) => registrationText(v, race), today, overtaken, entry && lastEntryDay(entry)),
         ...(edition?.fee ? [item('fee', '参加費', edition.fee, (v) => feeText(v, race), today)] : []),
         ...topicsFor(race).flatMap((id) => {
           const { label, scope, critical } = TOPICS[id];
           const fact = scope === 'race' ? race.facts?.[id] : edition?.facts?.[id];
           // "Unknown" is only worth saying where it can keep someone from starting.
-          return fact || critical ? [item(id, label, fact, (v) => notesText(v, race), today)] : [];
+          if (!fact && !critical) return [];
+          const found = item(id, label, fact, (v) => notesText(v, race), today);
+          return [!fact && isLikely(id, race, entry) ? { ...found, likely: true } : found];
         }),
       ];
 
@@ -217,6 +263,16 @@ export function raceContext(race: RaceRecord, today: Day): RaceContext {
       ...new Set([pages?.race, pages?.entry, pages?.guide, race.website].filter((u): u is string => Boolean(u))),
     ],
     officialHosts: officialHosts(race),
+    values: race.ended
+      ? undefined
+      : {
+          dates: dates && {
+            start: dates.start,
+            end: dates.end ?? dates.start,
+            main: dates.byEvent?.[race.events[0].id] ?? dates.start,
+          },
+          entry: entry && { status: planStatus(entry), closesOn: entry.closesOn },
+        },
   };
 }
 
@@ -226,14 +282,18 @@ function basicsItem(race: RaceRecord, today: Day): ContextItem {
   const base = { key: 'place', label: '開催地', text };
   if (check.status === 'unverified') return { ...base, trust: 'verify', reason: check.note ?? '出典の記録が無い' };
   const evidence = { source: check.source, checkedOn: checkedOn(check) };
-  if (isStale(check.checkedOn, 'basics', today)) return { ...base, ...evidence, trust: 'verify', reason: '確認から日が経っている' };
+  if (isStale(check.checkedOn, 'basics', today)) return { ...base, ...evidence, trust: 'verify', reason: OLD };
   if (check.status === 'reported') return { ...base, ...evidence, trust: 'verify', reason: '公式ではなく第三者の情報' };
-  return { ...base, ...evidence, trust: 'confirmed' };
+  return { ...base, ...evidence, trust: 'confirmed', validThrough: lastFreshDay(check.checkedOn, 'basics'), expiry: OLD };
 }
 
-/** For a race name as typed in the form. Undefined when the race is not in the directory. */
+/**
+ * For a race name as typed in the form. Undefined when the race is not in the directory, or when
+ * the name adds something that may make it another event: the page shows the record as confirmed.
+ */
 export async function findRaceContext(name: string, now: Date = new Date()): Promise<RaceContext | undefined> {
   const listed = findRaceByName(name);
-  const record = listed && (await loadRaceRecord(listed.slug));
+  if (!listed || !isRaceItself(listed, name)) return undefined;
+  const record = await loadRaceRecord(listed.slug);
   return record && raceContext(record, todayInJapan(now));
 }

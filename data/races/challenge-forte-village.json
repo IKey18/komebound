@@ -1,0 +1,71 @@
+{
+  "id": "challenge-forte-village",
+  "name": "Challenge Forte Village",
+  "nameJa": "チャレンジ・フォルテ・ヴィレッジ",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-forte-village/",
+  "place": {
+    "country": "Italy",
+    "city": "Santa Margherita di Pula, Sardinia",
+    "cityJa": "サルデーニャ島",
+    "coords": [8.94, 38.93]
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-forte-village/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "サルデーニャ島南部のリゾートが会場。10月でも海が暖かい。",
+  "tagline": "Sardinian autumn",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-forte-village/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクの累積標高は約1,075m、ランは約145m" }],
+      "source": "https://challengefamily.com/races/challenge-forte-village/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約22℃" }],
+      "source": "https://challengefamily.com/races/challenge-forte-village/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約21℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-forte-village/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-24" },
+        "source": "https://challengefamily.com/races/challenge-forte-village/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-forte-village/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=98186409"
+      }
+    }
+  ]
+}

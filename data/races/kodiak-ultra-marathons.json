@@ -1,0 +1,97 @@
+{
+  "id": "kodiak-ultra-marathons",
+  "name": "Kodiak Ultra Marathons by UTMB",
+  "nameJa": "コディアック・ウルトラマラソン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://kodiak.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Big Bear Lake, California",
+    "cityJa": "ビッグベアレイク（カリフォルニア州）",
+    "coords": [-116.911, 34.244],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://kodiak.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ロサンゼルスの東、標高約2,000mの湖畔の町で開かれる。",
+  "tagline": "Mountain lake",
+  "events": [
+    {
+      "id": "161k",
+      "name": "100M",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "climbM": 4876,
+      "check": { "status": "confirmed", "source": "https://kodiak.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "101k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 101.1,
+      "climbM": 3143,
+      "check": { "status": "confirmed", "source": "https://kodiak.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "49k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 49,
+      "climbM": 1364,
+      "check": { "status": "confirmed", "source": "https://kodiak.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "22k",
+      "name": "21K",
+      "format": "trail-short",
+      "distanceKm": 21.7,
+      "climbM": 678,
+      "check": { "status": "confirmed", "source": "https://kodiak.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "9k",
+      "name": "10K",
+      "format": "trail-short",
+      "distanceKm": 9.4,
+      "climbM": 342,
+      "check": { "status": "confirmed", "source": "https://kodiak.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-10-07",
+          "end": "2027-10-10",
+          "byEvent": {
+            "161k": "2027-10-08",
+            "101k": "2027-10-09",
+            "49k": "2027-10-09",
+            "22k": "2027-10-10",
+            "9k": "2027-10-10"
+          }
+        },
+        "source": "https://kodiak.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://kodiak.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://kodiak.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100M：36時間、100K：20時間15分、50K：10時間、21K：5時間、10K：3時間" }],
+          "source": "https://kodiak.utmb.world/races/100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均23℃" }],
       "source": "https://www.ironman.com/races/im-austria",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "クラーゲンフルト空港（KLU）" }],
+      "source": "https://findmytris.com/events/im-austria",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

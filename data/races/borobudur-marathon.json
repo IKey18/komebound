@@ -1,0 +1,64 @@
+{
+  "id": "borobudur-marathon",
+  "name": "Borobudur Marathon",
+  "nameJa": "ボロブドゥール・マラソン",
+  "discipline": "road-running",
+  "website": "https://borobudurmarathon.com/",
+  "place": {
+    "country": "Indonesia",
+    "city": "Magelang, Central Java",
+    "cityJa": "マゲラン（中部ジャワ州）",
+    "coords": [110.204, -7.608],
+    "timeZone": "Asia/Jakarta"
+  },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://borobudurmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産ボロブドゥール寺院の公園を発着点に、周辺の村を走る。",
+  "tagline": "Temple start",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borobudurmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borobudurmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-11-15" },
+        "source": "https://borobudurmarathon.com/bank-jateng-borobudur-marathon-2026/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://borobudurmarathon.com/" }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://borobudurmarathon.com/",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトに2027年の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://borobudurmarathon.com/" }
+    }
+  ]
+}

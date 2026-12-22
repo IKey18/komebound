@@ -43,7 +43,21 @@
         "checkedOn": "2026-12-18",
         "note": "抽選は終了。チャリティ枠と旅行会社の枠の案内あり"
       },
-      "pages": { "race": "https://www.generali-berlin-marathon.com/en/" }
+      "pages": { "race": "https://www.generali-berlin-marathon.com/en/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの受け取りに、スタートカードと写真付きの身分証が必要" }],
+          "source": "https://www.generali-berlin-marathon.com/en/registration",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "受け取りは、会場のマラソンエキスポだけ" }],
+          "source": "https://www.generali-berlin-marathon.com/en/registration",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

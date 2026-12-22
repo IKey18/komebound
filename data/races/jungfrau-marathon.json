@@ -1,0 +1,52 @@
+{
+  "id": "jungfrau-marathon",
+  "name": "Jungfrau-Marathon",
+  "nameJa": "ユングフラウ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.jungfrau-marathon.ch/en/",
+  "place": {
+    "country": "Switzerland",
+    "city": "Interlaken",
+    "cityJa": "インターラーケン",
+    "coords": [7.863, 46.686]
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.jungfrau-marathon.ch/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "インターラーケンから、アイガー北壁の下まで約1,800m以上を登るロードと山道のマラソン。",
+  "tagline": "Uphill to the Eiger",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.jungfrau-marathon.ch/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-11" },
+        "source": "https://www.jungfrau-marathon.ch/en/en/rules.html",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet", "methods": ["general"], "opensOn": "2027-02-14" },
+        "source": "https://www.jungfrau-marathon.ch/en/en/rules.html",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.jungfrau-marathon.ch/en/" }
+    }
+  ]
+}

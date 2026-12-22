@@ -1,0 +1,59 @@
+{
+  "id": "poznan-marathon",
+  "name": "Poznań Marathon",
+  "nameJa": "ポズナニ・マラソン",
+  "aliases": ["Poznan Marathon"],
+  "discipline": "road-running",
+  "website": "https://marathon.poznan.pl/",
+  "place": { "country": "Poland", "city": "Poznań", "cityJa": "ポズナニ", "coords": [16.93, 52.41] },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://marathon.poznan.pl/en/", "checkedOn": "2026-12-23" },
+  "description": "ポーランド西部の古都ポズナニで秋に開かれる、国内有数の大会。",
+  "tagline": "Polish autumn run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://marathon.poznan.pl/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-24" },
+        "source": "https://marathon.poznan.pl/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "closesOn": "2027-10-22" },
+        "source": "https://marathon.poznan.pl/en/runners-zone/faq/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 210, "currency": "PLN" }],
+        "source": "https://marathon.poznan.pl/en/runners-zone/regulations/",
+        "checkedOn": "2026-12-23",
+        "note": "2027年3月31日まで"
+      },
+      "pages": { "race": "https://marathon.poznan.pl/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間" }],
+          "source": "https://marathon.poznan.pl/en/runners-zone/faq/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "venice-marathon",
+  "name": "Venice Marathon",
+  "nameJa": "ヴェネツィア・マラソン",
+  "aliases": ["Venicemarathon"],
+  "discipline": "road-running",
+  "website": "https://www.venicemarathon.it/en/",
+  "place": { "country": "Italy", "city": "Venice", "cityJa": "ヴェネツィア", "coords": [12.336, 45.431] },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.venicemarathon.it/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "本土の町から橋を渡って島に入り、運河沿いの小さな橋をいくつも越えてゴールする。",
+  "tagline": "Bridges to the lagoon",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.venicemarathon.it/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.venicemarathon.it/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-24" },
+        "source": "https://www.venicemarathon.it/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 88, "currency": "EUR" }],
+        "source": "https://www.venicemarathon.it/en/42k",
+        "checkedOn": "2026-12-23",
+        "note": "2027年3月31日までの料金。その後は99〜132ユーロに上がる"
+      },
+      "pages": { "race": "https://www.venicemarathon.it/en/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "イタリア陸連の会員証か Runcard が必要。Runcard の人は、イタリアの法令に沿った競技用の健康診断書の写しも出す" }],
+          "source": "https://www.venicemarathon.it/en/42k",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

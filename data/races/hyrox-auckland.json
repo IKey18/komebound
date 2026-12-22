@@ -1,0 +1,37 @@
+{
+  "id": "hyrox-auckland",
+  "name": "HYROX Auckland",
+  "nameJa": "HYROX オークランド",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/hyrox-auckland/",
+  "place": { "country": "New Zealand", "city": "Auckland", "cityJa": "オークランド", "coords": [174.78, -36.89] },
+  "month": 2,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://newzealand.hyrox.com/support",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "夏の終わりのニュージーランドで4日間開かれる。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-04", "end": "2027-02-07" },
+        "source": "https://newzealand.hyrox.com/support",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hyrox.com/event/hyrox-auckland/" }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "florence-marathon",
+  "name": "Firenze Marathon",
+  "nameJa": "フィレンツェ・マラソン",
+  "aliases": ["Florence Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.firenzemarathon.it/en/",
+  "place": { "country": "Italy", "city": "Florence", "cityJa": "フィレンツェ", "coords": [11.256, 43.773] },
+  "month": 11,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.firenzemarathon.it/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ドゥオーモのある世界遺産の旧市街を走る、11月末の大会。",
+  "tagline": "Renaissance streets",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.firenzemarathon.it/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-28" },
+        "source": "https://firenzemarathon.it/en/marathon-regulation/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["general"], "closesOn": "2027-11-15" },
+        "source": "https://www.firenzemarathon.it/regolamento-maratona/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 69, "currency": "EUR" }],
+        "source": "https://firenzemarathon.it/en/marathon-regulation/",
+        "checkedOn": "2026-12-23",
+        "note": "先着600人の料金。その後の料金は公式で確かめる"
+      },
+      "pages": { "race": "https://www.firenzemarathon.it/en/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "イタリア陸連の会員証か Runcard が必要。海外の選手は、大会日に有効な所定の健康フォーム（HEALTH FORM）を申込サイトに出す。20歳以上が対象"
+            }
+          ],
+          "source": "https://firenzemarathon.it/en/marathon-regulation/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間" }],
+          "source": "https://www.firenzemarathon.it/en/faq-en/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "hyrox-mechelen",
+  "name": "HYROX Mechelen",
+  "nameJa": "HYROX メヘレン",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": {
+    "country": "Belgium",
+    "city": "Mechelen",
+    "cityJa": "メヘレン",
+    "coords": [4.48, 51.03],
+    "timeZone": "Europe/Brussels"
+  },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=BE",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ブリュッセルとアントワープの間の街で開かれる、ベルギーの大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-03", "end": "2027-03-07" },
+        "source": "https://support.hyrox.com/?country=BE",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

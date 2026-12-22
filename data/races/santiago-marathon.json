@@ -1,0 +1,77 @@
+{
+  "id": "santiago-marathon",
+  "name": "Maratón de Santiago",
+  "nameJa": "サンティアゴ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.maratondesantiago.cl/",
+  "place": {
+    "country": "Chile",
+    "city": "Santiago",
+    "cityJa": "サンティアゴ",
+    "coords": [-70.65, -33.443],
+    "timeZone": "America/Santiago"
+  },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.maratondesantiago.cl/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アンデス山脈を望むチリの首都を走る。",
+  "tagline": "Andes skyline",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratondesantiago.cl/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratondesantiago.cl/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratondesantiago.cl/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-16" },
+        "source": "https://www.maratondesantiago.cl/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.maratondesantiago.cl/" },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "5月13〜15日の Expo Running（Centro Cultural Estación Mapocho）" }],
+          "source": "https://maratondesantiago.cl/runners/expo-running/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

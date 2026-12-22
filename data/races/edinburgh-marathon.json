@@ -1,0 +1,60 @@
+{
+  "id": "edinburgh-marathon",
+  "name": "Edinburgh Marathon",
+  "nameJa": "エディンバラ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.edinburghmarathon.com/",
+  "place": { "country": "UK", "city": "Edinburgh", "cityJa": "エディンバラ", "coords": [-3.189, 55.946] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.edinburghmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "旧市街を出て、海岸沿いを走る下り基調のコース。",
+  "tagline": "City to coast",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.edinburghmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.edinburghmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-30" },
+        "source": "https://www.edinburghmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.edinburghmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間30分、ハーフは3時間15分" }],
+          "source": "https://www.edinburghmarathon.com/terms",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

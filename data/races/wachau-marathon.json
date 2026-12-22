@@ -1,0 +1,52 @@
+{
+  "id": "wachau-marathon",
+  "name": "WACHAUmarathon",
+  "nameJa": "ヴァッハウ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.wachaumarathon.com/",
+  "place": { "country": "Austria", "city": "Krems", "cityJa": "クレムス", "coords": [15.6, 48.41] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.wachaumarathon.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ドナウ川沿いのぶどう畑が続く世界遺産、ヴァッハウ渓谷を走る。",
+  "tagline": "Danube vineyards",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.wachaumarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.wachaumarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-26" },
+        "source": "https://www.wachaumarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.wachaumarathon.com/en/" }
+    }
+  ]
+}

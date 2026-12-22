@@ -1,0 +1,57 @@
+{
+  "id": "marine-corps-marathon",
+  "name": "Marine Corps Marathon",
+  "nameJa": "マリーンコー・マラソン",
+  "aliases": ["MCM", "海兵隊マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.marinemarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Arlington, Virginia",
+    "cityJa": "アーリントン（ワシントンD.C.近郊）",
+    "coords": [-77.07, 38.89],
+    "timeZone": "America/New_York"
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://www.marinemarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "アメリカ海兵隊が運営する、ワシントンD.C.の記念碑を巡る大会。",
+  "tagline": "Monuments and Marines",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.marinemarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-31" },
+        "source": "https://www.marinemarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet", "opensOn": "2027-04-05" },
+        "source": "https://www.marinemarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 265, "currency": "USD" }],
+        "source": "https://www.marinemarathon.com/events/marine-corps-marathon",
+        "checkedOn": "2026-12-23",
+        "note": "早期の申し込みは250ドル"
+      },
+      "pages": { "race": "https://www.marinemarathon.com/" }
+    }
+  ]
+}

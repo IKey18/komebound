@@ -1,0 +1,79 @@
+{
+  "id": "hobart-marathon",
+  "name": "Hobart Marathon Festival",
+  "nameJa": "ホバート・マラソン",
+  "discipline": "road-running",
+  "website": "https://hobartmarathon.com.au/",
+  "place": {
+    "country": "Australia",
+    "city": "Hobart",
+    "cityJa": "ホバート",
+    "coords": [147.33, -42.88],
+    "timeZone": "Australia/Hobart"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://hobartmarathon.com.au/", "checkedOn": "2026-12-23" },
+  "description": "タスマニア島の州都ホバートの、秋の大会。",
+  "tagline": "Tasmanian autumn",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://hobartmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://hobartmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://hobartmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-04" },
+        "source": "https://hobartmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://hobartmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hobartmarathon.com.au/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間10分" }],
+          "source": "https://www.hobartmarathon.com.au/2km",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

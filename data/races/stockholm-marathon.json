@@ -1,0 +1,41 @@
+{
+  "id": "stockholm-marathon",
+  "name": "Stockholm Marathon",
+  "nameJa": "ストックホルム・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.stockholmmarathon.se/en/",
+  "place": { "country": "Sweden", "city": "Stockholm", "cityJa": "ストックホルム", "coords": [18.079, 59.345] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.stockholmmarathon.se/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "水辺の街を走り、1912年五輪のスタジアムでゴールする。",
+  "tagline": "1912 Olympic Stadium",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.stockholmmarathon.se/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-29" },
+        "source": "https://www.stockholmmarathon.se/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.stockholmmarathon.se/en/" }
+    }
+  ]
+}

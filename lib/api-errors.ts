@@ -25,6 +25,7 @@ export function describeGenerationError(error: unknown): PublicError {
     return { status: 502, message: '遠征プランの生成に失敗しました。もう一度お試しください。' };
   }
   if (error instanceof Anthropic.APIError) {
+    if (isOutOfFunds(error)) return { status: 503, message: outOfFundsMessage(error.message) };
     if (error.status === 429 || error.type === 'rate_limit_error') {
       return { status: 429, message: 'リクエストが集中しています。しばらく待ってからお試しください。' };
     }
@@ -33,6 +34,25 @@ export function describeGenerationError(error: unknown): PublicError {
     }
   }
   return { status: 500, message: '生成中にエラーが発生しました。時間をおいて再度お試しください。' };
+}
+
+/**
+ * The account's spending limit is reached or its credit is used up. It arrives as a plain 400
+ * ("You have reached your specified API usage limits. You will regain access on 2027-01-01 at
+ * 00:00 UTC."), so only the words tell it from a bad request. Trying again soon does not help.
+ */
+function isOutOfFunds(error: InstanceType<typeof Anthropic.APIError>): boolean {
+  return error.type === 'billing_error' || /API usage limits|credit balance is too low/i.test(error.message);
+}
+
+function outOfFundsMessage(details: string): string {
+  const [, day, time] = details.match(/regain access on (\d{4}-\d{2}-\d{2}) at (\d{2}:\d{2}) UTC/) ?? [];
+  const date = day ? new Date(`${day}T${time}:00Z`) : undefined;
+  const again =
+    date && !Number.isNaN(date.getTime())
+      ? `${date.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', hour: 'numeric' })}（日本時間）ごろから、また作成できる見込みです。`
+      : '再開の時期は決まっていません。';
+  return `ただいま新しいプランを作成できません。サービス全体の利用上限に達したためです。${again}サンプルと、お使いのブラウザに残っている最近のプランは今も見られます。`;
 }
 
 /** Refused by the provider before any work was done (overloaded, bad key): nothing to pay. */

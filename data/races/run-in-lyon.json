@@ -1,0 +1,56 @@
+{
+  "id": "run-in-lyon",
+  "name": "Run in Lyon",
+  "nameJa": "ラン・イン・リヨン",
+  "aliases": ["Lyon Marathon", "リヨン・マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.runinlyon.com/",
+  "place": { "country": "France", "city": "Lyon", "cityJa": "リヨン", "coords": [4.83, 45.76] },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://www.runinlyon.com/en", "checkedOn": "2026-12-23" },
+  "description": "美食の都リヨンで、ソーヌ川とローヌ川に沿って走る。",
+  "tagline": "Two rivers",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.runinlyon.com/en", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://www.runinlyon.com/en", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://www.runinlyon.com/en", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-03" },
+        "source": "https://www.runinlyon.com/en",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.runinlyon.com/en" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "18歳以上は、フランス陸上連盟の健康予防講習（PPS）を受けて番号を登録する。5ユーロで、1年間有効" }],
+          "source": "https://www.runinlyon.com/en/practical-information/medical-certificate",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

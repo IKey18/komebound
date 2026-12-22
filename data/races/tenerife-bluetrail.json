@@ -1,0 +1,121 @@
+{
+  "id": "tenerife-bluetrail",
+  "name": "Tenerife Bluetrail by UTMB",
+  "nameJa": "テネリフェ・ブルートレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://tenerife.utmb.world/",
+  "place": {
+    "country": "Spain",
+    "city": "Puerto de la Cruz, Tenerife",
+    "cityJa": "プエルト・デ・ラ・クルス（テネリフェ島）",
+    "coords": [-16.555, 28.416],
+    "timeZone": "Atlantic/Canary"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://tenerife.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "海岸から、スペイン最高峰テイデ山の裾野まで上がる、カナリア諸島の大会。",
+  "tagline": "Island volcano",
+  "events": [
+    {
+      "id": "110k",
+      "name": "TENERIFE BLUETRAIL 110k",
+      "format": "trail-ultra",
+      "distanceKm": 110,
+      "climbM": 6250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tenerife.utmb.world/races/tbt-100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "82k",
+      "name": "TENERIFE BLUETRAIL 82k",
+      "format": "trail-ultra",
+      "distanceKm": 82,
+      "climbM": 3300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tenerife.utmb.world/races/tbt-100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "68k",
+      "name": "TENERIFE BLUETRAIL 68k",
+      "format": "trail-ultra",
+      "distanceKm": 68,
+      "climbM": 3600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tenerife.utmb.world/races/tbt-100K-68k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "47k",
+      "name": "TENERIFE BLUETRAIL 47k",
+      "format": "trail-ultra",
+      "distanceKm": 47,
+      "climbM": 2600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tenerife.utmb.world/races/tbt-50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "24k",
+      "name": "TENERIFE BLUETRAIL 24k",
+      "format": "trail-short",
+      "distanceKm": 24,
+      "climbM": 1300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tenerife.utmb.world/races/tbt-20K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-08",
+          "end": "2027-04-10",
+          "byEvent": {
+            "110k": "2027-04-09",
+            "82k": "2027-04-10",
+            "68k": "2027-04-09",
+            "47k": "2027-04-10",
+            "24k": "2027-04-10"
+          }
+        },
+        "source": "https://tenerife.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://tenerife.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://tenerife.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "TENERIFE BLUETRAIL 110k：27時間、TENERIFE BLUETRAIL 82k：18時間、TENERIFE BLUETRAIL 68k：16時間、TENERIFE BLUETRAIL 47k：11時間30分、TENERIFE BLUETRAIL 24k：6時間"
+            }
+          ],
+          "source": "https://tenerife.utmb.world/races/tbt-100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

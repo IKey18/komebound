@@ -1,0 +1,56 @@
+{
+  "id": "ironman-70-3-goseong",
+  "name": "IRONMAN 70.3 Goseong",
+  "nameJa": "アイアンマン70.3・固城",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-goseong",
+  "place": { "country": "South Korea", "city": "Goseong", "cityJa": "固城", "coords": [128.32, 34.97] },
+  "month": 6,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-goseong",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "韓国南部、固城の70.3。日本から近い海外の70.3のひとつ。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは上りが多い" }],
+      "source": "https://findmytris.com/events/im703-goseong",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は23℃" }],
+      "source": "https://findmytris.com/events/im703-goseong",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は24℃" }],
+      "source": "https://findmytris.com/events/im703-goseong",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-06-13" },
+        "source": "https://findmytris.com/events/im703-goseong",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-goseong" }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "gauja-trail",
+  "name": "Gauja Trail by UTMB",
+  "nameJa": "ガウヤ・トレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://gauja.utmb.world/",
+  "place": { "country": "Latvia", "city": "Cēsis", "cityJa": "ツェーシス", "coords": [25.271, 57.312] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://gauja.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ラトビアのガウヤ国立公園の森と川沿いを走る。登りが少なめ。",
+  "tagline": "Baltic forest",
+  "events": [
+    {
+      "id": "91k",
+      "name": "Gauja Trail 100 K",
+      "format": "trail-ultra",
+      "distanceKm": 91,
+      "climbM": 2200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://gauja.utmb.world/races/100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "53k",
+      "name": "Gauja Trail 50 K",
+      "format": "trail-ultra",
+      "distanceKm": 53,
+      "climbM": 1200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://gauja.utmb.world/races/50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "Gauja Trail 20 K",
+      "format": "trail-short",
+      "distanceKm": 21,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://gauja.utmb.world/races/20K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "14k",
+      "name": "Gauja Trail 10 K",
+      "format": "trail-short",
+      "distanceKm": 13.5,
+      "climbM": 300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://gauja.utmb.world/races/10K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "12k",
+      "name": "Sigulda Three Castles Trail Run",
+      "format": "trail-short",
+      "distanceKm": 12,
+      "climbM": 300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://gauja.utmb.world/races/ThreeCastles",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-08-06",
+          "end": "2027-08-08",
+          "byEvent": {
+            "91k": "2027-08-07",
+            "53k": "2027-08-08",
+            "21k": "2027-08-07",
+            "14k": "2027-08-08",
+            "12k": "2027-08-06"
+          }
+        },
+        "source": "https://gauja.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://gauja.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://gauja.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Gauja Trail 100 K：18時間、Gauja Trail 50 K：11時間、Gauja Trail 20 K：6時間、Gauja Trail 10 K：3時間、Sigulda Three Castles Trail Run：3時間"
+            }
+          ],
+          "source": "https://gauja.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

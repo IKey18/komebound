@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-boise",
+  "name": "IRONMAN 70.3 Boise",
+  "nameJa": "アイアンマン70.3・ボイジー",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-boise",
+  "place": {
+    "country": "USA",
+    "city": "Boise",
+    "cityJa": "ボイジー",
+    "coords": [-116.2, 43.62],
+    "timeZone": "America/Boise"
+  },
+  "month": 7,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-boise",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アイダホ州の州都ボイジーの70.3。貯水池を泳ぎ、上りの多いバイクを走る。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは貯水池、バイクは上りが多い、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-boise",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は29℃" }],
+      "source": "https://findmytris.com/events/im703-boise",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-boise",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ボイジー空港（BOI）" }],
+      "source": "https://findmytris.com/events/im703-boise",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-07-24" },
+        "source": "https://findmytris.com/events/im703-boise",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-boise" }
+    }
+  ]
+}

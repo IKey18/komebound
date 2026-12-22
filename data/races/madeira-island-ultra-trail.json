@@ -1,0 +1,83 @@
+{
+  "id": "madeira-island-ultra-trail",
+  "name": "Madeira Island Ultra Trail",
+  "nameJa": "マデイラ・アイランド・ウルトラトレイル（MIUT）",
+  "aliases": ["MIUT"],
+  "discipline": "trail-running",
+  "website": "https://miutmadeira.com/en/",
+  "place": {
+    "country": "Portugal",
+    "city": "Machico, Madeira",
+    "cityJa": "マシコ（マデイラ島）",
+    "coords": [-16.767, 32.717],
+    "timeZone": "Atlantic/Madeira"
+  },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://miutmadeira.com/", "checkedOn": "2026-12-23" },
+  "description": "大西洋の火山島マデイラを横断する。階段と急登が続き、累積標高は約7,200m。",
+  "tagline": "Island of stairs",
+  "events": [
+    {
+      "id": "110k",
+      "name": "MIUT Legend",
+      "format": "trail-ultra",
+      "distanceKm": 110,
+      "climbM": 7200,
+      "check": { "status": "confirmed", "source": "https://miutmadeira.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "80k",
+      "name": "MIUT Advanced",
+      "format": "trail-ultra",
+      "distanceKm": 80,
+      "climbM": 4760,
+      "check": { "status": "confirmed", "source": "https://miutmadeira.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "40k",
+      "name": "MIUT Marathon",
+      "format": "trail-short",
+      "distanceKm": 40,
+      "climbM": 1450,
+      "check": { "status": "confirmed", "source": "https://miutmadeira.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-24", "end": "2027-04-25" },
+        "source": "https://miutmadeira.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://miutmadeira.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Legend は、2024年1月以降に1大会で得た ITRA 4ポイント以上（または115km相当の記録）が必要。21歳以上",
+              "for": { "events": ["110k"] }
+            },
+            { "text": "Advanced は、同じく ITRA 2ポイント以上などが必要。20歳以上", "for": { "events": ["80k"] } }
+          ],
+          "source": "https://miutmadeira.com/miut-2027-regulations/",
+          "checkedOn": "2026-12-23"
+        },
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "健康診断書を2027年3月20日までに、公式の様式でアップロードする。健康の質問票も同じ日までに答える。出さないと登録が取り消される" }],
+          "source": "https://miutmadeira.com/miut-2027-regulations/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Legend は32時間、Advanced は25時間" }],
+          "source": "https://miutmadeira.com/miut-2027-regulations/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

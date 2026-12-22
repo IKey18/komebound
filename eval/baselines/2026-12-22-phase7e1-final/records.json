@@ -1,0 +1,4507 @@
+[
+ {
+  "caseId": "malaysia-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Malaysia",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T19:51:57.589Z",
+  "raceContext": {
+   "id": "ironman-malaysia",
+   "name": "IRONMAN Malaysia",
+   "nameJa": "アイアンマン・マレーシア",
+   "otherNames": [],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "Malaysia",
+    "city": "Langkawi",
+    "cityJa": "ランカウイ"
+   },
+   "usualMonth": 11,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN Malaysia",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-malaysia",
+     "entry": "https://www.ironman.com/races/im-malaysia/register"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-11-20。当初の11月21日から、潮の状況により20日へ変更",
+     "source": "https://www.ironman.com/races/im-malaysia",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Langkawi, Malaysia",
+     "source": "https://www.ironman.com/races/im-malaysia",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "受付中、参加方法：先着",
+     "source": "https://www.ironman.com/races/im-malaysia",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは坂が多い、ランは平坦",
+     "source": "https://www.ironman.com/races/im-malaysia",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高31℃・最低25℃",
+     "source": "https://www.ironman.com/races/im-malaysia",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均28℃",
+     "source": "https://www.ironman.com/races/im-malaysia",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "大会当日に18歳以上",
+     "source": "https://www.ironman.com/races/im-malaysia/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要",
+     "source": "https://www.ironman.com/races/im-malaysia/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-malaysia",
+    "https://www.ironman.com/races/im-malaysia/register",
+    "https://www.ironman.com/im-malaysia"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-11-20",
+     "end": "2027-11-20",
+     "main": "2027-11-20"
+    },
+    "entry": {
+     "status": "open"
+    }
+   }
+  },
+  "seconds": 80.089,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4544,
+   "cacheWriteTokens": 52822,
+   "cacheReadTokens": 3280,
+   "outputTokens": 17740,
+   "searches": 5,
+   "usd": 0.06595995
+  },
+  "searches": [
+   "IRONMAN Malaysia Langkawi 2027 date registration",
+   "Malaysia visa-free Japanese passport MDAC arrival card",
+   "Malaysia customs sports supplements protein powder import rules",
+   "Tokyo to Kuala Lumpur direct flights bicycle fee airline",
+   "Langkawi airport to Kuah transfer taxi Grab",
+   "Langkawi weather November humidity rainfall",
+   "Malaysia ringgit exchange rate yen today",
+   "Langkawi bicycle shop bike mechanic rental"
+  ],
+  "results": [
+   {
+    "url": "https://in.njuko.com/2027-ironman-malaysia-langkawi",
+    "title": "2027 IRONMAN Malaysia, Langkawi, Saturday, Nov 13"
+   },
+   {
+    "url": "https://www.racesindia.com/races/ironman-70-3-langkawi/2027",
+    "title": "IRONMAN 70.3 Langkawi 2027: 13 Nov, Langkawi"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2023_Tour_de_Langkawi",
+    "title": "2023 Tour de Langkawi"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2022_Tour_de_Langkawi",
+    "title": "2022 Tour de Langkawi"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2020_Tour_de_Langkawi",
+    "title": "2020 Tour de Langkawi"
+   },
+   {
+    "url": "https://findmytris.com/events/im703-langkawi",
+    "title": "IRONMAN 70.3 Langkawi 2027"
+   },
+   {
+    "url": "https://acityinbloom.com/ironman/race.html?race=im-malaysia&year=2026",
+    "title": "IRONMAN Malaysia — IRONMAN Race Weather"
+   },
+   {
+    "url": "https://triathlonatlas.com/en/ironman-schedule",
+    "title": "IRONMAN Schedule 2027: Every Full-Distance IRONMAN Race by Date"
+   },
+   {
+    "url": "https://www.malaymail.com/news/sports/2025/11/02/kl-police-chief-and-team-make-history-at-ironman-langkawi/196924",
+    "title": "www.malaymail.com"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Malaysia_Digital_Arrival_Card",
+    "title": "Malaysia Digital Arrival Card"
+   },
+   {
+    "url": "https://www.ivisa.com/visas/malaysia/japan",
+    "title": "Malaysia visa for Japanese: 90 days visa-free"
+   },
+   {
+    "url": "https://toptravelvisa.com/malaysia/mdac/japan/",
+    "title": "Malaysia MDAC for Japanese Citizens"
+   },
+   {
+    "url": "https://fastonwardtickets.com/blog/malaysia-digital-arrival-card-mdac",
+    "title": "Malaysia Digital Arrival Card (MDAC): Complete 2026 Guide - Fast Onward Tickets"
+   },
+   {
+    "url": "https://www.globalvisacorp.com/check-requirements/malaysia-visa-for-japan-citizens",
+    "title": "Malaysia Entry Requirements for Japanese Citizens: Visa-Free & MDAC"
+   },
+   {
+    "url": "https://wayready.app/checklists/malaysia",
+    "title": "Malaysia visa requirements 2026: what you need, by passport"
+   },
+   {
+    "url": "http://mdacmalaysia.com/mdac-for-japanese-citizens.php",
+    "title": "MDAC for Japanese Citizens: Malaysia Digital Arrival Card Guide for Japan Passport Holders"
+   },
+   {
+    "url": "https://travelmarketnews.com/do-i-need-a-visa-for-malaysia",
+    "title": "Do I Need a Visa for Malaysia? 2026 Rules and MDAC"
+   },
+   {
+    "url": "http://mdacmalaysia.com/mdac-requirements-by-country.php",
+    "title": "MDAC Requirements by Country: What Every Nationality Needs for Malaysia Entry (2026)"
+   },
+   {
+    "url": "https://forum.lowyat.net/topic/2159362/all",
+    "title": "Importing sport health supplements"
+   },
+   {
+    "url": "https://www.alibaba.com/product-insights/are-travel-sized-protein-powders-safe-to-bring-through-customs-in-southeast-asia-or-do-they-get-flagged.html",
+    "title": "Are Travel-sized Protein Powders Safe To Bring Through Customs In Southeast Asia—or Do They Get Flagged"
+   },
+   {
+    "url": "https://forum.lowyat.net/topic/1483264/all",
+    "title": "Importing supplements problem"
+   },
+   {
+    "url": "https://creatine.my/malaysia/import-duties-supplements-malaysia/",
+    "title": "Import Duties & SST on Supplements in Malaysia (2026 Guide) — Creatine.my"
+   },
+   {
+    "url": "https://bionutricia.com/2026/07/27/supplement-export-documentation-coo-health-cert/",
+    "title": "Export Documentation for Supplements: CoO, Health Cert & Free-Sale - Bionutricia Holding Sdn Bhd"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food+and+Agricultural+Import+Regulations+and+Standards+Country+Report_Kuala+Lumpur_Malaysia_MY2022-0010.pdf",
+    "title": "Usda"
+   },
+   {
+    "url": "https://www.comgateway.com/blogs/ghost-lifestyle-sour-patch-kids-blue-raspberry-protein-remains-the-most-sought-after-us-supplement-in-malaysia/",
+    "title": "Ghost Lifestyle Sour Patch Kids Blue Raspberry Whey Malaysia 2026"
+   },
+   {
+    "url": "https://customsdutyfree.com/customs-or-import-duty-for-vitamins-and-supplements-to-malaysia/",
+    "title": "Customs or Import duty for Vitamins and supplements to Malaysia"
+   },
+   {
+    "url": "https://www.ebay.com/itm/186335676526",
+    "title": "LD Protein Dietary Supplement Product (HALAL) MEAL REPLACEMENT 30g"
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/tyoa/kulm/tokyo-to-kuala-lumpur.html",
+    "title": "$149 Flights from Tokyo (TYOA) to Kuala Lumpur (KULM)"
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/tyoa/kul/tokyo-to-kuala-lumpur-international.html",
+    "title": "$163 Flights from Tokyo (TYOA) to Kuala Lumpur (KUL)"
+   },
+   {
+    "url": "https://www.skyscanner.co.in/routes/tyoa/kulm/tokyo-to-kuala-lumpur.html",
+    "title": "Flight tickets from Tokyo (TYOA) to Kuala Lumpur (KULM) ..."
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/nrt/kulm/tokyo-narita-to-kuala-lumpur.html",
+    "title": "$155 Flights from Tokyo (NRT) to Kuala Lumpur (KULM)"
+   },
+   {
+    "url": "https://www.orbitz.com/lp/flights/179900/180008/tokyo-to-kuala-lumpur",
+    "title": "$132 Cheap Flights from Tokyo to Kuala Lumpur"
+   },
+   {
+    "url": "https://www.google.com/travel/flights/flights-from-tokyo-to-federal-territory-of-kuala-lumpur.html",
+    "title": "Find Cheap Flights from Tokyo to Federal Territory of Kuala Lumpur (TYO - KUL) - Google Flights"
+   },
+   {
+    "url": "https://www.skyscanner.com.au/routes/tyoa/kulm/tokyo-to-kuala-lumpur.html",
+    "title": "$338 Cheap flights from Tokyo (TYOA) to Kuala Lumpur (KULM) in 2026"
+   },
+   {
+    "url": "https://www.flightsfrom.com/NRT-KUL",
+    "title": "Direct (non-stop) flights from Tokyo to Kuala Lumpur - schedules - FlightsFrom.com"
+   },
+   {
+    "url": "https://www.skyscanner.net/routes/tyoa/kul/tokyo-to-kuala-lumpur-international.html",
+    "title": "Cheap Flights from Tokyo (TYOA) to Kuala Lumpur International (KUL)"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Tokyo-TYO/Kuala-Lumpur-Intl-KUL",
+    "title": "Kuala Lumpur Intl KUL"
+   },
+   {
+    "url": "https://www.rome2rio.com/s/Langkawi-Airport-LGK/Kuah",
+    "title": "Langkawi Airport (LGK) to Kuah - 3 ways to travel via taxi"
+   },
+   {
+    "url": "https://mrrholidays.my/blogs/langkawi-airport-to-kuah-town-jetty-transfer",
+    "title": "Langkawi Airport to Kuah: Transfer Price and Time"
+   },
+   {
+    "url": "https://www.taxibazaar.in/langkawi-airport-taxi-guide.php",
+    "title": "Langkawi Airport Taxi Guide 2026 — All Options, Fares & Tips"
+   },
+   {
+    "url": "https://taxi.asia/airport/langkawi/to-kuah/",
+    "title": "Taxi from LGK Langkawi to Kuah - Price and Time"
+   },
+   {
+    "url": "https://airporttaxis.com/airport/langkawi-airport-transfer/",
+    "title": "Taxi & Transfers Langkawi Airport (LGK)"
+   },
+   {
+    "url": "https://www.airporttransferportal.com/airport-guides/lgk/taxi-vs-transfer",
+    "title": "Langkawi Airport Taxi vs Transfer - Honest Comparison"
+   },
+   {
+    "url": "https://nashaplaneta.net/vopros-otvet/6654-kak-dobratsya-iz-aeroporta-langkavi-v-kuah_en",
+    "title": "How to get from Langkawi Airport to Kuah?"
+   },
+   {
+    "url": "https://nashaplaneta.net/asia/malaysia/langkawi-kuah-town_en",
+    "title": "Kuah Town in Langkawi: Description, How to Get There, Where to Stay, Reviews"
+   },
+   {
+    "url": "https://nashaplaneta.net/asia/malaysia/langkawi-transport-na-chem-peremeshchatsya_en",
+    "title": "Transport in Langkawi: Taxis, Grab, Car and Motorbike Rental (2026 Prices)"
+   },
+   {
+    "url": "https://offthegate.com/r/Kuah-Langkawi-Airport-LGK/Kuah-Malaysia",
+    "title": "Langkawi Airport to Kuah (2026 Guide): Bus, Taxi & Night Transfers"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Malaysia",
+   "generatedAt": "2026-12-21T19:51:57.589Z",
+   "raceMeta": {
+    "raceDate": "2027-11-20",
+    "raceDateSource": "https://www.ironman.com/races/im-malaysia",
+    "venue": "Langkawi, Kedah, Malaysia",
+    "registrationStatus": "open",
+    "raceWebsite": "https://www.ironman.com/races/im-malaysia/register"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本パスポートはビザ不要で、観光目的なら最長90日滞在可（公式で要確認）。\n・入国前に無料のMDAC（マレーシア・デジタル到着カード）を、入国3日前以内に公式サイトから提出。MDACはビザではない。\n・搭乗時に航空会社がMDACを確認するため、未提出だと搭乗できない可能性がある。\n\n**大会の参加条件**\n・出場資格：大会当日に18歳以上かどうかを、申込前に生年月日で確認。\n・必要書類：申込時に健康質問票の記入と免責事項への同意を済ませる。\n\n【アスリート注目】\n・プロテイン・サプリ：少量の個人使用は認められる情報が多いが、大量だと商用扱いになりSST課税の恐れ（公式で要確認）。\n・成分表とブランドが読める元パッケージを手荷物に入れる。\n・医薬品は成分を事前に確認し、処方の証明を携帯。",
+     "sources": [
+      "https://fastonwardtickets.com/blog/malaysia-digital-arrival-card-mdac",
+      "https://www.ivisa.com/visas/malaysia/japan",
+      "https://www.comgateway.com/blogs/ghost-lifestyle-sour-patch-kids-blue-raspberry-protein-remains-the-most-sought-after-us-supplement-in-malaysia/",
+      "https://creatine.my/malaysia/import-duties-supplements-malaysia/",
+      "https://www.ironman.com/races/im-malaysia/register"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・開催日は公式サイトで2027-11-20と確認（2026-12-18時点）。当初の11/21から潮の都合で変更。第三者サイトに11/13表記もあるため、公式で要確認。\n・直行便：Tokyo（NRT/HND）からKUL（クアラルンプール）へは、Malaysia Airlines、JAL、ANA、Batik Air、AirAsia Xなどが運航。所要は約7時間40分。\n・LGK（ランカウイ）へはKULから乗り継ぐ想定。国内線の便と運賃は公式で要確認。\n・バイク輸送の追加料金・サイズ制限は確認できていない。予約前に各社の規定を個別に確認。\n・空港→Kuah：タクシークーポンは約RM40〜50・約15分、Grabは約RM25〜40だが空港での配車は不安定。\n・事前予約の送迎はセダンでRM50前後。到着が夜の場合は予約が安全。",
+     "sources": [
+      "https://www.ironman.com/races/im-malaysia",
+      "https://www.google.com/travel/flights/flights-from-tokyo-to-federal-territory-of-kuala-lumpur.html",
+      "https://www.skyscanner.com.au/routes/tyoa/kulm/tokyo-to-kuala-lumpur.html",
+      "https://www.rome2rio.com/s/Langkawi-Airport-LGK/Kuah",
+      "https://mrrholidays.my/blogs/langkawi-airport-to-kuah-town-jetty-transfer",
+      "https://taxi.asia/airport/langkawi/to-kuah/"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・会場：スイムはPantai Kok/Dana Bay周辺の海、バイクは丘陵の多いコース、ランは空港付近からCenang Beachを経てPelangi Beach Resortでフィニッシュ。周回数は情報源により食い違う。\n・Pantai Cenang周辺はランの動線に近く、前日からの移動が短くて済む見込み（推測・公式で要確認）。\n・70.3の掲載ページには会場としてHoliday Villa Resort & Beachclubを挙げる情報があり、同じ敷地かどうか公式で要確認。\n・キッチン付き部屋、補給食の調理、大会前の荷物保管サービスの有無は確認できていない。予約前にホテルへ直接問い合わせる。\n・夜間にホテル周辺を走る場合は、街灯の有無を現地で確認する。",
+     "sources": [
+      "https://acityinbloom.com/ironman/race.html?race=im-malaysia&year=2026",
+      "https://www.racesindia.com/races/ironman-70-3-langkawi/2027",
+      "https://www.ironman.com/races/im-malaysia"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディングに使える具体的な店舗と、現地の米・パスタの入手先は、今回の確認では見つからず確認できていない。\n・主要スーパーの品揃えは出発前に公式サイトや店舗で要確認。食べ慣れた米・パスタは持参を検討。\n・ジェル・バナナなど補給食が買えるコンビニ・スーパー名は確認できていない。レース用の補給食は日本から手荷物で持参する。\n・食中毒対策の一般論として、屋台の生もの、カット果物、氷入りの飲料は避ける（推測・要確認）。\n・レース前夜に、宿で食事を自炊できるかを予約前に確認する。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・公式の目安は最高31℃・最低25℃、水温は平均28℃（公式サイトで確認（2026-12-18時点））。\n・第三者の気象情報でも、暑さと湿度がレースの特徴として挙げられている。\n・月別の降水量と湿度（%）の数値は確認できていない。\n・熱中症対策の一般論：練習で発汗量と体重変化を測り、当日の水分・電解質量を決める。\n・電解質は暑熱順化の期間から練習で試し、レース当日と同じ製品を使う。\n・水温28℃の水泳で低体温になる心配は小さいと推測するが、公式で要確認。",
+     "sources": [
+      "https://www.ironman.com/races/im-malaysia",
+      "https://acityinbloom.com/ironman/race.html?race=im-malaysia&year=2026"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・主要航空会社別のバイク追加料金・サイズ・梱包規定は確認できていない。予約前に各社公式で、往路・復路・乗り継ぎの全区間を確認。\n・ウェットスーツとヘルメットの機内持ち込み可否は未確認。\n・CO2カートリッジ：国・航空会社・便で扱いが違い、航空会社の承認が要る場合がある。「預ければ運べる」とは断定せず、往路・復路・乗り継ぎのすべてで確認する。\n・代わりの方法：現地購入（ランカウイでの取扱店は確認できていない）か、携帯ポンプを持参。\n・バイクメカニック・修理店は確認できていない。日本で整備を済ませ、予備チューブを携行。\n・輪行バッグと専用ハードケースは、航空会社の寸法規定に合うものを選ぶ（比較情報は未確認）。",
+     "sources": []
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はマレーシア・リンギット（MYR）。為替レートは確認できていないため、出発前に最新レートを要確認。\n・空港のタクシーはターミナル内の券売所でクーポンを買う方式。料金は現地表示で確認。\n・Grabは料金がアプリに表示され、カード登録または現金払いが選べる。\n・スポーツ用品店やレース受付でのカード利用可否は確認できていない。\n・屋台や市場は現金前提の可能性がある（推測・要確認）。小額紙幣を多めに用意。",
+     "sources": [
+      "https://nashaplaneta.net/asia/malaysia/langkawi-transport-na-chem-peremeshchatsya_en",
+      "https://taxi.asia/airport/langkawi/to-kuah/"
+     ]
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・CBD含有品はマレーシアで薬物関連として厳しく扱われる可能性があるため、持ち込みを避ける（一般論・公式で要確認）。\n・注射器・注射薬の扱いは確認できていない。医療目的がある場合は事前に当局へ確認。\n・サプリは成分表示と持ち込み数量が論点になる（前述の参照）。\n・ランカウイ島内の夜間の治安情報は確認できていない。\n・レース前夜・早朝のトレーニング：坂道と暗さを考えると、暗い時間の単独走行は避けるのが無難（推測）。公式コースと交通規制は要確認。\n・夜間の移動：Grabは配車台数が少なく待ち時間が長いことがあるため、帰路の手段を事前に決める。\n・熱中症：気温31℃の条件を前提に、練習中の水分と電解質を計画的に取る。",
+     "sources": [
+      "https://www.ironman.com/races/im-malaysia",
+      "https://taxibazaar.in/langkawi-airport-taxi-guide.php"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース運営の公式アプリの有無は確認できていない。大会公式ページで要確認。\n・Grab：空港での配車は不安定との情報があるため、タクシーとの併用を前提に。\n・Touch 'n Go eWallet：現地の電子決済用（一般的な決済手段・要確認）。\n・Google Maps：KuahとCenangのエリアをオフライン保存しておく。\n・Strava：会場周辺のセグメントの有無は確認できていない。\n・Google翻訳：マレー語の看板や薬局の表示対策に使う。\n・MDACの申請はアプリではなく公式Webで行う。",
+     "sources": [
+      "https://taxibazaar.in/langkawi-airport-taxi-guide.php",
+      "https://www.ironman.com/races/im-malaysia"
+     ],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・送迎（空港は不安定）",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Touch 'n Go eWallet",
+       "purpose": "電子決済・支払い",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路・オフライン地図",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "GPS記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・カメラ翻訳",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Malaysia",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-malaysia",
+    "name": "IRONMAN Malaysia",
+    "nameJa": "アイアンマン・マレーシア",
+    "otherNames": [],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "Malaysia",
+     "city": "Langkawi",
+     "cityJa": "ランカウイ"
+    },
+    "usualMonth": 11,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN Malaysia",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-malaysia",
+      "entry": "https://www.ironman.com/races/im-malaysia/register"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-11-20。当初の11月21日から、潮の状況により20日へ変更",
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Langkawi, Malaysia",
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "受付中、参加方法：先着",
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは坂が多い、ランは平坦",
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高31℃・最低25℃",
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均28℃",
+      "source": "https://www.ironman.com/races/im-malaysia",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "text": "大会当日に18歳以上",
+      "source": "https://www.ironman.com/races/im-malaysia/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要",
+      "source": "https://www.ironman.com/races/im-malaysia/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-malaysia",
+     "https://www.ironman.com/races/im-malaysia/register",
+     "https://www.ironman.com/im-malaysia"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-11-20",
+      "end": "2027-11-20",
+      "main": "2027-11-20"
+     },
+     "entry": {
+      "status": "open"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "vietnam-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Vietnam",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T19:53:17.683Z",
+  "raceContext": {
+   "id": "ironman-vietnam",
+   "name": "IRONMAN Vietnam",
+   "nameJa": "アイアンマン・ベトナム（ダナン）",
+   "otherNames": [],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "Vietnam",
+    "city": "Da Nang",
+    "cityJa": "ダナン"
+   },
+   "usualMonth": 5,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN Vietnam",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-vietnam",
+     "entry": "https://www.ironman.com/races/im-vietnam/register"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-05-09",
+     "source": "https://www.ironman.com/races/im-vietnam",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Da Nang, Vietnam",
+     "source": "https://www.ironman.com/races/im-vietnam",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "受付中、参加方法：先着",
+     "source": "https://www.ironman.com/races/im-vietnam",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは平坦、ランは平坦",
+     "source": "https://www.ironman.com/races/im-vietnam",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高34℃・最低26℃",
+     "source": "https://www.ironman.com/races/im-vietnam",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均29℃",
+     "source": "https://www.ironman.com/races/im-vietnam",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "大会当日に18歳以上",
+     "source": "https://www.ironman.com/races/im-vietnam/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要",
+     "source": "https://www.ironman.com/races/im-vietnam/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-vietnam",
+    "https://www.ironman.com/races/im-vietnam/register"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-05-09",
+     "end": "2027-05-09",
+     "main": "2027-05-09"
+    },
+    "entry": {
+     "status": "open"
+    }
+   }
+  },
+  "seconds": 67.948,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4506,
+   "cacheWriteTokens": 45855,
+   "cacheReadTokens": 6560,
+   "outputTokens": 15414,
+   "searches": 5,
+   "usd": 0.063955075
+  },
+  "searches": [
+   "IRONMAN Vietnam Da Nang 2027 race date registration",
+   "Vietnam visa exemption Japanese passport 2026",
+   "Vietnam customs supplements protein import rules",
+   "Da Nang airport Grab taxi to city center",
+   "Vietnam Airlines Japan Airlines bicycle transport fee",
+   "Da Nang weather May humidity temperature"
+  ],
+  "results": [
+   {
+    "url": "https://www.instagram.com/ironmanindanang/",
+    "title": "IRONMAN in Da Nang (@ironmanindanang) • Instagram photos and videos"
+   },
+   {
+    "url": "https://www.ahotu.com/event/ironman-70-3-da-nang",
+    "title": "IRONMAN 70.3 Da Nang, 09 May, 2027 (Sun)"
+   },
+   {
+    "url": "https://proximacarrera.com/en/vietnam/calendario/ironman-vietnam-2027-n-129976",
+    "title": "IRONMAN Vietnam 2027"
+   },
+   {
+    "url": "https://unbrokenclub.com/race/ironman-vietnam",
+    "title": "IRONMAN Vietnam 2027: Course, Route & Pacing"
+   },
+   {
+    "url": "https://unbrokenclub.com/race/ironman-703-da-nang",
+    "title": "IRONMAN 70.3 Da Nang 2027: Course, Route & Pacing"
+   },
+   {
+    "url": "https://triathlonatlas.com/en/ironman-schedule",
+    "title": "IRONMAN Schedule 2027: Every Full-Distance IRONMAN Race by Date"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_Grand_Vietnam_2022",
+    "title": "Miss Grand Vietnam 2022"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Miss_World_Vietnam_2025",
+    "title": "Miss World Vietnam 2025"
+   },
+   {
+    "url": "https://evisasvietnam.com/blog/ironman-vietnam-visa-guide/",
+    "title": "IRONMAN Vietnam 2027: Ha Long Bay and Da Nang Visa Guide"
+   },
+   {
+    "url": "https://www.myvietnamvisa.com/visa-requirements/japan.html",
+    "title": "Vietnam Visa / e-Visa for Japanese Citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Vietnam",
+    "title": "Visa policy of Vietnam"
+   },
+   {
+    "url": "https://tanvanlang.com/en/vietnam-visa-e-visa-for-japanese-citizens/",
+    "title": "Vietnam visa/E-visa for Japanese citizens 2026: Guide, Fees & Requirements - Tân Văn Lang"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Myanmar",
+    "title": "Visa policy of Myanmar"
+   },
+   {
+    "url": "https://www.legendtravelgroup.com/a/exploring-vietnam-visa-for-japanese-a-comprehensive-guide",
+    "title": "Vietnam Visa for Japanese Travel Guide 2025-2026: Requirements, Exemptions & Eco-Tours"
+   },
+   {
+    "url": "https://www.legendtravelgroup.com/a/exploring-vietnam-e-visa-for-japanese-citizens-a-comprehensive-guide",
+    "title": "Vietnam E-Visa for Japanese Citizens Travel Guide 2025-2026: Requirements & Eco-Tours"
+   },
+   {
+    "url": "https://www.legendtravelgroup.com/a/exploring-vietnam-visa-requirements-for-japan-a-comprehensive-guide",
+    "title": "Vietnam Visa Requirements for Japan Travel Guide 2026-2027: Requirements, Exemptions & Eco-Tours"
+   },
+   {
+    "url": "https://vnprearrival.com/blog/vietnam-pre-arrival-form-japan/",
+    "title": "Vietnam Pre-Arrival Form for Japanese Citizens (2026)"
+   },
+   {
+    "url": "https://vietnamvisaeasy.com/vietnam-visa-exemption-list-2026",
+    "title": "Vietnam Visa-Free Countries 2026 — 45-Day UK/FR/DE/KR/JP, 30-Day ASEAN, eVisa Required US/CA/AU"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Hanoi_Vietnam_VM2024-0010",
+    "title": "Usda"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Annual+Country+Report+Annual_Hanoi_Vietnam_VM2023-0031",
+    "title": "Usda"
+   },
+   {
+    "url": "https://www.volza.com/p/protein-supplements/import/import-in-vietnam/",
+    "title": "Protein Supplements Imports in Vietnam - Volza"
+   },
+   {
+    "url": "https://www.gourmetpro.co/blog/vietnam-food-import-regulations-guide/",
+    "title": "Vietnam Food Import Regulations Guide for Exporters"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food+and+Agricultural+Import+Regulations+and+Standards+Country+Report_Hanoi_Vietnam_12-31-2021.pdf",
+    "title": "1 Required Report: Required - Public Distribution"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Food+and+Agricultural+Import+Regulations+and+Standards+Country+Report_Hanoi_Vietnam_12-31-2019",
+    "title": "Usda"
+   },
+   {
+    "url": "https://smartlinklogistics.com.vn/en/official-import-procedures-for-dietary-supplements-at-smartlink/",
+    "title": "OFFICIAL IMPORT PROCEDURES FOR DIETARY SUPPLEMENTS AT SMARTLINK - Smartlink"
+   },
+   {
+    "url": "https://www.ascentium.com/vietnam/insights/health-supplements-registration-in-vietnam",
+    "title": "Health Supplements Registration in Vietnam: 2026 Guide"
+   },
+   {
+    "url": "https://www.mpi.govt.nz/dmsdocument/42303-Food-Safety-requirements-for-imported-food-Decree-152018ND-CP",
+    "title": "THE GOVERNMENT ------- SOCIALIST REPUBLIC OF VIETNAM"
+   },
+   {
+    "url": "https://www.vietnamtourism.com/en/getting-to-da-nang-flights-trains-and-the-airport-transfer-options",
+    "title": "Getting to Da Nang: flights, trains and the airport transfer options"
+   },
+   {
+    "url": "https://www.vietnamtourism.com/en/airports/da-nang",
+    "title": "Da Nang Airport (DAD): getting to Hoi An, taxi, Grab, visa"
+   },
+   {
+    "url": "https://destinationwellknown.com/da-nang-airport-to-hoi-an/",
+    "title": "Da Nang Airport to Hoi An & the City Centre - Transport Guide"
+   },
+   {
+    "url": "https://joytime.vn/en/blog/9574-danang-airport-to-city-center.html",
+    "title": "How to Get from Da Nang Airport to City Center: A Local's Guide (2026)"
+   },
+   {
+    "url": "https://visitdanang.org/da-nang-airport-guide/",
+    "title": "Da Nang Airport Guide 2027: Taxi, Grab, SIM & Hoi An"
+   },
+   {
+    "url": "https://breezevietnam.com/da-nang-airport-to-city-transfer-guide/",
+    "title": "Da Nang Airport to City & Hoi An 2026: Grab, Taxi, Transfer"
+   },
+   {
+    "url": "https://vietnamwithme.com/2026/08/07/da-nang-airport-to-city-center/",
+    "title": "Da Nang Airport to City Center: Guide and Tips"
+   },
+   {
+    "url": "https://vietnamunlock.com/da-nang-airport/",
+    "title": "Da Nang Airport: The Complete Arrivals Guide (Including Fast Track) - Vietnam unlock"
+   },
+   {
+    "url": "https://travelguidestip.com/da-nang-airport-transfer/",
+    "title": "Getting To and Around Da Nang: Airport Transfer Guide"
+   },
+   {
+    "url": "https://www.vietnamairlines.com/vn/en/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+    "title": "Vietnam Airlines"
+   },
+   {
+    "url": "https://www.xjd.com/t-japan-airlines-bike-policy/",
+    "title": "japan airlines bike policy - XJD"
+   },
+   {
+    "url": "https://www.xjd.com/t-taking-bike-on-japan-airline/",
+    "title": "taking bike on japan airline - XJD"
+   },
+   {
+    "url": "https://www.orucase.com/blogs/news/the-ultimate-guide-to-bicycle-airline-fees",
+    "title": "The Ultimate Guide to Bicycle Airline Fees"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Baggage_allowance",
+    "title": "Baggage allowance"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Motorcycle_industry_in_Vietnam",
+    "title": "Motorcycle industry in Vietnam"
+   },
+   {
+    "url": "https://www.airline-baggage-fees.com/sports/bikes/japan-airlines.html",
+    "title": "Japan Airlines Bikes - Bike Fees and Policies"
+   },
+   {
+    "url": "https://mytour.vn/en/blog/bai-viet/vietnam-airlines-baggage-regulations-essential-information-2024.html",
+    "title": "Vietnam Airlines Baggage Policy: Essential Guidelines 2024 - Mytour - Mytour"
+   },
+   {
+    "url": "https://baggagebee.com/blog/vietnam-airlines-baggage-allowance/",
+    "title": "Vietnam Airlines Baggage Allowance Size, Fees & Weight Limit"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Vietnam",
+   "generatedAt": "2026-12-21T19:53:17.683Z",
+   "raceMeta": {
+    "raceDate": "2027-05-09",
+    "raceDateSource": "https://www.ironman.com/races/im-vietnam",
+    "venue": "Da Nang, Central Vietnam, Vietnam",
+    "registrationStatus": "open",
+    "raceWebsite": "https://www.ironman.com/races/im-vietnam/register"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本旅券はビザなしで45日間滞在可能とする旅行情報が多い（15日とする記載も1件あり、最新規定は公式で要確認）。\n・残存有効期間は入国日から6か月以上、査証欄の空きは2ページ以上が目安とされる。\n・2026年6月以降、一部空港で入国前の電子申告が必要との情報あり。ダナン空港（DAD）が対象かは確認できていない。\n**大会の参加条件**\n・出場資格：大会当日に18歳以上か、パスポートの生年月日で申込前に確認し、年齢を示す書類を手元に置く（公式サイトで確認（2026-12-18時点））。\n・必要書類：申込時に健康質問票へ記入し、免責事項に同意（公式サイトで確認（2026-12-18時点））。申込画面で回答できるよう、事前に内容を読んでおく。",
+     "sources": [
+      "https://www.myvietnamvisa.com/visa-requirements/japan.html",
+      "https://vietnamvisaeasy.com/vietnam-visa-exemption-list-2026",
+      "https://vnprearrival.com/blog/vietnam-pre-arrival-form-japan/",
+      "https://www.legendtravelgroup.com/a/exploring-vietnam-visa-requirements-for-japan-a-comprehensive-guide",
+      "https://www.ironman.com/races/im-vietnam/register"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京（成田・羽田）からダナン直行便の有無・所要時間・運賃は、今回の検索で確認できていない。航空会社の公式サイトで要確認。\n・ベトナム航空の自転車規定：23kg以下かつ三辺合計203cm以内なら無料受託手荷物の枠内。超過はゾーン別で、32〜45kgはUSD130〜250/個、45kg超または三辺203〜330cmはUSD150〜370/個。\n・日本航空の自転車料金は情報源ごとに食い違い（無料とする記載と$50〜150程度とする記載）。公式で要確認。\n・輪行袋は安価だが梱包に時間がかかる。ハードケースは重量超過と寸法の確認が要る。\n・到着後：空港から市内へGrabで約10〜15分、料金は6万〜12万ドン程度。",
+     "sources": [
+      "https://www.vietnamairlines.com/vn/en/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+      "https://baggagebee.com/blog/vietnam-airlines-baggage-allowance/",
+      "https://www.xjd.com/t-japan-airlines-bike-policy/",
+      "https://www.vietnamtourism.com/en/airports/da-nang"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・空港からダナン市中心部まで約3km、車で10〜15分程度。市内中心部と海岸側（My Khe周辺）のどちらも空港からは近い。\n・スイムはEast Sea Park。大会解説の非公式ページによる記載のため、公式で要確認。\n・バイク・ランは海岸線沿い。会場までの移動時間を基準にホテルを選ぶと、早朝の移動を減らせる。\n・キッチン付き部屋、補給食の調理、荷物保管サービスは今回確認できていない。予約前にホテルへ直接問い合わせる。\n・大会前後のバイク保管場所は、大会の公式案内で要確認。",
+     "sources": [
+      "https://www.vietnamtourism.com/en/airports/da-nang",
+      "https://visitdanang.org/da-nang-airport-guide/",
+      "https://unbrokenclub.com/race/ironman-vietnam"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・ダナン現地で買えるパスタ・米系の炭水化物食、エネルギージェル・バナナを扱う店舗名は、今回の検索で確認できていない。\n・カーボローディングに使える店も確認できていない。ホテルの朝食時間と内容を予約時に確認し、スタート時刻から逆算する。\n・食中毒対策の一般的な注意：生の魚介、カットフルーツ、屋台の氷は、レース直前の数日は避ける。\n・補給食は日本からの持参を基本にし、必要量を個包装のまま持ち込む。税関で食品扱いになる可能性があるため、成分表示を残す（公式で要確認）。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・公式の目安：開催時期の最高34℃、最低26℃（公式サイトで確認（2026-12-18時点））。日中の高温で熱中症リスクが高い想定。\n・水温は平均29℃（公式サイトで確認（2026-12-18時点））。ウェットスーツ使用の可否は大会規定で公式要確認。\n・湿度と降水確率は今回確認できていない。\n・補給戦略：暑熱下では発汗量が増えるため、練習で塩分と水分の量を確認しておく（個別数値は推測）。\n・現地アスリートの暑さ対策（アクセサリー等）は確認できていない。",
+     "sources": [
+      "https://www.ironman.com/races/im-vietnam"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・バイク輸送料金の目安：ベトナム航空は32〜45kgでUSD130〜250/個、45kg超または三辺203〜330cmでUSD150〜370/個（ゾーン別）。日本発の適用ゾーンは公式で要確認。\n・ウェットスーツ・ヘルメットの機内持ち込み可否は、今回確認できていない。航空会社に問い合わせる。\n・CO2カートリッジは国・航空会社・便で扱いが違い、承認が必要な場合もある。往路・復路・乗り継ぎのすべてで航空会社に確認する。\n・代わりの方法：現地購入、または携帯ポンプを持参。現地のチューブ・CO2の入手先は今回確認できていない。\n・レース会場近くのバイクメカニックは確認できていない。日本で予備部品を揃えておく。",
+     "sources": [
+      "https://www.vietnamairlines.com/vn/en/travel-information/baggage/special-baggage/bike-and-sizeable-baggage/bike-and-sizeable-items-fee",
+      "https://baggagebee.com/blog/vietnam-airlines-baggage-allowance/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はベトナムドン（VND）。空港から市内へのGrabは6万〜12万ドン程度（約$2.5〜5）と情報源により差がある。\n・為替レートは今回の検索で確認できていない。出発前に最新レートを要確認。\n・空港の正規タクシーはメーター制を求める。「空港料金」の定額提示は割高になりやすいとされる。\n・スポーツ用品店やレース受付でのカード利用可否は確認できていない。\n・現金が必要な場面：屋台・市場・メーター制タクシー（現金払いとする記載あり）。少額の現金を到着時に用意する。",
+     "sources": [
+      "https://www.vietnamtourism.com/en/airports/da-nang",
+      "https://breezevietnam.com/da-nang-airport-to-city-transfer-guide/",
+      "https://visitdanang.org/da-nang-airport-guide/"
+     ]
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ・プロテイン：ベトナムでは健康補助食品に製品申告（登録）が求められ、ベトナム語ラベルやGMP等の証明が必要とされる。個人の持ち込みへの適用は公式で要確認。\n・持ち込みの際は成分表示・製造元の証明・個人使用分の量を残すと税関で説明しやすい（推測を含む）。\n・没収事例、CBD含有品・注射器の扱いは今回確認できていない。\n・治安エリア情報は確認できていない。\n・レース前夜・早朝のトレーニング走行の安全性は確認できていない。夜間の単独走行は避け、ライトとリフレクターを装着する。",
+     "sources": [
+      "https://www.ascentium.com/vietnam/insights/health-supplements-registration-in-vietnam"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース運営の公式アプリの有無は今回確認できていない。公式案内で要確認。\n・Grabは空港からの配車に使われており、空港の配車乗り場は案内表示があるとされる。\n・Stravaで練習記録を共有できるが、ダナン周辺のセグメントの有無は確認できていない。\n・配車・地図・翻訳の3点は、到着前にダウンロードしておく。",
+     "sources": [
+      "https://www.vietnamtourism.com/en/airports/da-nang",
+      "https://breezevietnam.com/da-nang-airport-to-city-transfer-guide/"
+     ],
+     "items": [
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Xanh SM",
+       "purpose": "配車（代替の配車アプリ）",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Translate",
+       "purpose": "翻訳・音声翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "練習記録・セグメント",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Vietnam",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-vietnam",
+    "name": "IRONMAN Vietnam",
+    "nameJa": "アイアンマン・ベトナム（ダナン）",
+    "otherNames": [],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "Vietnam",
+     "city": "Da Nang",
+     "cityJa": "ダナン"
+    },
+    "usualMonth": 5,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN Vietnam",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-vietnam",
+      "entry": "https://www.ironman.com/races/im-vietnam/register"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-05-09",
+      "source": "https://www.ironman.com/races/im-vietnam",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Da Nang, Vietnam",
+      "source": "https://www.ironman.com/races/im-vietnam",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "受付中、参加方法：先着",
+      "source": "https://www.ironman.com/races/im-vietnam",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは平坦、ランは平坦",
+      "source": "https://www.ironman.com/races/im-vietnam",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高34℃・最低26℃",
+      "source": "https://www.ironman.com/races/im-vietnam",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均29℃",
+      "source": "https://www.ironman.com/races/im-vietnam",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "text": "大会当日に18歳以上",
+      "source": "https://www.ironman.com/races/im-vietnam/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要",
+      "source": "https://www.ironman.com/races/im-vietnam/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-vietnam",
+     "https://www.ironman.com/races/im-vietnam/register"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-05-09",
+      "end": "2027-05-09",
+      "main": "2027-05-09"
+     },
+     "entry": {
+      "status": "open"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "philippines-osaka-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Philippines",
+   "sport": "triathlon",
+   "departureCity": "大阪",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T19:54:25.635Z",
+  "raceContext": {
+   "id": "ironman-philippines",
+   "name": "IRONMAN Philippines",
+   "nameJa": "アイアンマン・フィリピン",
+   "otherNames": [],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "Philippines",
+    "city": "Davao City",
+    "cityJa": "ダバオ"
+   },
+   "usualMonth": 6,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN Philippines",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-philippines",
+     "entry": "https://www.ironman.com/races/im-philippines/register"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-06-13",
+     "source": "https://www.ironman.com/races/im-philippines",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Davao City, Philippines",
+     "source": "https://www.ironman.com/races/im-philippines",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "受付中、参加方法：先着",
+     "source": "https://www.ironman.com/races/im-philippines",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは平坦、ランは起伏あり",
+     "source": "https://www.ironman.com/races/im-philippines",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高31℃・最低24℃",
+     "source": "https://www.ironman.com/races/im-philippines",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均28℃",
+     "source": "https://www.ironman.com/races/im-philippines",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "大会当日に18歳以上",
+     "source": "https://www.ironman.com/races/im-philippines/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要",
+     "source": "https://www.ironman.com/races/im-philippines/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-philippines",
+    "https://www.ironman.com/races/im-philippines/register",
+    "https://www.ironman.com/im-philippines"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-06-13",
+     "end": "2027-06-13",
+     "main": "2027-06-13"
+    },
+    "entry": {
+     "status": "open"
+    }
+   }
+  },
+  "seconds": 70.367,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4503,
+   "cacheWriteTokens": 44651,
+   "cacheReadTokens": 6560,
+   "outputTokens": 15221,
+   "searches": 5,
+   "usd": 0.06370777500000001
+  },
+  "searches": [
+   "Philippines visa-free entry Japanese passport days",
+   "Philippines customs import supplements protein declaration rules",
+   "Osaka Kansai to Davao Manila flights bicycle fee",
+   "Davao City weather June humidity rainfall",
+   "Japanese yen Philippine peso exchange rate",
+   "Grab Davao City app bike shop"
+  ],
+  "results": [
+   {
+    "url": "https://myboracayguide.com/info/japan-to-boracay",
+    "title": "Japan to Boracay 2026: Flights via Manila or Cebu, Visa, Yen Budget and How Many Nights"
+   },
+   {
+    "url": "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/",
+    "title": "Philippine Embassy"
+   },
+   {
+    "url": "https://visalogy.com/passport/Japan",
+    "title": "Visa Requirements for Japanese Passport Holders - Travel Information for Japanese Citizens • Visalogy"
+   },
+   {
+    "url": "https://www.hinterlandtravel.com/japan/destinations/philippines",
+    "title": "Traveling to Philippines from Japan in 2026: Passport, Visa Requirements"
+   },
+   {
+    "url": "https://business.yixingtravel.com/en/guides/philippines-visa-free-policy-ph/",
+    "title": "Philippines Visa-Free Countries: Days & Extension Rules 2026"
+   },
+   {
+    "url": "https://passatlas.com/visa/japan/philippines",
+    "title": "Japan to Philippines — Visa Free"
+   },
+   {
+    "url": "https://www.ivisa.com/visas/philippines/japan",
+    "title": "Philippines visa for Japanese citizens: eTravel"
+   },
+   {
+    "url": "https://workvisaphilippines.com/visa-for-japanese-nationals-philippines-2025-guide-tourist-study-short-term-entry-requirements/",
+    "title": "PH Visa for Japanese Nationals 2025 - Work Visa Philippines"
+   },
+   {
+    "url": "https://visitworld.today/philippines/japan-citizenship/travel",
+    "title": "Visit World - Japanese Citizens Traveling to Philippines: Entry Rules, Visa Requirements & Regulations"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Manila_Philippines_RP2025-0020",
+    "title": "Usda"
+   },
+   {
+    "url": "https://pntr.gov.ph/protein-concentrates-and-textured-protein-substances/",
+    "title": "– Protein concentrates and textured protein substances"
+   },
+   {
+    "url": "https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/",
+    "title": "Importation of Regulated Products for Personal Use into the Philippines"
+   },
+   {
+    "url": "https://en.thamhiemmekong.com/travel/what-items-need-to-be-declared-at-customs-in-the-philippines.html",
+    "title": "What items need to be declared at customs in the Philippines?"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Manila_Philippines_RP2026-0009",
+    "title": "Report Name: FAIRS Country Report Annual"
+   },
+   {
+    "url": "https://supplementph.com/iherb-customs-tax-philippines/",
+    "title": "iHerb Customs and Duty Guide for Philippines 2026: Complete Rules and Strategies - Honest iHerb Reviews"
+   },
+   {
+    "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Manila_Philippines_RP2026-0009.pdf",
+    "title": "THIS REPORT CONTAINS ASSESSMENTS OF COMMODITY AND TRADE ISSUES MADE BY USDA"
+   },
+   {
+    "url": "https://www.canibringto.com/can-i-bring/vitamins-to-philippines/",
+    "title": "Vitamins and Supplements to Philippines: Conditional (2026)"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Customs_declaration",
+    "title": "Customs declaration"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Osaka-Kansai-Intl-KIX/Davao-City-Francisco-Bangoy-DVO",
+    "title": "$270 CHEAP FLIGHTS from Osaka to Davao City (KIX - DVO)"
+   },
+   {
+    "url": "https://www.expedia.com/lp/flights/kix/dvo/osaka-to-davao",
+    "title": "$150 Cheap flights from Osaka to Davao (KIX to DVO) - Expedia"
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/osaa/ph/osaka-to-philippines.html",
+    "title": "Cheap flights from Osaka to Philippines from $195"
+   },
+   {
+    "url": "https://www.google.com/travel/flights/flights-from-osaka-to-davao-city.html",
+    "title": "Find Cheap Flights from Osaka to Davao City (OSA - DVO) - Google Flights"
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/kix/dvo/kansai-international-osaka-to-davao-international.html",
+    "title": "Cheap Flights from Kansai International (Osaka) (KIX) to Davao International (DVO)"
+   },
+   {
+    "url": "https://www.skyscanner.net/routes/osaa/dvo/osaka-to-davao-international.html",
+    "title": "Cheap Flights from Osaka (OSAA) to Davao International (DVO)"
+   },
+   {
+    "url": "https://www.kayak.com.ph/flight-routes/Osaka-Kansai-Intl-KIX/Philippines-PH0",
+    "title": "₱10,002 CHEAP FLIGHTS from Osaka Kansai Intl to Philippines"
+   },
+   {
+    "url": "https://www.expedia.co.jp/en/lp/flights/kix/dvo/osaka-to-davao",
+    "title": "￥21,730 Cheap flights from Osaka to Davao (KIX to DVO) - Expedia"
+   },
+   {
+    "url": "https://www.traveloka.com/en-ph/flight/route/Osaka-Davao.KIX.DVO",
+    "title": "Osaka to Davao Flights (KIX–DVO)"
+   },
+   {
+    "url": "https://ph.trip.com/guide/transport/osaka-transport.html",
+    "title": "Osaka Transport Guide: Metro, Trains, Buses and Travel Passes"
+   },
+   {
+    "url": "https://weather-and-climate.com/davao-city-June-averages",
+    "title": "Davao City Weather in June: Temperature & Rainfall"
+   },
+   {
+    "url": "https://en.climate-data.org/asia/philippines/davao-city/davao-city-3970/t/june-6/",
+    "title": "Weather Davao City in June 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://wanderlog.com/weather/394/6/davao-city-weather-in-june",
+    "title": "Davao City, Philippines weather in June: average temperature & climate"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/philippines/davao-city-weather-june",
+    "title": "June weather - Summer 2026 - Davao City, Philippines"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/philippines/davao-city",
+    "title": "Davao City climate: seasons, monthly averages - Climates to Travel"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Davao_River",
+    "title": "Davao River"
+   },
+   {
+    "url": "https://avionero.co.uk/London_LON-Davao_DVO/weather/june",
+    "title": "Weather in Davao in June"
+   },
+   {
+    "url": "https://avionero.co.uk/London-Davao.LON-DVO/weather/june",
+    "title": "Weather in Davao in June"
+   },
+   {
+    "url": "https://avionero.com/New-York-Davao.NYC-DVO/weather/june",
+    "title": "Weather in Davao in June"
+   },
+   {
+    "url": "https://avionero.com/New-York_NYC-Davao_DVO/weather/june",
+    "title": "Weather in Davao in June"
+   },
+   {
+    "url": "https://www.riamoneytransfer.com/en-us/rates-conversion/?From=JPY&To=PHP&Amount=1",
+    "title": "Japanese Yen to Philippine Peso Exchange Rate Today"
+   },
+   {
+    "url": "https://www.xe.com/en-us/currencycharts/?from=JPY&to=PHP",
+    "title": "Japanese Yen to Philippine Peso Exchange Rate Chart"
+   },
+   {
+    "url": "https://wise.com/us/currency-converter/jpy-to-php-rate?amount=1",
+    "title": "1 Japanese yen to Philippine pesos Exchange Rate. Convert JPY/PHP - Wise"
+   },
+   {
+    "url": "https://www.coinglass.com/convert/jpy-to-php",
+    "title": "JPY to PHP Exchange Rate Today & Converter"
+   },
+   {
+    "url": "https://www.xe.com/currencyconverter/convert/?Amount=1&From=JPY&To=PHP",
+    "title": "1 JPY to PHP - Japanese Yen to Philippine Pesos Exchange Rate"
+   },
+   {
+    "url": "https://www.revolut.com/currency-converter/convert-jpy-to-php-exchange-rate/?amount=1",
+    "title": "Convert 1 JPY to PHP"
+   },
+   {
+    "url": "https://pluang.com/en/tools/currency-converter/jpy-php",
+    "title": "JPY to PHP Exchange Rate: 1 JPY = 0.39736 PHP"
+   },
+   {
+    "url": "https://www.exchangerates.org.uk/Yen-to-Philippine-Pesos-currency-conversion-page.html",
+    "title": "JPY to PHP Exchange Rate Live - Convert Japanese Yen to Philippine Peso"
+   },
+   {
+    "url": "https://currency.wiki/jpy-php",
+    "title": "JPY to PHP"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Philippines",
+   "generatedAt": "2026-12-21T19:54:25.635Z",
+   "raceMeta": {
+    "raceDate": "2027-06-13",
+    "raceDateSource": "https://www.ironman.com/races/im-philippines",
+    "venue": "Davao City, Davao Region, Philippines",
+    "registrationStatus": "open",
+    "raceWebsite": "https://www.ironman.com/races/im-philippines/register"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本旅券は観光目的ならビザ不要で、最長30日まで滞在できる（公式で要確認）。30日を超える場合はeVisaの情報もある。\n・入国審査では帰りの航空券（出国便）の提示が求められる。\n・入国72時間以内に、無料のeTravelでオンライン登録する。税関申告もここで行う。\n・サプリ・プロテイン：ビタミン・サプリは総量500gの上限という情報と、品目ごと5kgという情報があり食い違う。大量持ち込みは避け、成分表とラベルを携帯する。医薬品は規制対象のものがあるため事前確認が必要。\n\n**大会の参加条件**\n・出場資格：2027-06-13時点で18歳以上か、申込前に生年月日を確認する（公式サイトで確認（2026-12-18時点））。\n・必要書類：申込時に健康質問票（Medical Questionnaire）の記入と免責事項への同意が必要。持病・服薬の情報を申込前に整理しておく。",
+     "sources": [
+      "https://ivisa.com/visas/philippines/japan",
+      "https://passatlas.com/visa/japan/philippines",
+      "https://philippine-embassy.de/bringing-regulated-products-for-personal-use-into-the-philippines/",
+      "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=FAIRS+Country+Report+Annual_Manila_Philippines_RP2025-0020",
+      "https://www.canibringto.com/can-i-bring/vitamins-to-philippines/",
+      "https://www.ironman.com/races/im-philippines/register"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・大阪(KIX)からダバオ(DVO)への直行便は、2026年11月時点で見当たらないとの情報。\n・マニラ経由が現実的。KIX→DVOで1回乗り継ぎ、所要約12時間20分の例がある。\n・KIX→マニラは直行便で約4時間35分の例がある。\n・掲載されている航空会社はPhilippine Airlines、Cebu Pacific、ANA。料金は日によって大きく変動する。\n・バイクの航空輸送：航空会社別の追加料金・サイズ制限・梱包規定は今回確認できていない。目安金額は書かない。\n・空港から会場までの移動時間・手段は未調査。\n・準備：予約前に各社公式で、往路・復路・乗り継ぎ便すべての自転車受付条件を確認し、回答を書面で残す。",
+     "sources": [
+      "https://www.skyscanner.com/routes/kix/dvo/kansai-international-osaka-to-davao-international.html",
+      "https://www.kayak.com/flight-routes/Osaka-Kansai-Intl-KIX/Davao-City-Francisco-Bangoy-DVO",
+      "https://www.kayak.com.ph/flight-routes/Osaka-Kansai-Intl-KIX/Philippines-PH0",
+      "https://www.expedia.com/lp/flights/kix/dvo/osaka-to-davao"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・会場・スタート地点の近くでおすすめのエリアは、今回の検索では確認できていない。\n・2027年大会は開催予定で、終了・中止・移転の情報は確認されていない（公式サイトで確認（2026-12-18時点））。\n・キッチン付き部屋（補給食の調理）の可否は、予約サイトの表示だけで判断せず宿に直接問い合わせる。\n・大会前後の荷物保管サービスの有無も同様に確認する。\n・準備：冷蔵庫・電子レンジ・湯沸かし・洗濯の可否を、予約前にメールで書面確認する。レース当日の早朝チェックアウトの可否も合わせて聞いておく。",
+     "sources": [
+      "https://www.ironman.com/races/im-philippines"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング向けの店、現地で買える米・パスタ系の食事の具体名は、今回の検索では確認できていない。\n・エネルギーゼリーやバナナが買えるコンビニ・スーパーの名前も未確認。\n・日本から持ち込むゼリー等は、前述のサプリ規制（数量・申告）の対象になり得るため、個数と総量を事前に確認する。\n・食中毒対策の一般論：生水・氷・カットフルーツは避け、加熱された料理と密封ボトルの水を選ぶ。\n・準備：会場周辺の店を出発前に複数リストアップし、営業時間を公式情報で確認する（公式で要確認）。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・公式の目安（2026-12-18時点）：最高31℃・最低24℃、水温は平均28℃。\n・気象データでは6月の湿度は約82〜83%と、蒸し暑い傾向。\n・6月の降水量は情報源により190〜200mm前後、降雨日数は14〜19日と幅がある。\n・強い雨（スコール）が来やすい点も前提にする。\n・熱中症・低体温の具体的な基準値は、今回の検索では確認できていない。\n・準備：一般論として、本番の1〜2週間前から暑さに慣らし、練習中の発汗量を測って電解質補給量を決める。",
+     "sources": [
+      "https://weather-and-climate.com/davao-city-June-averages",
+      "https://en.climate-data.org/asia/philippines/davao-city/davao-city-3970/t/june-6/",
+      "https://www.climatestotravel.com/climate/philippines/davao-city",
+      "https://www.ironman.com/races/im-philippines"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・バイク輸送の航空会社別の追加料金・サイズ制限は、今回確認できていない。目安金額は書かない。\n・ウェットスーツ・ヘルメットの機内持ち込みの可否は未確認。\n・CO2カートリッジは国・航空会社・便で扱いが異なり、航空会社の承認が必要な場合や中身入りを認めない国もある。往路・復路・乗り継ぎのすべてで確認する。\n・代わりの方法：現地で購入するか、携帯ポンプを用意する。\n・現地のバイクショップ、チューブ・CO2の入手先は確認できていない。\n・準備：出発2週間前までに予備チューブと携帯ポンプを揃え、CO2の可否は航空会社の回答を書面で残す。",
+     "sources": []
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はフィリピンペソ（PHP）。2026-12-21時点の中値で1円≈0.397ペソ（¥10,000≈₱3,970）、1ペソ≈2.52円。\n・情報源により0.396〜0.397と僅差で、実際の両替レートは両替所により変わる。\n・スポーツ用品店・レース受付でのカード利用可否は、今回確認できていない。\n・市場・屋台・交通機関など現金が必要になりやすい場面も未確認。\n・持ち込み現金は50,000ペソ超で申告が必要との情報がある（公式で要確認）。\n・準備：大会の受付や物販で使える支払い手段を事務局に事前確認し、少額のペソ現金を用意する。",
+     "sources": [
+      "https://pluang.com/en/tools/currency-converter/jpy-php",
+      "https://currency.wiki/jpy-php",
+      "https://en.thamhiemmekong.com/travel/what-items-need-to-be-declared-at-customs-in-the-philippines.html"
+     ]
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ：入国前にeTravelで税関申告を行い、数量と総量を記録しておく。\n・CBD含有品・注射器の扱いは、今回の検索では確認できていない。\n・医薬品・麻薬系の成分は、Dangerous Drugs Board/PDEA管轄の規制があるため、持ち込み前に確認する。\n・治安エリア情報は未確認。\n・スイムは海（公式で確認（2026-12-18時点））。潮流と波を試泳で確認する。\n・レース前夜・早朝の走行が安全かは未確認。夜間の単独走行は避け、交通量の少ないルートを事前に決める（一般論）。\n・準備：処方薬は英文の処方箋と成分表を携帯する。",
+     "sources": [
+      "https://www.canibringto.com/can-i-bring/vitamins-to-philippines/",
+      "https://en.thamhiemmekong.com/travel/what-items-need-to-be-declared-at-customs-in-the-philippines.html",
+      "https://www.ironman.com/races/im-philippines"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・eTravel：入国前の登録と税関申告に使う政府のアプリ。入国前の登録に必須。\n・Grab：配車・フードデリバリー。ダバオでの利用可否は確認できていない。\n・Google Maps：経路・店舗検索。\n・Strava：走行記録とセグメント比較。\n・Google翻訳：現地語の翻訳。\n・GCash：スマホ決済。\n・IRONMAN公式の大会専用アプリの有無は未確認。運営アプリがあれば必須として大会ページで確認する。",
+     "sources": [
+      "https://www.canibringto.com/can-i-bring/vitamins-to-philippines/"
+     ],
+     "items": [
+      {
+       "name": "eTravel",
+       "purpose": "入国登録・税関申告",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Grab",
+       "purpose": "配車・フードデリバリー",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "走行記録・セグメント",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "GCash",
+       "purpose": "スマホ決済",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Philippines",
+    "sport": "triathlon",
+    "departureCity": "大阪",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-philippines",
+    "name": "IRONMAN Philippines",
+    "nameJa": "アイアンマン・フィリピン",
+    "otherNames": [],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "Philippines",
+     "city": "Davao City",
+     "cityJa": "ダバオ"
+    },
+    "usualMonth": 6,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN Philippines",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-philippines",
+      "entry": "https://www.ironman.com/races/im-philippines/register"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-06-13",
+      "source": "https://www.ironman.com/races/im-philippines",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Davao City, Philippines",
+      "source": "https://www.ironman.com/races/im-philippines",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "受付中、参加方法：先着",
+      "source": "https://www.ironman.com/races/im-philippines",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは平坦、ランは起伏あり",
+      "source": "https://www.ironman.com/races/im-philippines",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高31℃・最低24℃",
+      "source": "https://www.ironman.com/races/im-philippines",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均28℃",
+      "source": "https://www.ironman.com/races/im-philippines",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "text": "大会当日に18歳以上",
+      "source": "https://www.ironman.com/races/im-philippines/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "text": "申込時に健康質問票（Medical Questionnaire）の記入と、免責事項への同意が必要",
+      "source": "https://www.ironman.com/races/im-philippines/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-philippines",
+     "https://www.ironman.com/races/im-philippines/register",
+     "https://www.ironman.com/im-philippines"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-06-13",
+      "end": "2027-06-13",
+      "main": "2027-06-13"
+     },
+     "entry": {
+      "status": "open"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "kona-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN World Championship",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T19:55:36.012Z",
+  "raceContext": {
+   "id": "ironman-world-championship-kona",
+   "name": "IRONMAN World Championship",
+   "nameJa": "アイアンマン世界選手権",
+   "otherNames": [
+    "IMWC"
+   ],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "USA",
+    "city": "Kona, Hawaii",
+    "cityJa": "ハワイ島コナ"
+   },
+   "usualMonth": 10,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN World Championship",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-world-championship-kona"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-10-09",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Kona, Hawaii, USA",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "参加方法：資格制",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは起伏あり、ランは起伏あり",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高31℃・最低24℃",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均26℃",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "IRONMANの各大会で出場枠を獲得した選手だけが出場できる",
+     "source": "https://www.ironman.com/races/im-world-championship-kona",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "trust": "unknown",
+     "text": ""
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-world-championship-kona",
+    "https://www.ironman.com/im-world-championship-kona"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-10-09",
+     "end": "2027-10-09",
+     "main": "2027-10-09"
+    },
+    "entry": {
+     "status": "unknown"
+    }
+   }
+  },
+  "seconds": 57.259,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4442,
+   "cacheWriteTokens": 46678,
+   "cacheReadTokens": 6560,
+   "outputTokens": 12203,
+   "searches": 5,
+   "usd": 0.06244605
+  },
+  "searches": [
+   "IRONMAN World Championship Kona 2027 registration",
+   "ESTA Japanese passport visa waiver requirements",
+   "Tokyo to Kona Hawaii flights bike fee airline",
+   "CO2 cartridges airline rules United States",
+   "bringing supplements protein powder into United States customs"
+  ],
+  "results": [
+   {
+    "url": "https://www.trainerroad.com/blog/how-to-qualify-for-kona-2027/",
+    "title": "How to Qualify for Kona in 2027: Kona Standard, Slots, and What It Takes"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Ironman_World_Championship",
+    "title": "Ironman World Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Kat_Matthews",
+    "title": "Kat Matthews"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2019_Ironman_World_Championship",
+    "title": "2019 Ironman World Championship"
+   },
+   {
+    "url": "https://gowithest.com/event/2027-ironman-world-championship/",
+    "title": "2027 IRONMAN® World Championship"
+   },
+   {
+    "url": "https://www.trifind.com/re_795142/2027IRONMANWorldChampionship",
+    "title": "TriFind.com"
+   },
+   {
+    "url": "https://www.yahoo.com/news/ironman-triathlon-returns-kona-2026-030945200.html",
+    "title": "Ironman Triathlon returns to Kona in 2026, men’s and women’s races combined"
+   },
+   {
+    "url": "https://www.pressreader.com/canada/triathlon-magazine-canada/20220901/282179359863740",
+    "title": "2 DAYS OF KONA BACK FOR 2023"
+   },
+   {
+    "url": "https://www.pressreader.com/canada/triathlon-magazine-canada/20221115/281792813001857",
+    "title": "Breaking down the numbers"
+   },
+   {
+    "url": "https://www.ana.co.jp/en/jp/guide/prepare/information/us-esta/",
+    "title": "ESTA applications for entry into the USA|ANA"
+   },
+   {
+    "url": "https://www.usa.gov/visa-waiver-esta",
+    "title": "Visa Waiver Program and ESTA application"
+   },
+   {
+    "url": "https://www.officialesta.com/visa-waiver-program/esta-for-japanese-citizens.php",
+    "title": "ESTA for Japanese Citizens"
+   },
+   {
+    "url": "https://usestavisa.com/esta-for-japanese-citizens/",
+    "title": "ESTA for Japanese Citizens 2026 - Requirements & Guide"
+   },
+   {
+    "url": "https://visafortheunitedstates.com/visa-types/tourist-visa/us-visa-for-japanese-citizens/",
+    "title": "U.S. Visa for Japanese Citizens 2026: ESTA & Work Visas"
+   },
+   {
+    "url": "https://visabeat.com/visa/japan/united-states/tourist",
+    "title": "United States Visa for Japan Citizens 2026 - Requirements, Fees & Processing"
+   },
+   {
+    "url": "https://medicalresearchtv.com/press-release/2024-08-12/9988/visa-information-for-us-visa-application-requirements-for-japanese-portuguese-mexican-citizens",
+    "title": "Visa Information For US Visa Application Requirements For Japanese, Portuguese, Mexican Citizens"
+   },
+   {
+    "url": "https://www.official-esta.com/visa-waiver-program/esta-for-japanese-citizens",
+    "title": "ESTA for Japanese Citizens"
+   },
+   {
+    "url": "https://usaestaonline.com/pages/japan",
+    "title": "ESTA Online Form for Citizens of Japan - Apply for ESTA Online"
+   },
+   {
+    "url": "https://www.expedia.com/lp/flights/nrt/koa/tokyo-to-kailua-kona",
+    "title": "Tokyo to Kailua-Kona cheap flights from $673 (NRT to KOA) - Expedia"
+   },
+   {
+    "url": "https://www.expedia.com/lp/flights/hnd/koa/tokyo-to-kailua-kona",
+    "title": "Tokyo to Kailua-Kona cheap flights from $448 (HND to KOA) - Expedia"
+   },
+   {
+    "url": "https://www.skyscanner.com/routes/hnd/koa/tokyo-haneda-to-kona.html",
+    "title": "$450 Flights from Tokyo (HND) to Kailua-Kona (KOA)"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Tokyo-Haneda-HND/Kona-Intl-KOA",
+    "title": "$415 CHEAP FLIGHTS from Tokyo Haneda to Kailua-Kona (HND - KOA)"
+   },
+   {
+    "url": "https://www.google.com/travel/flights/flights-from-tokyo-to-kailua-kona.html?gl=US&hl=en-US",
+    "title": "Find Cheap Flights from Tokyo to Kailua-Kona (TYO - KOA) - Google Flights"
+   },
+   {
+    "url": "https://www.rome2rio.com/s/Tokyo/Kailua-Kona",
+    "title": "Tokyo to Kailua-Kona - 4 ways to travel via train, plane, and car"
+   },
+   {
+    "url": "https://www.rome2rio.com/s/Japan/Kailua-Kona",
+    "title": "Japan to Kailua-Kona - 6 ways to travel via train, plane ..."
+   },
+   {
+    "url": "https://www.skyscanner.net/routes/tyoa/koa/tokyo-to-kona.html",
+    "title": "Cheap Flights from Tokyo (TYOA) to Kona (KOA)"
+   },
+   {
+    "url": "https://www.flightconnections.com/flights-from-hnd-to-koa",
+    "title": "Flights from Tokyo to Kailua-Kona: HND to KOA Flights + Flight Schedules"
+   },
+   {
+    "url": "https://www.orucase.com/blogs/airline-guides/flying-with-a-bike-on-hawaiian-airlines",
+    "title": "Flying with a Bike on Hawaiian Airlines"
+   },
+   {
+    "url": "https://sportfactoryproshop.com/blog/fly-with-co2-cartridges",
+    "title": "Cyclists: Fly with CO2 Cartridges Without Confiscation on U.S. Flights - The Sport Factory"
+   },
+   {
+    "url": "https://caniflywiththis.com/item/co2-cartridges",
+    "title": "Can I bring co2 cartridges on a plane? — Carry-on Rules"
+   },
+   {
+    "url": "https://canicarryit.com/can-i-bring/co2-cartridges/",
+    "title": "Can You Bring CO₂ Cartridges on a Plane? TSA Rules (2026)"
+   },
+   {
+    "url": "https://checkin-carryon.com/can-co2-cartridges-fly-in-checked-luggage/",
+    "title": "Can CO₂ Cartridges Fly In Checked Luggage?"
+   },
+   {
+    "url": "https://www.cleverjourney.com/sports-and-outdoor-gear-on-planes/#skateboards",
+    "title": "Sports And Outdoor Gear On A Plane: 24 Items TSA Allows (and The 4 Rules)"
+   },
+   {
+    "url": "https://www.nationaltraveller.com/can-sodastream-cylinders-be-in-luggage/",
+    "title": "Can SodaStream Cylinders Be In Luggage"
+   },
+   {
+    "url": "https://psawear.com/flying-with-sports-gear-tsa-rules-for-bikes-bats-and-co2-cartridges/",
+    "title": "Flying With Gear: TSA Rules for Bikes & Bats"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Air_travel_with_firearms_and_ammunition",
+    "title": "Air travel with firearms and ammunition"
+   },
+   {
+    "url": "https://travelgoeat.com/can-i-bring-co2-cartridges-on-a-plane/",
+    "title": "Can I Bring CO2 Cartridges On A Plane?"
+   },
+   {
+    "url": "https://clearitusa.com/importing-fitness-supplements-into-the-us/",
+    "title": "Importing Fitness Supplements into the U.S.: Duties and Compliance"
+   },
+   {
+    "url": "https://borderbuddy.com/usa-imports/supplements",
+    "title": "How to Import Supplements to the USA"
+   },
+   {
+    "url": "https://carrysizer.com/guides/can-you-bring-supplements-on-a-plane/",
+    "title": "Can You Bring Supplements on a Plane? Yes, Easily — CarrySizer"
+   },
+   {
+    "url": "https://goodsacrossborders.com/items/protein-powder",
+    "title": "Protein Powder — Customs Rules — Goods Across Borders"
+   },
+   {
+    "url": "https://carrysizer.com/guides/can-you-bring-protein-powder-on-a-plane/",
+    "title": "Can You Bring Protein Powder on a Plane? Yes — CarrySizer"
+   },
+   {
+    "url": "https://wellnd.com/can-i-bring-supplements-to-the-usa-the-ultimate-travelers-guide",
+    "title": "Can I Bring Supplements to the USA? Your 2025 Guide"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-uk-to-usa",
+    "title": "Protein powder United Kingdom to United States — security, baggage and customs rules"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Chemins",
+    "title": "Chemins"
+   },
+   {
+    "url": "https://carrysizer.com/guides/carry-on-supplements-guide/",
+    "title": "Flying With Vitamins, Supplements & Protein Powder: Full Guide — CarrySizer"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/CytoSport",
+    "title": "CytoSport"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN World Championship",
+   "generatedAt": "2026-12-21T19:55:36.012Z",
+   "raceMeta": {
+    "raceDate": "2027-10-09",
+    "raceDateSource": "https://www.ironman.com/races/im-world-championship-kona",
+    "venue": "Kailua-Kona, Hawaii, USA",
+    "registrationStatus": "unknown",
+    "raceWebsite": "https://www.ironman.com/races/im-world-championship-kona"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・米国入国にはESTA（電子渡航認証）が必要。日本旅券保持者はビザ免除プログラム対象で、観光・商用で90日以内ならビザ不要（ESTA承認が前提）。\n・ICチップ付きのe-パスポートが必須。ESTAの有効期間は2年、またはパスポートの期限まで。\n・米国政府は出発の72時間以上前の申請を強く推奨。承認がないと搭乗手続きができないため、出発前に承認を確認。\n・手数料は$21（情報源により表記が異なる）。米国を経由する乗り継ぎでもESTAが必要。\n**大会の参加条件**\n・出場資格：IRONMAN各大会で出場枠を獲得済みかを確認し、大会登録の期限は公式サイトで早めに確認（期限は確認できていない）。",
+     "sources": [
+      "https://www.usa.gov/visa-waiver-esta",
+      "https://www.ana.co.jp/en/jp/guide/prepare/information/us-esta/",
+      "https://visabeat.com/visa/japan/united-states/tourist",
+      "https://www.ironman.com/races/im-world-championship-kona"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京（HND/NRT）からコナ（KOA）への直行便はなく、ホノルル等での乗り継ぎが前提。HND発の全行程で約12時間44分が目安。\n・HND〜KOAの運航はAlaska、Delta、ANAなどの情報があるが、会社により記載が異なるため予約時に要確認。\n・運賃は検索サイトごとに差が大きく、往復で$933〜$1,254程度の表示が見られる（時期により変動）。\n・バイク：Hawaiian Airlinesは規定内（115インチ/292cm・70lb/32kg以内）なら通常の受託手荷物料金で運べる例がある。超過は別料金のため公式で要確認。\n・乗り継ぎ便すべてで規定が異なる可能性があるため、全区間の航空会社に確認する。\n・空港から宿・会場までの移動時間と料金は確認できていない。",
+     "sources": [
+      "https://www.rome2rio.com/s/Tokyo/Kailua-Kona",
+      "https://www.expedia.com/lp/flights/hnd/koa/tokyo-to-kailua-kona",
+      "https://www.flightconnections.com/flights-from-hnd-to-koa",
+      "https://www.orucase.com/blogs/airline-guides/flying-with-a-bike-on-hawaiian-airlines"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・大会の次回開催日は2027年10月9日（公式サイトで確認、2026-12-18時点）。\n・会場の住所は75-5660 Palani Road, Kailua-Kona（第三者の掲載情報。公式で要確認）。\n・大会向けの旅行パッケージには宿泊・送迎・バイクメカニックを含むものがある（第三者提供、2027年大会向け）。\n・宿泊エリア、キッチン付き部屋、荷物保管サービスは確認できていない。予約前に宿へ直接確認が必要。\n・スタート地点・会場への徒歩/車での移動時間は確認できていない。レース朝の移動計画は前日までに確定させる。",
+     "sources": [
+      "https://www.ironman.com/races/im-world-championship-kona",
+      "https://www.trifind.com/re_795142/2027IRONMANWorldChampionship",
+      "https://gowithest.com/event/2027-ironman-world-championship/"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング向けのレストラン、米・パスタ系の店舗は今回の検索で確認できていない。\n・バナナやエネルギーゼリーが買えるコンビニ・スーパー名は確認できていない。\n・食中毒リスクの高い食品も確認できていない。生魚や生もの、屋台の食事は慎重に判断する。\n・対策案：慣れたエネルギージェル・補食は日本から必要量を持参し、機内持ち込みの扱いを航空会社に確認する。\n・レース前日の食事は、宿のキッチンの有無で組み立てが変わるため、宿泊先の可否を先に確認する。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・大会公式の目安は最高31℃・最低24℃（公式サイトで確認、2026-12-18時点）。\n・水温の目安は平均26℃（同）。スイムは温水に近い環境で、体温上昇に注意する。\n・湿度と降水傾向は今回の検索で確認できていない。\n・日中の高温が主な負荷となるため、熱中症対策（発汗量の把握、電解質補給）を前日から計画する。具体的な量は公式で要確認。\n・夜間も24℃と高めのため、低体温より熱中症が主なリスクと考えられる（推測、公式で要確認）。\n・現地アスリートのアクセサリーや補給戦略は確認できていない。",
+     "sources": [
+      "https://www.ironman.com/races/im-world-championship-kona"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・Hawaiian Airlinesのバイク規定：規定内なら通常の受託手荷物扱い、超過は別料金。他社の料金は確認できていない。\n・ウェットスーツ・ヘルメットの機内持ち込み可否は今回確認できていない。航空会社に要確認。\n・CO2カートリッジ：米国のTSAは、中身入りのCO2を機内持ち込み・預け入れとも原則禁止。例外はライフベストに装着した2本と予備2本で、航空会社の承認が要る場合がある。\n・往路・復路・乗り継ぎのすべてで航空会社に確認し、「預ければ運べる」とは判断しない。\n・代わりに携帯ポンプを用意するか、現地購入を前提にする。現地のバイクメカニック・CO2・チューブの入手先は確認できていない。",
+     "sources": [
+      "https://www.orucase.com/blogs/airline-guides/flying-with-a-bike-on-hawaiian-airlines",
+      "https://www.cleverjourney.com/sports-and-outdoor-gear-on-planes/#skateboards",
+      "https://sportfactoryproshop.com/blog/fly-with-co2-cartridges",
+      "https://travelgoeat.com/can-i-bring-co2-cartridges-on-a-plane/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・現地通貨は米ドル（米国）。為替レートは直前に銀行・送金サービスで確認する。\n・スポーツ用品店やレース受付でのカード利用可否は確認できていない。\n・市場・屋台・交通機関で現金が必要な場面も今回は確認できていない。\n・対策案：少額の現金（ドル）を用意し、カードが使えない場面に備える。\n・海外キャッシュカードや送金サービスの手数料は利用先で異なるため、事前に各社の条件を確認する。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・粉末プロテインは、TSAの規定では機内持ち込み・預け入れとも可。ただし12oz（約350ml）超の容器は追加のX線検査の対象になることがある。\n・米国入国時は食品・サプリを申告対象として扱い、税関申告書で申告する。大量の持ち込みは商用扱いで関税の対象になる可能性がある。\n・クレアチン等の白い粉末は追加検査を受けることがある。原本ラベル付きで持参する。\n・CO2カートリッジは機材欄を参照。\n・気温31℃・水温26℃の暑熱環境。前夜・早朝の練習走行は、日没後の照明、交通量、暑さ対策を公式情報で確認する。\n・治安エリア情報、薬品（医薬品）の規制は今回確認できていない。",
+     "sources": [
+      "https://carrysizer.com/guides/can-you-bring-protein-powder-on-a-plane/",
+      "https://wellnd.com/can-i-bring-supplements-to-the-usa-the-ultimate-travelers-guide",
+      "https://www.ironman.com/races/im-world-championship-kona"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・以下は一般的に使われる主要アプリ。配車・決済の対応エリアは地域により異なるため、Kona での利用可否を事前に確認する。\n・レース運営の公式アプリの有無は今回確認できていない（公式で要確認）。\n・Stravaは練習記録の共有とセグメント比較に使える。ハワイのセグメント有無は未確認。\n・オフラインの地図を事前に保存しておくと、電波の弱い場所で役立つ。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Uber",
+       "purpose": "配車（対応エリア要確認）",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "練習記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "翻訳・音声翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Wise",
+       "purpose": "海外送金・外貨決済",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN World Championship",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-world-championship-kona",
+    "name": "IRONMAN World Championship",
+    "nameJa": "アイアンマン世界選手権",
+    "otherNames": [
+     "IMWC"
+    ],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "USA",
+     "city": "Kona, Hawaii",
+     "cityJa": "ハワイ島コナ"
+    },
+    "usualMonth": 10,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN World Championship",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-world-championship-kona"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-10-09",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Kona, Hawaii, USA",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "参加方法：資格制",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは起伏あり、ランは起伏あり",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高31℃・最低24℃",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均26℃",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "text": "IRONMANの各大会で出場枠を獲得した選手だけが出場できる",
+      "source": "https://www.ironman.com/races/im-world-championship-kona",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "trust": "unknown",
+      "text": ""
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-world-championship-kona",
+     "https://www.ironman.com/im-world-championship-kona"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-10-09",
+      "end": "2027-10-09",
+      "main": "2027-10-09"
+     },
+     "entry": {
+      "status": "unknown"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "italy-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "IRONMAN Italy Emilia-Romagna",
+   "sport": "triathlon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T19:56:33.277Z",
+  "raceContext": {
+   "id": "ironman-emilia-romagna",
+   "name": "IRONMAN Italy Emilia-Romagna",
+   "nameJa": "アイアンマン・イタリア",
+   "otherNames": [],
+   "series": [
+    "IRONMAN"
+   ],
+   "events": [
+    {
+     "name": "フルディスタンス",
+     "format": "フルディスタンス",
+     "distanceKm": 226
+    }
+   ],
+   "place": {
+    "country": "Italy",
+    "city": "Cervia",
+    "cityJa": "チェルビア"
+   },
+   "usualMonth": 9,
+   "edition": {
+    "year": 2027,
+    "name": "IRONMAN Italy Emilia-Romagna",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.ironman.com/races/im-emilia-romagna",
+     "entry": "https://www.ironman.com/races/im-emilia-romagna/register"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-09-18",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Cervia, Italy",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "売り切れ、参加方法：先着",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "course",
+     "label": "コースの特徴",
+     "text": "スイムは海、バイクは平坦、ランは平坦",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "climate",
+     "label": "開催時期の気温",
+     "text": "公式の目安は最高24℃・最低15℃",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "waterTemp",
+     "label": "水温",
+     "text": "公式の目安は平均22℃",
+     "source": "https://www.ironman.com/races/im-emilia-romagna",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "licence",
+     "label": "競技ライセンス",
+     "text": "全選手に必要。各国のトライアスロン連盟の年間ライセンスか、イタリア連盟（FITRI）の1日ライセンス。案内されている規則の文書は2026年版",
+     "source": "https://www.ironman.com/races/im-emilia-romagna/register",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "trust": "unknown",
+     "text": ""
+    }
+   ],
+   "officialUrls": [
+    "https://www.ironman.com/races/im-emilia-romagna",
+    "https://www.ironman.com/races/im-emilia-romagna/register",
+    "https://www.ironman.com/im-emilia-romagna"
+   ],
+   "officialHosts": [
+    "ironman.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-09-18",
+     "end": "2027-09-18",
+     "main": "2027-09-18"
+    },
+    "entry": {
+     "status": "closed"
+    }
+   }
+  },
+  "seconds": 82.942,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 4521,
+   "cacheWriteTokens": 46282,
+   "cacheReadTokens": 6560,
+   "outputTokens": 17154,
+   "searches": 5,
+   "usd": 0.06487995
+  },
+  "searches": [
+   "IRONMAN Italy Emilia-Romagna 2027 registration",
+   "ETIAS launch date Japanese passport Italy",
+   "Italy customs protein supplements travelers EU rules",
+   "Japan airlines bicycle shipping fee international flight",
+   "CO2 cartridge airline rules bicycle carry-on",
+   "Bologna airport Cervia transfer train bus"
+  ],
+  "results": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Ironman_70.3",
+    "title": "Ironman 70.3"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Emilia_Romagna_motorcycle_Grand_Prix",
+    "title": "Emilia Romagna motorcycle Grand Prix"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2026_Italian_GT_Championship",
+    "title": "2026 Italian GT Championship"
+   },
+   {
+    "url": "https://worldracecalendar.com/event/ironman-italy-emilia-romagna/",
+    "title": "IRONMAN Italy Emilia Romagna"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2023_TCR_Italy_Touring_Car_Championship",
+    "title": "2023 TCR Italy Touring Car Championship"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/2011_Ironman_70.3_World_Championship",
+    "title": "2011 Ironman 70.3 World Championship"
+   },
+   {
+    "url": "https://cannockchasedc.gov.uk/node/4866",
+    "title": "IRONMAN® 70.3® STAFFORDSHIRE TO WELCOME BIGGEST FIELD IN EVENT’S SEVEN YEAR HISTORY"
+   },
+   {
+    "url": "https://www.komoot.com/highlight/5334089",
+    "title": "www.komoot.com"
+   },
+   {
+    "url": "https://www.bolton.gov.uk/news/article/1292/registration-set-to-open-for-night-run-and-the-biggest-ever-ironkids",
+    "title": "Published: Thursday, 28th Oct 2021"
+   },
+   {
+    "url": "https://cibtvisas.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://visacentral.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://www.travisa.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://abriggs.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/European_Travel_Information_and_Authorisation_System",
+    "title": "European Travel Information and Authorisation System"
+   },
+   {
+    "url": "https://europevisacheck.com/check/japan/",
+    "title": "Do Japanese Need a Visa or ETIAS for Europe? 2026 Guide"
+   },
+   {
+    "url": "https://canivisit.com/from/jp/to/it/",
+    "title": "Japan to Italy visa requirements - canivisit.com"
+   },
+   {
+    "url": "https://europevisacheck.com/do-i-need-visa/japan/italy",
+    "title": "Do Japanese need a visa for Italy? (2026)"
+   },
+   {
+    "url": "https://etias.guide/nationalities/etias-for-citizens-of-japan/",
+    "title": "ETIAS for Japanese citizens: what changes for trips to Europe"
+   },
+   {
+    "url": "https://schengentraveler.com/etias-japanese/",
+    "title": "ETIAS for Japanese Citizens 2026"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-italy-to-germany",
+    "title": "Protein powder Italy to Germany — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-italy-to-france",
+    "title": "Protein powder Italy to France — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-germany-to-italy",
+    "title": "Protein powder Germany to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-shake-from-italy-to-france",
+    "title": "Protein shake Italy to France — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/supplements-from-germany-to-italy",
+    "title": "Vitamins & supplements Germany to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-shake-from-france-to-italy",
+    "title": "Protein shake France to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-usa-to-italy",
+    "title": "Protein powder United States to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-shake-from-uk-to-italy",
+    "title": "Protein shake United Kingdom to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-shake-from-usa-to-italy",
+    "title": "Protein shake United States to Italy — security, baggage and customs rules"
+   },
+   {
+    "url": "https://www.xjd.com/t-japan-airlines-bike-policy/",
+    "title": "japan airlines bike policy - XJD"
+   },
+   {
+    "url": "https://www.xjd.com/t-taking-bike-on-japan-airline/",
+    "title": "taking bike on japan airline - XJD"
+   },
+   {
+    "url": "https://www.orucase.com/blogs/news/the-ultimate-guide-to-bicycle-airline-fees",
+    "title": "The Ultimate Guide to Bicycle Airline Fees"
+   },
+   {
+    "url": "https://www.ride25.com/cycling-blog/flying-with-a-bike-the-ultimate-guide/",
+    "title": "Flying With a Bike - Ride25"
+   },
+   {
+    "url": "https://www.triathlonintokyo.org/flying-with-bikes",
+    "title": "Triathlon in Tokyo - Flying with Bikes"
+   },
+   {
+    "url": "https://dropeverythingandcycle.wordpress.com/2015/11/27/flying-with-a-bicycle-japan-airlines-jal/",
+    "title": "Flying with a bicycle: Japan Airlines (JAL)"
+   },
+   {
+    "url": "https://www.ebay.com/itm/224948805655",
+    "title": "www.ebay.com"
+   },
+   {
+    "url": "https://ebay.com/itm/205394590654",
+    "title": "ebay.com"
+   },
+   {
+    "url": "https://www.travelocity.com/Japan-Airlines-Flights.cJL.Travel-Guide-Airlines",
+    "title": "Cheap Japan Airlines Tickets from $540"
+   },
+   {
+    "url": "https://www.cleverjourney.com/sports-and-outdoor-gear-on-planes/#folding-chairs",
+    "title": "Sports And Outdoor Gear On A Plane: 24 Items TSA Allows (and The 4 Rules)"
+   },
+   {
+    "url": "https://sportfactoryproshop.com/blog/fly-with-co2-cartridges",
+    "title": "Cyclists: Fly with CO2 Cartridges Without Confiscation on U.S. Flights - The Sport Factory"
+   },
+   {
+    "url": "https://carrysizer.com/guides/can-you-bring-a-bike-on-a-plane/",
+    "title": "Can You Bring a Bike on a Plane? (2026 Airline Rules) — CarrySizer"
+   },
+   {
+    "url": "https://carryonsizes.com/can-i-bring/bike/",
+    "title": "Can I Bring a Bike on a Plane? TSA and Airline Rules"
+   },
+   {
+    "url": "https://deeparrival.com/airlines/can-you-bring-a-bicycle-pump-on-a-plane/",
+    "title": "Can You Bring a Bicycle Pump on a Plane? TSA Rules 2026"
+   },
+   {
+    "url": "https://psawear.com/flying-with-sports-gear-tsa-rules-for-bikes-bats-and-co2-cartridges/",
+    "title": "Flying With Gear: TSA Rules for Bikes & Bats"
+   },
+   {
+    "url": "https://canicarryit.com/can-i-bring/co2-cartridges/",
+    "title": "Can You Bring CO₂ Cartridges on a Plane? TSA Rules (2026)"
+   },
+   {
+    "url": "https://blardiblah.com/can-you-bring-co2-cartridges-plane/",
+    "title": "Can You Bring Co2 Cartridges Plane"
+   },
+   {
+    "url": "https://www.rotasswhip.com/can-you-fly-with-co2-cartridges",
+    "title": "Can You Fly With CO2 Cartridges? Here's the Honest Answer (2026) - Rotass"
+   }
+  ],
+  "briefing": {
+   "raceName": "IRONMAN Italy Emilia-Romagna",
+   "generatedAt": "2026-12-21T19:56:33.277Z",
+   "raceMeta": {
+    "raceDate": "2027-09-18",
+    "raceDateSource": "https://www.ironman.com/races/im-emilia-romagna",
+    "venue": "Cervia, Emilia-Romagna, Italy",
+    "registrationStatus": "closed",
+    "raceWebsite": "https://www.ironman.com/races/im-emilia-romagna"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本旅券はシェンゲン圏で180日間のうち最長90日まで、ビザ不要で滞在できる（Japanese passport holders can stay up to 90 days in any 180-day period）。スポーツ大会目的の短期滞在も同じ扱いとされる（sporting events，90日以内）。\n・ETIAS（事前渡航認証）は、2026年11月時点の確認で未運用、開始日も未発表。第三者サイトでは2026年第4四半期の予定とする情報もあるが、2027年になるとの見方もあり、食い違いがある。最新は公式で要確認。\n・アスリート注目：プロテイン粉末・サプリは大量や粉末の場合に税関で中身確認を受ける可能性がある（推測）。日本からの入国はEU域内移動と別扱いのため、イタリア税関の公式案内で要確認。\n・医薬品は英文の処方箋と用量証明を携帯（推測）。\n**大会の参加条件**\n・競技ライセンス：全選手に必要。出発前に、各国連盟の年間ライセンスか、イタリア連盟（FITRI）の1日ライセンスのどちらにするか決め、大会登録の締切前に手続きを終える（公式サイトで確認（2026-12-18時点））。",
+     "sources": [
+      "https://etias.guide/nationalities/etias-for-citizens-of-japan/",
+      "https://canivisit.com/from/jp/to/it/",
+      "https://europevisacheck.com/check/japan/",
+      "https://schengentraveler.com/etias-japanese/",
+      "https://www.ironman.com/races/im-emilia-romagna/register"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京発の直行便は一般的でなく、欧州の主要空港での乗り継ぎになると推測される。所要は乗り継ぎ込みで半日以上を見込む（推測・航空会社で要確認）。最寄りはボローニャ空港（推測）。\n・バイク輸送：JALは縦横高さ合計203cm・23kg以内なら標準の手荷物扱いとする古い案内があり、大型ケースは1フライト20,000円とされている。現行料金は公式で要確認。\n・ケース選び：ソフトケースや輪行袋は破損リスクに注意し、ハードケースは重量と3辺合計の超過に注意（推測）。\n・乗り継ぎ：国内線から国際線への接続は時間に余裕を持つ（推測）。到着後はボローニャから会場のあるチェルビアへ鉄道かバスで移動する想定（推測・所要時間は公式・交通会社で要確認）。\n・大会前日の移動は、バイク組み立て後の試走時間を含めて逆算する。",
+     "sources": [
+      "https://www.triathlonintokyo.org/flying-with-bikes"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・レースは2026-12-18時点でエントリーが売り切れ（公式サイトで確認）。出場が確定するまで宿・航空券の高額な先払いは避け、キャンセル条件を確認する。\n・会場エリアはチェルビア中心部とミラノ・マリッティマ周辺が候補（推測）。スイムのスタートやT1・T2の位置は公式のコース情報で要確認。\n・キッチン付き：短期滞在向けのアパートメント型は自炊できる物件が多い（推測）。ホテルは冷蔵庫・電子レンジの有無を予約前に確認する。\n・荷物保管：レース当日のバッグ預けは大会の案内に従う。ホテルのチェックアウト後の荷物預かりを予約時に確認する（推測）。\n・前夜は移動を減らし、バイクの組み立てと整備を宿の近くで済ませる。",
+     "sources": [
+      "https://www.ironman.com/races/im-emilia-romagna"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・カーボローディング候補：パスタ（トマト系・ラグー系）、リゾット、ピアディーナなど、米と小麦の主食が現地で手に入りやすい（推測）。\n・スーパー：Coop、Conadなど大手チェーンでパスタ・米・バナナ・ジャムを買える（推測・店舗の所在は要確認）。\n・エネルギージェルは現地のスポーツ店では見つからない可能性があるため、必要量を日本から持参する（推測）。\n・食中毒リスク：沿岸のため生の魚介、未殺菌の生乳製品は避ける（推測）。\n・レース前夜は脂質の多い料理と飲酒量を控え、消化の良い炭水化物を優先する（推測）。",
+     "sources": []
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・公式の目安は、開催時期の最高24℃・最低15℃、水温は平均22℃（公式サイトで確認（2026-12-18時点））。\n・第三者カレンダーでは平均気温21.8℃と表示されている。\n・熱中症：日中は目安より暑くなる日もあるため、補給と冷却を暑熱環境前提で計画する（推測）。\n・低体温：早朝スタートのスイムや下り区間の冷えは、薄手の防風ジャケットで対策する（推測）。\n・沿岸のため湿度が高めになりやすい（推測）。\n・水温22℃でのウェットスーツ使用可否は規則で決まるため、公式で要確認。",
+     "sources": [
+      "https://www.ironman.com/races/im-emilia-romagna",
+      "https://worldracecalendar.com/event/ironman-italy-emilia-romagna/"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・JALの大型バイクケースは1フライト20,000円とされる古い案内がある（）。現行料金は公式で要確認。ANAなど他社の金額は確認できていない。目安は1区間1〜2万円台（推測）。\n・CO2カートリッジ：米国TSAは充填済みのガスカートリッジを機内・預け入れとも原則禁止している。国・航空会社・便で扱いが違うため、往路・復路・乗り継ぎのすべてで航空会社に確認する。航空会社が独自の制限を上乗せすることもある。\n・代替：手動の携帯ポンプは米国基準では機内・預け入れとも制限がない。チューブ・パッチ・タイヤレバーも携行する。\n・現地購入：会場周辺のバイクショップは確認できていない。大会前の組み立て・整備の予約可否も公式で要確認。\n・ウェットスーツ・ヘルメットの機内持ち込み可否は航空会社で要確認。",
+     "sources": [
+      "https://www.triathlonintokyo.org/flying-with-bikes",
+      "https://psawear.com/flying-with-sports-gear-tsa-rules-for-bikes-bats-and-co2-cartridges/",
+      "https://deeparrival.com/airlines/can-you-bring-a-bicycle-pump-on-a-plane/"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はユーロ（EUR）。為替レートは変動するため、出発前に銀行や公式の換算サービスで確認する（推測・要確認）。\n・カード：都市部のホテルやレストランではVisa・Mastercardが使える（推測）。小さなバールや屋台では現金のみのことがある（推測）。\n・現金が必要な場面：市場、小規模な店、一部の交通券売機（推測）。\n・スポーツ用品店やレース受付でのカード利用可否は、大会の公式案内で要確認。\n・海外事務手数料の少ないカードを1枚、予備に別のカードを1枚持つ（推測）。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・持ち込み：CBD含有品や大麻由来製品はイタリアで規制が厳しく、持ち込みはトラブルになる可能性がある（推測）。公式で要確認。\n・注射器：医療目的なら医師の診断書と英文の説明書を携帯する（推測）。\n・競技用サプリは成分表示でドーピング禁止物質の有無を確認する（推測）。\n・治安：観光地のため比較的穏やかと推測されるが、人混みでの置き引きとバイクの盗難には注意（推測）。\n・前夜・早朝の練習：海沿いの自転車道は平坦だが、早朝は車両の交通量と路面の濡れに注意。暗い時間帯は反射材とライトを使う（推測）。大会前の試走や公式練習の可否は公式で要確認。",
+     "sources": []
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・大会公式アプリ：IRONMAN Appは選手情報や追跡に使われる想定だが、大会で必須とされるかは公式で要確認。\n・Strava：練習の記録とセグメント比較に使う。現地の練習仲間との共有にも便利。\n・Google Maps：オフライン地図をダウンロードしておく。\n・Google翻訳：メニューや会話の翻訳に使う。\n・FreeNow：タクシー配車に使う。対応地域は要確認。\n・Trenitalia：鉄道の時刻確認と予約に使う（ボローニャ・ラヴェンナ方面の移動）。",
+     "sources": [],
+     "items": [
+      {
+       "name": "IRONMAN App",
+       "purpose": "大会情報・選手追跡",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "練習記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google Maps",
+       "purpose": "経路検索・オフライン地図",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Google翻訳",
+       "purpose": "会話・メニュー翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "FreeNow",
+       "purpose": "タクシー配車",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Trenitalia",
+       "purpose": "列車の時刻確認・予約",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "IRONMAN Italy Emilia-Romagna",
+    "sport": "triathlon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "ironman-emilia-romagna",
+    "name": "IRONMAN Italy Emilia-Romagna",
+    "nameJa": "アイアンマン・イタリア",
+    "otherNames": [],
+    "series": [
+     "IRONMAN"
+    ],
+    "events": [
+     {
+      "name": "フルディスタンス",
+      "format": "フルディスタンス",
+      "distanceKm": 226
+     }
+    ],
+    "place": {
+     "country": "Italy",
+     "city": "Cervia",
+     "cityJa": "チェルビア"
+    },
+    "usualMonth": 9,
+    "edition": {
+     "year": 2027,
+     "name": "IRONMAN Italy Emilia-Romagna",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.ironman.com/races/im-emilia-romagna",
+      "entry": "https://www.ironman.com/races/im-emilia-romagna/register"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-09-18",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-03-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Cervia, Italy",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-12-18",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "売り切れ、参加方法：先着",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "course",
+      "label": "コースの特徴",
+      "text": "スイムは海、バイクは平坦、ランは平坦",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "climate",
+      "label": "開催時期の気温",
+      "text": "公式の目安は最高24℃・最低15℃",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "waterTemp",
+      "label": "水温",
+      "text": "公式の目安は平均22℃",
+      "source": "https://www.ironman.com/races/im-emilia-romagna",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "licence",
+      "label": "競技ライセンス",
+      "text": "全選手に必要。各国のトライアスロン連盟の年間ライセンスか、イタリア連盟（FITRI）の1日ライセンス。案内されている規則の文書は2026年版",
+      "source": "https://www.ironman.com/races/im-emilia-romagna/register",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-06-16",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "trust": "unknown",
+      "text": ""
+     }
+    ],
+    "officialUrls": [
+     "https://www.ironman.com/races/im-emilia-romagna",
+     "https://www.ironman.com/races/im-emilia-romagna/register",
+     "https://www.ironman.com/im-emilia-romagna"
+    ],
+    "officialHosts": [
+     "ironman.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-09-18",
+      "end": "2027-09-18",
+      "main": "2027-09-18"
+     },
+     "entry": {
+      "status": "closed"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "berlin-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "Berlin Marathon",
+   "sport": "marathon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T19:57:56.229Z",
+  "raceContext": {
+   "id": "berlin-marathon",
+   "name": "Berlin Marathon",
+   "nameJa": "ベルリンマラソン",
+   "otherNames": [
+    "BMW Berlin Marathon"
+   ],
+   "series": [
+    "Abbott World Marathon Majors"
+   ],
+   "events": [
+    {
+     "name": "フルマラソン",
+     "format": "フルマラソン",
+     "distanceKm": 42.195
+    }
+   ],
+   "place": {
+    "country": "Germany",
+    "city": "Berlin",
+    "cityJa": "ベルリン"
+   },
+   "usualMonth": 9,
+   "edition": {
+    "year": 2027,
+    "name": "GENERALI BERLIN-MARATHON",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.generali-berlin-marathon.com/en/"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-09-26",
+     "source": "https://www.generali-berlin-marathon.com/en/",
+     "checkedOn": "2026-12-21",
+     "trust": "confirmed",
+     "validThrough": "2027-03-21",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Berlin, Germany",
+     "source": "https://www.generali-berlin-marathon.com/en/",
+     "checkedOn": "2026-12-21",
+     "trust": "confirmed",
+     "validThrough": "2027-12-21",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "締切、参加方法：抽選。抽選は終了。チャリティ枠と旅行会社の枠の案内あり",
+     "source": "https://www.generali-berlin-marathon.com/en/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "trust": "unknown",
+     "text": ""
+    }
+   ],
+   "officialUrls": [
+    "https://www.generali-berlin-marathon.com/en/",
+    "https://www.generali-berlin-marathon.com/"
+   ],
+   "officialHosts": [
+    "generali-berlin-marathon.com",
+    "worldmarathonmajors.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-09-26",
+     "end": "2027-09-26",
+     "main": "2027-09-26"
+    },
+    "entry": {
+     "status": "closed"
+    }
+   }
+  },
+  "seconds": 63.374,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 3917,
+   "cacheWriteTokens": 47665,
+   "cacheReadTokens": 6560,
+   "outputTokens": 14039,
+   "searches": 5,
+   "usd": 0.063434925
+  },
+  "searches": [
+   "ETIAS launch date Japan visa-free Schengen 2026",
+   "Germany customs import protein supplements travelers rules",
+   "Tokyo Berlin nonstop flights Japan Airlines ANA duration",
+   "Berlin Marathon 2027 generali expo pasta party",
+   "Berlin September weather average temperature humidity",
+   "Berlin cashless cards accepted euro transit BVG Tickets app"
+  ],
+  "results": [
+   {
+    "url": "https://cibtvisas.com/etias-for-japanese",
+    "title": "ETIAS for Japanese Citizens: Europe Travel Rules"
+   },
+   {
+    "url": "https://navan.com/blog/when-does-etias-go-into-effect",
+    "title": "When does ETIAS go into effect? 2026 timeline guide - Navan"
+   },
+   {
+    "url": "https://europevisacheck.com/check/japan/",
+    "title": "Do Japanese Need a Visa or ETIAS for Europe? 2026 Guide"
+   },
+   {
+    "url": "https://schengenvisainfo.com/news/etias-has-no-launch-date-after-years-of-delays/",
+    "title": "ETIAS Has No Launch Date After Years of Delays"
+   },
+   {
+    "url": "https://schengendoc.com/blog/etias-everything-you-need-to-know-2026",
+    "title": "ETIAS 2026: Fee, Start Date & Who Needs It (Full Guide)"
+   },
+   {
+    "url": "https://myflightoffers.com/travel-tips/etias-2026-what-travelers-need-to-know-before-flying-to-europe/",
+    "title": "ETIAS 2026: What Travelers Need to Know Before Flying to Europe"
+   },
+   {
+    "url": "https://schengentraveler.com/etias-japanese/",
+    "title": "ETIAS for Japanese Citizens 2026"
+   },
+   {
+    "url": "https://europe-visa.eu/blog/etias-for-japanese-citizens/",
+    "title": "ETIAS for Japanese Citizens 2026: Travel Guide"
+   },
+   {
+    "url": "https://www.visaverge.com/travelrequirements/etias-launch-for-schengen-area-delayed-to-late-2026-fee-set-at-20/",
+    "title": "ETIAS Delayed: Europe Travel Authorization Update for 2026"
+   },
+   {
+    "url": "https://schengentraveler.com/etias-launch-date/",
+    "title": "ETIAS Launch Date: Planned for Q2 2027, No Exact Date"
+   },
+   {
+    "url": "https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Food-and-feed/food-and-feed_node.html",
+    "title": "Customs online - Food and feed"
+   },
+   {
+    "url": "https://www.kaiserslauternamerican.com/strict-limitations-on-medications-imported-into-germany/",
+    "title": "Strict limitations on medications imported into Germany - Kaiserslautern American"
+   },
+   {
+    "url": "https://www.86fss.com/wp-content/uploads/2023/07/7.-USEUCOM-Notice-8704.01-R-Prohibited-Import-Items-12-Nov.pdf",
+    "title": "For a more comprehensive listing visit the German Zoll (Customs) Website at:"
+   },
+   {
+    "url": "https://bringonplane.com/items/protein-powder/country/germany/",
+    "title": "Can You Bring Protein Powder to Germany? [YES Carry-On] (2026 Customs Rules)"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-spain-to-germany",
+    "title": "Protein powder Spain to Germany — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-shake-from-spain-to-germany",
+    "title": "Protein shake Spain to Germany — security, baggage and customs rules"
+   },
+   {
+    "url": "https://liquidlimits.com/can-i-take/protein-powder-from-uk-to-germany",
+    "title": "Protein powder United Kingdom to Germany — security, baggage and customs rules"
+   },
+   {
+    "url": "https://scheunengut.de/en/blogs/ratgeber/transporting-food-supplements-correctly-while-travelling",
+    "title": "Food Supplements While Travelling: Transport & Customs"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Bundeszollverwaltung",
+    "title": "Bundeszollverwaltung"
+   },
+   {
+    "url": "https://www.rome2rio.com/s/Tokyo/Berlin",
+    "title": "Tokyo to Berlin - 7 ways to travel via train, and plane"
+   },
+   {
+    "url": "https://www.rome2rio.com/s/Japan/Berlin",
+    "title": "Japan to Berlin - 6 ways to travel via train, and plane"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Berlin-Brandenburg-BER/Tokyo-TYO",
+    "title": "$421 CHEAP FLIGHTS from Berlin to Tokyo (BER - TYO)"
+   },
+   {
+    "url": "https://flights.idealo.com/route/Berlin-BER/Tokyo-TYO/",
+    "title": "Flights Berlin - Tokyo"
+   },
+   {
+    "url": "https://www.flightconnections.com/flights-from-nrt-to-ber",
+    "title": "Flights from Tokyo to Berlin: NRT to BER Flights + Flight Schedules"
+   },
+   {
+    "url": "https://www.omio.com/flights/tokyo/berlin-qe5ss",
+    "title": "TOKYO to BERLIN flight from $880 (€721) with Air France (TYO to BER) - Omio"
+   },
+   {
+    "url": "https://www.farecompare.com/flights/Tokyo-TYO/Berlin-BER/market.html",
+    "title": "Cheap Flights from Tokyo to Berlin from $705"
+   },
+   {
+    "url": "https://www.happyfares.in/flights/tokyo-to-berlin-flight-ticket-price",
+    "title": "Tokyo to Berlin Flight Ticket Price — from ₹24,000"
+   },
+   {
+    "url": "https://www.flights-idealo.co.uk/route/Berlin-BER/Tokyo-TYO/",
+    "title": "Flights Berlin - Tokyo"
+   },
+   {
+    "url": "https://flight-time.org/flight/tokyo-5787-berlin-85",
+    "title": "Tokyo - Berlin flight time • flight duration calculator, distance, route"
+   },
+   {
+    "url": "https://marathontours.com/en-us/events/berlin-marathon-abbottwmm-package/",
+    "title": "GENERALI BERLIN-MARATHON 2027 AbbottWMM"
+   },
+   {
+    "url": "https://marathontours.com/en-us/events/berlin-half-marathon/",
+    "title": "Berlin Half Marathon 2027"
+   },
+   {
+    "url": "https://marathontours.com/en-au/events/berlin-marathon/",
+    "title": "GENERALI BERLIN-MARATHON 2027"
+   },
+   {
+    "url": "https://marathontours.com/en-au/events/berlin-half-marathon/",
+    "title": "Berlin Half Marathon 2027"
+   },
+   {
+    "url": "https://destiny2sport.wetravel.com/trips/pre-reg-berlin-half-marathon-2027-5-superior-package-eng-destiny2sport-9787047302",
+    "title": "GENERALI BERLIN HALF MARATHON 2027 - Superior Package (ENG)"
+   },
+   {
+    "url": "https://destiny2sport.wetravel.com/trips/pre-reg-generali-berlin-half-marathon-2027-paquete-superior-5-esp-destiny2sport-9324936821",
+    "title": "GENERALI BERLIN HALF MARATHON 2027 - Paquete Superior (ESP)"
+   },
+   {
+    "url": "https://athletesjourney.sg/run-tours/world-marathon-majors/generali-berlin-marathon",
+    "title": "GENERALI Berlin-Marathon - Athletes' Journey"
+   },
+   {
+    "url": "https://expeditiemarathon.nl/expeditie/berlijn/",
+    "title": "GENERALI BERLIN-MARATHON 2027 - Expeditie Marathon"
+   },
+   {
+    "url": "https://destiny2sport.com/en/bmw-berlin-marathon/",
+    "title": "GENERALI BERLIN-MARATHON - World Marathon Majors"
+   },
+   {
+    "url": "https://wanderlog.com/weather/9623/9/berlin-weather-in-september",
+    "title": "Berlin, Germany weather in September: average temperature & climate"
+   },
+   {
+    "url": "https://en.climate-data.org/europe/germany/berlin/berlin-2138/t/september-9/",
+    "title": "Weather Berlin in September 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/germany/berlin-weather-september",
+    "title": "September weather - Autumn 2026 - Berlin, Germany"
+   },
+   {
+    "url": "https://en.climate-data.org/north-america/united-states-of-america/ohio/berlin-135876/t/september-9/",
+    "title": "Weather Berlin in September 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/germany/berlin",
+    "title": "Berlin climate: seasons, when to go, monthly averages"
+   },
+   {
+    "url": "https://weather.now/de/berlin/weather-in-september",
+    "title": "Weather in Berlin in September"
+   },
+   {
+    "url": "https://avionero.co.uk/London_LON-Berlin_BER/weather/september",
+    "title": "Weather in Berlin in September"
+   },
+   {
+    "url": "https://nomadseason.com/weather/united-states/maryland/berlin-september.html",
+    "title": "September Weather in Berlin: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://nomadseason.com/weather/germany/berlin/berlin-september.html",
+    "title": "September Weather in Berlin: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://www.weathermonth.com/en/berlin-weather-in-september",
+    "title": "Berlin Weather in September"
+   }
+  ],
+  "briefing": {
+   "raceName": "Berlin Marathon",
+   "generatedAt": "2026-12-21T19:57:56.229Z",
+   "raceMeta": {
+    "raceDate": "2027-09-26",
+    "raceDateSource": "https://www.generali-berlin-marathon.com/en/",
+    "venue": "Berlin, Berlin, Germany",
+    "registrationStatus": "closed",
+    "raceWebsite": "https://www.generali-berlin-marathon.com/en/"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・日本旅券でシェンゲン圏に入る場合、90日（180日中）までビザなしで滞在できるとする情報が多い（公式で要確認）。\n・ETIAS（欧州渡航認証）は2026年12月時点で未稼働、発効日も未発表。2026年Q4目標は撤回され、2027年が有力との報道が多いが、Q4 2026と書く情報源もあり食い違う。\n・発効後は出発前のオンライン事前申請が必要になる見込み（費用€20、18〜70歳、公式で要確認）。\n・2027年9月の渡航前に、EU公式ポータルで発効状況を必ず確認する。\n・入国時は指紋・顔写真による生体登録があるため、空港では時間に余裕を持つ。",
+     "sources": [
+      "https://schengentraveler.com/etias-launch-date/",
+      "https://schengenvisainfo.com/news/etias-has-no-launch-date-after-years-of-delays/",
+      "https://schengentraveler.com/etias-japanese/",
+      "https://europevisacheck.com/check/japan/"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京からは羽田（HND）または成田（NRT）発、ベルリン・ブランデンブルク空港（BER）着。\n・直行便の有無は情報源で食い違う。直行なしとするサイトが多い一方、直行を謳うサイトもあるため、航空会社の公式サイトで要確認。\n・乗継を含む所要時間は約16〜19時間が目安（情報源により差あり）。\n・ランニングシューズは預け荷物を避け機内持ち込みを推奨（推測）。複数ペアの扱いは航空会社の規定を要確認。\n・レース前日のパスタディナーは旅行会社パッケージに含まれることが多い。会場や費用は会社ごとに異なる。\n・開催日は2027-09-26（公式サイトで確認（2026-12-21時点））。",
+     "sources": [
+      "https://flights.idealo.com/route/Berlin-BER/Tokyo-TYO/",
+      "https://www.farecompare.com/flights/Tokyo-TYO/Berlin-BER/market.html",
+      "https://www.happyfares.in/flights/tokyo-to-berlin-flight-ticket-price",
+      "https://www.rome2rio.com/s/Japan/Berlin",
+      "https://marathontours.com/en-au/events/berlin-marathon/"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・エントリーは抽選が終了（公式サイトで確認（2026-12-18時点））。チャリティ枠と旅行会社枠の案内がある。\n・旅行会社パッケージは、Hackescher Markt周辺やAlexanderplatz周辺のホテルを組むことが多い。スタート/フィニッシュまで徒歩15分程度と案内される例もある。\n・キッチン付き部屋の可否は確認できていない。補給食の準備（冷蔵庫・電子レンジ）は予約前に要確認。\n・荷物保管サービスは確認できていない。レース当日の荷物預け場所は公式で要確認。\n・パッケージは会社ごとに食事・送迎・料金が大きく異なるため、含まれる内容を比較する。",
+     "sources": [
+      "https://athletesjourney.sg/run-tours/world-marathon-majors/generali-berlin-marathon",
+      "https://destiny2sport.com/en/bmw-berlin-marathon/",
+      "https://marathontours.com/en-us/events/berlin-marathon-abbottwmm-package/",
+      "https://www.generali-berlin-marathon.com/en/"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・前日のパスタディナーは旅行会社パッケージで提供されることが多い。会場は会社ごとに異なる。\n・主食はパスタ・米・ジャガイモ系が中心。REWE・EDEKA・Lidlなどの大手スーパーで入手しやすい（店舗在庫は要確認、推測）。\n・バナナやエナジーゼリーは大手スーパーで買える見込み（推測）。駅構内の売店は品揃えが限られる可能性がある。\n・食中毒リスク: 生肉・生魚料理、半熟卵料理、屋台の生野菜・カットフルーツは避ける（一般的注意）。\n・レース前日に新しい食材を試さず、普段のレース食を基本にする。",
+     "sources": [
+      "https://marathontours.com/en-au/events/berlin-marathon/"
+     ]
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・9月の平均最高気温は約19〜21℃、平均最低は約11〜13℃（情報源により差あり）。\n・平均湿度は65〜82%と情報源で大きく食い違う。\n・過去には9月に32.3℃を記録した年がある。暑い日は熱中症リスクがあるため、当日予報は直前に確認する。\n・朝の気温は10℃台前半が目安。スタート前の低体温を防ぐため、脱ぎ捨て用の保温着を準備（推測）。\n・9月は雨の日が月に約9日とされる。ウェット路面に備えたシューズ選びを。\n・熱中症・低体温の具体的な基準値（WBGT等）は公式で要確認。",
+     "sources": [
+      "https://weather.now/de/berlin/weather-in-september",
+      "https://www.weathermonth.com/en/berlin-weather-in-september",
+      "https://www.climatestotravel.com/climate/germany/berlin",
+      "https://en.climate-data.org/europe/germany/berlin/berlin-2138/t/september-9/"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・ジェルや液状サプリは機内持ち込みで液体扱いになりやすい。ドロップ・スプレー・シロップは液体ルールに従う（情報源による）。\n・カプセル・錠剤は通常問題ない。ジェルは100ml以下の容器にまとめ、透明袋に入れる（推測・航空会社で要確認）。\n・レース用シューズは機内持ち込み推奨。預け入れる場合は破損時の補償を確認。\n・現地でシューズ・ソックスを買う場合、大型店でも特定サイズが欠品しやすい（推測）。予備は日本から持参。\n・ドイツ税関では、サプリが医薬品扱いになる場合がある（公式で要確認）。",
+     "sources": [
+      "https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Food-and-feed/food-and-feed_node.html",
+      "https://scheunengut.de/en/blogs/ratgeber/transporting-food-supplements-correctly-while-travelling"
+     ]
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はユーロ（EUR）。\n・カード決済: 確認できていない。大手チェーンやホテルでは使えるが、小規模店は現金のみの場合があると一般に言われる（推測）。\n・スポーツ用品店やレース受付のカード利用可否は公式で要確認。\n・現金が必要になりやすい場面: 屋台、市場、小規模店（推測）。\n・為替レートは確認できていない。出発前に最新レートを確認する。\n・海外での決済手数料が低いカードを事前に用意しておくと安心（推測）。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・補給食・サプリは、ドイツでは医薬品扱いになる場合があり、高用量の製品は持ち込みを制限される可能性がある（公式で要確認）。\n・医薬品は個人使用の3ヶ月分程度が持ち込みの目安とされる。処方箋と英文の証明書を携帯する。\n・プロテイン粉末は個人使用量なら通常問題ないとする情報が多いが、大容量は税関で確認される可能性がある。\n・CBD含有品や注射器は確認できていない。持ち込みは避ける。\n・治安情報は確認できていない。夜間の単独移動は避けるのが無難（一般的注意）。\n・早朝・前夜のトレーニング走行は、暗い時間帯に車道脇を避け、反射材を着用する（推測）。",
+     "sources": [
+      "https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Food-and-feed/food-and-feed_node.html",
+      "https://bringonplane.com/items/protein-powder/country/germany/",
+      "https://scheunengut.de/en/blogs/ratgeber/transporting-food-supplements-correctly-while-travelling"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・公式レースアプリの有無は確認できていない。公式サイトで要確認。\n・地図・経路確認にはGoogle Maps、市内交通はBVG Fahrinfo Plusを使うと便利（推測）。\n・ベルリン市内の移動はタクシー配車アプリを併用する（推測）。\n・GPSトレーニング記録とセグメント比較にはStravaが定番（推測）。\n・英独の翻訳はDeepLが使いやすい（推測）。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "地図・経路確認",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "BVG Fahrinfo Plus",
+       "purpose": "公共交通の経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "FreeNow",
+       "purpose": "タクシー配車",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Uber",
+       "purpose": "配車",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "GPS記録・セグメント比較",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "DeepL",
+       "purpose": "翻訳",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "Berlin Marathon",
+    "sport": "marathon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "日本"
+   },
+   "raceRecord": {
+    "id": "berlin-marathon",
+    "name": "Berlin Marathon",
+    "nameJa": "ベルリンマラソン",
+    "otherNames": [
+     "BMW Berlin Marathon"
+    ],
+    "series": [
+     "Abbott World Marathon Majors"
+    ],
+    "events": [
+     {
+      "name": "フルマラソン",
+      "format": "フルマラソン",
+      "distanceKm": 42.195
+     }
+    ],
+    "place": {
+     "country": "Germany",
+     "city": "Berlin",
+     "cityJa": "ベルリン"
+    },
+    "usualMonth": 9,
+    "edition": {
+     "year": 2027,
+     "name": "GENERALI BERLIN-MARATHON",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.generali-berlin-marathon.com/en/"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-09-26",
+      "source": "https://www.generali-berlin-marathon.com/en/",
+      "checkedOn": "2026-12-21",
+      "trust": "confirmed",
+      "validThrough": "2027-03-21",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Berlin, Germany",
+      "source": "https://www.generali-berlin-marathon.com/en/",
+      "checkedOn": "2026-12-21",
+      "trust": "confirmed",
+      "validThrough": "2027-12-21",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "締切、参加方法：抽選。抽選は終了。チャリティ枠と旅行会社の枠の案内あり",
+      "source": "https://www.generali-berlin-marathon.com/en/",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "trust": "unknown",
+      "text": ""
+     }
+    ],
+    "officialUrls": [
+     "https://www.generali-berlin-marathon.com/en/",
+     "https://www.generali-berlin-marathon.com/"
+    ],
+    "officialHosts": [
+     "generali-berlin-marathon.com",
+     "worldmarathonmajors.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-09-26",
+      "end": "2027-09-26",
+      "main": "2027-09-26"
+     },
+     "entry": {
+      "status": "closed"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "berlin-tokyo-in",
+  "repeat": 1,
+  "input": {
+   "raceName": "Berlin Marathon",
+   "sport": "marathon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "インド"
+  },
+  "startedAt": "2026-12-21T19:58:59.611Z",
+  "raceContext": {
+   "id": "berlin-marathon",
+   "name": "Berlin Marathon",
+   "nameJa": "ベルリンマラソン",
+   "otherNames": [
+    "BMW Berlin Marathon"
+   ],
+   "series": [
+    "Abbott World Marathon Majors"
+   ],
+   "events": [
+    {
+     "name": "フルマラソン",
+     "format": "フルマラソン",
+     "distanceKm": 42.195
+    }
+   ],
+   "place": {
+    "country": "Germany",
+    "city": "Berlin",
+    "cityJa": "ベルリン"
+   },
+   "usualMonth": 9,
+   "edition": {
+    "year": 2027,
+    "name": "GENERALI BERLIN-MARATHON",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://www.generali-berlin-marathon.com/en/"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-09-26",
+     "source": "https://www.generali-berlin-marathon.com/en/",
+     "checkedOn": "2026-12-21",
+     "trust": "confirmed",
+     "validThrough": "2027-03-21",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Berlin, Germany",
+     "source": "https://www.generali-berlin-marathon.com/en/",
+     "checkedOn": "2026-12-21",
+     "trust": "confirmed",
+     "validThrough": "2027-12-21",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "締切、参加方法：抽選。抽選は終了。チャリティ枠と旅行会社の枠の案内あり",
+     "source": "https://www.generali-berlin-marathon.com/en/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "trust": "unknown",
+     "text": ""
+    }
+   ],
+   "officialUrls": [
+    "https://www.generali-berlin-marathon.com/en/",
+    "https://www.generali-berlin-marathon.com/"
+   ],
+   "officialHosts": [
+    "generali-berlin-marathon.com",
+    "worldmarathonmajors.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-09-26",
+     "end": "2027-09-26",
+     "main": "2027-09-26"
+    },
+    "entry": {
+     "status": "closed"
+    }
+   }
+  },
+  "seconds": 70.568,
+  "usage": {
+   "turns": 1,
+   "inputTokens": 3915,
+   "cacheWriteTokens": 48571,
+   "cacheReadTokens": 6560,
+   "outputTokens": 14939,
+   "searches": 5,
+   "usd": 0.063997975
+  },
+  "searches": [
+   "Germany Schengen visa Indian passport requirement 2026",
+   "ETIAS launch date 2026 Germany",
+   "Berlin September average temperature humidity",
+   "Tokyo to Berlin flights nonstop duration airlines",
+   "Berlin Marathon expo pasta party runners",
+   "Germany customs rules food supplements travellers from outside EU",
+   "Germany cash or card acceptance tipping Berlin"
+  ],
+  "results": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Indian_citizens",
+    "title": "Visa requirements for Indian citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Kiribati_citizens",
+    "title": "Visa requirements for Kiribati citizens"
+   },
+   {
+    "url": "https://dudigitalglobal.com/blog/schengen-visa-requirements/",
+    "title": "Schengen Visa Requirements 2026: Documents & Checklist"
+   },
+   {
+    "url": "https://useteleport.com/blog/germany-tourist-visa",
+    "title": "Germany Tourist Visa for Indians 2026: Requirements, Fees & How to Apply"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tuvaluan_citizens",
+    "title": "Visa requirements for Tuvaluan citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Albanian_citizens",
+    "title": "Visa requirements for Albanian citizens"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Georgian_citizens",
+    "title": "Visa requirements for Georgian citizens"
+   },
+   {
+    "url": "https://www.globeia.com/guides/schengen-visa-for-indians",
+    "title": "Schengen Visa for Indians 2026: Complete Application Guide"
+   },
+   {
+    "url": "https://holidaytribe.ai/blog/germany-visa-guide-for-indians",
+    "title": "Germany Visa for Indians 2026: Fees, Documents & Process"
+   },
+   {
+    "url": "https://timesofvisa.com/germany-visa-for-indians/documents/",
+    "title": "Germany Visa Documents for Indians 2026: Complete Checklist"
+   },
+   {
+    "url": "https://schengenvisainfo.com/news/etias-has-no-launch-date-after-years-of-delays/",
+    "title": "ETIAS Has No Launch Date After Years of Delays"
+   },
+   {
+    "url": "https://ankommo.de/blog/etias-eu-travel-authorization-delay-2026",
+    "title": "ETIAS Is Delayed Again: What It Means for Visitors Coming to See You in Germany"
+   },
+   {
+    "url": "https://worldvisaacademy.com/blog/etias-launch-date-2026-delayed-2027",
+    "title": "ETIAS Start Date: Not 2026, Now Expected in 2027"
+   },
+   {
+    "url": "https://deeparrival.com/news/eu-etias-q4-launch-dropped-october-2026/",
+    "title": "EU Drops ETIAS 2026 Launch as Border Pauses Extend"
+   },
+   {
+    "url": "https://schengencounter.com/articles/etias-launch-date/",
+    "title": "When Does ETIAS Start? Launch Date and the 2027 Delay"
+   },
+   {
+    "url": "https://www.visadaycounter.com/guides/etias",
+    "title": "ETIAS in 2026: Cost, Requirements, and Launch Status"
+   },
+   {
+    "url": "https://www.schengenmonitor.com/blog/etias-2026-launch-guide",
+    "title": "ETIAS: What It Is, Who Needs One, and Why the Launch Keeps Slipping"
+   },
+   {
+    "url": "https://visagrade.com/etias-delay-2027.html",
+    "title": "ETIAS Delayed to 2027 — Latest Launch Status, Reasons & Timeline"
+   },
+   {
+    "url": "https://schengentraveler.com/etias-launch-date/",
+    "title": "ETIAS Launch Date: Planned for Q2 2027, No Exact Date"
+   },
+   {
+    "url": "https://www.visasupdate.com/post/german-foreign-office-etias-q4-2026-confirmation",
+    "title": "German Foreign Office Officially Confirms ETIAS Launch in Q4 2026, Dismissing Delay Speculation"
+   },
+   {
+    "url": "https://www.weather-atlas.com/en/germany/berlin-weather-september",
+    "title": "September weather - Autumn 2026 - Berlin, Germany"
+   },
+   {
+    "url": "https://wanderlog.com/weather/9623/9/berlin-weather-in-september",
+    "title": "Berlin, Germany weather in September: average temperature & climate"
+   },
+   {
+    "url": "https://en.climate-data.org/europe/germany/berlin/berlin-2138/t/september-9/",
+    "title": "Weather Berlin in September 2026: Temperature & Climate"
+   },
+   {
+    "url": "https://www.climatestotravel.com/climate/germany/berlin",
+    "title": "Berlin climate: seasons, when to go, monthly averages"
+   },
+   {
+    "url": "https://weather.now/de/berlin/weather-in-september",
+    "title": "Weather in Berlin in September"
+   },
+   {
+    "url": "https://todoway.com/weather/cxkron/9/Berlin-Germany-weather-in-September",
+    "title": "Weather in Berlin, Germany in September: average temperature, climate and what to wear — ToDoWay"
+   },
+   {
+    "url": "https://avionero.com/New-York-Berlin.NYC-BER/weather/september",
+    "title": "Weather in Berlin in September"
+   },
+   {
+    "url": "https://nomadseason.com/weather/germany/berlin/berlin-september.html",
+    "title": "September Weather in Berlin: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://nomadseason.com/weather/united-states/maryland/berlin-september.html",
+    "title": "September Weather in Berlin: Temperatures, Humidity, Sunshine, and UV Index Guide"
+   },
+   {
+    "url": "https://www.weathermonth.com/en/berlin-weather-in-september",
+    "title": "Berlin Weather in September"
+   },
+   {
+    "url": "https://www.google.com/travel/flights/flights-from-tokyo-to-berlin.html?gl=JP&hl=en",
+    "title": "Find Cheap Flights from Tokyo to Berlin (TYO - BER) - Google Flights"
+   },
+   {
+    "url": "https://www.kayak.com/flight-routes/Tokyo-TYO/Berlin-Brandenburg-BER",
+    "title": "$460 CHEAP FLIGHTS from Tokyo to Berlin (TYO - BER)"
+   },
+   {
+    "url": "https://www.farecompare.com/flights/Tokyo-TYO/Berlin-BER/market.html",
+    "title": "Cheap Flights from Tokyo to Berlin from $705"
+   },
+   {
+    "url": "https://www.prokerala.com/travel/flight-time/from-tokyo/to-berlin/",
+    "title": "Flight Time Tokyo - Berlin"
+   },
+   {
+    "url": "https://www.trip.com/hot/tokyo-to-berlin-flight-time/",
+    "title": "Tokyo to Berlin flight time & Schedules"
+   },
+   {
+    "url": "https://www.flightconnections.com/flights-from-nrt-to-ber",
+    "title": "Flights from Tokyo to Berlin: NRT to BER Flights + Flight Schedules"
+   },
+   {
+    "url": "https://www.omio.com/flights/tokyo/berlin-qe5ss",
+    "title": "TOKYO to BERLIN flight from $880 (€721) with Air France (TYO to BER) - Omio"
+   },
+   {
+    "url": "https://www.happyfares.in/flights/tokyo-to-berlin-flight-ticket-price",
+    "title": "Tokyo to Berlin Flight Ticket Price — from ₹24,000"
+   },
+   {
+    "url": "https://www.flightroutes.com/HND-BER",
+    "title": "Flights from Tokyo to Berlin (HND to BER)"
+   },
+   {
+    "url": "https://marathontours.com/en-us/events/berlin-marathon-abbottwmm-package/",
+    "title": "GENERALI BERLIN-MARATHON 2027 AbbottWMM"
+   },
+   {
+    "url": "https://community.ricksteves.com/travel-forum/trip-reports/berlin-marathon-dresden-leipzig",
+    "title": "Berlin Marathon, Dresden, Leipzig - Rick Steves Travel Forum"
+   },
+   {
+    "url": "https://berlinspectator.com/2021/09/14/berlin-marathon-expect-to-be-overtaken-2/",
+    "title": "Berlin Marathon: Expect to be Overtaken"
+   },
+   {
+    "url": "https://www.elvet-striders.uk/2008/09/28/berlin-marathon/",
+    "title": "Berlin Marathon"
+   },
+   {
+    "url": "https://www.marathon-weekend.com/news/berlin-marathon-2026-marathon-week-guide",
+    "title": "Berlin Marathon Week 2026: shakeout runs, pop-ups and cheer zones"
+   },
+   {
+    "url": "https://destiny2sport.com/en/bmw-berlin-marathon/",
+    "title": "GENERALI BERLIN-MARATHON - World Marathon Majors"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/1980_Berlin_Marathon",
+    "title": "1980 Berlin Marathon"
+   },
+   {
+    "url": "https://www.marathon-weekend.com/berlin/2026/after-parties",
+    "title": "After Parties at the Berlin Marathon 2026"
+   },
+   {
+    "url": "https://www.theenduranceedit.com/berlin",
+    "title": "Berlin Marathon Weekend"
+   }
+  ],
+  "briefing": {
+   "raceName": "Berlin Marathon",
+   "generatedAt": "2026-12-21T19:58:59.611Z",
+   "raceMeta": {
+    "raceDate": "2027-09-26",
+    "raceDateSource": "https://www.generali-berlin-marathon.com/en/",
+    "venue": "Berlin, Berlin, Germany",
+    "registrationStatus": "closed",
+    "raceWebsite": "https://www.generali-berlin-marathon.com/en/"
+   },
+   "sections": {
+    "visa": {
+     "title": "🛂 ビザ・入国",
+     "content": "・インド旅券でドイツに入国するには、事前申請のシェンゲン査証（Cタイプ）が必要。e-Visaや到着時査証は利用できない。\n・査証料は€90（12歳超）。生体情報（指紋・顔写真）の登録が必須。\n・旅券は帰国後3か月以上の有効期間、空白ページ2枚以上、発行後10年以内が目安。\n・旅行保険は医療費補償€30,000以上で、シェンゲン圏全域をカバーすることが条件とされる。\n・2026年6月3日以降、ドイツ国内空港での乗継ぎ査証は不要との報道あり。乗継ぎ地がドイツ外の場合は別途確認（公式で要確認）。\n・ETIAS（渡航認証）はインド旅券保有者の対象外。開始日は未定で、2027年以降との見方が多い。\n・サプリ・プロテイン・医薬品のドイツ持ち込み規則は今回確認できず、公式で要確認。",
+     "sources": [
+      "https://www.globeia.com/guides/schengen-visa-for-indians",
+      "https://useteleport.com/blog/germany-tourist-visa",
+      "https://dudigitalglobal.com/blog/schengen-visa-requirements/",
+      "https://timesofvisa.com/germany-visa-for-indians/documents/",
+      "https://schengenvisainfo.com/news/etias-has-no-launch-date-after-years-of-delays/"
+     ]
+    },
+    "flight": {
+     "title": "✈️ フライト・空港移動",
+     "content": "・東京（羽田・成田）からベルリン（BER）への直行便は見当たらず、1回乗り継ぎが基本。所要時間は情報源により差があり、約14〜17時間が目安。\n・例：羽田発、フランクフルトまたはミュンヘン経由のルフトハンザで約14時間20〜50分（比較サイトの表示）。\n・日本航空の経由便で約16時間30分の表示例もあり。\n・レースシューズは預け入れによる破損・紛失を避けるため機内持ち込みに。複数ペアは手荷物の重量枠を圧迫するため優先順位を決める。\n・ジェルなど補給食の機内持ち込みは液体ルールの対象になり得るため、出発空港と航空会社の規定を公式で要確認。\n・空港から市内・会場までの移動時間と料金は確認できていない（公式で要確認）。",
+     "sources": [
+      "https://www.flightroutes.com/HND-BER",
+      "https://www.prokerala.com/travel/flight-time/from-tokyo/to-berlin/",
+      "https://www.omio.com/flights/tokyo/berlin-qe5ss",
+      "https://www.google.com/travel/flights/flights-from-tokyo-to-berlin.html?gl=JP&hl=en"
+     ]
+    },
+    "accommodation": {
+     "title": "🏨 宿泊エリア",
+     "content": "・次回はGENERALI BERLIN-MARATHON（2027年9月26日開催）。公式サイトで確認（2026-12-21時点）。\n・エントリーは抽選が終了。チャリティ枠と旅行会社の枠の案内あり（公式サイトで確認（2026-12-18時点））。\n・旅行会社のパッケージ例では、Leonardo Royal Hotel Berlin Alexanderplatzが会場起点の宿として案内されている。\n・スタート地点はReichstag前で、そこまで公共交通で約20〜25分。ランナーはレースバイブを見せれば無料乗車できる案内がある。\n・ミッテ（ブランデンブルク門周辺）は観光拠点として人気だが、週末は予約が埋まりやすい。\n・キッチン付き部屋の可否と荷物保管サービスは確認できていない（公式で要確認）。",
+     "sources": [
+      "https://marathontours.com/en-us/events/berlin-marathon-abbottwmm-package/",
+      "https://destiny2sport.com/en/bmw-berlin-marathon/",
+      "https://www.theenduranceedit.com/berlin"
+     ]
+    },
+    "food": {
+     "title": "🍝 レース前後の食事",
+     "content": "・2026年大会の例：金曜夜にパスタパーティー、土曜夕方に「CARB LOAD」と名付けたパスタイベントが開催された。2027年の詳細は公式で要確認。\n・EXPOの場所は年により異なる記録あり（Tempelhof時代と、近年はMesse Berlinの記録）。受付に時間がかかった例も報告されている。\n・現地で入手しやすい炭水化物食はパスタ、ジャガイモ料理、パン類（具体的な店舗は今回確認できず）。\n・バナナやエナジーゼリーを買える店（REWE・Edeka・Lidl・Aldi等）は一般的な大手チェーンだが、取扱いは未確認（公式で要確認）。\n・生の魚介や生肉を含む屋台は食中毒リスクが高いため避ける。\n・レース後の飲食店は混雑するため、事前予約が無難。",
+     "sources": [
+      "https://www.marathon-weekend.com/berlin/2026/after-parties",
+      "https://www.marathon-weekend.com/news/berlin-marathon-2026-marathon-week-guide",
+      "https://www.theenduranceedit.com/berlin",
+      "https://community.ricksteves.com/travel-forum/trip-reports/berlin-marathon-dresden-leipzig"
+     ]
+    },
+    "weather": {
+     "title": "🌡️ 気候・天候",
+     "content": "・9月の平均最高気温は約19〜20℃、平均最低気温は約11〜12℃（集計元により差あり）。\n・平均湿度は65〜74%程度と集計により差がある。\n・ただし過去には9月に30℃超の記録がある（2009年に32.3℃）。日中の高温と暑熱対策は必須。\n・朝の冷え：最低気温が4℃近くまで下がる夜もあるとされるため、スタート前は防寒着を用意。\n・9月は雨の日が9日前後と見られる。レインウェアは携行の価値あり。\n・熱中症・低体温の判断に使える公式の数値（WBGT等）は確認できていない（公式で要確認）。",
+     "sources": [
+      "https://www.weather-atlas.com/en/germany/berlin-weather-september",
+      "https://weather.now/de/berlin/weather-in-september",
+      "https://www.weathermonth.com/en/berlin-weather-in-september",
+      "https://www.climatestotravel.com/climate/germany/berlin",
+      "https://nomadseason.com/weather/germany/berlin/berlin-september.html"
+     ]
+    },
+    "equipment": {
+     "title": "🚴 機材輸送",
+     "content": "・レースシューズは機内持ち込みを基本。預け入れ中の紛失・破損に備え、予備1足も手荷物に。\n・ジェル・ゼリーは液体・ジェル状として機内持ち込みの制限対象になり得る。一般的には容器サイズと透明袋の規定があるため、出発空港と航空会社の最新規定を公式で要確認。\n・補給食は大会会場やスーパーでの購入に頼らず、必要量を日本から持参する方が確実。\n・現地でのシューズ・ソックス調達先とサイズ展開は確認できていない。足が大きい場合は日本から予備を持参。\n・EXPOでは各社ブースで用品販売が行われる例がある（年により変動）。",
+     "sources": []
+    },
+    "currency": {
+     "title": "💰 通貨・決済",
+     "content": "・通貨はユーロ（EUR）。為替レートは変動するため、出発前に最新レートを確認（公式で要確認）。\n・大手店ではカードが使えることが多いが、小規模店・市場・屋台では現金が必要な場合がある（一般的な傾向）。\n・EXPOやスポーツ用品店でのカード利用可否は確認できていない。現金も一定額用意しておく。\n・公共交通の切符購入時も、機械によってカード可否が異なる場合がある（公式で要確認）。\n・海外キャッシングやカード決済には海外事務手数料がかかるため、事前に条件を確認。",
+     "sources": []
+    },
+    "safety": {
+     "title": "⚠️ 注意事項",
+     "content": "・サプリ・プロテイン粉末の持ち込み可否は確認できていない（公式で要確認）。念のため成分表示を英文・原材料名で用意。\n・医薬品は個人使用量と英文の処方情報・診断書を携行することが一般的な対策（一般論、要確認）。\n・CBD含有品は各国で規制対象になりやすく、持ち込みは避ける。\n・注射器は医療目的であっても持ち込み時に英文の証明が求められる場合がある（公式で要確認）。\n・レース前夜・早朝のトレーニング走行は、大会当日の交通規制や会場周辺の人出があるため、公式の前日ランニング（2026年の例では金曜15時、土曜午前に複数回）に合わせるのが安全。\n・夜間の地下鉄・駅周辺は貴重品の管理に注意。",
+     "sources": [
+      "https://www.marathon-weekend.com/news/berlin-marathon-2026-marathon-week-guide"
+     ]
+    },
+    "apps": {
+     "title": "📱 必須現地アプリ",
+     "content": "・レース運営の公式アプリの有無は確認できていない（公式で要確認）。提供があれば必須として扱う。\n・以下は一般的に使われるアプリ。提供状況と機能は公式ストアで要確認。\n・公共交通は交通局系の経路アプリで時刻確認。\n・配車は空港や早朝移動の足として使える。料金・対応エリアは要確認。\n・Stravaはコミュニティとセグメント比較に使えるが、コース内の公式セグメントは要確認。\n・オフラインマップを事前ダウンロードしておくと、通信が不安定な場面でも安心。",
+     "sources": [],
+     "items": [
+      {
+       "name": "Google Maps",
+       "purpose": "経路・徒歩ナビ",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "BVG Fahrinfo",
+       "purpose": "公共交通の経路検索",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Bolt",
+       "purpose": "配車",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "FreeNow",
+       "purpose": "タクシー配車",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "DeepL",
+       "purpose": "翻訳",
+       "ios": true,
+       "android": true
+      },
+      {
+       "name": "Strava",
+       "purpose": "GPS記録・セグメント",
+       "ios": true,
+       "android": true
+      }
+     ]
+    }
+   },
+   "input": {
+    "raceName": "Berlin Marathon",
+    "sport": "marathon",
+    "departureCity": "東京",
+    "departureCountry": "日本",
+    "passportCountry": "インド"
+   },
+   "raceRecord": {
+    "id": "berlin-marathon",
+    "name": "Berlin Marathon",
+    "nameJa": "ベルリンマラソン",
+    "otherNames": [
+     "BMW Berlin Marathon"
+    ],
+    "series": [
+     "Abbott World Marathon Majors"
+    ],
+    "events": [
+     {
+      "name": "フルマラソン",
+      "format": "フルマラソン",
+      "distanceKm": 42.195
+     }
+    ],
+    "place": {
+     "country": "Germany",
+     "city": "Berlin",
+     "cityJa": "ベルリン"
+    },
+    "usualMonth": 9,
+    "edition": {
+     "year": 2027,
+     "name": "GENERALI BERLIN-MARATHON",
+     "state": "scheduled",
+     "pages": {
+      "race": "https://www.generali-berlin-marathon.com/en/"
+     }
+    },
+    "items": [
+     {
+      "key": "dates",
+      "label": "開催日",
+      "text": "2027-09-26",
+      "source": "https://www.generali-berlin-marathon.com/en/",
+      "checkedOn": "2026-12-21",
+      "trust": "confirmed",
+      "validThrough": "2027-03-21",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "place",
+      "label": "開催地",
+      "text": "Berlin, Germany",
+      "source": "https://www.generali-berlin-marathon.com/en/",
+      "checkedOn": "2026-12-21",
+      "trust": "confirmed",
+      "validThrough": "2027-12-21",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "registration",
+      "label": "エントリー",
+      "text": "締切、参加方法：抽選。抽選は終了。チャリティ枠と旅行会社の枠の案内あり",
+      "source": "https://www.generali-berlin-marathon.com/en/",
+      "checkedOn": "2026-12-18",
+      "trust": "confirmed",
+      "validThrough": "2027-01-17",
+      "expiry": "確認から日が経っている"
+     },
+     {
+      "key": "qualification",
+      "label": "出場資格",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "medical",
+      "label": "健康診断書",
+      "trust": "unknown",
+      "text": ""
+     },
+     {
+      "key": "documents",
+      "label": "必要書類",
+      "trust": "unknown",
+      "text": ""
+     }
+    ],
+    "officialUrls": [
+     "https://www.generali-berlin-marathon.com/en/",
+     "https://www.generali-berlin-marathon.com/"
+    ],
+    "officialHosts": [
+     "generali-berlin-marathon.com",
+     "worldmarathonmajors.com"
+    ],
+    "values": {
+     "dates": {
+      "start": "2027-09-26",
+      "end": "2027-09-26",
+      "main": "2027-09-26"
+     },
+     "entry": {
+      "status": "closed"
+     }
+    }
+   }
+  }
+ },
+ {
+  "caseId": "hyrox-singapore-fukuoka-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "HYROX Singapore",
+   "sport": "hyrox",
+   "departureCity": "福岡",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T20:00:10.196Z",
+  "raceContext": {
+   "id": "hyrox-singapore",
+   "name": "HYROX Singapore",
+   "nameJa": "HYROX シンガポール",
+   "otherNames": [],
+   "series": [
+    "HYROX"
+   ],
+   "events": [
+    {
+     "name": "HYROX",
+     "format": "HYROX",
+     "divisions": [
+      "Open",
+      "Pro",
+      "Doubles",
+      "Doubles Pro",
+      "Relay"
+     ]
+    }
+   ],
+   "place": {
+    "country": "Singapore",
+    "city": "Singapore",
+    "cityJa": "シンガポール"
+   },
+   "usualMonth": 5,
+   "edition": {
+    "year": 2027,
+    "name": "HYROX Singapore",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://hyrox.com/event/hyrox-singapore-2/"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-05-14〜2027-05-16",
+     "source": "https://hyrox.com/event/hyrox-singapore-2/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Singapore、会場：Singapore National Stadium",
+     "source": "https://hyrox.com/event/hyrox-singapore-2/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "text": "選手受付で身分証が必要。代理での受け取りはできない",
+     "source": "https://hyrox.com/event/hyrox-singapore-2/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    }
+   ],
+   "officialUrls": [
+    "https://hyrox.com/event/hyrox-singapore-2/"
+   ],
+   "officialHosts": [
+    "hyrox.com"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-05-14",
+     "end": "2027-05-16",
+     "main": "2027-05-14"
+    }
+   }
+  },
+  "seconds": 0.424,
+  "usage": {
+   "turns": 0,
+   "inputTokens": 0,
+   "cacheWriteTokens": 0,
+   "cacheReadTokens": 0,
+   "outputTokens": 0,
+   "searches": 0,
+   "usd": 0
+  },
+  "searches": [],
+  "results": [],
+  "briefing": null,
+  "error": "Error: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011CiFTvU8jiuyoqFuxagDcu\"}"
+ },
+ {
+  "caseId": "utmb-tokyo-jp",
+  "repeat": 1,
+  "input": {
+   "raceName": "UTMB Mont-Blanc",
+   "sport": "ultramarathon",
+   "departureCity": "東京",
+   "departureCountry": "日本",
+   "passportCountry": "日本"
+  },
+  "startedAt": "2026-12-21T20:00:10.630Z",
+  "raceContext": {
+   "id": "utmb-mont-blanc",
+   "name": "UTMB Mont-Blanc",
+   "nameJa": "UTMB モンブラン",
+   "otherNames": [],
+   "series": [
+    "UTMB World Series"
+   ],
+   "events": [
+    {
+     "name": "UTMB",
+     "format": "トレイルのウルトラマラソン",
+     "distanceKm": 170,
+     "climbM": 10000
+    }
+   ],
+   "place": {
+    "country": "France",
+    "city": "Chamonix",
+    "cityJa": "シャモニー"
+   },
+   "usualMonth": 8,
+   "edition": {
+    "year": 2027,
+    "name": "UTMB Mont-Blanc",
+    "state": "scheduled",
+    "pages": {
+     "race": "https://montblanc.utmb.world/races/UTMB",
+     "entry": "https://montblanc.utmb.world/races-runners/registrationconditions"
+    }
+   },
+   "items": [
+    {
+     "key": "dates",
+     "label": "開催日",
+     "text": "2027-08-22〜2027-08-28（UTMBは2027-08-25）",
+     "source": "https://montblanc.utmb.world/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-03-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "place",
+     "label": "開催地",
+     "text": "Chamonix, France",
+     "source": "https://montblanc.utmb.world/",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-12-18",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "registration",
+     "label": "エントリー",
+     "text": "受付前、参加方法：資格制・抽選、受付開始：2027-01-19、締切：2027-01-28。抽選結果は2027-02-02に発表",
+     "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-01-17",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "qualification",
+     "label": "出場資格",
+     "text": "過去24か月に得たRunning Stoneが1個以上と、有効なUTMB Index（100K以上）が必要",
+     "source": "https://montblanc.utmb.world/races-runners/registrationconditions",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "medical",
+     "label": "健康診断書",
+     "trust": "unknown",
+     "text": ""
+    },
+    {
+     "key": "documents",
+     "label": "必要書類",
+     "text": "ゼッケンの受け取りに、写真つきの有効な身分証が必要",
+     "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    },
+    {
+     "key": "kit",
+     "label": "必携装備",
+     "text": "必携装備を全区間で携行する。天候により追加装備が指定される。品目は公式サイトの一覧で確認",
+     "source": "https://montblanc.utmb.world/races-runners/other-information/regulation",
+     "checkedOn": "2026-12-18",
+     "trust": "confirmed",
+     "validThrough": "2027-06-16",
+     "expiry": "確認から日が経っている"
+    }
+   ],
+   "officialUrls": [
+    "https://montblanc.utmb.world/races/UTMB",
+    "https://montblanc.utmb.world/races-runners/registrationconditions",
+    "https://montblanc.utmb.world/"
+   ],
+   "officialHosts": [
+    "montblanc.utmb.world",
+    "utmb.world"
+   ],
+   "values": {
+    "dates": {
+     "start": "2027-08-22",
+     "end": "2027-08-28",
+     "main": "2027-08-25"
+    },
+    "entry": {
+     "status": "not_yet",
+     "closesOn": "2027-01-28"
+    }
+   }
+  },
+  "seconds": 0.353,
+  "usage": {
+   "turns": 0,
+   "inputTokens": 0,
+   "cacheWriteTokens": 0,
+   "cacheReadTokens": 0,
+   "outputTokens": 0,
+   "searches": 0,
+   "usd": 0
+  },
+  "searches": [],
+  "results": [],
+  "briefing": null,
+  "error": "Error: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011CiFTvVpwCdaBCQf5ZLwf9\"}"
+ }
+]

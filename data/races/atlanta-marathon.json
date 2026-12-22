@@ -1,0 +1,67 @@
+{
+  "id": "atlanta-marathon",
+  "name": "Atlanta Marathon",
+  "nameJa": "アトランタ・マラソン",
+  "aliases": ["Publix Atlanta Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.atlantatrackclub.org/atlanta-marathon",
+  "place": {
+    "country": "USA",
+    "city": "Atlanta",
+    "cityJa": "アトランタ",
+    "coords": [-84.39, 33.75],
+    "timeZone": "America/New_York"
+  },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.atlantatrackclub.org/youth",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アメリカ南部の中心都市を走る、起伏のある春の大会。",
+  "tagline": "Southern spring run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.atlantatrackclub.org/youth",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.atlantatrackclub.org/youth",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-06", "end": "2027-03-07", "byEvent": { "marathon": "2027-03-07" } },
+        "source": "https://www.atlantatrackclub.org/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.atlantatrackclub.org/youth" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間30分、ハーフは3時間30分" }],
+          "source": "https://www.atlantatrackclub.org/2027-atlanta-marathon-weekend",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

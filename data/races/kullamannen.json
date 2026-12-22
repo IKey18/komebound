@@ -1,0 +1,103 @@
+{
+  "id": "kullamannen",
+  "name": "Kullamannen by UTMB",
+  "nameJa": "クラマンネン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://kullamannen.utmb.world/",
+  "place": { "country": "Sweden", "city": "Mölle", "cityJa": "モレ", "coords": [12.495, 56.283] },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://kullamannen.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "11月の北欧、断崖の続くクッラベリ半島を走る。暗い時間が長い。",
+  "tagline": "Nordic darkness",
+  "events": [
+    {
+      "id": "168k",
+      "name": "Ultra 100 Miles",
+      "format": "trail-ultra",
+      "distanceKm": 168,
+      "climbM": 2020,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kullamannen.utmb.world/races/ultra-100-miles",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "108k",
+      "name": "Sprint Ultra 100 km",
+      "format": "trail-ultra",
+      "distanceKm": 108,
+      "climbM": 749,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kullamannen.utmb.world/races/sprint-ultra-100-km",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "53k",
+      "name": "Seventh Seal",
+      "format": "trail-ultra",
+      "distanceKm": 53,
+      "climbM": 727,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kullamannen.utmb.world/races/seventh-seal",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "22k",
+      "name": "North Shore",
+      "format": "trail-short",
+      "distanceKm": 22,
+      "climbM": 96,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kullamannen.utmb.world/races/north-shore",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-11-05",
+          "end": "2027-11-06",
+          "byEvent": { "168k": "2027-11-05", "108k": "2027-11-05", "53k": "2027-11-06", "22k": "2027-11-06" }
+        },
+        "source": "https://kullamannen.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "byEvent": { "22k": "open" } },
+        "source": "https://kullamannen.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://kullamannen.utmb.world/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://kullamannen.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Ultra 100 Miles：32時間、Sprint Ultra 100 km：28時間、Seventh Seal：10時間、North Shore：4時間"
+            }
+          ],
+          "source": "https://kullamannen.utmb.world/races/ultra-100-miles",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

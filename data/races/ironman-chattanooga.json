@@ -38,6 +38,12 @@
       "value": [{ "text": "公式の目安は平均25℃" }],
       "source": "https://www.ironman.com/races/im-chattanooga",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "チャタヌーガ空港（CHA）" }],
+      "source": "https://findmytris.com/events/im-chattanooga",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

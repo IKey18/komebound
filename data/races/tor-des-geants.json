@@ -1,0 +1,80 @@
+{
+  "id": "tor-des-geants",
+  "name": "TOR330 – Tor des Géants",
+  "nameJa": "トル・デ・ジアン",
+  "aliases": ["TOR", "TORX", "Tor des Géants"],
+  "discipline": "trail-running",
+  "website": "https://www.torxtrail.com/",
+  "place": { "country": "Italy", "city": "Courmayeur", "cityJa": "クールマイユール", "coords": [6.97, 45.79] },
+  "month": 9,
+  "basics": {
+    "status": "reported",
+    "source": "https://www.finishers.com/en/event/tor-des-geants",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アオスタ渓谷の山々を一周する330km。130kmや450kmの部もある。",
+  "tagline": "Giants of Aosta",
+  "events": [
+    {
+      "id": "tor330",
+      "name": "TOR330 Tor des Géants",
+      "format": "trail-ultra",
+      "distanceKm": 330,
+      "check": {
+        "status": "reported",
+        "source": "https://www.finishers.com/en/event/tor-des-geants",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "tor130",
+      "name": "TOR130 Tot Dret",
+      "format": "trail-ultra",
+      "distanceKm": 130,
+      "climbM": 12000,
+      "check": {
+        "status": "reported",
+        "source": "https://www.finishers.com/en/event/tor-des-geants",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "tor450",
+      "name": "TOR450 Tor des Glaciers",
+      "format": "trail-ultra",
+      "distanceKm": 450,
+      "climbM": 32000,
+      "check": {
+        "status": "reported",
+        "source": "https://www.finishers.com/en/event/tor-des-geants",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-09-10", "end": "2027-09-18" },
+        "source": "https://www.finishers.com/en/event/tor-des-geants",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.torxtrail.com/" },
+      "facts": {
+        "qualification": {
+          "status": "reported",
+          "value": [{ "text": "TOR450は、TOR330を130時間以内に完走した人だけが出られる" }],
+          "source": "https://www.finishers.com/en/event/tor-des-geants",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "reported",
+          "value": [{ "text": "TOR450は190時間" }],
+          "source": "https://www.finishers.com/en/event/tor-des-geants",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

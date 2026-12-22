@@ -1,0 +1,87 @@
+{
+  "id": "ultra-trail-chattanooga",
+  "name": "Ultra Trail Chattanooga by UTMB",
+  "nameJa": "ウルトラトレイル・チャタヌーガ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://chattanooga.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Chattanooga, Tennessee",
+    "cityJa": "チャタヌーガ（テネシー州）",
+    "coords": [-85.263, 35.047],
+    "timeZone": "America/New_York"
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://chattanooga.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "川と断崖に囲まれた町、チャタヌーガの山と森を走る。",
+  "tagline": "River gorge",
+  "events": [
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 2436,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chattanooga.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "51k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 50.5,
+      "climbM": 1163,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chattanooga.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "20K",
+      "format": "trail-short",
+      "distanceKm": 20.5,
+      "climbM": 410,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chattanooga.utmb.world/races/20k",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "byEvent": { "100k": "2027-06-05", "51k": "2027-06-05", "21k": "2027-06-06" }
+        },
+        "source": "https://chattanooga.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://chattanooga.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://chattanooga.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100K：18時間、50K：10時間、20K：5時間" }],
+          "source": "https://chattanooga.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-da-nang",
+  "name": "IRONMAN 70.3 Da Nang",
+  "nameJa": "アイアンマン70.3・ダナン",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-danang",
+  "place": { "country": "Vietnam", "city": "Da Nang", "cityJa": "ダナン", "coords": [108.25, 16.06] },
+  "month": 5,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-danang",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ミーケビーチを泳ぎ、海沿いの平坦路を走る。同じ日にフルのIRONMAN Vietnamも開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-danang",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は30℃" }],
+      "source": "https://findmytris.com/events/im703-danang",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は28℃" }],
+      "source": "https://findmytris.com/events/im703-danang",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ダナン国際空港（DAD）" }],
+      "source": "https://findmytris.com/events/im703-danang",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-05-09" },
+        "source": "https://findmytris.com/events/im703-danang",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-danang" }
+    }
+  ]
+}

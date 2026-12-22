@@ -1,0 +1,40 @@
+{
+  "id": "prague-marathon",
+  "name": "Prague Marathon",
+  "nameJa": "プラハ・マラソン",
+  "aliases": ["Prague International Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.runczech.com/en",
+  "place": { "country": "Czech Republic", "city": "Prague", "cityJa": "プラハ", "coords": [14.421, 50.087] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://www.runczech.com/en", "checkedOn": "2026-12-23" },
+  "description": "旧市街広場を発着し、ヴルタヴァ川に沿って走る。",
+  "tagline": "Old Town Square",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.runczech.com/en", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-01", "end": "2027-05-02" },
+        "source": "https://www.runczech.com/en",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.runczech.com/en",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.runczech.com/en" }
+    }
+  ]
+}

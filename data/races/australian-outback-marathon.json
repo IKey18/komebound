@@ -1,0 +1,82 @@
+{
+  "id": "australian-outback-marathon",
+  "name": "Australian Outback Marathon",
+  "nameJa": "オーストラリアン・アウトバック・マラソン",
+  "aliases": ["ウルル・マラソン", "エアーズロック"],
+  "discipline": "road-running",
+  "website": "https://australianoutbackmarathon.com/",
+  "place": {
+    "country": "Australia",
+    "city": "Yulara, Northern Territory",
+    "cityJa": "ユララ（ウルル）",
+    "coords": [130.988, -25.24],
+    "timeZone": "Australia/Darwin"
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://australianoutbackmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ウルル（エアーズロック）を望む赤土の道を走る。7月は現地の冬で、日中は走りやすい。",
+  "tagline": "Red earth, Uluru",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://australianoutbackmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://australianoutbackmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-31" },
+        "source": "https://australianoutbackmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://australianoutbackmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://australianoutbackmarathon.com/",
+        "entry": "https://australianoutbackmarathon.com/itineraries-pricing/"
+      },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "参加枠だけの販売は無い。主催者のパッケージに申し込む（宿泊なしの種類もある）" }],
+          "source": "https://australianoutbackmarathon.com/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フル、ハーフとも8時間。フルは18歳以上、ハーフは15歳以上" }],
+          "source": "https://australianoutbackmarathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

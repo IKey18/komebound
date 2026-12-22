@@ -1,0 +1,60 @@
+{
+  "id": "six-foot-track-marathon",
+  "name": "Six Foot Track Marathon",
+  "nameJa": "シックスフット・トラック・マラソン",
+  "discipline": "trail-running",
+  "website": "https://www.sixfoot.com/",
+  "place": {
+    "country": "Australia",
+    "city": "Katoomba",
+    "cityJa": "カトゥーンバ",
+    "coords": [150.31, -33.71],
+    "timeZone": "Australia/Sydney"
+  },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://www.sixfoot.com/", "checkedOn": "2026-12-23" },
+  "description": "ブルーマウンテンズのカトゥーンバからジェノラン洞窟まで、45kmの山道を走る。",
+  "tagline": "Blue Mountains classic",
+  "events": [
+    {
+      "id": "45k",
+      "name": "45km",
+      "format": "trail-ultra",
+      "distanceKm": 45,
+      "check": { "status": "confirmed", "source": "https://www.sixfoot.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-13" },
+        "source": "https://www.sixfoot.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery", "qualification"] },
+        "source": "https://www.sixfoot.com/race-entry-guidelines",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 240, "currency": "AUD" }],
+        "source": "https://www.sixfoot.com/step-by-step-guide-to-2027-entry",
+        "checkedOn": "2026-12-23",
+        "note": "スタート地点への無料バスなどを含む"
+      },
+      "pages": { "race": "https://www.sixfoot.com/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "申し込みのときに、公式が決めた出場資格の基準を満たしている必要がある" }],
+          "source": "https://www.sixfoot.com/race-rules",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

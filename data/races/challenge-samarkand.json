@@ -1,0 +1,72 @@
+{
+  "id": "challenge-samarkand",
+  "name": "Challenge Samarkand",
+  "nameJa": "チャレンジ・サマルカンド",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-samarkand/",
+  "place": {
+    "country": "Uzbekistan",
+    "city": "Samarkand",
+    "cityJa": "サマルカンド",
+    "coords": [66.975, 39.654],
+    "timeZone": "Asia/Samarkand"
+  },
+  "month": 8,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-samarkand/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "シルクロードの古都サマルカンドで開かれる。スイムはボート競技用の人工水路。",
+  "tagline": "Silk Road",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-samarkand/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクの累積標高は約644m（ミドル）、ランは約6m" }],
+      "source": "https://challengefamily.com/races/challenge-samarkand/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約28℃" }],
+      "source": "https://challengefamily.com/races/challenge-samarkand/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約20℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-samarkand/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-22" },
+        "source": "https://challengefamily.com/races/challenge-samarkand/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-samarkand/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=97792815"
+      }
+    }
+  ]
+}

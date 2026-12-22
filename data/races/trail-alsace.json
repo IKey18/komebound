@@ -1,0 +1,128 @@
+{
+  "id": "trail-alsace",
+  "name": "Trail Alsace by UTMB",
+  "nameJa": "トレイル・アルザス",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://alsace.utmb.world/",
+  "place": { "country": "France", "city": "Obernai", "cityJa": "オベルネ", "coords": [7.501, 48.461] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://alsace.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "古城とブドウ畑、ヴォージュの森をつなぐアルザス地方のトレイル。",
+  "tagline": "Castles and vines",
+  "events": [
+    {
+      "id": "158k",
+      "name": "Ultra-Trail des Chevaliers",
+      "format": "trail-ultra",
+      "distanceKm": 158,
+      "climbM": 5100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://alsace.utmb.world/races/UTDC",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "108k",
+      "name": "Ultra-Trail des Païens",
+      "format": "trail-ultra",
+      "distanceKm": 108,
+      "climbM": 3900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://alsace.utmb.world/races/UTDP",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "47k",
+      "name": "Trail des Celtes",
+      "format": "trail-ultra",
+      "distanceKm": 47,
+      "climbM": 1600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://alsace.utmb.world/races/TDC",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "29k",
+      "name": "Trail des Pèlerins",
+      "format": "trail-short",
+      "distanceKm": 29,
+      "climbM": 800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://alsace.utmb.world/races/TDP",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "18k",
+      "name": "Ronde des Pages",
+      "format": "trail-short",
+      "distanceKm": 18,
+      "climbM": 250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://alsace.utmb.world/races/RDP",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "11k",
+      "name": "Trail des Ecuyers",
+      "format": "trail-short",
+      "distanceKm": 10.5,
+      "climbM": 400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://alsace.utmb.world/races/TDE",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-05-13",
+          "end": "2027-05-16",
+          "byEvent": {
+            "158k": "2027-05-14",
+            "108k": "2027-05-14",
+            "47k": "2027-05-16",
+            "29k": "2027-05-15",
+            "18k": "2027-05-15",
+            "11k": "2027-05-15"
+          }
+        },
+        "source": "https://alsace.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "byEvent": { "11k": "open" } },
+        "source": "https://alsace.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://alsace.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Ultra-Trail des Chevaliers：40時間、Ultra-Trail des Païens：24時間、Trail des Celtes：9時間、Trail des Pèlerins：6時間、Ronde des Pages：3時間、Trail des Ecuyers：2時間"
+            }
+          ],
+          "source": "https://alsace.utmb.world/races/UTDC",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

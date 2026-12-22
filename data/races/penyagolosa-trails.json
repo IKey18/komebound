@@ -1,0 +1,87 @@
+{
+  "id": "penyagolosa-trails",
+  "name": "Penyagolosa Trails",
+  "nameJa": "ペニャゴローサ・トレイルズ",
+  "aliases": ["CSP", "MiM"],
+  "discipline": "trail-running",
+  "website": "https://penyagolosatrails.com/en/",
+  "place": {
+    "country": "Spain",
+    "city": "Castellón de la Plana",
+    "cityJa": "カステリョン",
+    "coords": [-0.04, 39.99],
+    "timeZone": "Europe/Madrid"
+  },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.penyagolosatrails.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "地中海の街カステリョンから、内陸の修道院サン・ジョアン・デ・ペニャゴローサへ上る。",
+  "tagline": "Sea to sanctuary",
+  "events": [
+    {
+      "id": "csp",
+      "name": "CSP 106km",
+      "format": "trail-ultra",
+      "distanceKm": 106,
+      "climbM": 5600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.penyagolosatrails.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "mim",
+      "name": "MiM 60km",
+      "format": "trail-ultra",
+      "distanceKm": 60,
+      "climbM": 3300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.penyagolosatrails.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-24" },
+        "source": "https://www.penyagolosatrails.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["lottery"] },
+        "source": "https://www.penyagolosatrails.com/en/reglamento",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 145, "currency": "EUR" }, { "amount": 105, "currency": "EUR", "event": "mim" }],
+        "source": "https://www.penyagolosatrails.com/en/reglamento",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.penyagolosatrails.com/en/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "CSP（106km）は、超長距離の運動に支障がないことを示す健康診断書が必要。MiM（60km）は不要" }],
+          "source": "https://www.penyagolosatrails.com/en/faqs",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "CSPは25時間30分、MiMは15時間" }],
+          "source": "https://www.penyagolosatrails.com/en/reglamento",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

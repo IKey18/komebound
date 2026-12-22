@@ -1,0 +1,41 @@
+{
+  "id": "ironman-belgium",
+  "name": "IRONMAN Belgium",
+  "nameJa": "アイアンマン・ベルギー",
+  "discipline": "triathlon",
+  "series": ["ironman"],
+  "website": "https://www.ironman.com/races",
+  "place": {
+    "country": "Belgium",
+    "city": "Knokke-Heist",
+    "cityJa": "クノック＝ヘイスト",
+    "coords": [3.28, 51.35],
+    "timeZone": "Europe/Brussels"
+  },
+  "month": 9,
+  "basics": {
+    "status": "reported",
+    "source": "https://triathlonatlas.com/en/ironman-schedule",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "北海に面したベルギーのリゾート地のフル。",
+  "tagline": "226km",
+  "events": [{ "id": "full", "name": "フルディスタンス", "format": "triathlon-full", "distanceKm": 226 }],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-09-05" },
+        "source": "https://triathlonatlas.com/en/ironman-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-schedule",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

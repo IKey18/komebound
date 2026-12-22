@@ -1,0 +1,66 @@
+{
+  "id": "challenge-salou",
+  "name": "Challenge Salou-Costa Daurada",
+  "nameJa": "チャレンジ・サロウ",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+  "place": { "country": "Spain", "city": "Salou", "cityJa": "サロウ", "coords": [1.141, 41.077] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "バルセロナから行きやすい地中海のリゾート。ヤシ並木の海岸通りを走る。",
+  "tagline": "Costa Daurada",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクの累積標高は約429m（100km）、ランは約10m" }],
+      "source": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約19℃" }],
+      "source": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約18℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-09" },
+        "source": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-salou-costa-daurada/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=97171317"
+      }
+    }
+  ]
+}

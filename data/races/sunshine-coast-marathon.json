@@ -1,0 +1,83 @@
+{
+  "id": "sunshine-coast-marathon",
+  "name": "Sunshine Coast Marathon Festival",
+  "nameJa": "サンシャインコースト・マラソン",
+  "discipline": "road-running",
+  "website": "https://sunshinecoastmarathon.com.au/",
+  "place": {
+    "country": "Australia",
+    "city": "Alexandra Headland",
+    "cityJa": "アレクサンドラヘッドランド",
+    "coords": [153.11, -26.67],
+    "timeZone": "Australia/Brisbane"
+  },
+  "month": 8,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.sunshinecoastmarathon.com.au/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ブリスベンの北、ビーチが続く海岸を走る。",
+  "tagline": "Beachside marathon",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.sunshinecoastmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.sunshinecoastmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.sunshinecoastmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-01" },
+        "source": "https://www.sunshinecoastmarathon.com.au/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "closesOn": "2027-07-31" },
+        "source": "https://www.sunshinecoastmarathon.com.au/transfers-and-canecellations",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.sunshinecoastmarathon.com.au/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間15分、ハーフは3時間30分" }],
+          "source": "https://www.sunshinecoastmarathon.com.au/marathon",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

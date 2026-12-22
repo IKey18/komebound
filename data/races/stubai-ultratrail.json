@@ -1,0 +1,126 @@
+{
+  "id": "stubai-ultratrail",
+  "name": "Stubai Ultra Trail by UTMB",
+  "nameJa": "シュトゥーバイ・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://stubai.utmb.world/",
+  "place": {
+    "country": "Austria",
+    "city": "Neustift im Stubaital",
+    "cityJa": "ノイシュティフト・イム・シュトゥーバイタール",
+    "coords": [11.308, 47.111]
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://stubai.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "インスブルックに近いシュトゥーバイ谷から、氷河の見える高所へ登る。",
+  "tagline": "Toward the glacier",
+  "events": [
+    {
+      "id": "100k",
+      "name": "Stubai 100",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 5800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://stubai.utmb.world/races/stubai100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "57k",
+      "name": "Stubai Ultra",
+      "format": "trail-ultra",
+      "distanceKm": 57,
+      "climbM": 4200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://stubai.utmb.world/races/stubai-ultra",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "31k",
+      "name": "Stubai Classic",
+      "format": "trail-short",
+      "distanceKm": 31,
+      "climbM": 2300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://stubai.utmb.world/races/stubai-classic",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "23k",
+      "name": "Stubai Express",
+      "format": "trail-short",
+      "distanceKm": 23,
+      "climbM": 1240,
+      "check": {
+        "status": "confirmed",
+        "source": "https://stubai.utmb.world/races/stubai-express",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "14k",
+      "name": "Stubai Sunnenseit´n Trail",
+      "format": "trail-short",
+      "distanceKm": 14,
+      "climbM": 700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://stubai.utmb.world/races/stubai-sunnenseitn-trail",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-02",
+          "end": "2027-07-03",
+          "byEvent": {
+            "100k": "2027-07-02",
+            "57k": "2027-07-03",
+            "31k": "2027-07-03",
+            "23k": "2027-07-03",
+            "14k": "2027-07-02"
+          }
+        },
+        "source": "https://stubai.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://stubai.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://stubai.utmb.world/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://stubai.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Stubai 100：25時間、Stubai Ultra：15時間、Stubai Classic：7時間30分、Stubai Express：5時間30分、Stubai Sunnenseit´n Trail：3時間30分"
+            }
+          ],
+          "source": "https://stubai.utmb.world/races/stubai100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

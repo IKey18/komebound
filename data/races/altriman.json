@@ -1,0 +1,49 @@
+{
+  "id": "altriman",
+  "name": "Altriman",
+  "nameJa": "アルトリマン",
+  "discipline": "triathlon",
+  "website": "https://altriman.com/",
+  "officialHosts": ["altriman.fr"],
+  "place": { "country": "France", "city": "Les Angles", "cityJa": "レザングル", "coords": [2.07, 42.58] },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://altriman.fr/faq/", "checkedOn": "2026-12-23" },
+  "description": "ピレネーの標高の高い湖を泳ぎ、獲得標高約5,000mのバイクに挑む山岳トライアスロン。",
+  "tagline": "Pyrenean climbs",
+  "events": [
+    {
+      "id": "full",
+      "name": "Altriman Full（XXL）",
+      "format": "triathlon-other",
+      "distanceKm": 239,
+      "climbM": 6000,
+      "distanceText": "スイム3.8km・バイク193km・ラン42km",
+      "check": { "status": "confirmed", "source": "https://altriman.fr/faq/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "Half（L）",
+      "format": "triathlon-other",
+      "distanceText": "スイム1.9km・バイク102km・ラン",
+      "check": { "status": "confirmed", "source": "https://altriman.fr/faq/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-10", "end": "2027-07-11" },
+        "source": "https://www.altriman.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "closesOn": "2027-07-07" },
+        "source": "https://altriman.fr/faq/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://altriman.fr/faq/" }
+    }
+  ]
+}

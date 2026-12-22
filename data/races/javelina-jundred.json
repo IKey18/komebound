@@ -1,0 +1,55 @@
+{
+  "id": "javelina-jundred",
+  "name": "Javelina Jundred",
+  "nameJa": "ハベリナ・ハンドレッド",
+  "discipline": "trail-running",
+  "website": "https://www.javelinajundred.com/",
+  "officialHosts": ["aravaiparunning.com"],
+  "place": {
+    "country": "USA",
+    "city": "Fountain Hills, Arizona",
+    "cityJa": "ファウンテンヒルズ（アリゾナ州）",
+    "coords": [-111.65, 33.69],
+    "timeZone": "America/Phoenix"
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://www.javelinajundred.com/", "checkedOn": "2026-12-23" },
+  "description": "砂漠の約32kmのコースを5周する、ハロウィーンの100マイル。仮装が名物。",
+  "tagline": "Desert Halloween",
+  "events": [
+    {
+      "id": "100m",
+      "name": "100 Mile",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.javelinajundred.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.javelinajundred.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-30", "end": "2027-10-31" },
+        "source": "https://www.javelinajundred.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.javelinajundred.com/" }
+    }
+  ]
+}

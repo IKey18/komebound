@@ -1,0 +1,66 @@
+{
+  "id": "challenge-kaiserwinkl-walchsee",
+  "name": "Challenge Kaiserwinkl-Walchsee",
+  "nameJa": "チャレンジ・カイザーヴィンクル・ヴァルヒゼー",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+  "place": { "country": "Austria", "city": "Walchsee", "cityJa": "ヴァルヒゼー", "coords": [12.32, 47.652] },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "チロルの湖と山に囲まれた会場。ミュンヘン、ザルツブルク、インスブルックから約100km。",
+  "tagline": "Alpine lake",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクの累積標高は約1,048m（ミドル）、ランは約85m" }],
+      "source": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約22℃" }],
+      "source": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約22℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-27" },
+        "source": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-kaiserwinkl-walchsee/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=96890713"
+      }
+    }
+  ]
+}

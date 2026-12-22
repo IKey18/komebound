@@ -34,6 +34,12 @@
       "value": [{ "text": "公式の目安は平均26℃" }],
       "source": "https://www.ironman.com/races/im-frankfurt",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "フランクフルト空港（FRA）" }],
+      "source": "https://findmytris.com/events/im-frankfurt",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

@@ -1,0 +1,55 @@
+{
+  "id": "philadelphia-marathon",
+  "name": "Philadelphia Marathon",
+  "nameJa": "フィラデルフィア・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.philadelphiamarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Philadelphia",
+    "cityJa": "フィラデルフィア",
+    "coords": [-75.17, 39.96],
+    "timeZone": "America/New_York"
+  },
+  "month": 11,
+  "basics": {
+    "status": "reported",
+    "source": "https://marathon-index.com/races/philadelphia-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "独立宣言の街を走る11月の大会。平坦で、ニューヨークからも近い。",
+  "tagline": "Independence city run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://marathon-index.com/races/philadelphia-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "11月下旬の平均は最高13℃、最低4℃ほど" }],
+      "source": "https://marathon-index.com/races/philadelphia-marathon/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2026-11-22" },
+        "source": "https://marathon-index.com/races/philadelphia-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.philadelphiamarathon.com/" }
+    }
+  ]
+}

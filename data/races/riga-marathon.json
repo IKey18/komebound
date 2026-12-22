@@ -1,0 +1,75 @@
+{
+  "id": "riga-marathon",
+  "name": "Rimi Riga Marathon",
+  "nameJa": "リガ・マラソン",
+  "discipline": "road-running",
+  "website": "https://rimirigamarathon.com/en/",
+  "place": { "country": "Latvia", "city": "Riga", "cityJa": "リガ", "coords": [24.105, 56.95] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://rimirigamarathon.com/en/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産の旧市街とダウガヴァ川沿いを走る、バルト三国最大級の大会。",
+  "tagline": "Baltic old town",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://rimirigamarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://rimirigamarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-05-15",
+          "end": "2027-05-16",
+          "byEvent": { "marathon": "2027-05-16", "half": "2027-05-16" }
+        },
+        "source": "https://rimirigamarathon.com/en/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://rimirigamarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://rimirigamarathon.com/en/",
+        "entry": "https://rimirigamarathon.com/en/registration/"
+      },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間" }],
+          "source": "https://rimirigamarathon.com/en/frequently-asked-questions/",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "5月14〜15日の EXPO でゼッケンを受け取る" }],
+          "source": "https://rimirigamarathon.com/en/registration/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

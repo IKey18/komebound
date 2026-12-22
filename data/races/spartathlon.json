@@ -1,0 +1,69 @@
+{
+  "id": "spartathlon",
+  "name": "Spartathlon",
+  "nameJa": "スパルタスロン",
+  "discipline": "road-running",
+  "website": "https://www.spartathlon.gr/en/",
+  "place": { "country": "Greece", "city": "Athens", "cityJa": "アテネ", "coords": [23.726, 37.971] },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://www.spartathlon.gr/en/", "checkedOn": "2026-12-23" },
+  "description": "アテネからスパルタまで246kmを36時間以内に走る。古代ギリシャの伝令の故事に由来する。",
+  "tagline": "Athens to Sparta",
+  "events": [
+    {
+      "id": "246k",
+      "name": "Spartathlon",
+      "format": "road-ultra",
+      "distanceKm": 246,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.spartathlon.gr/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-25", "end": "2027-09-26" },
+        "source": "https://www.spartathlon.gr/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["qualification", "lottery"] },
+        "source": "https://www.spartathlon.gr/en/terms-of-participation-2027/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 450, "currency": "EUR" }],
+        "source": "https://www.spartathlon.gr/en/terms-of-participation-2027/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.spartathlon.gr/en/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "参加資格の基準を満たした記録が必要。申込者が多いときは抽選になる" }],
+          "source": "https://www.spartathlon.gr/en/faqs-eng/",
+          "checkedOn": "2026-12-23"
+        },
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "健康診断書の提出が必要" }],
+          "source": "https://www.spartathlon.gr/en/terms-of-participation-2027/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "36時間。途中にも多くの関門がある" }],
+          "source": "https://www.spartathlon.gr/en/historical-info-eng/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

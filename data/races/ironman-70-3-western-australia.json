@@ -1,0 +1,63 @@
+{
+  "id": "ironman-70-3-western-australia",
+  "name": "IRONMAN 70.3 Western Australia",
+  "nameJa": "アイアンマン70.3・西オーストラリア",
+  "aliases": ["IRONMAN 70.3 Busselton"],
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-western-australia",
+  "place": {
+    "country": "Australia",
+    "city": "Busselton",
+    "cityJa": "バッセルトン",
+    "coords": [115.35, -33.64],
+    "timeZone": "Australia/Perth"
+  },
+  "month": 12,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-western-australia",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "長い桟橋で知られるバッセルトンの70.3。フルのIRONMANと同じ日に開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湾、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-western-australia",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は20℃" }],
+      "source": "https://findmytris.com/events/im703-western-australia",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-western-australia",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "バッセルトン空港（BQB）" }],
+      "source": "https://findmytris.com/events/im703-western-australia",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-12-05" },
+        "source": "https://findmytris.com/events/im703-western-australia",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-western-australia" }
+    }
+  ]
+}

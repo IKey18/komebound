@@ -1,0 +1,121 @@
+{
+  "id": "kat-100",
+  "name": "KAT100 by UTMB",
+  "nameJa": "KAT100",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://kat.utmb.world/",
+  "place": { "country": "Austria", "city": "Fieberbrunn", "cityJa": "フィーバーブルン", "coords": [12.544, 47.476] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://kat.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "キッツビューエル・アルプスの稜線をつなぐ100マイルが看板の大会。",
+  "tagline": "Kitzbühel Alps",
+  "events": [
+    {
+      "id": "169k",
+      "name": "100 Miles",
+      "format": "trail-ultra",
+      "distanceKm": 169,
+      "climbM": 9000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kat.utmb.world/races/100-miles",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "75k",
+      "name": "Endurance Trail",
+      "format": "trail-ultra",
+      "distanceKm": 75,
+      "climbM": 4100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kat.utmb.world/races/endurance-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "52k",
+      "name": "Marathon Trail",
+      "format": "trail-ultra",
+      "distanceKm": 52,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kat.utmb.world/races/marathon-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "24k",
+      "name": "Speed Trail",
+      "format": "trail-short",
+      "distanceKm": 24,
+      "climbM": 1650,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kat.utmb.world/races/speed-trail",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "8k",
+      "name": "Easy Trail",
+      "format": "trail-short",
+      "distanceKm": 8,
+      "climbM": 250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://kat.utmb.world/races/easy-trail",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-08-05",
+          "end": "2027-08-07",
+          "byEvent": {
+            "169k": "2027-08-05",
+            "75k": "2027-08-06",
+            "52k": "2027-08-07",
+            "24k": "2027-08-07",
+            "8k": "2027-08-07"
+          }
+        },
+        "source": "https://kat.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://kat.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://kat.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://kat.utmb.world/registration",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "100 Miles：45時間、Endurance Trail：18時間、Marathon Trail：12時間30分、Speed Trail：6時間、Easy Trail：2時間"
+            }
+          ],
+          "source": "https://kat.utmb.world/races/100-miles",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

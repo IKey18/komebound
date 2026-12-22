@@ -1,0 +1,63 @@
+{
+  "id": "challenge-wanaka",
+  "name": "Challenge Wānaka",
+  "nameJa": "チャレンジ・ワナカ",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-wanaka/",
+  "place": { "country": "New Zealand", "city": "Wānaka", "cityJa": "ワナカ", "coords": [169.132, -44.697] },
+  "month": 2,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-wanaka/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "サザンアルプスに囲まれたワナカ湖が舞台。2月の開催で、日本の真冬に夏のレースへ出られる。",
+  "tagline": "Southern Alps lake",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-wanaka/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクの累積標高は約1,047m（100km）、ランは約82m" }],
+      "source": "https://challengefamily.com/races/challenge-wanaka/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約19℃" }],
+      "source": "https://challengefamily.com/races/challenge-wanaka/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約16℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-wanaka/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-20" },
+        "source": "https://challengefamily.com/races/challenge-wanaka/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://challengefamily.com/races/challenge-wanaka/" }
+    }
+  ]
+}

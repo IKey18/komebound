@@ -40,6 +40,12 @@
       "value": [{ "text": "公式の目安は平均23℃" }],
       "source": "https://www.ironman.com/races/im-texas",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ヒューストン・ジョージ・ブッシュ空港（IAH）" }],
+      "source": "https://findmytris.com/events/im-texas",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

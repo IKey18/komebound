@@ -40,6 +40,12 @@
       "value": [{ "text": "公式の目安は平均29℃" }],
       "source": "https://www.ironman.com/races/im-vietnam",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ダナン国際空港（DAD）" }],
+      "source": "https://findmytris.com/events/im-vietnam",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

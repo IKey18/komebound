@@ -1,0 +1,82 @@
+{
+  "id": "portland-marathon",
+  "name": "Portland Marathon",
+  "nameJa": "ポートランド・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.portlandmarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Portland, Oregon",
+    "cityJa": "ポートランド（オレゴン州）",
+    "coords": [-122.67, 45.52],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.portlandmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "橋と緑の街ポートランドを走る。日本から行きやすいアメリカ西海岸の大会。",
+  "tagline": "Bridges of Portland",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.portlandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.portlandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.portlandmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-03" },
+        "source": "https://www.portlandmarathon.com/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.portlandmarathon.com/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 189, "currency": "USD" }],
+        "source": "https://www.portlandmarathon.com/marathon",
+        "checkedOn": "2026-12-23",
+        "note": "枠が埋まると220ドルに上がる"
+      },
+      "pages": { "race": "https://www.portlandmarathon.com/" }
+    }
+  ]
+}

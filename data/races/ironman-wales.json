@@ -34,6 +34,12 @@
       "value": [{ "text": "公式の目安は平均17℃" }],
       "source": "https://www.ironman.com/races/im-wales",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "カーディフ空港（CWL）" }],
+      "source": "https://findmytris.com/events/im-wales",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

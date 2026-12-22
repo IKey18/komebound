@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均17℃" }],
       "source": "https://www.ironman.com/races/im-cascais",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "リスボン空港（LIS）" }],
+      "source": "https://findmytris.com/events/im-cascais",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

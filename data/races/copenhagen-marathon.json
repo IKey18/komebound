@@ -1,0 +1,55 @@
+{
+  "id": "copenhagen-marathon",
+  "name": "Copenhagen Marathon",
+  "nameJa": "コペンハーゲン・マラソン",
+  "discipline": "road-running",
+  "website": "https://copenhagenmarathon.dk/en/",
+  "place": { "country": "Denmark", "city": "Copenhagen", "cityJa": "コペンハーゲン", "coords": [12.568, 55.676] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://copenhagenmarathon.dk/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "平坦な市街地を走る、北欧の春の大会。",
+  "tagline": "Flat Nordic spring",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://copenhagenmarathon.dk/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-09" },
+        "source": "https://copenhagenmarathon.dk/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://copenhagenmarathon.dk/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://copenhagenmarathon.dk/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間（自分がスタートした時刻から）" }],
+          "source": "https://copenhagenmarathon.dk/en/terms-and-conditions/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

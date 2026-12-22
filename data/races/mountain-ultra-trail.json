@@ -1,0 +1,134 @@
+{
+  "id": "mountain-ultra-trail",
+  "name": "Mountain Ultra Trail by UTMB",
+  "nameJa": "マウンテン・ウルトラトレイル（MUT）",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://mut.utmb.world/",
+  "place": { "country": "South Africa", "city": "George", "cityJa": "ジョージ", "coords": [22.424, -33.942] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://mut.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "南アフリカのガーデンルート沿い、アウテニカ山地を走る。",
+  "tagline": "Garden Route",
+  "events": [
+    {
+      "id": "168k",
+      "name": "MUT Miler by UTMB",
+      "format": "trail-ultra",
+      "distanceKm": 168,
+      "climbM": 8014,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mut.utmb.world/races/mutmiler",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "100k",
+      "name": "MUT 100 by UTMB",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 4717,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mut.utmb.world/races/mut100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "58k",
+      "name": "MUT 60 by UTMB",
+      "format": "trail-ultra",
+      "distanceKm": 58,
+      "climbM": 3005,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mut.utmb.world/races/mut60",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "43k",
+      "name": "MUT Marathon by UTMB",
+      "format": "trail-ultra",
+      "distanceKm": 43,
+      "climbM": 2312,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mut.utmb.world/races/mut45",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "MUT Challenge by UTMB",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 1043,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mut.utmb.world/races/mutchallenge",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "12k",
+      "name": "MUT Lite by UTMB",
+      "format": "trail-short",
+      "distanceKm": 11.9,
+      "climbM": 312,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mut.utmb.world/races/mutlite",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-05-27",
+          "end": "2027-05-30",
+          "byEvent": {
+            "168k": "2027-05-28",
+            "100k": "2027-05-29",
+            "58k": "2027-05-29",
+            "43k": "2027-05-29",
+            "25k": "2027-05-30",
+            "12k": "2027-05-30"
+          }
+        },
+        "source": "https://mut.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "25k": "sold_out" } },
+        "source": "https://mut.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://mut.utmb.world/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://mut.utmb.world/races-runners/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "MUT Miler by UTMB：50時間、MUT 100 by UTMB：25時間、MUT 60 by UTMB：15時間、MUT Marathon by UTMB：12時間、MUT Challenge by UTMB：6時間、MUT Lite by UTMB：5時間"
+            }
+          ],
+          "source": "https://mut.utmb.world/races/mutmiler",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

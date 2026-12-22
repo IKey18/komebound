@@ -1,0 +1,97 @@
+{
+  "id": "oh-meu-deus",
+  "name": "Oh Meu Deus by UTMB",
+  "nameJa": "オー・メウ・デウス",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://ohmeudeus.utmb.world/",
+  "place": { "country": "Portugal", "city": "Seia", "cityJa": "セイア", "coords": [-7.705, 40.421] },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://ohmeudeus.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ポルトガル本土で最も高いエストレーラ山脈を走る。",
+  "tagline": "Serra da Estrela",
+  "events": [
+    {
+      "id": "158k",
+      "name": "Oh Meu Deus 100M",
+      "format": "trail-ultra",
+      "distanceKm": 158,
+      "climbM": 6700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ohmeudeus.utmb.world/races/omd100m",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "103k",
+      "name": "Oh Meu Deus 100K",
+      "format": "trail-ultra",
+      "distanceKm": 103,
+      "climbM": 4400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ohmeudeus.utmb.world/races/omd100k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "52k",
+      "name": "Oh Meu Deus 50K",
+      "format": "trail-ultra",
+      "distanceKm": 52,
+      "climbM": 3000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ohmeudeus.utmb.world/races/omd50k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "22k",
+      "name": "Oh Meu Deus 20K",
+      "format": "trail-short",
+      "distanceKm": 22,
+      "climbM": 1000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ohmeudeus.utmb.world/races/omd20k",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-30",
+          "end": "2027-05-02",
+          "byEvent": { "158k": "2027-04-30", "103k": "2027-05-01", "52k": "2027-04-30", "22k": "2027-05-02" }
+        },
+        "source": "https://ohmeudeus.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://ohmeudeus.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://ohmeudeus.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Oh Meu Deus 100M：44時間、Oh Meu Deus 100K：26時間、Oh Meu Deus 50K：13時間、Oh Meu Deus 20K：6時間"
+            }
+          ],
+          "source": "https://ohmeudeus.utmb.world/races/omd100m",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

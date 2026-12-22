@@ -1,0 +1,72 @@
+{
+  "id": "indianapolis-monumental-marathon",
+  "name": "Indianapolis Monumental Marathon",
+  "nameJa": "インディアナポリス・モニュメンタル・マラソン",
+  "discipline": "road-running",
+  "website": "https://monumentalmarathon.com/",
+  "place": {
+    "country": "USA",
+    "city": "Indianapolis",
+    "cityJa": "インディアナポリス",
+    "coords": [-86.16, 39.77],
+    "timeZone": "America/Indiana/Indianapolis"
+  },
+  "month": 11,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.monumentalmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "平坦で涼しく、自己記録を狙う人が多い11月の大会。",
+  "tagline": "Flat, cool, fast",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.monumentalmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.monumentalmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-06" },
+        "source": "https://monumentalmarathon.com/participants/2027-faq/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet", "methods": ["general"], "opensOn": "2027-01-01" },
+        "source": "https://monumentalmarathon.com/participants/2027-faq/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.monumentalmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "7時間" }],
+          "source": "https://monumentalmarathon.com/participants/2027-faq/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

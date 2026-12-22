@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-21-phase7e1",
+ "createdAt": "2026-12-21T14:40:36.476Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 3,
+ "promptHash": "202e164c2b00",
+ "dataHash": "5300f10b8c03",
+ "commit": "7db776d+",
+ "note": "Phase 7E.1の指示文で、Kona・イタリア・UTMBを1回ずつ生成した。確認済みの参加条件は画面が記録から出し、本文には準備だけを書かせる。UTMBは出力が上限に達して生成できなかった。"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "kepler-challenge",
+  "name": "Kepler Challenge",
+  "nameJa": "ケプラー・チャレンジ",
+  "discipline": "trail-running",
+  "website": "https://keplerchallenge.co.nz/",
+  "place": { "country": "New Zealand", "city": "Te Anau", "cityJa": "テ・アナウ", "coords": [167.718, -45.415] },
+  "month": 12,
+  "basics": { "status": "confirmed", "source": "https://keplerchallenge.co.nz/", "checkedOn": "2026-12-23" },
+  "description": "フィヨルドランド国立公園のケプラー・トラックを、1日で一周する。",
+  "tagline": "Great Walk in a day",
+  "events": [
+    {
+      "id": "60k",
+      "name": "Kepler Challenge",
+      "format": "trail-ultra",
+      "distanceKm": 60,
+      "check": {
+        "status": "confirmed",
+        "source": "https://keplerchallenge.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet", "opensOn": "2027-07-03" },
+        "source": "https://keplerchallenge.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://keplerchallenge.co.nz/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "必携装備の指定がある。公式の一覧で確かめて用意する" }],
+          "source": "https://keplerchallenge.co.nz/luxmore-grunt/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

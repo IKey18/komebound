@@ -1,0 +1,103 @@
+{
+  "id": "grand-raid-ventoux",
+  "name": "Grand Raid Ventoux by UTMB",
+  "nameJa": "グラン・レイド・ヴァントゥ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://ventoux.utmb.world/",
+  "place": { "country": "France", "city": "Malaucène", "cityJa": "マロセーヌ", "coords": [5.134, 44.172] },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://ventoux.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "自転車レースの名所、プロヴァンスのモン・ヴァントゥを走って登る。",
+  "tagline": "Giant of Provence",
+  "events": [
+    {
+      "id": "125k",
+      "name": "Ultra Géant de Provence - UGP",
+      "format": "trail-ultra",
+      "distanceKm": 125,
+      "climbM": 5700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ventoux.utmb.world/races/GRV100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "87k",
+      "name": "Grande Epopée Ventoux - GEV",
+      "format": "trail-ultra",
+      "distanceKm": 87,
+      "climbM": 4200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ventoux.utmb.world/races/GRV100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "51k",
+      "name": "Mistral Marathon Trail - MMT",
+      "format": "trail-ultra",
+      "distanceKm": 51,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ventoux.utmb.world/races/GRV50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "26k",
+      "name": "Trail des Coteaux - TDC",
+      "format": "trail-short",
+      "distanceKm": 26,
+      "climbM": 1100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://ventoux.utmb.world/races/GRV20K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-23",
+          "end": "2027-04-25",
+          "byEvent": { "125k": "2027-04-23", "87k": "2027-04-24", "51k": "2027-04-25", "26k": "2027-04-24" }
+        },
+        "source": "https://ventoux.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://ventoux.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://ventoux.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "PPS（フランス陸連の健康予防講習）のコードか、同連盟のライセンスが登録の確定に必要。PPS は公式サイトの講習を修了すると発行される" }],
+          "source": "https://ventoux.utmb.world/registration-conditions",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Ultra Géant de Provence - UGP：29時間30分、Grande Epopée Ventoux - GEV：19時間40分、Mistral Marathon Trail - MMT：11時間50分、Trail des Coteaux - TDC：4時間50分"
+            }
+          ],
+          "source": "https://ventoux.utmb.world/races/GRV100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

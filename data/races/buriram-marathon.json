@@ -1,0 +1,49 @@
+{
+  "id": "buriram-marathon",
+  "name": "Buriram Marathon",
+  "nameJa": "ブリーラム・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.burirammarathon.com/",
+  "place": { "country": "Thailand", "city": "Buriram", "cityJa": "ブリーラム", "coords": [103.082, 14.965] },
+  "month": 1,
+  "basics": { "status": "confirmed", "source": "https://www.burirammarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "サーキット場を使う、夕方から夜にかけてのマラソン。沿道の応援が多いことで知られる。",
+  "tagline": "Night at the circuit",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.burirammarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.burirammarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-01-23" },
+        "source": "https://en.thairath.co.th/sport/others/2947739",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトの日付は画像で、文字で確かめられていない"
+      },
+      "pages": { "race": "https://www.burirammarathon.com/" }
+    }
+  ]
+}

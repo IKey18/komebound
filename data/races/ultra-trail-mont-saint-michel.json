@@ -1,0 +1,112 @@
+{
+  "id": "ultra-trail-mont-saint-michel",
+  "name": "Baie du Mont-Saint-Michel by UTMB",
+  "nameJa": "モン・サン・ミシェル湾トレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://montsaintmichel.utmb.world/",
+  "place": {
+    "country": "France",
+    "city": "Mont-Saint-Michel",
+    "cityJa": "モン・サン・ミシェル",
+    "coords": [-1.511, 48.636]
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://montsaintmichel.utmb.world/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "世界遺産モン・サン・ミシェルの湾を巡る。登りの少ない海沿いのコース。",
+  "tagline": "Bay and abbey",
+  "events": [
+    {
+      "id": "153k",
+      "name": "L'Ultra-Trail Baie du Mont-Saint-Michel - 100M",
+      "format": "trail-ultra",
+      "distanceKm": 153,
+      "climbM": 2200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://montsaintmichel.utmb.world/races/UTBMSM",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "111k",
+      "name": "L'Ultra-Trail des Grandes Marées - 100K",
+      "format": "trail-ultra",
+      "distanceKm": 111,
+      "climbM": 1250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://montsaintmichel.utmb.world/races/UTGM",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "Le Trail des Miquelots - 50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 370,
+      "check": {
+        "status": "confirmed",
+        "source": "https://montsaintmichel.utmb.world/races/TDM",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "La Trace des Bulots – 20K",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://montsaintmichel.utmb.world/races/TDB",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-10-14",
+          "end": "2027-10-17",
+          "byEvent": { "153k": "2027-10-15", "111k": "2027-10-15", "50k": "2027-10-17", "25k": "2027-10-16" }
+        },
+        "source": "https://montsaintmichel.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://montsaintmichel.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://montsaintmichel.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "PPS（フランス陸連の健康予防講習）のコードか、同連盟のライセンスが登録の確定に必要。PPS は公式サイトの講習を修了すると発行される" }],
+          "source": "https://montsaintmichel.utmb.world/registration-conditions",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "L'Ultra-Trail Baie du Mont-Saint-Michel - 100M：29時間30分、L'Ultra-Trail des Grandes Marées - 100K：19時間30分、Le Trail des Miquelots - 50K：8時間、La Trace des Bulots – 20K：4時間30分"
+            }
+          ],
+          "source": "https://montsaintmichel.utmb.world/races/UTBMSM",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

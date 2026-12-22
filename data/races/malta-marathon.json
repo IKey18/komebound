@@ -1,0 +1,60 @@
+{
+  "id": "malta-marathon",
+  "name": "Malta Marathon",
+  "nameJa": "マルタ・マラソン",
+  "discipline": "road-running",
+  "website": "https://maltamarathon.com/",
+  "place": {
+    "country": "Malta",
+    "city": "Sliema",
+    "cityJa": "スリーマ",
+    "coords": [14.5, 35.91],
+    "timeZone": "Europe/Malta"
+  },
+  "month": 2,
+  "basics": { "status": "confirmed", "source": "https://maltamarathon.com/faq/", "checkedOn": "2026-12-23" },
+  "description": "城塞都市イムディーナから海辺のスリーマへ下る。冬でも暖かい地中海の島の大会。",
+  "tagline": "Mdina to the sea",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://maltamarathon.com/faq/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://maltamarathon.com/faq/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-28" },
+        "source": "https://maltamarathon.com/malta-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://maltamarathon.com/malta-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://maltamarathon.com/faq/" }
+    }
+  ]
+}

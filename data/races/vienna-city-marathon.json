@@ -1,0 +1,48 @@
+{
+  "id": "vienna-city-marathon",
+  "name": "Vienna City Marathon",
+  "nameJa": "ウィーン・シティ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.vienna-marathon.com/",
+  "place": { "country": "Austria", "city": "Vienna", "cityJa": "ウィーン", "coords": [16.363, 48.21] },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://www.vienna-marathon.com/", "checkedOn": "2026-12-23" },
+  "description": "リング通りやシェーンブルン宮殿を通る、音楽の都の大会。",
+  "tagline": "Imperial streets",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vienna-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vienna-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-18" },
+        "source": "https://www.vienna-marathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.vienna-marathon.com/" }
+    }
+  ]
+}

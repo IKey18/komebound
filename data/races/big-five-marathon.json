@@ -1,0 +1,70 @@
+{
+  "id": "big-five-marathon",
+  "name": "Big Five Marathon",
+  "nameJa": "ビッグファイブ・マラソン",
+  "discipline": "road-running",
+  "website": "https://big-five-marathon.com/",
+  "place": {
+    "country": "South Africa",
+    "city": "Entabeni, Limpopo",
+    "cityJa": "エンタベニ（リンポポ州）",
+    "coords": [28.6, -24.2]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://big-five-marathon.com/", "checkedOn": "2026-12-23" },
+  "description": "ゾウやライオンのいる動物保護区の中を走る。コースは砂と砂利の道。",
+  "tagline": "Among the wildlife",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://big-five-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://big-five-marathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-19" },
+        "source": "https://big-five-marathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://big-five-marathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://big-five-marathon.com/",
+        "entry": "https://big-five-marathon.com/registration"
+      },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "宿泊を含むパッケージで申し込む（7日間で1人3,190ユーロから）" }],
+          "source": "https://big-five-marathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

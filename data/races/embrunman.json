@@ -1,0 +1,47 @@
+{
+  "id": "embrunman",
+  "name": "Embrunman",
+  "nameJa": "アンブランマン",
+  "discipline": "triathlon",
+  "website": "https://www.embrunman.com/",
+  "place": { "country": "France", "city": "Embrun", "cityJa": "アンブラン", "coords": [6.5, 44.56] },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://embrunman.com/en/", "checkedOn": "2026-12-23" },
+  "description": "アルプスのイゾアール峠を越える、フランスで最も歴史のある長距離トライアスロンのひとつ。毎年8月15日に開かれる。",
+  "tagline": "Over the Izoard",
+  "events": [
+    {
+      "id": "xxl",
+      "name": "Embrunman XXL",
+      "format": "triathlon-other",
+      "distanceText": "フルディスタンス級（山岳）",
+      "check": { "status": "confirmed", "source": "https://embrunman.com/en/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-15" },
+        "source": "https://embrunman.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://embrunman.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://embrunman.com/en/" },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "バイクの預託は8月14日 13時30分〜18時30分" }],
+          "source": "https://embrunman.com/en/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

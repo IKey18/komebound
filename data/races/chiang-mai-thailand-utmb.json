@@ -1,0 +1,157 @@
+{
+  "id": "chiang-mai-thailand-utmb",
+  "name": "Chiang Mai Thailand by UTMB",
+  "nameJa": "チェンマイ・タイランド by UTMB",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://chiangmai.utmb.world/",
+  "place": { "country": "Thailand", "city": "Chiang Mai", "cityJa": "チェンマイ", "coords": [98.522, 18.536] },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://chiangmai.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "タイ北部の山と寺院を巡る、アジア最大級のトレイル大会。",
+  "tagline": "Northern Thailand",
+  "events": [
+    {
+      "id": "167k",
+      "name": "CHIANG DAO 160",
+      "format": "trail-ultra",
+      "distanceKm": 167,
+      "climbM": 9970,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/CHIANGDAO160",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "94k",
+      "name": "ELEPHANT 100",
+      "format": "trail-ultra",
+      "distanceKm": 94,
+      "climbM": 5320,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/ELEPHANT100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "60k",
+      "name": "HMONG 50-DAY",
+      "format": "trail-ultra",
+      "distanceKm": 60,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/HMONG50-DAY",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "57k",
+      "name": "PAGODA 50-DAY",
+      "format": "trail-ultra",
+      "distanceKm": 57,
+      "climbM": 3600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/PAGODA50-DAY",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "28k",
+      "name": "SUTHEP 20-DAY",
+      "format": "trail-short",
+      "distanceKm": 28,
+      "climbM": 1200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/SUTHEP20-DAY",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "INTHANON 20",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/INTHANON20",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "17k",
+      "name": "CHEDI 20",
+      "format": "trail-short",
+      "distanceKm": 17,
+      "climbM": 700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chiangmai.utmb.world/races/CHEDI20",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2026-11-27",
+          "end": "2026-12-06",
+          "byEvent": {
+            "167k": "2026-12-04",
+            "94k": "2026-12-04",
+            "60k": "2026-12-05",
+            "57k": "2026-11-28",
+            "28k": "2026-12-06",
+            "20k": "2026-11-29",
+            "17k": "2026-12-06"
+          }
+        },
+        "source": "https://chiangmai.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed" },
+        "source": "https://chiangmai.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://chiangmai.utmb.world/" },
+      "facts": {
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://chiangmai.utmb.world/races-runners/runners/mandatory-gears",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "CHIANG DAO 160：48時間、ELEPHANT 100：28時間、HMONG 50-DAY：16時間30分、PAGODA 50-DAY：16時間30分、SUTHEP 20-DAY：7時間、INTHANON 20：7時間、CHEDI 20：5時間"
+            }
+          ],
+          "source": "https://chiangmai.utmb.world/races/CHIANGDAO160",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://utmb.world/utmb-world-series-events",
+        "checkedOn": "2026-12-23",
+        "note": "公式の年間カレンダーに、次の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://chiangmai.utmb.world/" }
+    }
+  ]
+}

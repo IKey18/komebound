@@ -1,0 +1,73 @@
+{
+  "id": "borneo-international-marathon",
+  "name": "Borneo International Marathon",
+  "nameJa": "ボルネオ国際マラソン",
+  "discipline": "road-running",
+  "website": "https://borneomarathon.com/",
+  "place": { "country": "Malaysia", "city": "Kota Kinabalu", "cityJa": "コタキナバル", "coords": [116.073, 5.98] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://www.borneomarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "ボルネオ島の海辺の町コタキナバルで開かれる。暑さを避けて午前2時にスタートする。",
+  "tagline": "Borneo night start",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.borneomarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.borneomarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.borneomarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-09" },
+        "source": "https://www.borneomarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "closesOn": "2027-02-28" },
+        "source": "https://www.borneomarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.borneomarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間（午前2時スタート）、ハーフは3時間30分、10kmは2時間" }],
+          "source": "https://borneomarathon.com/terms",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

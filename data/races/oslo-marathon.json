@@ -1,0 +1,54 @@
+{
+  "id": "oslo-marathon",
+  "name": "Oslo Marathon",
+  "nameJa": "オスロ・マラソン",
+  "discipline": "road-running",
+  "website": "https://oslomaraton.no/en/",
+  "place": { "country": "Norway", "city": "Oslo", "cityJa": "オスロ", "coords": [10.734, 59.912] },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://oslomaraton.no/en/", "checkedOn": "2026-12-23" },
+  "description": "オスロ市庁舎前を発着し、フィヨルドの岸辺を走る。",
+  "tagline": "Fjord waterfront",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://oslomaraton.no/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://oslomaraton.no/en/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-18" },
+        "source": "https://oslomaraton.no/en/deltagerinfo/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://oslomaraton.no/en/deltagerinfo/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://oslomaraton.no/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間、ハーフは3時間30分" }],
+          "source": "https://oslomaraton.no/en/deltagerinfo/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

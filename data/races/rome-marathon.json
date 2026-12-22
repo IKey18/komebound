@@ -1,0 +1,42 @@
+{
+  "id": "rome-marathon",
+  "name": "Run Rome The Marathon",
+  "nameJa": "ローマ・マラソン",
+  "aliases": ["Rome Marathon", "Maratona di Roma"],
+  "discipline": "road-running",
+  "website": "https://www.runromethemarathon.com/en/",
+  "place": { "country": "Italy", "city": "Rome", "cityJa": "ローマ", "coords": [12.496, 41.89] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.runromethemarathon.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "コロッセオの前を発着し、バチカンや旧市街の名所をつなぐ。石畳の区間が多い。",
+  "tagline": "Colosseum to Vatican",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.runromethemarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-14" },
+        "source": "https://www.runromethemarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.runromethemarathon.com/en/" }
+    }
+  ]
+}

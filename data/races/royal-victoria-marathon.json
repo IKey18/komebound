@@ -1,0 +1,88 @@
+{
+  "id": "royal-victoria-marathon",
+  "name": "Royal Victoria Marathon",
+  "nameJa": "ロイヤル・ビクトリア・マラソン",
+  "discipline": "road-running",
+  "website": "https://runvictoriamarathon.com/",
+  "place": {
+    "country": "Canada",
+    "city": "Victoria",
+    "cityJa": "ビクトリア",
+    "coords": [-123.37, 48.42],
+    "timeZone": "America/Vancouver"
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://runvictoriamarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "バンクーバー島の港町で、海沿いを走る。発着は州議事堂前。",
+  "tagline": "Island harbour run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://runvictoriamarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://runvictoriamarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "8k",
+      "name": "8km",
+      "format": "road-other",
+      "distanceKm": 8,
+      "check": {
+        "status": "confirmed",
+        "source": "https://runvictoriamarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-10" },
+        "source": "https://www.runvictoriamarathon.com/faqs",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://runvictoriamarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [
+          { "amount": 130, "currency": "CAD" },
+          { "amount": 100, "currency": "CAD", "event": "half" }
+        ],
+        "source": "https://runvictoriamarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://runvictoriamarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間30分" }],
+          "source": "https://www.runvictoriamarathon.com/faqs",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

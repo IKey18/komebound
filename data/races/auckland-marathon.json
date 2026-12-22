@@ -1,0 +1,57 @@
+{
+  "id": "auckland-marathon",
+  "name": "Auckland Marathon",
+  "nameJa": "オークランド・マラソン",
+  "discipline": "road-running",
+  "website": "https://aucklandmarathon.co.nz/",
+  "place": { "country": "New Zealand", "city": "Auckland", "cityJa": "オークランド", "coords": [174.76, -36.84] },
+  "month": 11,
+  "basics": {
+    "status": "reported",
+    "source": "https://marathon-index.com/races/auckland-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ふだんは歩けないハーバーブリッジを渡る、ニュージーランド最大級の大会。",
+  "tagline": "Over the Harbour Bridge",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://marathon-index.com/races/auckland-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "11月の平均は最高20℃、最低13℃ほど" }],
+      "source": "https://marathon-index.com/races/auckland-marathon/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2026-11-01" },
+        "source": "https://marathon-index.com/races/auckland-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://aucklandmarathon.co.nz/" },
+      "facts": {
+        "cutoff": {
+          "status": "reported",
+          "value": [{ "text": "7時間" }],
+          "source": "https://marathon-index.com/races/auckland-marathon/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "canberra-marathon",
+  "name": "Canberra Marathon",
+  "nameJa": "キャンベラ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.canberramarathon.com.au/",
+  "officialHosts": ["solemotive.com"],
+  "place": {
+    "country": "Australia",
+    "city": "Canberra",
+    "cityJa": "キャンベラ",
+    "coords": [149.13, -35.3],
+    "timeZone": "Australia/Sydney"
+  },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.canberramarathon.com.au/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "オーストラリアの首都で開かれる、同国でもっとも歴史の長いマラソン。",
+  "tagline": "Australia’s oldest",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.canberramarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.canberramarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.canberramarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-10",
+          "end": "2027-04-11",
+          "byEvent": { "marathon": "2027-04-11", "half": "2027-04-11", "10k": "2027-04-10" }
+        },
+        "source": "https://www.canberramarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.canberramarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.canberramarathon.com.au/" }
+    }
+  ]
+}

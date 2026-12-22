@@ -1,0 +1,37 @@
+{
+  "id": "hyrox-taipei",
+  "name": "HYROX Taipei",
+  "nameJa": "HYROX 台北",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/hyrox-taipei/",
+  "place": { "country": "Taiwan", "city": "Taipei", "cityJa": "台北", "coords": [121.62, 25.06] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=TW",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "南港展覧館が会場。日本から近く、週末でも行きやすい。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-12", "end": "2027-03-14" },
+        "source": "https://support.hyrox.com/?country=TW",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hyrox.com/event/hyrox-taipei/" }
+    }
+  ]
+}

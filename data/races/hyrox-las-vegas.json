@@ -1,0 +1,39 @@
+{
+  "id": "hyrox-las-vegas",
+  "name": "HYROX Las Vegas",
+  "nameJa": "HYROX ラスベガス",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/event/hyrox-las-vegas-26-27/",
+  "place": {
+    "country": "USA",
+    "city": "Las Vegas",
+    "cityJa": "ラスベガス",
+    "coords": [-115.15, 36.13],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://usa.hyrox.com/support", "checkedOn": "2026-12-23" },
+  "description": "トップ選手のElite 15も同時に開かれる、アメリカ西部の大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-12", "end": "2027-03-14" },
+        "source": "https://usa.hyrox.com/support",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://hyrox.com/event/hyrox-las-vegas-26-27/" }
+    }
+  ]
+}

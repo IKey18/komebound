@@ -1,0 +1,71 @@
+{
+  "id": "khon-kaen-marathon",
+  "name": "Khon Kaen International Marathon",
+  "nameJa": "コンケン国際マラソン",
+  "discipline": "road-running",
+  "website": "https://khonkaenmarathon.com/",
+  "place": { "country": "Thailand", "city": "Khon Kaen", "cityJa": "コンケン", "coords": [102.82, 16.47] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.khonkaenmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "タイ東北部の大学の街で、1月の涼しい時期に開かれる。",
+  "tagline": "Isan winter run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.khonkaenmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.khonkaenmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.khonkaenmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-09", "end": "2027-01-10", "byEvent": { "marathon": "2027-01-10" } },
+        "source": "https://www.khonkaenmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.khonkaenmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間（午前3時スタート）" }],
+          "source": "https://www.khonkaenmarathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

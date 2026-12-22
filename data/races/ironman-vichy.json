@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均22℃" }],
       "source": "https://www.ironman.com/races/im-vichy",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ヴィシー空港（VHY）" }],
+      "source": "https://findmytris.com/events/im-vichy",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

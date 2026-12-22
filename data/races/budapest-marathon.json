@@ -1,0 +1,33 @@
+{
+  "id": "budapest-marathon",
+  "name": "Budapest Marathon",
+  "nameJa": "ブダペスト・マラソン",
+  "discipline": "road-running",
+  "website": "https://runinbudapest.com/",
+  "place": { "country": "Hungary", "city": "Budapest", "cityJa": "ブダペスト", "coords": [19.04, 47.498] },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://runinbudapest.com/", "checkedOn": "2026-12-23" },
+  "description": "ドナウ川の両岸と橋を走り、世界遺産の街並みを見て回る。",
+  "tagline": "Danube bridges",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://runinbudapest.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-09", "end": "2027-10-10" },
+        "source": "https://runinbudapest.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://runinbudapest.com/" }
+    }
+  ]
+}

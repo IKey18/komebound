@@ -1,0 +1,87 @@
+{
+  "id": "great-ocean-road-marathon",
+  "name": "Great Ocean Road Running Festival",
+  "nameJa": "グレートオーシャンロード・マラソン",
+  "aliases": ["GOR Marathon"],
+  "discipline": "road-running",
+  "website": "https://greatoceanroadrunfest.com.au/",
+  "place": {
+    "country": "Australia",
+    "city": "Lorne",
+    "cityJa": "ローン",
+    "coords": [143.98, -38.54],
+    "timeZone": "Australia/Melbourne"
+  },
+  "month": 5,
+  "basics": {
+    "status": "reported",
+    "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "車を止めた海岸道路を、ローンからアポロベイまで走る。マラソンは通常より長い44km。",
+  "tagline": "Closed coastal road",
+  "events": [
+    {
+      "id": "44k",
+      "name": "マラソン（44km）",
+      "format": "road-ultra",
+      "distanceKm": 44,
+      "check": {
+        "status": "reported",
+        "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "60k",
+      "name": "ウルトラ 60km",
+      "format": "road-ultra",
+      "distanceKm": 60,
+      "check": {
+        "status": "reported",
+        "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "起伏が続き、獲得標高は約500m" }],
+      "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-05-15", "end": "2027-05-16" },
+        "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open" },
+        "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "reported",
+        "value": [{ "amount": 175, "currency": "AUD" }],
+        "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://greatoceanroadrunfest.com.au/" },
+      "facts": {
+        "cutoff": {
+          "status": "reported",
+          "value": [{ "text": "マラソンは6時間30分" }],
+          "source": "https://fatmarathoner.com/great-ocean-road-marathon-guide/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

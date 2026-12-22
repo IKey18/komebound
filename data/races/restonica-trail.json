@@ -1,0 +1,122 @@
+{
+  "id": "restonica-trail",
+  "name": "Restonica Trail by UTMB",
+  "nameJa": "レストニカ・トレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://restonica.utmb.world/",
+  "place": {
+    "country": "France",
+    "city": "Corte, Corsica",
+    "cityJa": "コルテ（コルシカ島）",
+    "coords": [9.15, 42.307]
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://restonica.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "コルシカ島の中央部、岩と氷河湖の山を走る。",
+  "tagline": "Corsican granite",
+  "events": [
+    {
+      "id": "110k",
+      "name": "UTC100M",
+      "format": "trail-ultra",
+      "distanceKm": 110,
+      "climbM": 7200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "69k",
+      "name": "RT100K",
+      "format": "trail-ultra",
+      "distanceKm": 69,
+      "climbM": 3950,
+      "check": {
+        "status": "confirmed",
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "52k",
+      "name": "PM50K",
+      "format": "trail-ultra",
+      "distanceKm": 52,
+      "climbM": 2900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "33k",
+      "name": "TT50K",
+      "format": "trail-short",
+      "distanceKm": 33,
+      "climbM": 2400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "17k",
+      "name": "GT20K",
+      "format": "trail-short",
+      "distanceKm": 17,
+      "climbM": 650,
+      "check": {
+        "status": "confirmed",
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-06",
+          "end": "2027-07-10",
+          "byEvent": {
+            "110k": "2027-07-08",
+            "69k": "2027-07-10",
+            "52k": "2027-07-07",
+            "33k": "2027-07-10",
+            "17k": "2027-07-09"
+          }
+        },
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://restonica.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://restonica.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "PPS（フランス陸連の健康予防講習、大会前12か月以内に修了したもの）の証明などが必要。英語でも受けられる" }],
+          "source": "https://restonica.utmb.world/registration-conditions",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "UTC100M：48時間、RT100K：19時間、PM50K：15時間、TT50K：9時間30分、GT20K：3時間30分" }],
+          "source": "https://restonica.utmb.world/races/UTC100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

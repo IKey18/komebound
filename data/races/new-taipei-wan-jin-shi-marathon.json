@@ -1,0 +1,68 @@
+{
+  "id": "new-taipei-wan-jin-shi-marathon",
+  "name": "New Taipei City Wan Jin Shi Marathon",
+  "nameJa": "新北市万金石マラソン",
+  "aliases": ["萬金石馬拉松", "万金石マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.wanjinshi-marathon.com.tw/",
+  "place": {
+    "country": "Taiwan",
+    "city": "Wanli, New Taipei",
+    "cityJa": "新北市・万里",
+    "coords": [121.688, 25.18]
+  },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.wanjinshi-marathon.com.tw/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "台湾北部の海岸線を走る。台北から送迎バスが出る。",
+  "tagline": "North coast road",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.wanjinshi-marathon.com.tw/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-21" },
+        "source": "https://wanjinshi-marathon.com.tw/faq/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "closed", "methods": ["lottery"] },
+        "source": "https://www.wanjinshi-marathon.com.tw/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 1500, "currency": "TWD" }],
+        "source": "https://wanjinshi-marathon.com.tw/faq/",
+        "checkedOn": "2026-12-23",
+        "note": "ほかに計測チップの預かり金 NT$100"
+      },
+      "pages": { "race": "https://www.wanjinshi-marathon.com.tw/" },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "2027年3月18〜19日 12〜20時、20日 10〜18時に新荘体育館で受け取る" }],
+          "source": "https://wanjinshi-marathon.com.tw/faq/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

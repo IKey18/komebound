@@ -1,0 +1,60 @@
+{
+  "id": "vancouver-marathon",
+  "name": "BMO Vancouver Marathon",
+  "nameJa": "バンクーバー・マラソン",
+  "discipline": "road-running",
+  "website": "https://bmovanmarathon.ca/",
+  "place": {
+    "country": "Canada",
+    "city": "Vancouver",
+    "cityJa": "バンクーバー",
+    "coords": [-123.12, 49.26],
+    "timeZone": "America/Vancouver"
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://bmovanmarathon.ca/", "checkedOn": "2026-12-23" },
+  "description": "海と山を望む公園と海岸線をつなぐ、カナダ西海岸の大会。",
+  "tagline": "Sea-to-sky scenery",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://bmovanmarathon.ca/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://bmovanmarathon.ca/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-02" },
+        "source": "https://bmovanmarathon.ca/info",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["lottery"] },
+        "source": "https://bmovanmarathon.ca/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://bmovanmarathon.ca/", "entry": "https://bmovanmarathon.ca/register" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間。最初の30kmは4時間以内。18歳以上が対象" }],
+          "source": "https://bmovanmarathon.ca/marathon",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

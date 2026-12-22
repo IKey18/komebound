@@ -1,0 +1,69 @@
+{
+  "id": "rio-marathon",
+  "name": "Maratona do Rio",
+  "nameJa": "リオデジャネイロ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.maratonadorio.com.br/en",
+  "place": {
+    "country": "Brazil",
+    "city": "Rio de Janeiro",
+    "cityJa": "リオデジャネイロ",
+    "coords": [-43.18, -22.92],
+    "timeZone": "America/Sao_Paulo"
+  },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.maratonadorio.com.br/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "コパカバーナやイパネマの海岸を走る、ブラジル最大級の大会。",
+  "tagline": "Beachfront Rio",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratonadorio.com.br/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratonadorio.com.br/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.maratonadorio.com.br/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-27", "end": "2027-05-30" },
+        "source": "https://www.maratonadorio.com.br/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.maratonadorio.com.br/" }
+    }
+  ]
+}

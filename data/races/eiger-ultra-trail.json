@@ -1,0 +1,142 @@
+{
+  "id": "eiger-ultra-trail",
+  "name": "Eiger Ultra Trail by UTMB",
+  "nameJa": "アイガー・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://eiger.utmb.world/",
+  "place": {
+    "country": "Switzerland",
+    "city": "Grindelwald",
+    "cityJa": "グリンデルワルト",
+    "coords": [8.034, 46.624]
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://eiger.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "アイガー北壁の真下を通る、スイスを代表するトレイル大会。",
+  "tagline": "Under the North Face",
+  "events": [
+    {
+      "id": "261k",
+      "name": "E250 - UNESCO Trail",
+      "format": "trail-ultra",
+      "distanceKm": 261,
+      "climbM": 18000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eiger.utmb.world/races/E250",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "101k",
+      "name": "E101 - Ultra Trail",
+      "format": "trail-ultra",
+      "distanceKm": 101,
+      "climbM": 6700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eiger.utmb.world/races/E101",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "51k",
+      "name": "E51 - Panorama Trail",
+      "format": "trail-ultra",
+      "distanceKm": 51,
+      "climbM": 3100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eiger.utmb.world/races/E51",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "35k",
+      "name": "E35 - North Face Trail",
+      "format": "trail-short",
+      "distanceKm": 35,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eiger.utmb.world/races/E35",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "16k",
+      "name": "E16 - Pleasure Trail",
+      "format": "trail-short",
+      "distanceKm": 16,
+      "climbM": 950,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eiger.utmb.world/races/E16",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "15k",
+      "name": "Trail Surprise",
+      "format": "trail-short",
+      "distanceKm": 15,
+      "climbM": 800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eiger.utmb.world/races/trail-surprise",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-14",
+          "end": "2027-07-18",
+          "byEvent": {
+            "261k": "2027-07-14",
+            "101k": "2027-07-17",
+            "51k": "2027-07-17",
+            "35k": "2027-07-17",
+            "16k": "2027-07-17",
+            "15k": "2027-07-16"
+          }
+        },
+        "source": "https://eiger.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": {
+          "state": "sold_out",
+          "byEvent": { "101k": "closed", "51k": "closed", "35k": "closed", "16k": "open", "15k": "open" }
+        },
+        "source": "https://eiger.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://eiger.utmb.world/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "E101 の申込には、有効な UTMB インデックス（どの距離区分でもよい）が必要", "for": { "events": ["101k"] } }],
+          "source": "https://eiger.utmb.world/runners/preregistration",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "E250 - UNESCO Trail：95時間、E101 - Ultra Trail：25時間、E51 - Panorama Trail：13時間、E35 - North Face Trail：9時間、E16 - Pleasure Trail：4時間、Trail Surprise：4時間"
+            }
+          ],
+          "source": "https://eiger.utmb.world/races/E250",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

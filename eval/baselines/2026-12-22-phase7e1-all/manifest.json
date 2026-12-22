@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-22-phase7e1-all",
+ "createdAt": "2026-12-21T18:57:49.202Z",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "maxSearches": 5,
+ "planVersion": 3,
+ "promptHash": "8752ca4b0b31",
+ "dataHash": "5300f10b8c03",
+ "commit": "7db776d+",
+ "note": "Phase 7E.1の最終の指示文（参加条件ごとの準備、出力上限24000）で12ケースを1回ずつ生成した。12件とも生成でき、出力の最大は18,296トークン。UTMBの健康診断書の行は、検索で書いた内容がUTMBの公式ページに見当たらなかった（docs/PHASE_7E1_REPORT.md §9）。"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "swisspeaks-trail",
+  "name": "SwissPeaks Trail",
+  "nameJa": "スイスピークス",
+  "aliases": ["SwissPeaks 380"],
+  "discipline": "trail-running",
+  "website": "https://swisspeaks.ch/",
+  "place": { "country": "Switzerland", "city": "Le Bouveret", "cityJa": "ル・ブーヴレ", "coords": [6.86, 46.38] },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://swisspeaks.ch/en/", "checkedOn": "2026-12-23" },
+  "description": "ヴァレー州の山々を越えてレマン湖へ下る。最長は約400km。",
+  "tagline": "Across the Valais",
+  "events": [
+    {
+      "id": "legend",
+      "name": "Legend（397km）",
+      "format": "trail-ultra",
+      "distanceKm": 397,
+      "climbM": 27920,
+      "check": { "status": "confirmed", "source": "https://swisspeaks.ch/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "100m",
+      "name": "168km",
+      "format": "trail-ultra",
+      "distanceKm": 168,
+      "climbM": 10990,
+      "check": { "status": "confirmed", "source": "https://swisspeaks.ch/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "marathon",
+      "name": "マラソン",
+      "format": "trail-short",
+      "distanceKm": 42,
+      "check": { "status": "confirmed", "source": "https://swisspeaks.ch/en/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-08-24", "end": "2027-09-05", "byEvent": { "legend": "2027-08-29" } },
+        "source": "https://swisspeaks.ch/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://swisspeaks.ch/en/lescourses/legend/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 910, "currency": "CHF" }],
+        "source": "https://swisspeaks.ch/en/lescourses/legend/",
+        "checkedOn": "2026-12-23",
+        "note": "最長の種目に1人で出る場合。5月30日まで"
+      },
+      "pages": { "race": "https://swisspeaks.ch/en/" },
+      "facts": {
+        "qualification": {
+          "status": "none",
+          "source": "https://swisspeaks.ch/en/lescourses/legend/",
+          "checkedOn": "2026-12-23",
+          "note": "LegendはITRAのポイントを求めない。山での高い技術は必要"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Legendは156時間" }],
+          "source": "https://swisspeaks.ch/en/lescourses/legend/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

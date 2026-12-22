@@ -1,0 +1,42 @@
+{
+  "id": "loch-ness-marathon",
+  "name": "Loch Ness Marathon",
+  "nameJa": "ネス湖マラソン",
+  "aliases": ["ロッホ・ネス・マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.lochnessmarathon.com/",
+  "place": { "country": "UK", "city": "Inverness", "cityJa": "インヴァネス", "coords": [-4.22, 57.48] },
+  "month": 9,
+  "basics": {
+    "status": "reported",
+    "source": "https://heartresearch.org.uk/support-us/event/loch-ness-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ネス湖のほとりを走り、インヴァネスでゴールする、片道のコース。",
+  "tagline": "Along Loch Ness",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://heartresearch.org.uk/support-us/event/loch-ness-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-09-26" },
+        "source": "https://heartresearch.org.uk/support-us/event/loch-ness-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.lochnessmarathon.com/" }
+    }
+  ]
+}

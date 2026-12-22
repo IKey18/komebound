@@ -1,0 +1,38 @@
+{
+  "id": "hyrox-sao-paulo",
+  "name": "HYROX São Paulo",
+  "nameJa": "HYROX サンパウロ",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": {
+    "country": "Brazil",
+    "city": "São Paulo",
+    "cityJa": "サンパウロ",
+    "coords": [-46.63, -23.55],
+    "timeZone": "America/Sao_Paulo"
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://brazil.hyrox.com/support", "checkedOn": "2026-12-23" },
+  "description": "ブラジル最大の都市で開かれる、南米の大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-08", "end": "2027-05-09" },
+        "source": "https://brazil.hyrox.com/support",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

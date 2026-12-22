@@ -1,0 +1,45 @@
+{
+  "id": "laguna-phuket-triathlon",
+  "name": "Laguna Phuket Triathlon",
+  "nameJa": "ラグーナ・プーケット・トライアスロン",
+  "aliases": ["LPT"],
+  "discipline": "triathlon",
+  "website": "https://www.lagunaphukettri.com/",
+  "place": { "country": "Thailand", "city": "Phuket", "cityJa": "プーケット", "coords": [98.29, 8] },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://www.lagunaphukettri.com/", "checkedOn": "2026-12-23" },
+  "description": "アンダマン海を泳いだあと、砂浜を越えてラグーンも泳ぐ、アジアで最も歴史のある大会のひとつ。",
+  "tagline": "Sea then lagoon",
+  "events": [
+    {
+      "id": "tri",
+      "name": "トライアスロン",
+      "format": "triathlon-other",
+      "distanceKm": 63.8,
+      "distanceText": "スイム1.8km・バイク50km・ラン12km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.lagunaphukettri.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-11-21" },
+        "source": "https://www.lagunaphukettri.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.lagunaphukettri.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.lagunaphukettri.com/" }
+    }
+  ]
+}

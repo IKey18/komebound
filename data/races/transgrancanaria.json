@@ -1,0 +1,105 @@
+{
+  "id": "transgrancanaria",
+  "name": "The North Face Transgrancanaria",
+  "nameJa": "トランスグランカナリア",
+  "discipline": "trail-running",
+  "website": "https://transgrancanaria.net/en/",
+  "place": {
+    "country": "Spain",
+    "city": "Las Palmas de Gran Canaria",
+    "cityJa": "グラン・カナリア島",
+    "coords": [-15.6, 27.76],
+    "timeZone": "Atlantic/Canary"
+  },
+  "month": 2,
+  "basics": { "status": "confirmed", "source": "https://transgrancanaria.net/en/", "checkedOn": "2026-12-23" },
+  "description": "グラン・カナリア島を海岸から山を越えて横断する、冬のヨーロッパを代表するトレイル大会。",
+  "tagline": "Coast to coast",
+  "events": [
+    {
+      "id": "126k",
+      "name": "Classic",
+      "format": "trail-ultra",
+      "distanceKm": 126,
+      "climbM": 6764,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transgrancanaria.net/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "82k",
+      "name": "Advanced",
+      "format": "trail-ultra",
+      "distanceKm": 82,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transgrancanaria.net/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "47k",
+      "name": "Marathon",
+      "format": "trail-ultra",
+      "distanceKm": 47,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transgrancanaria.net/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "23k",
+      "name": "Half",
+      "format": "trail-short",
+      "distanceKm": 23,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transgrancanaria.net/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-22", "end": "2027-02-28" },
+        "source": "https://transgrancanaria.net/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://transgrancanaria.net/en/elite-registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [
+          { "amount": 225, "currency": "EUR" },
+          { "amount": 180, "currency": "EUR", "event": "82k" },
+          { "amount": 125, "currency": "EUR", "event": "47k" }
+        ],
+        "source": "https://transgrancanaria.net/en/prices-timetable/",
+        "checkedOn": "2026-12-23",
+        "note": "2026年9月15日以降、2027年2月2日までの料金"
+      },
+      "pages": {
+        "race": "https://transgrancanaria.net/en/",
+        "entry": "https://transgrancanaria.net/en/registration/"
+      },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Classic は30時間（2月26日 23時59分スタート）" }],
+          "source": "https://transgrancanaria.net/en/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

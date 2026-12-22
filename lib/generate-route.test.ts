@@ -12,14 +12,14 @@ vi.mock('./cache', async (original) => {
   const real = await original<typeof import('./cache')>();
   return {
     ...real,
-    cacheLookupByConditions: vi.fn(async (input: BriefingInput): Promise<CacheLookup> => {
+    cacheLookupByConditions: vi.fn(async (input: BriefingInput, raceData?: string): Promise<CacheLookup> => {
       if (storeDown) return { status: 'unavailable' };
-      const plan = plans.get(real.conditionsKey(input));
+      const plan = plans.get(real.conditionsKey(input, raceData));
       return plan ? { status: 'found', ...plan } : { status: 'missing' };
     }),
-    cacheSave: vi.fn(async (input: BriefingInput, briefing: Briefing) => {
+    cacheSave: vi.fn(async (input: BriefingInput, briefing: Briefing, raceData?: string) => {
       const id = String(plans.size).padStart(32, '0');
-      plans.set(real.conditionsKey(input), { id, briefing });
+      plans.set(real.conditionsKey(input, raceData), { id, briefing });
       return id;
     }),
   };
@@ -86,6 +86,17 @@ describe('POST /api/generate', () => {
     expect(again).toMatchObject({ status: 'success', id: done.id, fromCache: true });
     expect(again.briefing.input.travelDate).toBeUndefined();
     expect(generateBriefing).toHaveBeenCalledTimes(1);
+  });
+
+  it('writes the plan from the directory record and stores it under that record', async () => {
+    const { conditionsKey, raceDataVersion } = await import('./cache');
+    await events(await post());
+    const race = generateBriefing.mock.calls[0][1].race;
+    expect(race).toMatchObject({ id: 'ironman-vietnam', edition: { year: 2027 } });
+    expect([...plans.keys()]).toEqual([conditionsKey(body() as BriefingInput, raceDataVersion(race))]);
+
+    await events(await post({ raceName: 'IRONMAN Kathmandu Nepal' }));
+    expect(generateBriefing.mock.calls[1][1].race).toBeNull();
   });
 
   it('passes the time limit on', async () => {

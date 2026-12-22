@@ -1,0 +1,90 @@
+{
+  "id": "cairns-marathon",
+  "name": "Cairns Marathon Festival",
+  "nameJa": "ケアンズ・マラソン",
+  "discipline": "road-running",
+  "website": "https://cairnsmarathon.com.au/",
+  "place": {
+    "country": "Australia",
+    "city": "Cairns",
+    "cityJa": "ケアンズ",
+    "coords": [145.77, -16.92],
+    "timeZone": "Australia/Brisbane"
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.cairnsmarathon.com.au/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "日本から直行便のある熱帯の街ケアンズの大会。7月は乾季で過ごしやすい。",
+  "tagline": "Tropical winter run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.cairnsmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.cairnsmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.cairnsmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-11" },
+        "source": "https://www.cairnsmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.cairnsmarathon.com.au/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 240, "currency": "AUD" }],
+        "source": "https://www.cairnsmarathon.com.au/mcdonalds-half-marathon",
+        "checkedOn": "2026-12-23",
+        "note": "2027年3月2日まで。以後は260、280豪ドルと上がる"
+      },
+      "pages": { "race": "https://www.cairnsmarathon.com.au/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間" }],
+          "source": "https://www.cairnsmarathon.com.au/faq",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

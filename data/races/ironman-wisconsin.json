@@ -39,6 +39,12 @@
       "value": [{ "text": "公式の目安は平均24℃" }],
       "source": "https://www.ironman.com/races/im-wisconsin",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "デーン郡地域空港（マディソン、MSN）" }],
+      "source": "https://findmytris.com/events/im-wisconsin",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

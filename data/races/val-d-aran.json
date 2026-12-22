@@ -1,0 +1,144 @@
+{
+  "id": "val-d-aran",
+  "name": "Val d'Aran by UTMB",
+  "nameJa": "バル・ダラン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://valdaran.utmb.world/",
+  "place": { "country": "Spain", "city": "Vielha", "cityJa": "ビエラ", "coords": [0.796, 42.7] },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://valdaran.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "スペイン側ピレネーのアラン谷を一周する。最長は累積標高約1万m。",
+  "tagline": "Pyrenees majors",
+  "events": [
+    {
+      "id": "163k",
+      "name": "Torn dera Val d'Aran - VDA",
+      "format": "trail-ultra",
+      "distanceKm": 163,
+      "climbM": 10000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/VDA",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "110k",
+      "name": "Camins d'Hèr - CDH",
+      "format": "trail-ultra",
+      "distanceKm": 110,
+      "climbM": 6400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/CDH",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "75k",
+      "name": "Termières dera Libertat - TDL",
+      "format": "trail-ultra",
+      "distanceKm": 75,
+      "climbM": 5100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/TDL",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "55k",
+      "name": "Peades d'Aigua - PDA",
+      "format": "trail-ultra",
+      "distanceKm": 55,
+      "climbM": 3300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/PDA",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "32k",
+      "name": "Experiència d'Aran - EXP",
+      "format": "trail-short",
+      "distanceKm": 32,
+      "climbM": 2100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/EXP",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "18k",
+      "name": "SKY - Baqueira Beret",
+      "format": "trail-short",
+      "distanceKm": 18,
+      "climbM": 900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/SKY",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "VIELHA 10K",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://valdaran.utmb.world/races/10K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-07",
+          "end": "2027-07-11",
+          "byEvent": {
+            "163k": "2027-07-09",
+            "110k": "2027-07-09",
+            "75k": "2027-07-07",
+            "55k": "2027-07-08",
+            "32k": "2027-07-11",
+            "18k": "2027-07-10",
+            "10k": "2027-07-07"
+          }
+        },
+        "source": "https://valdaran.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": {
+          "state": "open",
+          "byEvent": { "75k": "sold_out", "55k": "sold_out", "32k": "sold_out", "18k": "sold_out" }
+        },
+        "source": "https://valdaran.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://valdaran.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Torn dera Val d'Aran - VDA：48時間、Camins d'Hèr - CDH：28時間、Termières dera Libertat - TDL：20時間、Peades d'Aigua - PDA：14時間、Experiència d'Aran - EXP：7時間15分、SKY - Baqueira Beret：4時間、VIELHA 10K：2時間30分"
+            }
+          ],
+          "source": "https://valdaran.utmb.world/races/VDA",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

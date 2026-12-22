@@ -1,0 +1,57 @@
+{
+  "id": "victoria-falls-marathon",
+  "name": "Victoria Falls Marathon",
+  "nameJa": "ビクトリアフォールズ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.vicfallsmarathon.com/",
+  "place": {
+    "country": "Zimbabwe",
+    "city": "Victoria Falls",
+    "cityJa": "ビクトリアフォールズ",
+    "coords": [25.84, -17.93]
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.vicfallsmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "世界三大瀑布のひとつ、ビクトリアの滝のそばを走る。国境の橋も渡る。",
+  "tagline": "The Smoke that Thunders",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vicfallsmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.vicfallsmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-04" },
+        "source": "https://www.vicfallsmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.vicfallsmarathon.com/" }
+    }
+  ]
+}

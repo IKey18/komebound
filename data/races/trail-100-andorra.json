@@ -1,0 +1,123 @@
+{
+  "id": "trail-100-andorra",
+  "name": "Trail 100 Andorra by UTMB",
+  "nameJa": "トレイル100アンドラ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://andorra.utmb.world/",
+  "place": { "country": "Andorra", "city": "Ordino", "cityJa": "オルディノ", "coords": [1.533, 42.555] },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://andorra.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ピレネーの小国アンドラの稜線を走る。距離の割に登りが多い。",
+  "tagline": "Pyrenees",
+  "events": [
+    {
+      "id": "105k",
+      "name": "Ultra 105K",
+      "format": "trail-ultra",
+      "distanceKm": 105,
+      "climbM": 6800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://andorra.utmb.world/races/Ultra-105K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "79k",
+      "name": "Trail 80K",
+      "format": "trail-ultra",
+      "distanceKm": 79,
+      "climbM": 3900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://andorra.utmb.world/races/Trail-80k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "Trail 50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 3400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://andorra.utmb.world/races/Trail-50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "Trail 21K",
+      "format": "trail-short",
+      "distanceKm": 24.9,
+      "climbM": 1350,
+      "check": {
+        "status": "confirmed",
+        "source": "https://andorra.utmb.world/races/Trail-21K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "Trail 10Km",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://andorra.utmb.world/races/Trail-10k",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-10",
+          "end": "2027-06-13",
+          "byEvent": {
+            "105k": "2027-06-12",
+            "79k": "2027-06-11",
+            "50k": "2027-06-12",
+            "25k": "2027-06-13",
+            "10k": "2027-06-13"
+          }
+        },
+        "source": "https://andorra.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "50k": "sold_out", "25k": "sold_out" } },
+        "source": "https://andorra.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://andorra.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://andorra.utmb.world/registration",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://andorra.utmb.world/races-runners/other-information/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Ultra 105K：34時間、Trail 80K：21時間、Trail 50K：14時間、Trail 21K：6時間、Trail 10Km：4時間" }],
+          "source": "https://andorra.utmb.world/races/Ultra-105K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

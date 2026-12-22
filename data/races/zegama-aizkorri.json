@@ -1,0 +1,49 @@
+{
+  "id": "zegama-aizkorri",
+  "name": "Zegama-Aizkorri",
+  "nameJa": "セガマ・アイスコリ",
+  "aliases": ["Zegama"],
+  "discipline": "trail-running",
+  "website": "https://www.zegama-aizkorri.com/",
+  "place": {
+    "country": "Spain",
+    "city": "Zegama, Basque Country",
+    "cityJa": "セガマ（バスク州）",
+    "coords": [-2.291, 42.976]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://www.zegama-aizkorri.com/", "checkedOn": "2026-12-23" },
+  "description": "熱狂的な観客で知られる、山岳マラソンの聖地。一般の枠は抽選で225人だけ。",
+  "tagline": "Basque mountain fever",
+  "events": [
+    {
+      "id": "42k",
+      "name": "Zegama-Aizkorri",
+      "format": "trail-short",
+      "distanceKm": 42,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.zegama-aizkorri.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-06" },
+        "source": "https://www.zegama-aizkorri.com/noticias/367-fecha-2027",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet", "methods": ["lottery"], "opensOn": "2027-01-11" },
+        "source": "https://www.zegama-aizkorri.com/noticias/367-fecha-2027",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.zegama-aizkorri.com/" }
+    }
+  ]
+}

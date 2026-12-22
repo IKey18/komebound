@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-copenhagen",
+  "name": "HYROX Copenhagen",
+  "nameJa": "HYROX コペンハーゲン",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "Denmark", "city": "Copenhagen", "cityJa": "コペンハーゲン", "coords": [12.57, 55.68] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=DK",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "デンマークの首都で開かれる、北欧の大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-25", "end": "2027-03-28" },
+        "source": "https://support.hyrox.com/?country=DK",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "lake-toba-trail",
+  "name": "Trail of the Kings - Lake Toba by UTMB",
+  "nameJa": "トレイル・オブ・ザ・キングス（トバ湖）",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://laketoba.utmb.world/",
+  "place": {
+    "country": "Indonesia",
+    "city": "Samosir, North Sumatra",
+    "cityJa": "サモシール島（北スマトラ州）",
+    "coords": [98.616, 2.786]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://laketoba.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "世界最大級のカルデラ湖、トバ湖に浮かぶ島の集落と尾根を走る。",
+  "tagline": "Caldera lake",
+  "events": [
+    {
+      "id": "102k",
+      "name": "Caldera Crown 100K",
+      "format": "trail-ultra",
+      "distanceKm": 102,
+      "climbM": 4197,
+      "check": {
+        "status": "confirmed",
+        "source": "https://laketoba.utmb.world/races/calderacrown100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "65k",
+      "name": "Ultimate Expedition 60K",
+      "format": "trail-ultra",
+      "distanceKm": 64.8,
+      "climbM": 3236,
+      "check": {
+        "status": "confirmed",
+        "source": "https://laketoba.utmb.world/races/ultimateexpedition60K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "King's Ascent 25K",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 1293,
+      "check": {
+        "status": "confirmed",
+        "source": "https://laketoba.utmb.world/races/kingsascent25k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "17k",
+      "name": "Legacy Dash 17K",
+      "format": "trail-short",
+      "distanceKm": 17,
+      "climbM": 546,
+      "check": {
+        "status": "confirmed",
+        "source": "https://laketoba.utmb.world/races/legacydash17k",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-11",
+          "end": "2027-06-13",
+          "byEvent": { "102k": "2027-06-12", "65k": "2027-06-12", "25k": "2027-06-12", "17k": "2027-06-12" }
+        },
+        "source": "https://laketoba.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://laketoba.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://laketoba.utmb.world/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受付で写真つき身分証（海外からはパスポート）を提示する" }],
+          "source": "https://laketoba.utmb.world/runners/entry-info",
+          "checkedOn": "2026-12-23"
+        },
+        "kit": {
+          "status": "confirmed",
+          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "source": "https://laketoba.utmb.world/runners/mandatory-gear",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Caldera Crown 100K：30時間、Ultimate Expedition 60K：20時間、King's Ascent 25K：9時間、Legacy Dash 17K：5時間"
+            }
+          ],
+          "source": "https://laketoba.utmb.world/races/calderacrown100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

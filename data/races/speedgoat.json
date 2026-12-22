@@ -1,0 +1,99 @@
+{
+  "id": "speedgoat",
+  "name": "Speedgoat Mountain Races by UTMB",
+  "nameJa": "スピードゴート",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://speedgoat.utmb.world/",
+  "place": {
+    "country": "USA",
+    "city": "Snowbird, Utah",
+    "cityJa": "スノーバード（ユタ州）",
+    "coords": [-111.666, 40.578],
+    "timeZone": "America/Denver"
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://speedgoat.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ソルトレイクシティ近郊のスキー場が会場。50kmで累積標高約3,450m。",
+  "tagline": "Steep and high",
+  "events": [
+    {
+      "id": "50k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 3450,
+      "check": {
+        "status": "confirmed",
+        "source": "https://speedgoat.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "31k",
+      "name": "30K",
+      "format": "trail-short",
+      "distanceKm": 31,
+      "climbM": 2000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://speedgoat.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10K",
+      "format": "trail-short",
+      "distanceKm": 10,
+      "climbM": 500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://speedgoat.utmb.world/races/10k",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "6k",
+      "name": "The Summit",
+      "format": "trail-short",
+      "distanceKm": 5.6,
+      "climbM": 921,
+      "check": {
+        "status": "confirmed",
+        "source": "https://speedgoat.utmb.world/races/thesummit",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-22",
+          "end": "2027-07-24",
+          "byEvent": { "50k": "2027-07-24", "31k": "2027-07-23", "10k": "2027-07-23", "6k": "2027-07-24" }
+        },
+        "source": "https://speedgoat.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://speedgoat.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://speedgoat.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "50K：13時間、30K：10時間、10K：3時間30分、The Summit：3時間" }],
+          "source": "https://speedgoat.utmb.world/races/50K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

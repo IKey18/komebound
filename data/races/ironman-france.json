@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均24℃" }],
       "source": "https://www.ironman.com/races/im-france",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ニース・コートダジュール空港（NCE）" }],
+      "source": "https://findmytris.com/events/im-france",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

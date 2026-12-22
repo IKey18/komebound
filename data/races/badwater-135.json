@@ -1,0 +1,77 @@
+{
+  "id": "badwater-135",
+  "name": "Badwater 135",
+  "nameJa": "バッドウォーター135",
+  "aliases": ["Badwater Ultramarathon"],
+  "discipline": "road-running",
+  "website": "https://www.badwater.com/event/badwater-135/",
+  "place": {
+    "country": "USA",
+    "city": "Death Valley",
+    "cityJa": "デスバレー（カリフォルニア州）",
+    "coords": [-116.77, 36.25],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.badwater.com/event/badwater-135/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "真夏のデスバレーから、マウント・ホイットニーの登山口まで走る。海面下から標高2,500m台へ上る、招待制の大会。",
+  "tagline": "Death Valley to Whitney",
+  "events": [
+    {
+      "id": "135",
+      "name": "135マイル",
+      "format": "road-ultra",
+      "distanceKm": 217,
+      "climbM": 4450,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.badwater.com/event/badwater-135/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "3つの山脈を越え、上りの合計は4,450m、下りは1,859m" }],
+      "source": "https://www.badwater.com/event/badwater-135/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-19", "end": "2027-07-21" },
+        "source": "https://www.badwater.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "methods": ["invitation", "qualification"] },
+        "source": "https://www.badwater.com/event/badwater-135/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.badwater.com/event/badwater-135/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "招待制。申し込むには、公式が決めた出場資格の基準を満たす必要がある" }],
+          "source": "https://www.badwater.com/event/badwater-135/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "45時間" }],
+          "source": "https://www.badwater.com/event/badwater-135/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

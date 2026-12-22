@@ -1,0 +1,75 @@
+{
+  "id": "rotorua-marathon",
+  "name": "Rotorua Marathon",
+  "nameJa": "ロトルア・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.rotoruamarathon.co.nz/",
+  "place": { "country": "New Zealand", "city": "Rotorua", "cityJa": "ロトルア", "coords": [176.251, -38.137] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.rotoruamarathon.co.nz/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "温泉の町ロトルアの湖を一周する、ニュージーランドの伝統ある大会。2027年は逆回り。",
+  "tagline": "Around the lake",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.rotoruamarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.rotoruamarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-01" },
+        "source": "https://www.rotoruamarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.rotoruamarathon.co.nz/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 189, "currency": "NZD" }],
+        "source": "https://www.rotoruamarathon.co.nz/entry-fees",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://www.rotoruamarathon.co.nz/",
+        "entry": "https://www.rotoruamarathon.co.nz/entry-info"
+      },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "4月30日 10〜20時、Novotel Rotorua Lakeside で受け取る。確認書を持参する" }],
+          "source": "https://www.rotoruamarathon.co.nz/athlete-info/pre-race",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

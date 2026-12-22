@@ -1,0 +1,62 @@
+{
+  "id": "ironman-70-3-tallinn",
+  "name": "IRONMAN 70.3 Tallinn",
+  "nameJa": "アイアンマン70.3・タリン",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-tallinn",
+  "place": { "country": "Estonia", "city": "Tallinn", "cityJa": "タリン", "coords": [24.66, 59.42] },
+  "month": 8,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-tallinn",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "エストニアの首都タリンの70.3。バイクもランも平坦。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは平坦、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-tallinn",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は16℃" }],
+      "source": "https://findmytris.com/events/im703-tallinn",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-tallinn",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "タリン空港（TLL）" }],
+      "source": "https://findmytris.com/events/im703-tallinn",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-08-08" },
+        "source": "https://findmytris.com/events/im703-tallinn",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-tallinn" }
+    }
+  ]
+}

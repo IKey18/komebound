@@ -1,0 +1,74 @@
+{
+  "id": "danang-international-marathon",
+  "name": "Danang International Marathon",
+  "nameJa": "ダナン国際マラソン",
+  "aliases": ["DNIM"],
+  "discipline": "road-running",
+  "website": "https://rundanang.com/",
+  "place": { "country": "Vietnam", "city": "Da Nang", "cityJa": "ダナン", "coords": [108.247, 16.06] },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://rundanang.com/", "checkedOn": "2026-12-23" },
+  "description": "ビーチリゾートのダナンで、海沿いを走る。日本から直行便がある。",
+  "tagline": "Coastal dawn run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://rundanang.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://rundanang.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://rundanang.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-21" },
+        "source": "https://rundanang.com/en/10km/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://rundanang.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://rundanang.com/", "entry": "https://rundanang.com/en/register/" },
+      "facts": {
+        "qualification": {
+          "status": "none",
+          "source": "https://rundanang.com/",
+          "checkedOn": "2026-12-23",
+          "note": "公式のフルの案内にあるのは年齢（18歳以上）の条件だけ"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間（午前3時スタート）" }],
+          "source": "https://rundanang.com/en/42km-full-marathon/",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "3月19日 9〜19時、3月20日 9〜18時。会場は East Sea Park" }],
+          "source": "https://rundanang.com/en/10km/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

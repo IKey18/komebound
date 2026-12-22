@@ -1,0 +1,72 @@
+{
+  "id": "napa-valley-marathon",
+  "name": "Napa Valley Marathon",
+  "nameJa": "ナパバレー・マラソン",
+  "discipline": "road-running",
+  "website": "https://napavalleymarathon.org/",
+  "place": {
+    "country": "USA",
+    "city": "Napa",
+    "cityJa": "ナパ",
+    "coords": [-122.29, 38.3],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.napavalleymarathon.org/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "カリストガからナパまで、ワイン畑の中のシルバラード街道を南へ走る。",
+  "tagline": "Wine country run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.napavalleymarathon.org/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.napavalleymarathon.org/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-07" },
+        "source": "https://napavalleymarathon.org/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://napavalleymarathon.org/registration/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.napavalleymarathon.org/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間" }],
+          "source": "https://napavalleymarathon.org/race-information/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

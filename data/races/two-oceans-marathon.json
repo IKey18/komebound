@@ -1,0 +1,76 @@
+{
+  "id": "two-oceans-marathon",
+  "name": "Two Oceans Marathon",
+  "nameJa": "トゥーオーシャンズ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.twooceansmarathon.org.za/",
+  "place": { "country": "South Africa", "city": "Cape Town", "cityJa": "ケープタウン", "coords": [18.46, -33.98] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.twooceansmarathon.org.za/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "インド洋側と大西洋側をつなぐ56km。「世界一美しいマラソン」とも呼ばれる。",
+  "tagline": "Chapman’s Peak",
+  "events": [
+    {
+      "id": "56k",
+      "name": "Ultra Marathon",
+      "format": "road-ultra",
+      "distanceKm": 56,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.twooceansmarathon.org.za/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.twooceansmarathon.org.za/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-04-11" },
+        "source": "https://www.twooceansmarathon.org.za/ultra-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.twooceansmarathon.org.za/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "ウルトラは、対象となる大会の記録が必要" }],
+          "source": "https://www.twooceansmarathon.org.za/faqs/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "56kmは7時間、ハーフは3時間30分（最後の組のスタートから）" }],
+          "source": "https://www.twooceansmarathon.org.za/faqs/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://www.twooceansmarathon.org.za/",
+        "checkedOn": "2026-12-23",
+        "note": "確認したページに2027年の開催日が見つからない"
+      },
+      "pages": { "race": "https://www.twooceansmarathon.org.za/" }
+    }
+  ]
+}

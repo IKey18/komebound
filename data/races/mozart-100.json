@@ -1,0 +1,119 @@
+{
+  "id": "mozart-100",
+  "name": "mozart 100 by UTMB",
+  "nameJa": "モーツァルト100",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://mozart.utmb.world/",
+  "place": {
+    "country": "Austria",
+    "city": "Fuschl am See",
+    "cityJa": "フシュル・アム・ゼー",
+    "coords": [13.299, 47.794]
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://mozart.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ザルツブルク近郊の湖と山をつなぐ。全種目が同じ日に開かれる。",
+  "tagline": "Lakes near Salzburg",
+  "events": [
+    {
+      "id": "119k",
+      "name": "mozart 100",
+      "format": "trail-ultra",
+      "distanceKm": 119,
+      "climbM": 6000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mozart.utmb.world/races/mozart100",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "84k",
+      "name": "mozart Ultra",
+      "format": "trail-ultra",
+      "distanceKm": 84,
+      "climbM": 4400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mozart.utmb.world/races/mozartultra",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "44k",
+      "name": "mozart Marathon",
+      "format": "trail-ultra",
+      "distanceKm": 44,
+      "climbM": 1600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mozart.utmb.world/races/mozartmarathon",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "28k",
+      "name": "mozart Half Marathon",
+      "format": "trail-short",
+      "distanceKm": 28,
+      "climbM": 1100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mozart.utmb.world/races/mozarthalf",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "12k",
+      "name": "mozart Lake Trail",
+      "format": "trail-short",
+      "distanceKm": 12,
+      "climbM": 200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://mozart.utmb.world/races/mozartlake",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-05",
+          "byEvent": {
+            "119k": "2027-06-05",
+            "84k": "2027-06-05",
+            "44k": "2027-06-05",
+            "28k": "2027-06-05",
+            "12k": "2027-06-05"
+          }
+        },
+        "source": "https://mozart.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "44k": "sold_out", "28k": "sold_out" } },
+        "source": "https://mozart.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://mozart.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "mozart 100：24時間、mozart Ultra：19時間30分、mozart Marathon：14時間、mozart Half Marathon：13時間、mozart Lake Trail：12時間"
+            }
+          ],
+          "source": "https://mozart.utmb.world/races/mozart100",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "marathon-du-medoc",
+  "name": "Marathon du Médoc",
+  "nameJa": "メドック・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.marathondumedoc.com/en/",
+  "place": { "country": "France", "city": "Pauillac", "cityJa": "ポイヤック", "coords": [-0.748, 45.199] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.marathondumedoc.com/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ボルドーのワイン産地で、仮装した参加者がシャトーを巡って走る。",
+  "tagline": "Wine and costumes",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.marathondumedoc.com/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-04" },
+        "source": "https://www.marathondumedoc.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet" },
+        "source": "https://www.marathondumedoc.com/en/registration-global/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 110, "currency": "EUR" }],
+        "source": "https://www.marathondumedoc.com/en/2027-prices/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://www.marathondumedoc.com/en/",
+        "entry": "https://www.marathondumedoc.com/en/registration-global/"
+      },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "PPS（フランス陸連の健康予防講習）の証明が必要。2027年9月4日の時点で有効なこと" }],
+          "source": "https://www.marathondumedoc.com/en/registration-global/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間30分" }],
+          "source": "https://www.marathondumedoc.com/en/faq-2/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

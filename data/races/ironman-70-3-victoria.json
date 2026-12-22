@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-victoria",
+  "name": "IRONMAN 70.3 Victoria",
+  "nameJa": "アイアンマン70.3・ビクトリア",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-victoria",
+  "place": {
+    "country": "Canada",
+    "city": "Victoria",
+    "cityJa": "ビクトリア",
+    "coords": [-123.37, 48.43],
+    "timeZone": "America/Vancouver"
+  },
+  "month": 5,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-victoria",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "バンクーバー島の湖を泳ぎ、平坦な道を走る70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-victoria",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は12℃" }],
+      "source": "https://findmytris.com/events/im703-victoria",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-victoria",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ビクトリア国際空港（YYJ）" }],
+      "source": "https://findmytris.com/events/im703-victoria",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-05-30" },
+        "source": "https://findmytris.com/events/im703-victoria",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-victoria" }
+    }
+  ]
+}

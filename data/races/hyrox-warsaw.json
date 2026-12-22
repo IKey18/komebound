@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-warsaw",
+  "name": "HYROX Warsaw",
+  "nameJa": "HYROX ワルシャワ",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "Poland", "city": "Warsaw", "cityJa": "ワルシャワ", "coords": [21.01, 52.23] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=PL",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ポーランドの首都で5日間開かれる大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-07", "end": "2027-04-11" },
+        "source": "https://support.hyrox.com/?country=PL",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

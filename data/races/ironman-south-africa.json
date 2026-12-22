@@ -33,6 +33,12 @@
       "value": [{ "text": "公式の目安は平均20℃" }],
       "source": "https://www.ironman.com/races/im-mossel-bay",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ジョージ空港（GRJ）" }],
+      "source": "https://findmytris.com/events/im-south-africa",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

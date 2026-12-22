@@ -40,6 +40,12 @@
       "value": [{ "text": "公式の目安は平均18℃" }],
       "source": "https://www.ironman.com/races/im-copenhagen",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "コペンハーゲン空港（CPH）" }],
+      "source": "https://findmytris.com/events/im-copenhagen",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [

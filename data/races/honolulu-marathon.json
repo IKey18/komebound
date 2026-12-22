@@ -43,7 +43,27 @@
         "source": "https://www.honolulumarathon.org/",
         "checkedOn": "2026-12-21"
       },
-      "pages": { "race": "https://www.honolulumarathon.org/" }
+      "pages": { "race": "https://www.honolulumarathon.org/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの受け取りに、写真付きの身分証と、大会の週に届くメールが必要" }],
+          "source": "https://www.honolulumarathon.org/race-week/expo-packet-pick-up/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "制限時間は無い" }],
+          "source": "https://www.honolulumarathon.org/",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "ハワイ・コンベンションセンターのエキスポで、大会前日までに受け取る（12月9〜11日）" }],
+          "source": "https://www.honolulumarathon.org/race-week/expo-packet-pick-up/",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

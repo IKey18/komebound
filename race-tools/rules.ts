@@ -1,5 +1,5 @@
 import ISO from '../data/country-iso.json';
-import { countryInfo } from '../lib/countries';
+import { countryInfo, countryNameJa } from '../lib/countries';
 import { daysBetween, parseDay } from '../lib/day';
 import { editionDays, isOvertaken, sourceKind } from '../lib/race-data/facts';
 import {
@@ -82,7 +82,8 @@ function checkPlace({ place }: RaceRecord, report: Report) {
   const { country, coords } = place;
   if (!Object.hasOwn(ISO, country)) report('error', 'place.country', `国旗が無い国：${country}（data/country-iso.json に足して npm run flags）`);
   if (!regionOf({ country })) report('error', 'place.country', `地域が決まっていない国：${country}（lib/race-filter.ts の REGION_COUNTRIES）`);
-  if (!countryInfo(country)) report('warning', 'place.country', `国の基本情報が無い：${country}（lib/countries.ts）`);
+  // The name is part of the race; money, plugs and entry rules are not. `review` asks for those.
+  if (!countryNameJa(country)) report('error', 'place.country', `日本語の国名が無い：${country}（lib/countries.ts の NAMES_ONLY）`);
 
   const box = COUNTRY_BOXES[country];
   if (!box) report('warning', 'place.coords', `座標を確かめられない国：${country}（race-tools/country-boxes.ts）`);
@@ -91,7 +92,7 @@ function checkPlace({ place }: RaceRecord, report: Report) {
   }
 
   const timeZone = place.timeZone ?? countryInfo(country)?.timeZone;
-  if (!timeZone) return report('error', 'place.timeZone', '時差を計算できない');
+  if (!timeZone) return report('error', 'place.timeZone', '時差を計算できない。国の渡航情報が無い国では timeZone を大会に書く');
   // Clocks follow the sun to within about three hours, daylight saving left out.
   const winter = new Date(coords[1] < 0 ? '2027-07-01T00:00:00Z' : '2027-01-15T00:00:00Z');
   if (Math.abs(utcOffsetMinutes(timeZone, winter) / 60 - coords[0] / 15) > 3.1) {
@@ -237,12 +238,16 @@ function namesOf(race: RaceRecord): Set<string> {
   return found;
 }
 
+/** Official pages that list every race of a series. Races without a page of their own share one. */
+const RACE_LISTS = new Set(['https://hyrox.com/find-my-race/']);
+
 export function findTwin(a: RaceRecord, b: RaceRecord): Twin | undefined {
   const other = namesOf(b);
   const shared = [...namesOf(a)].find((name) => other.has(name));
   if (shared) return { certain: true, reason: `同じ名前（${shared}）` };
   if (a.ended || b.ended || a.heldWith?.includes(b.id) || b.heldWith?.includes(a.id)) return undefined;
-  if (a.website === b.website && new URL(a.website).pathname !== '/') return { certain: false, reason: `同じ公式ページ（${a.website}）` };
+  const samePage = a.website === b.website && new URL(a.website).pathname !== '/' && !RACE_LISTS.has(a.website);
+  if (samePage) return { certain: false, reason: `同じ公式ページ（${a.website}）` };
   const months = Math.abs(a.month - b.month);
   if (
     a.events[0].format === b.events[0].format &&

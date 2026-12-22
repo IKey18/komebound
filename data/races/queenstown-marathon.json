@@ -1,0 +1,54 @@
+{
+  "id": "queenstown-marathon",
+  "name": "Queenstown Marathon",
+  "nameJa": "クイーンズタウン・マラソン",
+  "discipline": "road-running",
+  "website": "https://queenstown-marathon.co.nz/",
+  "place": {
+    "country": "New Zealand",
+    "city": "Queenstown",
+    "cityJa": "クイーンズタウン",
+    "coords": [168.66, -45.03]
+  },
+  "month": 11,
+  "basics": {
+    "status": "reported",
+    "source": "https://marathon-index.com/races/queenstown-marathon/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "湖と山に囲まれたリゾート地の、春の大会。片道のコース。",
+  "tagline": "Southern Lakes spring",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://marathon-index.com/races/queenstown-marathon/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "11月中旬の平均は最高17〜18℃、最低6℃ほど。寒冷前線で雨や風になることがある" }],
+      "source": "https://marathon-index.com/races/queenstown-marathon/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2026-11-14" },
+        "source": "https://marathon-index.com/races/queenstown-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://queenstown-marathon.co.nz/" }
+    }
+  ]
+}

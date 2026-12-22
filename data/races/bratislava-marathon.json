@@ -1,0 +1,70 @@
+{
+  "id": "bratislava-marathon",
+  "name": "ČSOB Bratislava Marathon",
+  "nameJa": "ブラチスラバ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.bratislavamarathon.com/",
+  "officialHosts": ["bratislavamarathon.sk"],
+  "place": { "country": "Slovakia", "city": "Bratislava", "cityJa": "ブラチスラバ", "coords": [17.11, 48.14] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://bratislavamarathon.sk/kontakt",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ドナウ川に面したスロバキアの首都の大会。ウィーンから約1時間で行ける。",
+  "tagline": "Danube capital",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bratislavamarathon.sk/kontakt",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bratislavamarathon.sk/kontakt",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bratislavamarathon.sk/kontakt",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-10", "end": "2027-04-11" },
+        "source": "https://www.bratislavamarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.bratislavamarathon.com/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://bratislavamarathon.sk/kontakt" }
+    }
+  ]
+}

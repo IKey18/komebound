@@ -17,6 +17,12 @@ import RacesLink from '@/components/RacesLink';
 import EndedNotice from '@/components/EndedNotice';
 import JetLagPlan from '@/components/JetLagPlan';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
+import { todayInJapan } from '@/lib/day';
+import { raceContext } from '@/lib/race-data/context';
+import { loadRaceRecord } from '@/lib/race-data/load';
+import { raceDetails, recordPages, startConditions } from '@/lib/race-facts';
+import RaceConditions from '@/components/RaceConditions';
+import RaceDetails from '@/components/RaceDetails';
 import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
 import { badge, button, cardLink, link } from '@/components/ui/styles';
 
@@ -86,6 +92,10 @@ export default async function RaceDetailPage({ params }: Props) {
     entrySummary: travel.country?.entry.action,
   });
   const jetLagPlan = buildJetLagPlan(travel.jetLag, travel.arrivalDays);
+  const builtOn = todayInJapan(new Date());
+  const record = race.ended ? undefined : await loadRaceRecord(race.slug);
+  const facts = record && raceContext(record, builtOn);
+  const conditions = startConditions(facts, builtOn);
 
   const related = relatedRaces(race);
   const ctaHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
@@ -174,6 +184,34 @@ export default async function RaceDetailPage({ params }: Props) {
         {/* An ended race has no trip to prepare for: only the notice above and other races. */}
         {!race.ended && (
           <>
+            {facts && (
+              <section aria-labelledby="details-heading">
+                <SectionHeading
+                  id="details-heading"
+                  title={facts.edition ? `大会の情報（${facts.edition.year}年）` : '大会の情報'}
+                  description="調べた日と出典を一緒に表示しています。申し込む前に、公式サイトで最新の内容を確かめてください。"
+                />
+                <RaceDetails items={raceDetails(facts)} pages={recordPages(facts)} builtOn={builtOn} />
+              </section>
+            )}
+
+            {conditions.length > 0 && (
+              <section aria-labelledby="conditions-heading">
+                <SectionHeading
+                  id="conditions-heading"
+                  title="大会の参加条件"
+                  description={
+                    conditions.some((item) => item.trust !== 'unknown')
+                      ? '大会の公式ページで確認した内容を、確認した日と一緒に表示しています。確認から日が経ったものは「要再確認」になります。'
+                      : undefined
+                  }
+                />
+                <div className="max-w-3xl">
+                  <RaceConditions items={conditions} builtOn={builtOn} officialUrl={race.website} />
+                </div>
+              </section>
+            )}
+
             <section aria-labelledby="travel-heading">
               <SectionHeading
                 id="travel-heading"

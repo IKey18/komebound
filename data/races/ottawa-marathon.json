@@ -1,0 +1,80 @@
+{
+  "id": "ottawa-marathon",
+  "name": "Tamarack Ottawa International Marathon",
+  "nameJa": "オタワ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.runottawa.ca/",
+  "place": {
+    "country": "Canada",
+    "city": "Ottawa",
+    "cityJa": "オタワ",
+    "coords": [-75.69, 45.42],
+    "timeZone": "America/Toronto"
+  },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://www.runottawa.ca/", "checkedOn": "2026-12-23" },
+  "description": "カナダの首都で、リドー運河と国会議事堂のそばを走る。",
+  "tagline": "Canada’s capital run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://www.runottawa.ca/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://www.runottawa.ca/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://www.runottawa.ca/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-29", "end": "2027-05-30", "byEvent": { "marathon": "2027-05-30" } },
+        "source": "https://www.runottawa.ca/races-and-events/half-marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://www.runottawa.ca/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 202.5, "currency": "CAD" }],
+        "source": "https://www.runottawa.ca/races-and-events/ottawa-marathon",
+        "checkedOn": "2026-12-23",
+        "note": "税別"
+      },
+      "pages": { "race": "https://www.runottawa.ca/" },
+      "facts": {
+        "qualification": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは18歳以上" }],
+          "source": "https://www.runottawa.ca/races-and-events/ottawa-marathon",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間" }],
+          "source": "https://www.runottawa.ca/torw/runners/faq/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

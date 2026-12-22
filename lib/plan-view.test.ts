@@ -13,7 +13,7 @@ import { parseDay } from './day';
 import { normalizeBriefing } from './briefing-parse';
 import { buildPrepTimeline } from './prep-timeline';
 import { SAMPLE_BRIEFING } from './sample';
-import { COUNTRIES } from './countries';
+import { COUNTRIES, MOFA_URL } from './countries';
 import { RACES } from './races';
 import { Sport } from './types';
 import { raceTravel } from './travel';
@@ -106,6 +106,12 @@ describe('what to check first', () => {
     const items = criticalItems({ ...SAMPLE_BRIEFING, sections }, undefined, true, 'marathon');
     expect(items.map((i) => i.id)).toEqual(['entry', 'insurance']);
     expect(items[0]).toMatchObject({ unverified: true, basis: '情報なし' });
+  });
+
+  it('sends the reader to the foreign ministry for a country without travel facts', () => {
+    const malta = RACES.find((r) => r.country === 'Malta')!;
+    const [entry] = criticalItems(SAMPLE_BRIEFING, raceTravel(malta, parseDay('2027-02-21')!), true, 'marathon');
+    expect(entry.links![0].url).toBe(MOFA_URL);
   });
 });
 

@@ -1,0 +1,83 @@
+{
+  "id": "ultra-trail-whistler",
+  "name": "Ultra Trail Whistler by UTMB",
+  "nameJa": "ウルトラトレイル・ウィスラー",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://whistler.utmb.world/",
+  "place": {
+    "country": "Canada",
+    "city": "Whistler, British Columbia",
+    "cityJa": "ウィスラー（ブリティッシュコロンビア州）",
+    "coords": [-122.989, 50.094],
+    "timeZone": "America/Vancouver"
+  },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://whistler.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "バンクーバーから車で行けるスキーリゾート、ウィスラーの山を走る。",
+  "tagline": "Coast Mountains",
+  "events": [
+    {
+      "id": "100k",
+      "name": "100K",
+      "format": "trail-ultra",
+      "distanceKm": 100,
+      "climbM": 5100,
+      "check": { "status": "confirmed", "source": "https://whistler.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "50k",
+      "name": "50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 2942,
+      "check": { "status": "confirmed", "source": "https://whistler.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "26k",
+      "name": "25K",
+      "format": "trail-short",
+      "distanceKm": 26,
+      "climbM": 1500,
+      "check": { "status": "confirmed", "source": "https://whistler.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "12k",
+      "name": "10K",
+      "format": "trail-short",
+      "distanceKm": 12,
+      "climbM": 550,
+      "check": { "status": "confirmed", "source": "https://whistler.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-25",
+          "end": "2027-06-27",
+          "byEvent": { "100k": "2027-06-26", "50k": "2027-06-26", "26k": "2027-06-27", "12k": "2027-06-27" }
+        },
+        "source": "https://whistler.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://whistler.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://whistler.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "100K：24時間、50K：12時間30分、25K：8時間、10K：6時間" }],
+          "source": "https://whistler.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

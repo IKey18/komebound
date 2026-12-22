@@ -1,0 +1,58 @@
+{
+  "id": "toronto-waterfront-marathon",
+  "name": "TCS Toronto Waterfront Marathon",
+  "nameJa": "トロント・ウォーターフロント・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.torontowaterfrontmarathon.com/",
+  "place": {
+    "country": "Canada",
+    "city": "Toronto",
+    "cityJa": "トロント",
+    "coords": [-79.383, 43.652],
+    "timeZone": "America/Toronto"
+  },
+  "month": 10,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.torontowaterfrontmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "オンタリオ湖の岸辺を走る、カナダ最大級の秋の大会。",
+  "tagline": "Lake Ontario",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.torontowaterfrontmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.torontowaterfrontmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-16", "end": "2027-10-17" },
+        "source": "https://www.torontowaterfrontmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.torontowaterfrontmarathon.com/" }
+    }
+  ]
+}

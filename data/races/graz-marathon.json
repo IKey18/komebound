@@ -1,0 +1,56 @@
+{
+  "id": "graz-marathon",
+  "name": "Graz Marathon",
+  "nameJa": "グラーツ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.grazmarathon.at/",
+  "place": { "country": "Austria", "city": "Graz", "cityJa": "グラーツ", "coords": [15.44, 47.07] },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://www.grazmarathon.at/en/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産の旧市街をもつ、オーストリア第2の都市の秋の大会。",
+  "tagline": "Styrian autumn run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.grazmarathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.grazmarathon.at/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-10-10" },
+        "source": "https://www.grazmarathon.at/en/bewerbe/marathon/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.grazmarathon.at/en/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは16時に計測を終える（10時スタート予定）" }],
+          "source": "https://www.grazmarathon.at/en/bewerbe/marathon/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

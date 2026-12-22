@@ -43,7 +43,27 @@
         "checkedOn": "2026-12-21",
         "note": "一般の申込は終了。公式のチャリティ枠とツアー枠の案内あり"
       },
-      "pages": { "race": "https://www.chicagomarathon.com/" }
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 260, "currency": "USD" }],
+        "source": "https://www.chicagomarathon.com/event-info/event-faqs/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.chicagomarathon.com/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "受け取りに、案内のメールと、登録名がわかる写真付きの身分証が必要" }],
+          "source": "https://www.chicagomarathon.com/event-info/participant-information/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間30分" }],
+          "source": "https://www.chicagomarathon.com/event-info/event-faqs/",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "id": "escape-from-alcatraz-triathlon",
+  "name": "Escape From Alcatraz Triathlon",
+  "nameJa": "エスケープ・フロム・アルカトラズ",
+  "discipline": "triathlon",
+  "website": "https://www.escapealcatraztri.com/",
+  "place": {
+    "country": "USA",
+    "city": "San Francisco",
+    "cityJa": "サンフランシスコ",
+    "coords": [-122.44, 37.8],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.escapealcatraztri.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アルカトラズ島の近くで船から飛び込み、サンフランシスコの坂を走る。",
+  "tagline": "Jump off the ferry",
+  "events": [
+    {
+      "id": "escape",
+      "name": "エスケープ",
+      "format": "triathlon-other",
+      "distanceText": "スイム1.5マイル・バイク18マイル・ラン8マイル",
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.escapealcatraztri.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-05", "end": "2027-06-06" },
+        "source": "https://www.escapealcatraztri.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.escapealcatraztri.com/" }
+    }
+  ]
+}

@@ -55,8 +55,8 @@
 
 - 🛂 **9セクション統合プラン** — ビザ / フライト / 宿泊 / 食事 / 気候 / 機材輸送 / 通貨 / 注意事項 / 現地アプリ
 - 📡 **ライブ進捗** — 待ち時間の約60秒、実際に走っている検索クエリと書き終えたセクションをリアルタイム表示
-- 🏁 **54大会 Race Directory** — IRONMAN Full Distance 35大会（全大会ではない）、World Marathon Majors、アジア・オセアニアの人気マラソン、Comrades / Western States / UTMB / Lavaredo、HYROX
-- 🧭 **渡航の基本** — 時差（開催時期の夏時間を反映）、成田からの距離と直行便換算時間、日本国籍での入国条件（公式リンク付き）、通貨、プラグ形状、緊急番号、通行方向、チップ。26か国分を静的データで保持
+- 🏁 **383大会 Race Directory** — 世界のロードマラソン、IRONMAN Full / 70.3、Challenge Family、UTMB World Series、HYROX、南極や万里の長城などの特色ある大会。開催日・エントリー・参加条件は、確認日と出典つきで大会ページに表示
+- 🧭 **渡航の基本** — 時差（開催時期の夏時間を反映）、成田からの距離と直行便換算時間、日本国籍での入国条件（公式リンク付き）、通貨、プラグ形状、緊急番号、通行方向、チップ。60か国・地域分を静的データで保持
 - 🗓 **準備タイムライン** — 宿・航空券・保険・入国手続き・機材・カーボローディングをレース日から逆算。大会日が分かれば実際の日付で表示し、次にやることを強調
 - 🌙 **時差調整プラン** — 東回り/西回りを判定し、出発前3日間の就寝・起床時刻、現地での光の浴び方、レース当日に残るずれ（「6:00スタートは体感4:00」）まで提示
 - 👀 **サンプルプラン** — 実際の出力例を生成なし（コストゼロ）で閲覧できる `/sample`
@@ -107,7 +107,7 @@ flowchart TB
 
     Result --> Share[ShareBar<br/>X / LINE / PDF]
 
-    Directory[Race Directory<br/>SSG 56 race pages] -.->|prefill| Form
+    Directory[Race Directory<br/>SSG 385 race pages] -.->|prefill| Form
     Directory --> Detail[/races/slug<br/>SSG + per-race OG image/]
     Detail --> Form
 
@@ -132,7 +132,7 @@ flowchart TB
 | Frontend | Next.js 15 (App Router) / React 19 / TypeScript (strict) / Tailwind CSS |
 | Intelligence | Anthropic Claude Haiku 5.5 / Web Search Tool / Prompt Caching |
 | Backend | Next.js Route Handlers / Upstash Redis (cache + rate limit) |
-| Rendering | SSG (56 race pages + sample plan) + Dynamic API + Client state |
+| Rendering | SSG (385 race pages + sample plan) + Dynamic API + Client state |
 | Map / Image | Leaflet (react-leaflet) / next/og dynamic OG image (Edge runtime) |
 | Quality | Vitest (345 unit) / Playwright (126 E2E, desktop + mobile) / axe-core (WCAG 2.2 AA) / ESLint 9 / GitHub Actions CI |
 | Infra | Vercel / Vercel Analytics |
@@ -146,7 +146,7 @@ flowchart TB
 - **用途に合う**: 調べた内容を9セクションの構造化日本語にまとめる作業で、深い推論は要らない
 - **コスト**: 初版は Sonnet 4.6 → Haiku 4.5 に下げて約1/5。その後 **Haiku 5.5**（トークン単価が 4.5 の1/10）に移行
 - **実際の費用構造**: トークン代より Web 検索料（1回最大5検索）が大半 → `max_uses: 5` で上限を固定
-- **移行時に対応した破壊的変更**: Haiku 5.5 は思考（adaptive thinking）がデフォルトONで `max_tokens` を消費するため 6000 → 16000 に。`effort` を明示
+- **移行時に対応した破壊的変更**: Haiku 5.5 は思考（adaptive thinking）がデフォルトONで `max_tokens` を消費するため 6000 → 16000 に（のちに、長い大会のプランが超えたため 24000 に）。`effort` を明示
 - **気づき**: Haiku 4.5 は最小キャッシュ長が 4096 トークンで、このシステムプロンプトでは prompt caching が実は効いていなかった（5.5 で 512 に下がり有効に）
 
 ### キャッシュ戦略：Upstash Redis + filesystem フォールバック
@@ -184,7 +184,7 @@ flowchart TB
 - **生成AIに採点させない**: 機械が判定できることと、人が確かめることを分けた。人が見ていない項目は「未確認」と出る
 - **有料の実行は別コマンド**: CI では必ず失敗する。件数と見込み額を表示し、`ok` を付けるまで生成しない
 
-### なぜ SSG（開催終了の2大会を含む56ページ）
+### なぜ SSG（開催終了の2大会を含む385ページ）
 
 - **SEO**: 各大会で個別の indexable URL & OG metadata
 - **速度**: 静的HTML→1st Paint 即座
@@ -392,10 +392,10 @@ data/
 ### Known Limitations
 - **生成に約60秒かかる**：Web 検索を含むため。待ち時間は実際の進捗をストリーミング表示して緩和
 - **生成内容の正確性**：AI の要約なので誤りがあり得る。出典リンクと「公式で要確認」の明示で補っている
-- **公式ページを読めていない**：[12ケースの評価](./eval/baselines/2026-12-20-phase7b/report.md)では、正解と違う記述は0件だったが、開催日の「不明」が3件、出場資格の書き漏れが2件あった。公式の大会サイトが検索結果に出たのは1件だけで、ビザの出典も民間サイトがほとんど
+- **公式ページを読めていない**：[12ケースの評価](./eval/baselines/2026-12-22-phase7e1-all/report.md)では、正解と違う記述は0件。大会データベースの記録を渡すようにしてから、開催日は12件すべて正しくなった（以前は「不明」が3件）。出場資格などの参加条件は、文章に書き漏れても消えないよう、記録から画面に直接出している。記録で未確認の条件は、画面に「未確認」と出して公式サイトで確かめてもらい、モデルに検索で補わせない（補わせた評価で、別の大会の規約が混ざったため）。一覧に無い大会は検索だけが頼りで、ビザの出典も民間サイトがほとんど
 - **機械の採点には限界がある**：金額や所要時間の正しさ、出典と本文の一致は、人が確かめる必要がある
 - **多言語化**：日本語のみ
-- **Race Directory**：54大会（HYROX はシンガポールのみ。70.3 系列と、IRONMAN Full Distance の一部は未収録）
+- **Race Directory**：383大会。IRONMAN 70.3 などは公式サイトが自動での閲覧を断っているため、日程は第三者の情報（画面では「要再確認」）。人が確かめる項目は docs/RACE_HAND_CHECKS.md
 - **大会情報の鮮度**：開催月・開催地・公式リンクは2026年12月18日に公式サイトと照合した。移転や日程変更の検知は手動
 - **静的な国情報の鮮度**：入国条件などは2026年12月時点。変更の検知は手動（画面に時点と公式リンクを表示）
 - **時差調整プランは一般的な目安**：個人差（クロノタイプ・フライト時刻）は考慮していない

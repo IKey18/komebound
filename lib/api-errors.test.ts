@@ -29,6 +29,25 @@ describe('describeGenerationError', () => {
     expect(describeGenerationError(midStream)).toMatchObject({ status: 503 });
   });
 
+  it('says when plans can be made again once the spending limit is reached', () => {
+    const refused = (message: string) =>
+      describeGenerationError(
+        Anthropic.APIError.generate(400, { type: 'error', error: { type: 'invalid_request_error', message } }, undefined, new Headers()),
+      );
+    const limit = refused(
+      'You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.',
+    );
+    expect(limit.status).toBe(503);
+    expect(limit.message).toContain('1月1日 9時（日本時間）ごろから');
+    expect(limit.message).not.toMatch(/anthropic|api|claude/i);
+    expect(refused('Your credit balance is too low to access the Anthropic API.')).toMatchObject({
+      status: 503,
+      message: expect.stringContaining('再開の時期は決まっていません'),
+    });
+    // Any other 400 is our mistake, not a limit.
+    expect(refused('max_tokens: must be positive').status).toBe(500);
+  });
+
   it('never leaks internal details', () => {
     const { status, message } = describeGenerationError(new Error('ANTHROPIC_API_KEY missing'));
     expect(status).toBe(500);

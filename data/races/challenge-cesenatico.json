@@ -1,0 +1,66 @@
+{
+  "id": "challenge-cesenatico",
+  "name": "Challenge Cesenatico",
+  "nameJa": "チャレンジ・チェゼナーティコ",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-cesenatico/",
+  "place": { "country": "Italy", "city": "Cesenatico", "cityJa": "チェゼナーティコ", "coords": [12.396, 44.199] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-cesenatico/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "アドリア海の港町が会場。バイクは内陸の丘を越える。",
+  "tagline": "Adriatic harbour",
+  "events": [
+    {
+      "id": "100",
+      "name": "100ディスタンス",
+      "format": "triathlon-other",
+      "distanceKm": 100,
+      "distanceText": "100km",
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-cesenatico/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは海、バイクの累積標高は約501m（100km）、ランは約5m" }],
+      "source": "https://challengefamily.com/races/challenge-cesenatico/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約20℃" }],
+      "source": "https://challengefamily.com/races/challenge-cesenatico/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約18℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-cesenatico/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-16" },
+        "source": "https://challengefamily.com/races/challenge-cesenatico/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-cesenatico/",
+        "entry": "https://endurancecui.active.com/new/events/97524616/select-race"
+      }
+    }
+  ]
+}

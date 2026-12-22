@@ -108,27 +108,32 @@ test.describe('pages', () => {
   }
   const rows = (page: Page) => page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /^プランを作る/ }) });
 
+  /** The list opens with one page of rows. */
+  const firstPage = (count: number) => Math.min(count, PAGE_SIZE);
+  const german = ACTIVE_RACES.filter((r) => r.country === 'Germany');
+
   test('races: search in Japanese and clear one condition at a time', async ({ page, isMobile }) => {
     const errors = trackConsoleErrors(page);
     await page.goto('/races');
-    await expect(rows(page)).toHaveCount(ACTIVE_RACES.length);
+    await expect(rows(page)).toHaveCount(firstPage(ACTIVE_RACES.length));
 
     // Country names in Japanese used to find nothing.
     await page.getByLabel('大会を検索').fill('ドイツ');
-    await expect(rows(page)).toHaveCount(3);
+    await expect(rows(page)).toHaveCount(german.length);
 
+    const germanMarathons = german.filter((r) => r.sport === 'marathon').length;
     const filters = await openFilters(page, isMobile);
     await filters.getByLabel('マラソン', { exact: false }).first().check();
-    if (isMobile) await filters.getByRole('button', { name: '1大会を表示' }).click();
-    await expect(rows(page)).toHaveCount(1);
-    await expect(rows(page)).toContainText('Berlin Marathon');
+    if (isMobile) await filters.getByRole('button', { name: `${germanMarathons}大会を表示` }).click();
+    await expect(rows(page)).toHaveCount(germanMarathons);
+    await expect(rows(page).filter({ hasText: 'Berlin Marathon' })).toHaveCount(1);
 
     await page.getByRole('button', { name: '「ドイツ」を外す' }).click();
-    await expect(rows(page)).toHaveCount(ACTIVE_RACES.filter((r) => r.sport === 'marathon').length);
+    await expect(rows(page)).toHaveCount(firstPage(ACTIVE_RACES.filter((r) => r.sport === 'marathon').length));
     // The pressed button is gone; focus must not fall back to the top of the page.
     await expect(page.locator('#results-heading')).toBeFocused();
     await page.getByRole('button', { name: 'すべて解除' }).click();
-    await expect(rows(page)).toHaveCount(ACTIVE_RACES.length);
+    await expect(rows(page)).toHaveCount(firstPage(ACTIVE_RACES.length));
     expect(errors).toEqual([]);
   });
 
@@ -139,7 +144,7 @@ test.describe('pages', () => {
     await filters.getByRole('button', { name: /^11月/ }).click();
     if (isMobile) await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/month=10,11$/);
-    const count = ACTIVE_RACES.filter((r) => r.month === 10 || r.month === 11).length;
+    const count = firstPage(ACTIVE_RACES.filter((r) => r.month === 10 || r.month === 11).length);
     await expect(rows(page)).toHaveCount(count);
 
     await rows(page).first().getByRole('heading').getByRole('link').click();
@@ -152,23 +157,23 @@ test.describe('pages', () => {
     await page.getByRole('navigation', { name: 'パンくずリスト' }).getByRole('link', { name: '大会一覧' }).click();
     await expect(rows(page)).toHaveCount(count);
     await page.getByRole('navigation', { name: 'メイン' }).getByRole('link', { name: '大会を探す' }).click();
-    await expect(rows(page)).toHaveCount(ACTIVE_RACES.length);
+    await expect(rows(page)).toHaveCount(firstPage(ACTIVE_RACES.length));
     await expect(page).toHaveURL(/\/races$/);
   });
 
   test('races: a link with conditions opens filtered and sorted', async ({ page }) => {
     await page.goto('/races?sport=marathon&region=asia&sort=near');
-    await expect(rows(page).first()).toContainText('Seoul Marathon');
+    await expect(rows(page).first()).toContainText('韓国');
     await expect(page.getByRole('button', { name: 'アジアを外す' })).toBeVisible();
     await page.getByLabel('並び順').selectOption({ label: '1月から順' });
-    await expect(rows(page).first()).toContainText('Hong Kong');
+    await expect(rows(page).first()).toContainText(/^1月/);
   });
 
   test('races: an empty result offers a way out', async ({ page }) => {
     await page.goto('/races?q=ソウル&month=9');
     await expect(page.getByText('条件に合う大会がありません')).toBeVisible();
     await page.getByRole('button', { name: /^開催月を外す/ }).click();
-    await expect(rows(page)).toHaveCount(1);
+    await expect(page.getByRole('link', { name: 'プランを作る：Seoul Marathon', exact: true })).toBeVisible();
 
     await page.getByLabel('大会を検索').fill('パリマラソン');
     await page.getByRole('link', { name: '「パリマラソン」でプランを作る' }).click();
@@ -190,10 +195,12 @@ test.describe('pages', () => {
 
     const markers = page.locator('.leaflet-marker-icon');
     await expect(markers.first()).toBeVisible();
-    // Singapore hosts two races, which share a marker.
-    await expect(markers).toHaveCount(ACTIVE_RACES.length - 1);
+    // Races in one city share a marker, so there are fewer than races, but no more than towns.
+    const shown = await markers.count();
+    expect(shown).toBeGreaterThan(ACTIVE_RACES.length * 0.7);
+    expect(shown).toBeLessThan(ACTIVE_RACES.length);
 
-    await page.getByLabel('大会を検索').fill('シンガポール');
+    await page.getByLabel('大会を検索').fill('Singapore');
     await expect(markers).toHaveCount(1);
     await markers.first().click();
     const popup = page.locator('.leaflet-popup');
@@ -224,6 +231,14 @@ test.describe('pages', () => {
     expect(errors).toEqual([]);
   });
 
+  test('race detail: a country without travel facts says so and still leads to a plan', async ({ page }) => {
+    await page.goto('/races/malta-marathon');
+    await expect(page.getByText('この国の渡航情報は、まだ確認していません')).toBeVisible();
+    await expect(page.getByRole('link', { name: '外務省の海外安全ホームページで確認' })).toHaveAttribute('href', 'https://www.anzen.mofa.go.jp/');
+    await expect(page.getByText('時差', { exact: true }).first()).toBeVisible();
+    await expect(page.locator('a[href*="race="]').first()).toBeVisible();
+  });
+
   test('ended races keep their page, which says so and offers no plan', async ({ page, request }) => {
     const errors = trackConsoleErrors(page);
     await page.goto('/races/ironman-arizona');
@@ -247,11 +262,11 @@ test.describe('pages', () => {
   });
 
   test('ended races are named, not offered, in search and in the form', async ({ page }) => {
-    await page.goto('/races?q=arizona');
+    await page.goto('/races?q=ironman arizona');
     await expect(page.getByText('条件に合う大会がありません')).toBeVisible();
     await expect(page.getByText('開催を終了した大会')).toBeVisible();
     await expect(page.getByRole('link', { name: 'IRONMAN Arizona' })).toHaveAttribute('href', '/races/ironman-arizona');
-    await expect(page.getByRole('link', { name: /「arizona」でプランを作る/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /「ironman arizona」でプランを作る/i })).toHaveCount(0);
 
     await page.goto('/');
     await page.getByLabel(/レース名/).fill('IRONMAN Arizona');

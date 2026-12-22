@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-port-macquarie",
+  "name": "IRONMAN 70.3 Port Macquarie",
+  "nameJa": "アイアンマン70.3・ポートマッコーリー",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-port-macquarie",
+  "place": {
+    "country": "Australia",
+    "city": "Port Macquarie",
+    "cityJa": "ポートマッコーリー",
+    "coords": [152.91, -31.43],
+    "timeZone": "Australia/Sydney"
+  },
+  "month": 10,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-port-macquarie",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "川を泳ぐ70.3。同じ日にフルのIRONMAN Australiaも開かれる。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは川、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-port-macquarie",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-port-macquarie",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は23℃" }],
+      "source": "https://findmytris.com/events/im703-port-macquarie",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ポートマッコーリー空港（PQQ）" }],
+      "source": "https://findmytris.com/events/im703-port-macquarie",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-10-17" },
+        "source": "https://findmytris.com/events/im703-port-macquarie",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-port-macquarie" }
+    }
+  ]
+}

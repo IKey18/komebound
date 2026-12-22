@@ -1,0 +1,98 @@
+{
+  "id": "xtrail-kenting",
+  "name": "Xtrail by UTMB",
+  "nameJa": "Xtrail 墾丁",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://xtrail.utmb.world/",
+  "place": {
+    "country": "Taiwan",
+    "city": "Hengchun, Pingtung",
+    "cityJa": "屏東県・墾丁",
+    "coords": [120.786, 21.958]
+  },
+  "month": 3,
+  "basics": { "status": "confirmed", "source": "https://xtrail.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "台湾最南端の墾丁（ケンティン）で開かれる。日本から近く、10kmから約100kmまで選べる。",
+  "tagline": "Southern Taiwan",
+  "events": [
+    {
+      "id": "98k",
+      "name": "Xtrail 100K",
+      "format": "trail-ultra",
+      "distanceKm": 98,
+      "climbM": 3291,
+      "check": {
+        "status": "confirmed",
+        "source": "https://xtrail.utmb.world/races/Top-100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50k",
+      "name": "Xtrail 50K",
+      "format": "trail-ultra",
+      "distanceKm": 50,
+      "climbM": 1496,
+      "check": {
+        "status": "confirmed",
+        "source": "https://xtrail.utmb.world/races/Top-50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "26k",
+      "name": "Xtrail 25K",
+      "format": "trail-short",
+      "distanceKm": 26,
+      "climbM": 589,
+      "check": {
+        "status": "confirmed",
+        "source": "https://xtrail.utmb.world/races/Top-25K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "11k",
+      "name": "Xtrail 10K",
+      "format": "trail-short",
+      "distanceKm": 11,
+      "climbM": 201,
+      "check": {
+        "status": "confirmed",
+        "source": "https://xtrail.utmb.world/races/Top-10K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-03-05",
+          "end": "2027-03-07",
+          "byEvent": { "98k": "2027-03-06", "50k": "2027-03-06", "26k": "2027-03-07", "11k": "2027-03-07" }
+        },
+        "source": "https://xtrail.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://xtrail.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://xtrail.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Xtrail 100K：24時間、Xtrail 50K：13時間、Xtrail 25K：7時間、Xtrail 10K：4時間" }],
+          "source": "https://xtrail.utmb.world/races/Top-100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

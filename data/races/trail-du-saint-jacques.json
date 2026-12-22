@@ -1,0 +1,133 @@
+{
+  "id": "trail-du-saint-jacques",
+  "name": "Trail du Saint Jacques by UTMB",
+  "nameJa": "トレイル・デュ・サン・ジャック",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://saint-jacques.utmb.world/",
+  "place": {
+    "country": "France",
+    "city": "Le Puy-en-Velay",
+    "cityJa": "ル・ピュイ・アン・ヴレ",
+    "coords": [3.884, 45.046]
+  },
+  "month": 6,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://saint-jacques.utmb.world/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "サンティアゴ巡礼路の起点の町と、その道沿いを走る。",
+  "tagline": "Pilgrim path",
+  "events": [
+    {
+      "id": "140k",
+      "name": "Ultra du Saint Jacques - 100M",
+      "format": "trail-ultra",
+      "distanceKm": 140,
+      "climbM": 6000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://saint-jacques.utmb.world/races/100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "88k",
+      "name": "Grand Trail du Saint Jacques - 100K",
+      "format": "trail-ultra",
+      "distanceKm": 88,
+      "climbM": 3600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://saint-jacques.utmb.world/races/100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "55k",
+      "name": "Monistrail - 50K",
+      "format": "trail-ultra",
+      "distanceKm": 55,
+      "climbM": 2100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://saint-jacques.utmb.world/races/50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "28k",
+      "name": "Les Chibottes - 20K",
+      "format": "trail-short",
+      "distanceKm": 28,
+      "climbM": 750,
+      "check": {
+        "status": "confirmed",
+        "source": "https://saint-jacques.utmb.world/races/20K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "12k",
+      "name": "Le 12 du Dolaizon",
+      "format": "trail-short",
+      "distanceKm": 12,
+      "climbM": 200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://saint-jacques.utmb.world/races/Le-12-du-Dolaizon",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-06-18",
+          "end": "2027-06-20",
+          "byEvent": {
+            "140k": "2027-06-18",
+            "88k": "2027-06-19",
+            "55k": "2027-06-20",
+            "28k": "2027-06-20",
+            "12k": "2027-06-19"
+          }
+        },
+        "source": "https://saint-jacques.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": {
+          "state": "open",
+          "byEvent": { "88k": "sold_out", "55k": "sold_out", "28k": "sold_out", "12k": "sold_out" }
+        },
+        "source": "https://saint-jacques.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://saint-jacques.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "PPS（フランス陸連の健康予防講習）のコードを、大会日の3か月前から入力する" }],
+          "source": "https://saint-jacques.utmb.world/races-runners/other-information/registration-conditions",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Ultra du Saint Jacques - 100M：30時間50分、Grand Trail du Saint Jacques - 100K：18時間、Monistrail - 50K：11時間30分、Les Chibottes - 20K：6時間、Le 12 du Dolaizon：2時間30分"
+            }
+          ],
+          "source": "https://saint-jacques.utmb.world/races/100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

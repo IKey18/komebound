@@ -1,0 +1,67 @@
+{
+  "id": "ironman-70-3-aix-en-provence",
+  "name": "IRONMAN 70.3 Aix-en-Provence",
+  "nameJa": "アイアンマン70.3・エクス・アン・プロヴァンス",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-aix-en-provence",
+  "place": {
+    "country": "France",
+    "city": "Aix-en-Provence",
+    "cityJa": "エクス・アン・プロヴァンス",
+    "coords": [5.45, 43.53]
+  },
+  "month": 5,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-aix-en-provence",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "湖を泳ぎ、サント・ヴィクトワール山のふもとを走る、プロヴァンス地方の70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湖、バイクは上りが多い、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-aix-en-provence",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-aix-en-provence",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-aix-en-provence",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "マルセイユ・プロヴァンス空港（MRS）" }],
+      "source": "https://findmytris.com/events/im703-aix-en-provence",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-05-23" },
+        "source": "https://findmytris.com/events/im703-aix-en-provence",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-aix-en-provence" }
+    }
+  ]
+}

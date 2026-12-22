@@ -11,6 +11,8 @@ import {
   MEASURE_IDS,
   MeasureId,
   MEASURES,
+  SCREEN,
+  SCREEN_IDS,
 } from './metrics';
 import type { RunManifest, RunRecord } from './record';
 import { Outcome, Score, scoreRecord, stability } from './score';
@@ -100,6 +102,7 @@ export function renderRun(run: Run): string {
         : [];
     }),
   ]);
+  const screen = renderScreen(scores);
   const costs = numbers(scores.map((s) => s.measures.usd));
   const spent = costs.length ? format(costs.reduce((sum, usd) => sum + usd, 0), '$') : '記録なし';
   const repeated = stability(records);
@@ -138,7 +141,7 @@ ${table(
 ### ○ 以外の内容
 
 ${findings.join('\n') || 'なし'}
-
+${screen}
 ## 数えた項目
 
 文章の形と、APIの記録から数えたもの。正しさの証明ではない。
@@ -202,6 +205,48 @@ ${table(
 `;
 }
 
+/** The result page's values from the race database, judged apart from the text. Empty for older runs. */
+function renderScreen(scores: Score[]): string {
+  const shown = scores.filter((s) => s.screen);
+  if (shown.length === 0) return '';
+  const count = (id: (typeof SCREEN_IDS)[number], outcome: Outcome) =>
+    shown.filter((s) => s.screen?.[id]?.outcome === outcome).length;
+  const fromRecord = (id: (typeof SCREEN_IDS)[number]) =>
+    shown.filter((s) => s.screen?.[id]?.outcome === 'correct' && s.screen[id]!.from === 'record').length;
+  const findings = shown.flatMap((score) =>
+    SCREEN_IDS.flatMap((id) => {
+      const check = score.screen?.[id];
+      return check && check.outcome !== 'correct'
+        ? [`- ${MARK[check.outcome]} ${nameOf(score)}「${SCREEN[id].label}」${check.detail}`]
+        : [];
+    }),
+  );
+  return `
+## 結果画面に出る大会情報
+
+上と同じ正解を、生成した文章ではなく、結果画面が大会データベースの記録から出す値と比べたもの（[lib/race-facts.ts](../../../lib/race-facts.ts)）。
+「うち記録から」は、○のうち記録の確認済みの値を出したもの。残りの○は、記録に確かな値が無く、検索の結果を出したもの。
+記録を持たない生成結果（Phase 7E まで）は、生成のときに渡した記録から、いまの表示の決まりで計算した。Phase 7E の記録には、開催日とエントリー状況の値が入っていないため、この2つは検索の結果になる。
+
+${table(
+    ['項目', '○', 'うち記録から', '△', '×', '－'],
+    SCREEN_IDS.map((id) => [
+      SCREEN[id].label,
+      String(count(id, 'correct')),
+      String(fromRecord(id)),
+      ...OUTCOMES.filter((outcome) => outcome !== 'correct').map((outcome) => String(count(id, outcome))),
+    ]),
+  )}
+
+${table(
+    ['ケース', ...SCREEN_IDS.map((id) => SCREEN[id].label)],
+    shown.map((s) => [nameOf(s), ...SCREEN_IDS.map((id) => (s.screen?.[id] ? MARK[s.screen[id]!.outcome] : ''))]),
+  )}
+
+${findings.join('\n') || '○ 以外なし'}
+`;
+}
+
 /* ---------- Before and after ---------- */
 
 export interface Change {
@@ -227,6 +272,12 @@ export function compareRuns(before: Run, after: Run) {
       // An answer that expired in between says nothing about the plan.
       if (!x || !y || [x.outcome, y.outcome].includes('skipped') || x.outcome === y.outcome) return [];
       const text = `「${CHECKS[id].label}」${MARK[x.outcome]} → ${MARK[y.outcome]}（${y.detail}）`;
+      return [{ key, better: RANK[y.outcome] > RANK[x.outcome], text }];
+    }),
+    ...SCREEN_IDS.flatMap((id) => {
+      const [x, y] = [a.screen?.[id], b.screen?.[id]];
+      if (!x || !y || [x.outcome, y.outcome].includes('skipped') || x.outcome === y.outcome) return [];
+      const text = `画面の「${SCREEN[id].label}」${MARK[x.outcome]} → ${MARK[y.outcome]}（${y.detail}）`;
       return [{ key, better: RANK[y.outcome] > RANK[x.outcome], text }];
     }),
   ]);

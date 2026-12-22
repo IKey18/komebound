@@ -1,0 +1,49 @@
+{
+  "id": "outlaw-triathlon",
+  "name": "Outlaw Triathlon",
+  "nameJa": "アウトロー・トライアスロン",
+  "aliases": ["Outlaw Original"],
+  "discipline": "triathlon",
+  "website": "https://www.outlawtriathlon.com/",
+  "place": { "country": "UK", "city": "Nottingham", "cityJa": "ノッティンガム", "coords": [-1.09, 52.94] },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://www.outlawtriathlon.com/", "checkedOn": "2026-12-23" },
+  "description": "ノッティンガムで開かれる、イギリスの独立系のフルディスタンス。",
+  "tagline": "British full distance",
+  "events": [
+    {
+      "id": "full",
+      "name": "フルディスタンス",
+      "format": "triathlon-full",
+      "distanceKm": 226,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.outlawtriathlon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 113,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.outlawtriathlon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-24", "end": "2027-07-25" },
+        "source": "https://www.outlawtriathlon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.outlawtriathlon.com/" }
+    }
+  ]
+}

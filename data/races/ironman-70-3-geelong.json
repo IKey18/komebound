@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-geelong",
+  "name": "IRONMAN 70.3 Geelong",
+  "nameJa": "アイアンマン70.3・ジーロング",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-geelong",
+  "place": {
+    "country": "Australia",
+    "city": "Geelong",
+    "cityJa": "ジーロング",
+    "coords": [144.36, -38.15],
+    "timeZone": "Australia/Melbourne"
+  },
+  "month": 3,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-geelong",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "メルボルン近郊の港町ジーロングの70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは湾、バイクは起伏あり、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-geelong",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は16℃" }],
+      "source": "https://findmytris.com/events/im703-geelong",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-geelong",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "メルボルン空港（MEL）" }],
+      "source": "https://findmytris.com/events/im703-geelong",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-03-21" },
+        "source": "https://findmytris.com/events/im703-geelong",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-geelong" }
+    }
+  ]
+}

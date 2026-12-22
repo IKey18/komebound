@@ -1,0 +1,47 @@
+{
+  "id": "split-marathon",
+  "name": "Split Marathon",
+  "nameJa": "スプリト・マラソン",
+  "discipline": "road-running",
+  "website": "https://splitmarathon.com/",
+  "place": { "country": "Croatia", "city": "Split", "cityJa": "スプリト", "coords": [16.44, 43.51] },
+  "month": 2,
+  "basics": { "status": "confirmed", "source": "https://splitmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "アドリア海に面した世界遺産の街スプリトで、2月に開かれる。発着は海沿いのリヴァ通り。",
+  "tagline": "Adriatic winter run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://splitmarathon.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://splitmarathon.com/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://splitmarathon.com/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-02-14" },
+        "source": "https://splitmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://splitmarathon.com/" }
+    }
+  ]
+}

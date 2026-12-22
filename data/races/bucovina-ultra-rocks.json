@@ -1,0 +1,152 @@
+{
+  "id": "bucovina-ultra-rocks",
+  "name": "Bucovina Ultra Rocks by UTMB",
+  "nameJa": "ブコヴィナ・ウルトラロックス",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://bucovina.utmb.world/",
+  "place": {
+    "country": "Romania",
+    "city": "Câmpulung Moldovenesc",
+    "cityJa": "クンプルング・モルドヴェネスク",
+    "coords": [25.559, 47.529]
+  },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://bucovina.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ルーマニア北部、カルパチア山脈の岩峰と牧草地を走る。",
+  "tagline": "Carpathian rocks",
+  "events": [
+    {
+      "id": "114k",
+      "name": "ULTRA ROCKS",
+      "format": "trail-ultra",
+      "distanceKm": 114,
+      "climbM": 7000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/UR100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "72k",
+      "name": "FOUR SUMMITS",
+      "format": "trail-ultra",
+      "distanceKm": 72,
+      "climbM": 4600,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/FS100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "48k",
+      "name": "LADY'S ROCKS",
+      "format": "trail-ultra",
+      "distanceKm": 48,
+      "climbM": 3200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/LR50M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "33k",
+      "name": "ROCKY",
+      "format": "trail-short",
+      "distanceKm": 33,
+      "climbM": 2000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/RK50M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "RADICAL",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 1100,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/RD20M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "17k",
+      "name": "RUMBLE ROCK",
+      "format": "trail-short",
+      "distanceKm": 16.5,
+      "climbM": 700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/RR20M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "5k",
+      "name": "RUNC CHALLENGE",
+      "format": "trail-short",
+      "distanceKm": 5,
+      "climbM": 550,
+      "check": {
+        "status": "confirmed",
+        "source": "https://bucovina.utmb.world/races/RC5K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-23",
+          "end": "2027-07-25",
+          "byEvent": {
+            "114k": "2027-07-23",
+            "72k": "2027-07-24",
+            "48k": "2027-07-24",
+            "33k": "2027-07-24",
+            "20k": "2027-07-25",
+            "17k": "2027-07-25",
+            "5k": "2027-07-23"
+          }
+        },
+        "source": "https://bucovina.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://bucovina.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://bucovina.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://bucovina.utmb.world/runners/registration-conditions",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "ULTRA ROCKS：32時間30分、FOUR SUMMITS：20時間、LADY'S ROCKS：13時間、ROCKY：8時間45分、RADICAL：5時間、RUMBLE ROCK：4時間、RUNC CHALLENGE：1時間45分"
+            }
+          ],
+          "source": "https://bucovina.utmb.world/races/UR100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

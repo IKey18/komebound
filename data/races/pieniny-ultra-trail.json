@@ -1,0 +1,109 @@
+{
+  "id": "pieniny-ultra-trail",
+  "name": "Pieniny by UTMB",
+  "nameJa": "ピエニヌィ・ウルトラトレイル",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://pieniny.utmb.world/",
+  "place": { "country": "Poland", "city": "Szczawnica", "cityJa": "シュチャブニツァ", "coords": [20.488, 49.429] },
+  "month": 4,
+  "basics": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ポーランド南部の温泉町を拠点に、ピエニヌィ山地と周辺の山を巡る。",
+  "tagline": "Southern Poland",
+  "events": [
+    {
+      "id": "137k",
+      "name": "Spiski Wędrowiec",
+      "format": "trail-ultra",
+      "distanceKm": 137,
+      "climbM": 6115,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "96k",
+      "name": "Niepokorny Mnich",
+      "format": "trail-ultra",
+      "distanceKm": 96,
+      "climbM": 4980,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "65k",
+      "name": "Dziki Groń",
+      "format": "trail-ultra",
+      "distanceKm": 65,
+      "climbM": 3260,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "44k",
+      "name": "Wielka Prehyba",
+      "format": "trail-ultra",
+      "distanceKm": 44,
+      "climbM": 2130,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "33k",
+      "name": "Żwawe Wierchy",
+      "format": "trail-short",
+      "distanceKm": 33,
+      "climbM": 1600,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "23k",
+      "name": "Chyża Durbaszka",
+      "format": "trail-short",
+      "distanceKm": 23,
+      "climbM": 1050,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "13k",
+      "name": "Hardy Rolling",
+      "format": "trail-short",
+      "distanceKm": 13,
+      "climbM": 610,
+      "check": { "status": "confirmed", "source": "https://pieniny.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-04-22",
+          "end": "2027-04-25",
+          "byEvent": {
+            "137k": "2027-04-22",
+            "96k": "2027-04-23",
+            "65k": "2027-04-23",
+            "44k": "2027-04-24",
+            "33k": "2027-04-23",
+            "23k": "2027-04-24",
+            "13k": "2027-04-24"
+          }
+        },
+        "source": "https://pieniny.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://pieniny.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://pieniny.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://pieniny.utmb.world/runners/registration-conditions",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        }
+      }
+    }
+  ]
+}

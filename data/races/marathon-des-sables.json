@@ -1,0 +1,75 @@
+{
+  "id": "marathon-des-sables",
+  "name": "MDS Legendary – Marathon des Sables",
+  "nameJa": "サハラマラソン（MDSレジェンダリー）",
+  "aliases": ["MDS", "Marathon des Sables", "サハラマラソン"],
+  "discipline": "trail-running",
+  "website": "https://marathondessables.com/en",
+  "place": {
+    "country": "Morocco",
+    "city": "Ouarzazate",
+    "cityJa": "ワルザザート（サハラ砂漠）",
+    "coords": [-6.89, 30.93]
+  },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "食料と装備を背負い、サハラ砂漠の約250kmを6ステージで進む。集合はワルザザート。",
+  "tagline": "Self-sufficient Sahara",
+  "events": [
+    {
+      "id": "legendary",
+      "name": "MDS Legendary",
+      "format": "trail-ultra",
+      "distanceKm": 250,
+      "check": {
+        "status": "confirmed",
+        "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "約250kmを6ステージで進む。食料と装備は自分で運ぶ" }],
+      "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-02", "end": "2027-04-12" },
+        "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://marathondessables.com/en/event/mds-legendary-2027" },
+      "facts": {
+        "medical": {
+          "status": "confirmed",
+          "value": [{ "text": "医師の健康診断書が必要" }],
+          "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "4月3日に野営地で、装備と健康状態の検査を受ける" }],
+          "source": "https://marathondessables.com/en/event/mds-legendary-2027",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

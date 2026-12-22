@@ -1,0 +1,47 @@
+{
+  "id": "rotterdam-marathon",
+  "name": "NN Marathon Rotterdam",
+  "nameJa": "ロッテルダム・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.nnmarathonrotterdam.nl/en/",
+  "place": { "country": "Netherlands", "city": "Rotterdam", "cityJa": "ロッテルダム", "coords": [4.479, 51.917] },
+  "month": 4,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.nnmarathonrotterdam.nl/en/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "世界記録が何度も出た、平坦で速いコース。",
+  "tagline": "Record-breaking flat",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.nnmarathonrotterdam.nl/en/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-04-10", "end": "2027-04-11", "byEvent": { "marathon": "2027-04-11" } },
+        "source": "https://www.nnmarathonrotterdam.nl/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://www.nnmarathonrotterdam.nl/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.nnmarathonrotterdam.nl/en/" }
+    }
+  ]
+}

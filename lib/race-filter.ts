@@ -14,14 +14,25 @@ export const REGIONS = {
 export type Region = keyof typeof REGIONS;
 
 const REGION_COUNTRIES: Record<Region, string[]> = {
-  asia: ['Japan', 'South Korea', 'Taiwan', 'Hong Kong', 'Philippines', 'Vietnam', 'Malaysia', 'Singapore'],
-  oceania: ['Australia', 'New Zealand'],
+  asia: [
+    'Japan', 'South Korea', 'Taiwan', 'Hong Kong', 'Philippines', 'Vietnam', 'Malaysia', 'Singapore',
+    'Thailand', 'China', 'Macau', 'India', 'Indonesia', 'Nepal', 'Bhutan', 'Mongolia', 'Uzbekistan', 'Turkey',
+    'Sri Lanka', 'Cambodia',
+  ],
+  oceania: ['Australia', 'New Zealand', 'French Polynesia'],
   europe: [
     'France', 'Spain', 'Germany', 'Italy', 'Austria', 'Portugal', 'Denmark', 'Sweden', 'Estonia',
     'Netherlands', 'Switzerland', 'UK',
+    'Ireland', 'Czech Republic', 'Norway', 'Finland', 'Hungary', 'Poland', 'Slovenia', 'Croatia', 'Luxembourg', 'Romania', 'Slovakia', 'Latvia', 'Iceland', 'Greece', 'Andorra', 'Greenland',
+    'Belgium', 'Serbia', 'Malta', 'Lithuania',
   ],
-  americas: ['USA', 'Mexico', 'Brazil'],
-  africa: ['South Africa'],
+  americas: [
+    'USA', 'Mexico', 'Brazil',
+    // Flights to the Antarctic race leave from Chile.
+    'Canada', 'Argentina', 'Chile', 'Ecuador', 'Antarctica',
+    'Colombia',
+  ],
+  africa: ['South Africa', 'Morocco', 'Tanzania', 'Zimbabwe', 'Réunion'],
 };
 
 export function regionOf(race: Pick<Race, 'country'>): Region | undefined {
@@ -154,7 +165,11 @@ export function monthsUntil(now: Date): (month: number) => number {
 
 export function searchRaces(query: RaceQuery, now: Date, flightHours: (race: Race) => number): Race[] {
   const found = ACTIVE_RACES.filter((r) => matches(r, query));
-  if (query.sort === 'near') return found.sort((a, b) => flightHours(a) - flightHours(b));
+  if (query.sort === 'near') {
+    // Once per race: working it out for every comparison took a second with hundreds of races.
+    const hours = new Map(found.map((r) => [r, flightHours(r)]));
+    return found.sort((a, b) => hours.get(a)! - hours.get(b)!);
+  }
   if (query.sort === 'month') return found.sort((a, b) => a.month - b.month);
   const wait = monthsUntil(now);
   return found.sort((a, b) => wait(a.month) - wait(b.month));

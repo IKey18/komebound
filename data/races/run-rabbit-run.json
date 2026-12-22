@@ -1,0 +1,85 @@
+{
+  "id": "run-rabbit-run",
+  "name": "Run Rabbit Run",
+  "nameJa": "ラン・ラビット・ラン",
+  "discipline": "trail-running",
+  "website": "https://www.runrabbitrunsteamboat.com/",
+  "place": {
+    "country": "USA",
+    "city": "Steamboat Springs",
+    "cityJa": "スティームボート・スプリングス（コロラド州）",
+    "coords": [-106.83, 40.48],
+    "timeZone": "America/Denver"
+  },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.runrabbitrunsteamboat.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ロッキー山脈のスキーの町で開かれる。賞金の大きさで知られる100マイル。",
+  "tagline": "Follow the rabbit",
+  "events": [
+    {
+      "id": "100m",
+      "name": "100マイル",
+      "format": "trail-ultra",
+      "distanceKm": 161,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.runrabbitrunsteamboat.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "50m",
+      "name": "50マイル",
+      "format": "trail-ultra",
+      "distanceKm": 80,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.runrabbitrunsteamboat.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-17", "end": "2027-09-18" },
+        "source": "https://www.runrabbitrunsteamboat.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out", "byEvent": { "50m": "open" } },
+        "source": "https://www.runrabbitrunsteamboat.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 575, "currency": "USD" }],
+        "source": "https://runrabbitrunsteamboat.com/registration/",
+        "checkedOn": "2026-12-23",
+        "note": "2026年12月31日まで。1月から625ドル"
+      },
+      "pages": { "race": "https://www.runrabbitrunsteamboat.com/" },
+      "facts": {
+        "qualification": {
+          "status": "none",
+          "source": "https://www.runrabbitrunsteamboat.com/",
+          "checkedOn": "2026-12-23",
+          "note": "公式は、いまのところ出場資格の大会を求めないとしている"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "50マイルは15時間", "for": { "events": ["50m"] } }],
+          "source": "https://runrabbitrunsteamboat.com/race-information/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

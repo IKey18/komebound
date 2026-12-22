@@ -1,0 +1,108 @@
+{
+  "id": "transjeju",
+  "name": "TransJeju by UTMB",
+  "nameJa": "トランス・チェジュ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://transjeju.utmb.world/",
+  "place": {
+    "country": "South Korea",
+    "city": "Seogwipo, Jeju",
+    "cityJa": "西帰浦（済州島）",
+    "coords": [126.503, 33.5]
+  },
+  "month": 10,
+  "basics": { "status": "confirmed", "source": "https://transjeju.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "火山島の済州島で、漢拏山（ハルラサン）と海沿いを走る。日本から直行便がある。",
+  "tagline": "Volcanic island",
+  "events": [
+    {
+      "id": "148k",
+      "name": "Jeju100M",
+      "format": "trail-ultra",
+      "distanceKm": 148,
+      "climbM": 5000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transjeju.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "104k",
+      "name": "Jeju100K",
+      "format": "trail-ultra",
+      "distanceKm": 104,
+      "climbM": 4000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transjeju.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "60k",
+      "name": "Jeju60K",
+      "format": "trail-ultra",
+      "distanceKm": 60,
+      "climbM": 1400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transjeju.utmb.world/races/Jeju70K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "20k",
+      "name": "Jeju20K",
+      "format": "trail-short",
+      "distanceKm": 20,
+      "climbM": 508,
+      "check": {
+        "status": "confirmed",
+        "source": "https://transjeju.utmb.world/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2026-10-02",
+          "end": "2026-10-04",
+          "byEvent": { "148k": "2026-10-02", "104k": "2026-10-03", "60k": "2026-10-03", "20k": "2026-10-03" }
+        },
+        "source": "https://transjeju.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "sold_out" },
+        "source": "https://transjeju.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://transjeju.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "Jeju100M：37時間、Jeju100K：29時間、Jeju60K：15時間、Jeju20K：4時間" }],
+          "source": "https://transjeju.utmb.world/races/Jeju100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://utmb.world/utmb-world-series-events",
+        "checkedOn": "2026-12-23",
+        "note": "公式の年間カレンダーに、次の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://transjeju.utmb.world/" }
+    }
+  ]
+}

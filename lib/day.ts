@@ -26,6 +26,12 @@ export function longDate(date: Date): string {
   return `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日(${WEEKDAYS[date.getUTCDay()]})`;
 }
 
+/** 2026年12月18日, for "checked on": a weekday there would only be noise. Anything else as it is. */
+export function plainDate(day: string): string {
+  const date = parseDay(day);
+  return date ? `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日` : day;
+}
+
 /** Both dates are UTC midnights of a calendar day. */
 export function daysBetween(from: Date, to: Date): number {
   return Math.round((to.getTime() - from.getTime()) / DAY);

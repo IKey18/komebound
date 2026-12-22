@@ -1,0 +1,115 @@
+{
+  "id": "ultra-trail-snowdonia",
+  "name": "Eryri by UTMB",
+  "nameJa": "エリリ（スノードニア）",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://eryri.utmb.world/",
+  "place": { "country": "UK", "city": "Llanberis", "cityJa": "ランベリス", "coords": [-4.115, 53.122] },
+  "month": 5,
+  "basics": { "status": "confirmed", "source": "https://eryri.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "ウェールズ最高峰の麓、岩がちな山域で開かれる。累積標高が大きい。",
+  "tagline": "Snowdonia peaks",
+  "events": [
+    {
+      "id": "163k",
+      "name": "Eryri 100M",
+      "format": "trail-ultra",
+      "distanceKm": 163,
+      "climbM": 9200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eryri.utmb.world/races/Eryri-100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "108k",
+      "name": "Eryri 100K",
+      "format": "trail-ultra",
+      "distanceKm": 108,
+      "climbM": 5800,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eryri.utmb.world/races/Eryri-100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "78k",
+      "name": "Eryri 80K",
+      "format": "trail-ultra",
+      "distanceKm": 78,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eryri.utmb.world/races/Eryri-80K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "56k",
+      "name": "Eryri 50K",
+      "format": "trail-ultra",
+      "distanceKm": 56,
+      "climbM": 3400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eryri.utmb.world/races/Eryri-50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "25k",
+      "name": "Eryri 25K",
+      "format": "trail-short",
+      "distanceKm": 25,
+      "climbM": 1300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://eryri.utmb.world/races/Eryri-25K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-05-14",
+          "end": "2027-05-16",
+          "byEvent": {
+            "163k": "2027-05-14",
+            "108k": "2027-05-15",
+            "78k": "2027-05-14",
+            "56k": "2027-05-15",
+            "25k": "2027-05-16"
+          }
+        },
+        "source": "https://eryri.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://eryri.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://eryri.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Eryri 100M：48時間、Eryri 100K：32時間30分、Eryri 80K：16時間、Eryri 50K：14時間、Eryri 25K：5時間30分"
+            }
+          ],
+          "source": "https://eryri.utmb.world/races/Eryri-100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import type { RaceContext } from '../lib/race-data/context';
 import type { Briefing } from '../lib/types';
 import { BRIEFING, BRIEFING_ID, expect, expectNoA11yViolations, seedBriefing, test } from './helpers';
 
@@ -179,6 +180,130 @@ test.describe('plan page', () => {
     await open(page, { ...vietnam({ venue: 'Tempe, Arizona, USA' }), raceName: 'IRONMAN Arizona' });
     await expect(issues(page)).toContainText('この大会は開催を終了しています');
     await expect(page.locator('a[href*="booking.com"]')).toHaveCount(0);
+  });
+});
+
+test.describe('facts from the race database', () => {
+  test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-21T03:00:00Z')));
+
+  const OFFICIAL = 'https://www.ironman.com/races/im-world-championship-kona';
+  const seen = { source: OFFICIAL, checkedOn: '2026-12-18' };
+  // What the directory would hand over for Kona, with one fact of every kind.
+  const KONA: RaceContext = {
+    id: 'ironman-world-championship-kona',
+    name: 'IRONMAN World Championship',
+    nameJa: 'アイアンマン世界選手権',
+    otherNames: [],
+    series: ['IRONMAN'],
+    events: [{ name: 'IRONMAN World Championship', format: 'フルディスタンス', distanceKm: 226 }],
+    place: { country: 'USA', city: 'Kona, Hawaii', cityJa: 'コナ' },
+    usualMonth: 10,
+    edition: { year: 2027, name: 'IRONMAN World Championship', state: 'scheduled', pages: { race: OFFICIAL } },
+    items: [
+      { key: 'dates', label: '開催日', trust: 'confirmed', text: '2027-10-09', ...seen, validThrough: '2027-03-18', expiry: '確認から日が経っている' },
+      { key: 'registration', label: 'エントリー', trust: 'confirmed', text: '参加方法：資格制', ...seen, validThrough: '2027-01-17', expiry: '確認から日が経っている' },
+      { key: 'qualification', label: '出場資格', trust: 'confirmed', text: 'IRONMANの各大会で出場枠を獲得した選手だけが出場できる', ...seen, validThrough: '2027-06-16', expiry: '確認から日が経っている' },
+      { key: 'licence', label: '競技ライセンス', trust: 'unknown', text: '' },
+      // Confirmed once, but its re-check day has passed by the day the plan is opened.
+      { key: 'medical', label: '健康診断書', trust: 'confirmed', text: '診断書は不要', ...seen, validThrough: '2026-12-20', expiry: '確認から日が経っている' },
+      {
+        key: 'documents',
+        label: '必要書類',
+        trust: 'conflict',
+        text: '',
+        reason: '情報源によって内容が違う',
+        claims: [
+          { text: '受付で写真つき身分証', ...seen },
+          { text: '受付でパスポート', source: `${OFFICIAL}/faq`, checkedOn: '2026-12-18' },
+        ],
+      },
+    ],
+    officialUrls: [OFFICIAL],
+    officialHosts: ['ironman.com'],
+    values: { dates: { start: '2027-10-09', end: '2027-10-09', main: '2027-10-09' }, entry: { status: 'unknown' } },
+  };
+  /** `null`: a plan from before plans kept the record. */
+  const kona = (raceMeta: Partial<NonNullable<Briefing['raceMeta']>> = {}, raceRecord: RaceContext | null = KONA): Briefing => ({
+    ...BRIEFING,
+    raceName: 'IRONMAN World Championship',
+    generatedAt: '2026-12-19T03:00:00Z',
+    raceMeta: { registrationStatus: 'unknown', ...raceMeta },
+    input: { ...BRIEFING.input!, raceName: 'IRONMAN World Championship', sport: 'triathlon', travelDate: undefined },
+    raceRecord: raceRecord ?? undefined,
+  });
+  const open = async (page: Page, briefing: Briefing) => {
+    await seedBriefing(page, BRIEFING_ID, briefing);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await expect(page.locator('[id^="section-"]')).toHaveCount(9);
+  };
+  const conditions = (page: Page) => page.locator('#conditions');
+
+  test('the conditions for starting are on the page even when the text says nothing about them', async ({ page }) => {
+    // The sample plan's text is about another race: no word on qualification.
+    await open(page, kona());
+    await expect(page.locator('[id^="section-"]').filter({ hasText: '出場枠' })).toHaveCount(0);
+    const list = conditions(page);
+    await expect(list.getByRole('heading', { name: '大会の参加条件' })).toBeVisible();
+    await expect(list).toContainText('出場資格確認済み');
+    await expect(list).toContainText('IRONMANの各大会で出場枠を獲得した選手だけが出場できる');
+    await expect(list.getByRole('link', { name: '2026年12月18日に公式ページで確認' }).first()).toHaveAttribute('href', /^https:\/\/www\.ironman\.com\//);
+    // Not checked is said as such, with where to look.
+    await expect(list).toContainText(/まだ確認していない項目：競技ライセンス.*「不要」という意味ではありません/);
+    await expect(list.getByRole('link', { name: '大会の公式サイトで参加条件を確かめる' })).toHaveAttribute('href', /^https:\/\/www\.ironman\.com\//);
+    // Kept apart from the entry rules of the country.
+    await expect(page.locator('#section-visa')).not.toContainText('大会の参加条件');
+    await expect(page.getByRole('region', { name: '優先して確認すること' })).toContainText('公式ページで確認した内容を、確認した日と一緒に');
+    await expectNoA11yViolations(page);
+  });
+
+  test('a fact past its re-check day is not shown as confirmed, and disagreeing sources are both shown', async ({ page }) => {
+    await open(page, kona());
+    const medical = conditions(page).locator('dl > div').filter({ hasText: '健康診断書' });
+    await expect(medical).toContainText('要再確認');
+    await expect(medical).toContainText('確認から日が経っている');
+    await expect(medical).not.toContainText('確認済み');
+    await expect(conditions(page)).toContainText('情報が食い違い');
+    await expect(conditions(page)).toContainText('受付で写真つき身分証');
+    await expect(conditions(page)).toContainText('受付でパスポート');
+  });
+
+  test('the date confirmed on the official page wins over the search, and the difference is pointed out', async ({ page }) => {
+    await open(page, kona({ raceDate: '2027-10-16' }));
+    const note = page.getByRole('note', { name: '大会の情報について' });
+    await expect(note).toContainText('開催日の情報が一致していません');
+    await expect(note).toContainText('2027年10月9日(土)（2026年12月18日時点）、プランを作ったときの検索では2027年10月16日(土)');
+    await expect(page.getByText('2027年10月9日(土)（公式サイトで要確認）')).toBeVisible();
+
+    // Agreeing, the date is shown as confirmed.
+    await open(page, kona({ raceDate: '2027-10-09' }));
+    await expect(page.getByText('2027年10月9日(土)', { exact: true })).toBeVisible();
+    await expect(page.getByText('開催状況')).toBeVisible();
+    await expect(page.getByText('2027年大会：開催予定')).toBeVisible();
+  });
+
+  test('a plan made before plans kept the record shows nothing from it', async ({ page }) => {
+    await open(page, kona({}, null));
+    await expect(conditions(page)).toHaveCount(0);
+    await expect(page.getByRole('region', { name: '優先して確認すること' })).toContainText('どれも確認済みの情報ではありません');
+  });
+
+  test('the race page lists the conditions too', async ({ page }) => {
+    await page.goto('/races/ironman-world-championship-kona');
+    const section = page.getByRole('region', { name: '大会の参加条件' });
+    await expect(section).toContainText('出場枠を獲得した選手だけが出場できる');
+    await expect(section).toContainText(/まだ確認していない項目：競技ライセンス/);
+  });
+
+  test('the race page shows the date and entry without a plan being made', async ({ page }) => {
+    await page.goto('/races/ironman-70-3-da-nang');
+    const details = page.getByRole('region', { name: '大会の情報（2027年）' });
+    await expect(details).toContainText('2027年5月9日');
+    await expect(details).toContainText('公式ではなく第三者の情報');
+    await expect(details).toContainText('ダナン国際空港');
+    const section = page.getByRole('region', { name: '大会の参加条件' });
+    await expect(section).toContainText('身分証を求められるのが一般的');
+    await expect(section.getByText('未確認', { exact: true })).toHaveCount(0);
+    await expectNoA11yViolations(page);
   });
 });
 

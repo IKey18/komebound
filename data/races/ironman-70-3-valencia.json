@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-valencia",
+  "name": "IRONMAN 70.3 Valencia",
+  "nameJa": "アイアンマン70.3・バレンシア",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-valencia",
+  "place": {
+    "country": "Spain",
+    "city": "Valencia",
+    "cityJa": "バレンシア",
+    "coords": [-0.33, 39.46],
+    "timeZone": "Europe/Madrid"
+  },
+  "month": 4,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-valencia",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ヨーロッパの春の早い時期に開かれる、地中海沿いの70.3。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは起伏あり、ランは平坦" }],
+      "source": "https://findmytris.com/events/im703-valencia",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は17℃" }],
+      "source": "https://findmytris.com/events/im703-valencia",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は19℃" }],
+      "source": "https://findmytris.com/events/im703-valencia",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "バレンシア空港（VLC）" }],
+      "source": "https://findmytris.com/events/im703-valencia",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-04-18" },
+        "source": "https://findmytris.com/events/im703-valencia",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "sold_out", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-valencia" }
+    }
+  ]
+}

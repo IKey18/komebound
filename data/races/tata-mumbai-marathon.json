@@ -1,0 +1,60 @@
+{
+  "id": "tata-mumbai-marathon",
+  "name": "Tata Mumbai Marathon",
+  "nameJa": "ムンバイ・マラソン",
+  "discipline": "road-running",
+  "website": "https://tatamumbaimarathon.procam.in/",
+  "place": { "country": "India", "city": "Mumbai", "cityJa": "ムンバイ", "coords": [72.835, 18.94] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://tatamumbaimarathon.procam.in/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "インド最大の都市ムンバイで1月に開かれる、アジア有数の規模の大会。",
+  "tagline": "Asia’s big city run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tatamumbaimarathon.procam.in/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://tatamumbaimarathon.procam.in/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-17" },
+        "source": "https://tatamumbaimarathon.procam.in/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://tatamumbaimarathon.procam.in/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "海外からの参加者は、登録のときにパスポートの写しをアップロードする" }],
+          "source": "https://tatamumbaimarathon.procam.in/entry-rules-regulations",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

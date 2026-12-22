@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-cape-town",
+  "name": "HYROX Cape Town",
+  "nameJa": "HYROX ケープタウン",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "South Africa", "city": "Cape Town", "cityJa": "ケープタウン", "coords": [18.42, -33.92] },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=ZA",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "テーブルマウンテンのふもとの街で開かれるアフリカの大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-25", "end": "2027-03-28" },
+        "source": "https://support.hyrox.com/?country=ZA",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

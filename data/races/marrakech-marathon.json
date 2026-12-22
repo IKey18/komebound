@@ -1,0 +1,86 @@
+{
+  "id": "marrakech-marathon",
+  "name": "International Marathon of Marrakech",
+  "nameJa": "マラケシュ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.marrakechmarathon.com/",
+  "place": { "country": "Morocco", "city": "Marrakech", "cityJa": "マラケシュ", "coords": [-8, 31.62] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.marrakechmarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "赤い街マラケシュの城壁とヤシの並木を走る。1月でも平均20℃ほど。",
+  "tagline": "Red city run",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.marrakechmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.marrakechmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "1月の平均気温は20℃" }],
+      "source": "https://marrakechmarathon.com/race-info/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-31" },
+        "source": "https://www.marrakechmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.marrakechmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 80, "currency": "EUR" }, { "amount": 60, "currency": "EUR", "event": "half" }],
+        "source": "https://marrakechmarathon.com/registration",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.marrakechmarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは5時間30分、ハーフは3時間" }],
+          "source": "https://marrakechmarathon.com/race-info/",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "2027年1月29〜30日 10〜18時" }],
+          "source": "https://marrakechmarathon.com/race-info/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

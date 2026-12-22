@@ -40,7 +40,21 @@
         "checkedOn": "2026-12-21",
         "note": "資格タイムによる申込は2026年9月で終了。公式チャリティの案内あり"
       },
-      "pages": { "race": "https://www.baa.org/races/boston-marathon" }
+      "pages": { "race": "https://www.baa.org/races/boston-marathon" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの受け取りに、政府発行の写真付き身分証の原本と、公式アプリなどの受取パスが必要。コピーや画面の画像は使えず、代理の受け取りもできない" }],
+          "source": "https://www.baa.org/races/boston-marathon/info-for-athletes/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フィニッシュラインは17時30分に閉まる" }],
+          "source": "https://www.baa.org/races/boston-marathon/info-for-athletes/",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

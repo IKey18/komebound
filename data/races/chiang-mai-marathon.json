@@ -1,0 +1,70 @@
+{
+  "id": "chiang-mai-marathon",
+  "name": "Muang Thai Chiang Mai Marathon",
+  "nameJa": "チェンマイ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.chiangmaimarathon.com/",
+  "place": { "country": "Thailand", "city": "Chiang Mai", "cityJa": "チェンマイ", "coords": [98.993, 18.788] },
+  "month": 12,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.chiangmaimarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "古都チェンマイの旧市街から走り出す。12月は北タイの気温が下がる時期。",
+  "tagline": "Old city start",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.chiangmaimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.chiangmaimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-12-20" },
+        "source": "https://www.chiangmaimarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.chiangmaimarathon.com/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは7時間（午前3時スタート、10時まで）" }],
+          "source": "https://www.chiangmaimarathon.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://www.chiangmaimarathon.com/",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトに2027年の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://www.chiangmaimarathon.com/" }
+    }
+  ]
+}

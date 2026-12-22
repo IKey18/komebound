@@ -1,0 +1,68 @@
+{
+  "id": "ironman-70-3-santa-cruz",
+  "name": "IRONMAN 70.3 Santa Cruz",
+  "nameJa": "アイアンマン70.3・サンタクルーズ",
+  "discipline": "triathlon",
+  "series": ["ironman-70.3"],
+  "website": "https://www.ironman.com/races/im703-santa-cruz",
+  "place": {
+    "country": "USA",
+    "city": "Santa Cruz",
+    "cityJa": "サンタクルーズ",
+    "coords": [-122.03, 36.97],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 9,
+  "basics": {
+    "status": "reported",
+    "source": "https://findmytris.com/events/im703-santa-cruz",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "サーフィンの街サンタクルーズの70.3。海を泳ぎ、海岸沿いを走る。",
+  "tagline": "70.3",
+  "events": [{ "id": "half", "name": "70.3", "format": "triathlon-half", "distanceKm": 113 }],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "スイムは海、バイクは平坦、ランは起伏あり" }],
+      "source": "https://findmytris.com/events/im703-santa-cruz",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "reported",
+      "value": [{ "text": "平均気温の目安は18℃" }],
+      "source": "https://findmytris.com/events/im703-santa-cruz",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "reported",
+      "value": [{ "text": "平均水温の目安は17℃" }],
+      "source": "https://findmytris.com/events/im703-santa-cruz",
+      "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "サンノゼ国際空港（SJC）" }],
+      "source": "https://findmytris.com/events/im703-santa-cruz",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-09-12" },
+        "source": "https://findmytris.com/events/im703-santa-cruz",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "reported",
+        "value": { "state": "open", "methods": ["general"] },
+        "source": "https://triathlonatlas.com/en/ironman-70-3-schedule",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.ironman.com/races/im703-santa-cruz" }
+    }
+  ]
+}

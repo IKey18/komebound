@@ -90,7 +90,7 @@ const series = {
   challenge: {
     label: 'Challenge Family',
     formats: ['triathlon-full', 'triathlon-half', 'triathlon-olympic', 'triathlon-other'],
-    hosts: ['challenge-family.com'],
+    hosts: ['challengefamily.com', 'challenge-family.com'],
   },
   wmm: { label: 'Abbott World Marathon Majors', formats: ['marathon'], hosts: ['worldmarathonmajors.com'] },
   utmb: { label: 'UTMB World Series', formats: ['trail-ultra', 'trail-short'], hosts: ['utmb.world'] },

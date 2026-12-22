@@ -1,0 +1,58 @@
+{
+  "id": "himalayan-xtri",
+  "name": "Himalayan XTRI",
+  "nameJa": "ヒマラヤンXTRI",
+  "aliases": ["HimalXtri"],
+  "discipline": "triathlon",
+  "website": "https://www.himalxtri.com/",
+  "place": { "country": "Nepal", "city": "Pokhara", "cityJa": "ポカラ", "coords": [83.96, 28.21] },
+  "month": 5,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://himalxtri.com/race-info-1",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ポカラのペワ湖を泳ぎ、アンナプルナの山道を標高4,000m付近まで上る。",
+  "tagline": "Swim, bike, Himalaya",
+  "events": [
+    {
+      "id": "full",
+      "name": "Himalayan XTRI",
+      "format": "triathlon-other",
+      "distanceText": "フルディスタンス相当（高地）",
+      "check": {
+        "status": "confirmed",
+        "source": "https://himalxtri.com/race-info-1",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "湖の標高は800m。山の上は冷えるので、長袖の着替えがいる" }],
+      "source": "https://himalxtri.com/race-info-1",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-05-08" },
+        "source": "https://himalxtri.com/race-info-1",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://himalxtri.com/race-info-1" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "スイムは2時間。T2は17時、ローキャンプ（標高3,000m）は19時30分まで" }],
+          "source": "https://himalxtri.com/race-info-1",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

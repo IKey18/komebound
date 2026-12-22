@@ -1,0 +1,76 @@
+{
+  "id": "challenge-almere-amsterdam",
+  "name": "Challenge Almere-Amsterdam",
+  "nameJa": "チャレンジ・アルメレ・アムステルダム",
+  "discipline": "triathlon",
+  "series": ["challenge"],
+  "website": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+  "place": { "country": "Netherlands", "city": "Almere", "cityJa": "アルメレ", "coords": [5.215, 52.37] },
+  "month": 9,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ヨーロッパでもっとも歴史の長いフルディスタンスの大会。海面より低い干拓地を走る。",
+  "tagline": "Below sea level",
+  "events": [
+    {
+      "id": "full",
+      "name": "フルディスタンス",
+      "format": "triathlon-full",
+      "distanceKm": 226,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ミドルディスタンス",
+      "format": "triathlon-half",
+      "distanceKm": 117,
+      "check": {
+        "status": "confirmed",
+        "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "confirmed",
+      "value": [{ "text": "スイムは湖、バイクの累積標高は約232m（フル）、ランは約88m" }],
+      "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+      "checkedOn": "2026-12-23"
+    },
+    "climate": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均気温は約18℃" }],
+      "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+      "checkedOn": "2026-12-23"
+    },
+    "waterTemp": {
+      "status": "confirmed",
+      "value": [{ "text": "公式の目安で平均水温は約19℃。当日の値ではない" }],
+      "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-11" },
+        "source": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://challengefamily.com/races/challenge-almere-amsterdam/",
+        "entry": "https://endurancecui.active.com/event-reg/select-race?e=97691501"
+      }
+    }
+  ]
+}

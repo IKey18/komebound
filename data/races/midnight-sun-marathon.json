@@ -1,0 +1,54 @@
+{
+  "id": "midnight-sun-marathon",
+  "name": "Midnight Sun Marathon",
+  "nameJa": "ミッドナイトサン・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.msm.no/en",
+  "place": { "country": "Norway", "city": "Tromsø", "cityJa": "トロムソ", "coords": [18.956, 69.649] },
+  "month": 6,
+  "basics": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" },
+  "description": "北緯69度のトロムソで、沈まない太陽の下を夜に走る。",
+  "tagline": "Sun at midnight",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://msm.no/en/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-06-19" },
+        "source": "https://msm.no/en/",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 1200, "currency": "NOK" }],
+        "source": "https://msm.no/en/midnight-sun-marathon/pamelding-msm/",
+        "checkedOn": "2026-12-23",
+        "note": "2027年3月31日まで。4月から1,300クローネ"
+      },
+      "pages": { "race": "https://msm.no/en/" }
+    }
+  ]
+}

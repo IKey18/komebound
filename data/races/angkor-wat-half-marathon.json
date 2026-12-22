@@ -1,0 +1,62 @@
+{
+  "id": "angkor-wat-half-marathon",
+  "name": "Angkor Wat International Half Marathon",
+  "nameJa": "アンコールワット国際ハーフマラソン",
+  "aliases": ["アンコールワットマラソン"],
+  "discipline": "road-running",
+  "website": "https://cambodia-events.org/",
+  "place": {
+    "country": "Cambodia",
+    "city": "Siem Reap",
+    "cityJa": "シェムリアップ",
+    "coords": [103.86, 13.41],
+    "timeZone": "Asia/Phnom_Penh"
+  },
+  "month": 12,
+  "basics": { "status": "confirmed", "source": "https://www.cambodia-events.org/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産アンコール遺跡群の中を走る。1996年に始まり、対人地雷の被害者を支援してきた。タイとの国境付近には外務省の高い危険情報が出ているので、渡航前に確かめたい。",
+  "tagline": "Inside the temples",
+  "events": [
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.cambodia-events.org/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.cambodia-events.org/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-05" },
+        "source": "https://www.cambodia-events.org/events/7",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 60, "currency": "USD" }, { "amount": 45, "currency": "USD", "event": "10k" }],
+        "source": "https://www.cambodia-events.org/events/7",
+        "checkedOn": "2026-12-23",
+        "note": "外国人の早期の参加費。7月1日から10月23日は通常の参加費に上がる"
+      },
+      "pages": { "race": "https://www.cambodia-events.org/" }
+    }
+  ]
+}

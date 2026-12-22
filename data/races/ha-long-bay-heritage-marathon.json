@@ -1,0 +1,58 @@
+{
+  "id": "ha-long-bay-heritage-marathon",
+  "name": "Ha Long Bay Heritage Marathon",
+  "nameJa": "ハロン湾ヘリテージ・マラソン",
+  "discipline": "road-running",
+  "website": "https://www.halongmarathon.com/",
+  "place": { "country": "Vietnam", "city": "Ha Long", "cityJa": "ハロン", "coords": [107.05, 20.955] },
+  "month": 11,
+  "basics": { "status": "confirmed", "source": "https://www.halongmarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産ハロン湾の海沿いと、湾をまたぐ橋を走る。",
+  "tagline": "Limestone bay",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.halongmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.halongmarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-11-20", "end": "2026-11-22" },
+        "source": "https://www.halongmarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.halongmarathon.com/" }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "none",
+        "source": "https://www.halongmarathon.com/",
+        "checkedOn": "2026-12-23",
+        "note": "公式サイトに2027年の開催日がまだ出ていない"
+      },
+      "pages": { "race": "https://www.halongmarathon.com/" }
+    }
+  ]
+}

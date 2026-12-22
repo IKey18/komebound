@@ -1,0 +1,134 @@
+{
+  "id": "borealys-mont-tremblant",
+  "name": "Boréalys Mont-Tremblant by UTMB",
+  "nameJa": "ボレアリス・モン・トランブラン",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://borealys.utmb.world/",
+  "place": {
+    "country": "Canada",
+    "city": "Mont-Tremblant, Quebec",
+    "cityJa": "モン・トランブラン（ケベック州）",
+    "coords": [-74.585, 46.213],
+    "timeZone": "America/Toronto"
+  },
+  "month": 8,
+  "basics": { "status": "confirmed", "source": "https://borealys.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "モントリオールの北、ローレンシャン高原のリゾートで開かれる。",
+  "tagline": "Laurentian hills",
+  "events": [
+    {
+      "id": "128k",
+      "name": "Chasse-galerie",
+      "format": "trail-ultra",
+      "distanceKm": 128,
+      "climbM": 5195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borealys.utmb.world/races/chasse-galerie-100M",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "81k",
+      "name": "Odyssée",
+      "format": "trail-ultra",
+      "distanceKm": 81,
+      "climbM": 4020,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borealys.utmb.world/races/odyssee-100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "46k",
+      "name": "Tremblante",
+      "format": "trail-ultra",
+      "distanceKm": 46.4,
+      "climbM": 2400,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borealys.utmb.world/races/tremblante-50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "27k",
+      "name": "Diable",
+      "format": "trail-short",
+      "distanceKm": 26.6,
+      "climbM": 1645,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borealys.utmb.world/races/diable-20K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "15k",
+      "name": "Chutes-Croches",
+      "format": "trail-short",
+      "distanceKm": 14.5,
+      "climbM": 896,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borealys.utmb.world/races/chutes-croches-20K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "6k",
+      "name": "P'tite 5K",
+      "format": "trail-short",
+      "distanceKm": 5.8,
+      "climbM": 379,
+      "check": {
+        "status": "confirmed",
+        "source": "https://borealys.utmb.world/races/ptite-5K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-08-12",
+          "end": "2027-08-15",
+          "byEvent": {
+            "128k": "2027-08-12",
+            "81k": "2027-08-14",
+            "46k": "2027-08-15",
+            "27k": "2027-08-14",
+            "15k": "2027-08-15",
+            "6k": "2027-08-14"
+          }
+        },
+        "source": "https://borealys.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://borealys.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://borealys.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Chasse-galerie：31時間、Odyssée：18時間、Tremblante：10時間、Diable：6時間、Chutes-Croches：3時間35分、P'tite 5K：1時間44分"
+            }
+          ],
+          "source": "https://borealys.utmb.world/races/chasse-galerie-100M",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

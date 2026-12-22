@@ -1,0 +1,111 @@
+{
+  "id": "chihuahua-trail",
+  "name": "Chihuahua by UTMB",
+  "nameJa": "チワワ",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://chihuahua.utmb.world/",
+  "place": {
+    "country": "Mexico",
+    "city": "Urique, Chihuahua",
+    "cityJa": "チワワ州・コッパーキャニオン",
+    "coords": [-107.827, 27.517],
+    "timeZone": "America/Chihuahua"
+  },
+  "month": 9,
+  "basics": { "status": "confirmed", "source": "https://chihuahua.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "グランドキャニオンより深いともいわれる、メキシコ北部の銅峡谷を走る。",
+  "tagline": "Copper Canyon",
+  "events": [
+    {
+      "id": "94k",
+      "name": "Weriga 93K",
+      "format": "trail-ultra",
+      "distanceKm": 94,
+      "climbM": 4700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chihuahua.utmb.world/races/100K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "58k",
+      "name": "Akáa 58K",
+      "format": "trail-ultra",
+      "distanceKm": 58,
+      "climbM": 2500,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chihuahua.utmb.world/races/50K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "39k",
+      "name": "Komakali 39K",
+      "format": "trail-short",
+      "distanceKm": 39,
+      "climbM": 1700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chihuahua.utmb.world/races/38K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "21k",
+      "name": "Napurega 21K",
+      "format": "trail-short",
+      "distanceKm": 21,
+      "climbM": 700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chihuahua.utmb.world/races/20K",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "9k",
+      "name": "Norawa 9K",
+      "format": "trail-short",
+      "distanceKm": 9,
+      "climbM": 200,
+      "check": {
+        "status": "confirmed",
+        "source": "https://chihuahua.utmb.world/races/9K",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-09-24", "end": "2027-09-26" },
+        "source": "https://chihuahua.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "not_yet" },
+        "source": "https://chihuahua.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://chihuahua.utmb.world/" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Weriga 93K：22時間、Akáa 58K：13時間30分、Komakali 39K：9時間、Napurega 21K：4時間、Norawa 9K：2時間30分"
+            }
+          ],
+          "source": "https://chihuahua.utmb.world/races/100K",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

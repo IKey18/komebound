@@ -1,0 +1,36 @@
+{
+  "id": "hyrox-noida",
+  "name": "HYROX Noida",
+  "nameJa": "HYROX ノイダ（デリー近郊）",
+  "discipline": "hyrox",
+  "series": ["hyrox"],
+  "website": "https://hyrox.com/find-my-race/",
+  "place": { "country": "India", "city": "Greater Noida", "cityJa": "グレーター・ノイダ", "coords": [77.5, 28.46] },
+  "month": 1,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://support.hyrox.com/?country=IN",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "デリー近郊で開かれる、インド北部の大会。",
+  "tagline": "Run · Push · Pull",
+  "events": [
+    {
+      "id": "hyrox",
+      "name": "HYROX",
+      "format": "hyrox",
+      "divisions": ["Open", "Pro", "Doubles", "Doubles Pro", "Relay"]
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-15", "end": "2027-01-17" },
+        "source": "https://support.hyrox.com/?country=IN",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ]
+}

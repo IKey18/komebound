@@ -1,0 +1,126 @@
+{
+  "id": "trail-verbier-st-bernard",
+  "name": "Trail Verbier St Bernard by UTMB",
+  "nameJa": "トレイル・ヴェルビエ・サン・ベルナール",
+  "discipline": "trail-running",
+  "series": ["utmb"],
+  "website": "https://verbier.utmb.world/",
+  "place": { "country": "Switzerland", "city": "Verbier", "cityJa": "ヴェルビエ", "coords": [7.229, 46.096] },
+  "month": 7,
+  "basics": { "status": "confirmed", "source": "https://verbier.utmb.world/", "checkedOn": "2026-12-23" },
+  "description": "グラン・サン・ベルナール峠とモンブラン山塊の東側を巡る。登りがきつい。",
+  "tagline": "Swiss high passes",
+  "events": [
+    {
+      "id": "140k",
+      "name": "X-Alpine",
+      "format": "trail-ultra",
+      "distanceKm": 140,
+      "climbM": 9300,
+      "check": { "status": "confirmed", "source": "https://verbier.utmb.world/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "77k",
+      "name": "X-Traversee",
+      "format": "trail-ultra",
+      "distanceKm": 77,
+      "climbM": 5300,
+      "check": {
+        "status": "confirmed",
+        "source": "https://verbier.utmb.world/races/x-traversee",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "47k",
+      "name": "Verbier Marathon",
+      "format": "trail-ultra",
+      "distanceKm": 47,
+      "climbM": 2900,
+      "check": {
+        "status": "confirmed",
+        "source": "https://verbier.utmb.world/races/verbier-marathon",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "43k",
+      "name": "Verbier Marathon X-Treme",
+      "format": "trail-ultra",
+      "distanceKm": 43,
+      "climbM": 3000,
+      "check": {
+        "status": "confirmed",
+        "source": "https://verbier.utmb.world/races/Verbier-marathon-Xtreme",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "28k",
+      "name": "Verbier X-Plore",
+      "format": "trail-short",
+      "distanceKm": 28,
+      "climbM": 1700,
+      "check": {
+        "status": "confirmed",
+        "source": "https://verbier.utmb.world/races/X-Plore",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "7k",
+      "name": "X-Orient",
+      "format": "trail-short",
+      "distanceKm": 7,
+      "climbM": 320,
+      "check": { "status": "confirmed", "source": "https://verbier.utmb.world/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": {
+          "start": "2027-07-09",
+          "end": "2027-07-11",
+          "byEvent": {
+            "140k": "2027-07-09",
+            "77k": "2027-07-10",
+            "47k": "2027-07-09",
+            "43k": "2027-07-09",
+            "28k": "2027-07-11",
+            "7k": "2027-07-11"
+          }
+        },
+        "source": "https://verbier.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "byEvent": { "47k": "sold_out", "43k": "sold_out" } },
+        "source": "https://verbier.utmb.world/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://verbier.utmb.world/" },
+      "facts": {
+        "medical": {
+          "status": "none",
+          "source": "https://verbier.utmb.world/races-runners/other-information/registration-withdrawal",
+          "checkedOn": "2026-12-23",
+          "note": "提出は必須ではない。受診は勧められている"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "X-Alpine：42時間、X-Traversee：26時間、Verbier Marathon：14時間、Verbier Marathon X-Treme：13時間30分、Verbier X-Plore：7時間、X-Orient：2時間"
+            }
+          ],
+          "source": "https://verbier.utmb.world/races/X-Alpine",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

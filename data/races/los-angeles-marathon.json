@@ -1,0 +1,65 @@
+{
+  "id": "los-angeles-marathon",
+  "name": "Los Angeles Marathon",
+  "nameJa": "ロサンゼルス・マラソン",
+  "aliases": ["LA Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.mccourtfoundation.org/event/los-angeles-marathon/",
+  "place": {
+    "country": "USA",
+    "city": "Los Angeles",
+    "cityJa": "ロサンゼルス",
+    "coords": [-118.24, 34.073],
+    "timeZone": "America/Los_Angeles"
+  },
+  "month": 3,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.mccourtfoundation.org/event/la-5k/register/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ドジャー・スタジアムからハリウッドを通り、センチュリーシティまで走る。",
+  "tagline": "Stadium to the stars",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.mccourtfoundation.org/event/la-5k/register/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-03-07" },
+        "source": "https://www.mccourtfoundation.org/event/la-5k/register/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open" },
+        "source": "https://www.mccourtfoundation.org/event/la-5k/register/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {
+        "race": "https://www.mccourtfoundation.org/event/la-5k/register/",
+        "entry": "https://www.mccourtfoundation.org/event/los-angeles-marathon/register/"
+      },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間30分（最後の選手がスタートしてから）" }],
+          "source": "https://www.mccourtfoundation.org/event/los-angeles-marathon/faqs/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

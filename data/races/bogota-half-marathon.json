@@ -1,0 +1,80 @@
+{
+  "id": "bogota-half-marathon",
+  "name": "Media Maratón de Bogotá",
+  "nameJa": "ボゴタ・ハーフマラソン",
+  "aliases": ["mmB", "Bogotá Half Marathon"],
+  "discipline": "road-running",
+  "website": "https://www.mediamaratonbogota.com/",
+  "place": {
+    "country": "Colombia",
+    "city": "Bogotá",
+    "cityJa": "ボゴタ",
+    "coords": [-74.09, 4.66],
+    "timeZone": "America/Bogota"
+  },
+  "month": 7,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.mediamaratonbogota.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "標高約2,600mの高地を走る、中南米を代表するハーフマラソン。",
+  "tagline": "Half at altitude",
+  "events": [
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.mediamaratonbogota.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.mediamaratonbogota.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-07-25" },
+        "source": "https://www.mediamaratonbogota.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "registration": {
+        "status": "confirmed",
+        "value": { "state": "open", "methods": ["general"], "closesOn": "2027-07-22" },
+        "source": "https://www.mediamaratonbogota.com/faq",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 280000, "currency": "COP" }],
+        "source": "https://www.mediamaratonbogota.com/inscripcion",
+        "checkedOn": "2026-12-23",
+        "note": "2027年1月1日から295,000ペソ"
+      },
+      "pages": { "race": "https://www.mediamaratonbogota.com/" },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "2027年7月22〜24日にコルフェリアス（展示会場）" }],
+          "source": "https://www.mediamaratonbogota.com/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

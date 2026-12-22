@@ -1,5 +1,6 @@
 import { Race, RACES } from './races';
 import { CountryInfo, countryInfo } from './countries';
+import { countryLabel } from './race-places';
 import { Sport } from './types';
 
 /** Narita, the usual departure point. */
@@ -60,7 +61,7 @@ export interface JetLag {
  * (Europe, Africa, South-East Asia) means a later one (delay).
  */
 export function jetLag(offsetHours: number, longitude: number): JetLag {
-  const eastward = longitude < 0 || longitude > TOKYO[0];
+  const eastward = longitude < -30 || longitude > TOKYO[0];
   let shiftHours = eastward ? ((offsetHours % 24) + 24) % 24 : -offsetHours;
   if (shiftHours < 0) shiftHours = Math.abs(shiftHours); // e.g. westward but slightly ahead
   if (shiftHours > 12) shiftHours = 24 - shiftHours;
@@ -112,8 +113,11 @@ export function typicalRaceDate(race: Race, today: Date = new Date()): Date {
   return new Date(Date.UTC(year, race.month - 1, 15, 12));
 }
 
-/** Two names with the same key are the same name to findRaceByName. */
-export const nameKey = (s: string) => s.toLowerCase().replace(/[\s\-–・·.]/g, '').replace(/\d{4}/g, '');
+/**
+ * Two names with the same key are the same name to findRaceByName. Only a year is left out:
+ * the "5150" in "IRONMAN Vietnam 5150" is another distance.
+ */
+export const nameKey = (s: string) => s.toLowerCase().replace(/[\s\-–・·.]/g, '').replace(/(?:19|20)\d{2}/g, '');
 const namesByRace = new WeakMap<Race, string[]>();
 function knownNames(race: Race): string[] {
   let names = namesByRace.get(race);
@@ -133,12 +137,39 @@ function knownNames(race: Race): string[] {
  */
 export function findRaceByName(name: string): Race | undefined {
   const target = nameKey(name);
-  // The directory has no half-distance races: "IRONMAN Vietnam 70.3" is not IRONMAN Vietnam.
-  if (!target || /70\.3/.test(name)) return undefined;
+  if (!target) return undefined;
   const exact =
     RACES.find((r) => knownNames(r).includes(target)) ??
     RACES.find((r) => r.aliases?.some((alias) => nameKey(alias) === target));
   if (exact) return exact;
-  return RACES.filter((r) => knownNames(r).some((name) => target.includes(name)))
+  // Half and full distance share towns and days: "IRONMAN Vietnam 70.3" is not IRONMAN Vietnam.
+  const half = /70\.3/.test(name);
+  return RACES.filter((r) => /70\.3/.test(r.name) === half && knownNames(r).some((name) => target.includes(name)))
     .sort((a, b) => b.name.length - a.name.length)[0];
 }
+
+/**
+ * Whether `name` means `race` itself (found by findRaceByName), not another event held under its
+ * name: "Berlin Marathon Inline Skating", "IRONMAN Malaysia ハーフ". The travel facts of the town
+ * hold for both; the date and the conditions for starting do not. Anything left over besides
+ * the year, the number of the edition and the place counts as another event, since a plan
+ * without the record is safer than one with the wrong race's facts.
+ */
+export function isRaceItself(race: Race, name: string): boolean {
+  const target = nameKey(name);
+  if (race.aliases?.some((alias) => nameKey(alias) === target)) return true;
+  const known = knownNames(race)
+    .filter((n) => target.includes(n))
+    .sort((a, b) => b.length - a.length)[0];
+  if (!known) return false;
+  const places = [race.city, race.cityJa, race.country, countryLabel(race)]
+    .flatMap((place) => [place, ...place.split(/[,、–〜]/)])
+    .map(lettersOnly)
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  let rest = lettersOnly(target.replace(known, ' '));
+  for (const place of places) rest = rest.replace(place, '');
+  return /^(?:第\d+回|年|大会|レース|race)*$/.test(rest);
+}
+
+const lettersOnly = (s: string) => nameKey(s).replace(/[^\p{L}\p{N}]/gu, '');

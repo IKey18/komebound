@@ -1,0 +1,56 @@
+{
+  "id": "seville-marathon",
+  "name": "Zurich Maratón de Sevilla",
+  "nameJa": "セビリア・マラソン",
+  "aliases": ["Sevilla Marathon", "セビージャ・マラソン"],
+  "discipline": "road-running",
+  "website": "https://www.zurichmaratonsevilla.es/",
+  "place": {
+    "country": "Spain",
+    "city": "Seville",
+    "cityJa": "セビリア",
+    "coords": [-5.99, 37.38],
+    "timeZone": "Europe/Madrid"
+  },
+  "month": 2,
+  "basics": {
+    "status": "reported",
+    "source": "https://www.finishers.com/en/event/marathon-de-seville",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "ヨーロッパでも特に平坦な、記録を狙う人に人気の2月の大会。",
+  "tagline": "Europe’s flat course",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "reported",
+        "source": "https://www.finishers.com/en/event/marathon-de-seville",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "facts": {
+    "course": {
+      "status": "reported",
+      "value": [{ "text": "獲得標高は76mで、1周のコース" }],
+      "source": "https://www.finishers.com/en/event/marathon-de-seville",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "reported",
+        "value": { "start": "2027-02-21" },
+        "source": "https://www.finishers.com/en/event/marathon-de-seville",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.zurichmaratonsevilla.es/" }
+    }
+  ]
+}

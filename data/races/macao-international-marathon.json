@@ -1,0 +1,80 @@
+{
+  "id": "macao-international-marathon",
+  "name": "Macao International Marathon",
+  "nameJa": "マカオ国際マラソン",
+  "aliases": ["澳門國際馬拉松"],
+  "discipline": "road-running",
+  "website": "https://www.macaomarathon.com/",
+  "place": { "country": "Macau", "city": "Macau", "cityJa": "マカオ", "coords": [113.558, 22.155] },
+  "month": 12,
+  "basics": { "status": "confirmed", "source": "https://www.macaomarathon.com/", "checkedOn": "2026-12-23" },
+  "description": "世界遺産の街マカオで、橋と市街地を走る。",
+  "tagline": "Bridges and casinos",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "フルマラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.macaomarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.macaomarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-12-06" },
+        "source": "https://www.macaomarathon.com/zh/regulation",
+        "checkedOn": "2026-12-23"
+      },
+      "fee": {
+        "status": "confirmed",
+        "value": [{ "amount": 400, "currency": "MOP" }],
+        "source": "https://www.macaomarathon.com/zh/registration",
+        "checkedOn": "2026-12-23",
+        "note": "マカオ以外から参加する人のフルの参加費"
+      },
+      "pages": { "race": "https://www.macaomarathon.com/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "登録には、自分の国・地域が発行した身分証明書の写しが必要" }],
+          "source": "https://www.macaomarathon.com/zh/registration",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フルは6時間、ハーフは3時間" }],
+          "source": "https://www.macaomarathon.com/zh/regulation",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-05" },
+        "source": "https://www.macaomarathon.com/zh/information",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.macaomarathon.com/" }
+    }
+  ]
+}

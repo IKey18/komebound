@@ -40,6 +40,12 @@
       "value": [{ "text": "公式の目安は平均28℃" }],
       "source": "https://www.ironman.com/races/im-malaysia",
       "checkedOn": "2026-12-18"
+    },
+    "airports": {
+      "status": "reported",
+      "value": [{ "text": "ランカウイ国際空港（LGK）" }],
+      "source": "https://findmytris.com/events/im-malaysia",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [
