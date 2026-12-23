@@ -56,7 +56,7 @@ const FAQ = [
   },
 ];
 
-const SAMPLE_KEYS: SectionKey[] = ['visa', 'flight', 'accommodation', 'weather'];
+const SAMPLE_KEYS: SectionKey[] = ['equipment', 'weather', 'accommodation', 'currency'];
 
 const container = 'mx-auto max-w-6xl px-5';
 
@@ -172,7 +172,7 @@ export default function Home() {
 
             <Link href="/sample" className={`${cardLink} block overflow-hidden`}>
               <div className="flex items-center gap-3 border-b border-line px-5 py-4">
-                <Flag country="Australia" size={16} />
+                <Flag country="Vietnam" size={16} />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-muted">実際のプラン（東京発）</p>
                   <p className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
@@ -193,7 +193,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="border-t border-line px-5 py-3 text-sm text-muted">
-                ほか 食事・機材輸送・通貨・注意事項・現地アプリ
+                ほか ビザ・フライト・食事・注意事項・現地アプリ
               </p>
             </Link>
           </div>

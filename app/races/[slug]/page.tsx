@@ -8,6 +8,7 @@ import { photoUrl, RACE_PHOTOS } from '@/lib/photos';
 import { placeLabel } from '@/lib/race-places';
 import { SPORT_LABELS } from '@/lib/types';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
+import { compareHref } from '@/lib/race-compare';
 import { findTravelRecord } from '@/lib/travel-data/context';
 import { entryView, travelRecordOn } from '@/lib/travel-facts';
 import { prepKind } from '@/lib/athlete-prep';
@@ -23,7 +24,7 @@ import { todayInJapan } from '@/lib/day';
 import { raceContext } from '@/lib/race-data/context';
 import { raceDanger } from '@/lib/danger';
 import { loadRaceRecord } from '@/lib/race-data/load';
-import type { RaceRecord } from '@/lib/race-data/schema';
+import { nextRaceDay } from '@/lib/race-data/facts';
 import { raceDetails, raceReference, recordPages, startConditions } from '@/lib/race-facts';
 import RaceConditions from '@/components/RaceConditions';
 import DangerNotice from '@/components/DangerNotice';
@@ -76,13 +77,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: { card: 'summary_large_image', title, description },
   };
-}
-
-/** First day of the next edition with a date, however sure it is: only used to see which rules hold by then. */
-function nextRaceDay({ editions }: RaceRecord, today: string): string | undefined {
-  return editions
-    .flatMap(({ dates }) => (dates && 'value' in dates && dates.value.start >= today ? [dates.value.start] : []))
-    .sort()[0];
 }
 
 function relatedRaces(race: Race): Race[] {
@@ -182,6 +176,9 @@ export default async function RaceDetailPage({ params }: Props) {
                   公式サイト
                   <Icon name="external" size={16} />
                 </a>
+                <Link href={compareHref(race.slug)} className={`${link} inline-flex min-h-[44px] items-center text-sm`}>
+                  他の大会と比べる
+                </Link>
               </div>
             )}
           </div>

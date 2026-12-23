@@ -30,14 +30,15 @@
 - 生成品質の評価（`npm run eval`、12ケース、正解は公式で確認）。使い方は `docs/EVALUATION.md`
 - 大会データの検査・取込・見直し（`npm run races`）。仕様は `docs/RACE_DATA_SPEC.md`
 - 387大会のレースディレクトリ（ロードマラソン132、トレイル・ウルトラ91、IRONMAN 70.3 54、IRONMAN Full 42、HYROX 34、Challenge 23、その他のトライアスロン11）。`ironman.com` などが自動での閲覧を断っている大会は第三者の情報（`reported`、画面では「要再確認」）。人が公式で確かめる一覧は `docs/RACE_HAND_CHECKS.md`、内訳は `docs/PHASE_7D2_REPORT.md`
+- **2大会の比較**（`/compare?a=<slug>&b=<slug>`、`lib/race-compare.ts`）: 記録と渡航情報だけを、状態・確認日・出典つきで並べる（生成しない、優劣は付けない）。入国は日本国籍・日本発。「確認できていません」と「この大会には当てはまりません」を分け、両方とも未確認の項目は節の下に名前だけ出す。アクセスごとに描画する
 - 渡航情報（`data/travel/`、71の国・地域）: 入国・税関・保安検査・危険情報を、国籍・期間・出典・確認日つきで持つ。大会ページと結果ページに直接出し、生成にも渡す。仕様は `docs/TRAVEL_DATA_SPEC.md`、点検は `npm run travel`
-- **危険レベル**（`lib/danger.ts`）: 開催地がレベル2の大会は、警告つきで載せてプランは作らせない（APIも403）。予約リンクも出さない。レベル3以上は一覧・地図・候補から外れ、ページだけ残る。どれも `data/travel/` のレベルから決まる
+- **危険レベル**（`lib/danger.ts`）: 開催地がレベル2の大会は、警告つきで載せてプランは作らせない（APIも403）。予約リンクも出さない。レベル3以上は一覧・地図・候補から外れ、ページだけ残る。どれも `data/travel/` のレベルから決まる。一覧に無い大会は開催国を必ず選んでもらい、同じ判定と渡航情報に使う（`raceCountry`）
 - 国の渡航情報が無くても大会は載せられる（`lib/countries.ts` の `NAMES_ONLY` に日本語名、大会に `timeZone`）。画面は「まだ確認していません」と外務省へのリンクを出す
 - 各レース個別ページ SSG（389 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、大会の情報（開催日・エントリー・参加費など、記録から直接）、参加条件、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
 - **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。出典の無い値は「出典未確認」と表示
 - **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
 - **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
-- `/sample`: 実際の生成結果（`data/sample-briefing.json`、E2E と共用）をプリレンダー。生成コストゼロで出力例を見せる
+- `/sample`: 実際の生成結果（`data/sample-briefing.json`、IRONMAN Vietnam。評価のベースラインから）をプリレンダーし、いまの大会・渡航の記録を添える。E2E と単体テストの固定データは別（`e2e/fixtures/gold-coast.json`）
 - ホーム: 使い方 / サンプルプレビュー / 直近開催の大会（月で判定、ISR 1日）/ FAQ（FAQPage JSON-LD）
 - SVG 国旗（`components/Flag.tsx`、`public/flags`、`npm run flags` で country-flag-icons から必要分だけコピー）
 - Web App Manifest + アプリアイコン（`app/icon.tsx` / `apple-icon.tsx`）
@@ -95,6 +96,7 @@ app/
   about/page.tsx              # 開発ストーリー + 技術スタック + Architecture Highlights
   races/page.tsx              # レースディレクトリ（一覧/地図 + 絞り込み）
   races/[slug]/page.tsx       # 個別レースページ (SSG)
+  compare/page.tsx            # 2大会の比較（動的）
   briefing/[id]/page.tsx      # 生成結果ページ wrapper
   api/generate/route.ts       # POST: プラン生成 (Anthropic SDK)
   api/briefing/[id]/route.ts  # GET: ID指定で取得（共有URL用）
@@ -102,6 +104,8 @@ app/
 
 components/
   InputForm.tsx               # 入力 + オートコンプリート + 例ボタン + prefill インジケーター
+  RaceCombobox.tsx            # 大会名の入力と候補（ホームと比較で共用）
+  ComparePicker.tsx / RaceComparison.tsx  # 比較する大会の選択 / 比較の表
   BriefingClient.tsx          # 結果ページ クライアント側ロジック（履歴保存 + フォールバック）
   BriefingReport.tsx          # 結果ページ メインUI（概要 → 準備 → 渡航 → 現地）
   PlanSection.tsx             # プランの1項目。閉じても DOM に残し、印刷には全文を出す
@@ -157,6 +161,7 @@ lib/
   prep-timeline.ts / jetlag-plan.ts
   race-check.ts               # 検索結果と大会データの突き合わせ（開催地・開催月・終了）、公式リンクの選び方（React なし）
   race-facts.ts               # 結果画面が記録から直接出すもの：参加条件、開催日・エントリー（記録が優先、食い違いは知らせる）、開いた日での古さ（React なし）
+  race-compare.ts             # 2大会の比較の中身（React なし）
   danger.ts                   # 開催地の危険レベルと、掲載・プラン作成の可否
   danger-name.ts              # 一覧に無い大会を、名前と開催地から判定（見つからない＝安全、ではない）
   athlete-prep.ts             # 競技別の一般的な準備（大会の決まりは書かない）
@@ -181,8 +186,8 @@ race-tools/                   # 大会データの検査・取込・見直し・
 
 eval/                         # 品質の評価: cases（正解）/ metrics / score / report / cli。baselines はコミットし、runs はしない
 
-lib/**/*.test.ts, race-tools, travel-tools  # Vitest 単体テスト 619件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 158件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/**/*.test.ts, race-tools, travel-tools  # Vitest 単体テスト 633件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 166件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -277,8 +282,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 619 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。158 E2E（API 不要）
+npm test             # 633 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。166 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```
@@ -340,7 +345,6 @@ npm run build        # 本番ビルド検証
 ## 8. 次にやるなら
 
 ### コスト変動なしで効くもの
-- **2レース比較**: "Texas vs Cozumel どっち" UI、1日
 - **生成の中止ボタン**: 作成中に条件の間違いに気づいても戻れない。サーバー側の生成は止まらないため、費用の扱いを先に決める
 - **フライト時刻つき時差調整**: 出発・到着時刻から機内で寝るべき時間帯を出す
 
@@ -369,7 +373,7 @@ npm run build        # 本番ビルド検証
 旅行系サービスは観光客向けで、アスリート視点（「Tesco が徒歩5分」「JAL のバイク輸送 ¥20,000」みたいな粒度）が抜けていた。
 だったら作ろうと思った。それが KomeBound の始まり。
 
-この背景は About ページと README にも書いている。
+この背景は About ページと README にも書いている。README は採用担当者が数分で読む長さに保ち、技術判断の詳しい説明は `docs/ENGINEERING.md` に書く。
 
 ---
 

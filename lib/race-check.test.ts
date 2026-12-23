@@ -3,15 +3,55 @@ import { checkPlanRace, isSameVenue, isUsualMonth, raceSite } from './race-check
 import { parseDay } from './day';
 import { ACTIVE_RACES, RACES } from './races';
 import { COUNTRIES } from './countries';
-import { SAMPLE_BRIEFING } from './sample';
+import goldCoastPlan from '../e2e/fixtures/gold-coast.json';
 import { Briefing, RaceMeta } from './types';
 
+const SAMPLE_BRIEFING = goldCoastPlan as Briefing;
 const race = (slug: string) => RACES.find((r) => r.slug === slug)!;
 const plan = (raceName: string, raceMeta?: Partial<RaceMeta>): Briefing => ({
   ...SAMPLE_BRIEFING,
   raceName,
   generatedAt: '2026-12-18T03:00:00Z',
   raceMeta: raceMeta && { registrationStatus: 'unknown', ...raceMeta },
+});
+
+describe('the country picked for an unlisted race', () => {
+  const check = (raceCountry: string, venue?: string) => {
+    const briefing = plan('Desert Night Run', { venue });
+    return checkPlanRace({ ...briefing, input: { ...briefing.input!, raceCountry } });
+  };
+
+  it('holds when the search agrees, in any spelling, or names no country', () => {
+    for (const [country, venue] of [
+      ['Vietnam', 'Da Lat, Vietnam'],
+      ['USA', 'Moab, Utah, United States'],
+      ['Hong Kong', 'Mui Wo, Hong Kong, China'],
+      ['Vietnam', 'ダラット、ベトナム'],
+      ['Vietnam', 'Da Lat'],
+      ['Vietnam', undefined],
+    ] as const) {
+      expect(check(country, venue), `${country}: ${venue}`).toMatchObject({ country, issues: [] });
+    }
+  });
+
+  it('recognises every country on file by its English name', () => {
+    const names = new Intl.DisplayNames(['en'], { type: 'region' });
+    for (const [key, { id }] of Object.entries(COUNTRIES)) {
+      expect(check(key, `Town, ${names.of(id.toUpperCase())}`).country, key).toBe(key);
+    }
+  });
+
+  it('is pointed out when the search finds another country, and nothing depends on it', () => {
+    const found = check('Vietnam', 'Vientiane, Laos');
+    expect(found.issues.map((i) => i.kind)).toEqual(['venue']);
+    expect(found.issues[0].text).toContain('ベトナム');
+    expect(found.country).toBeUndefined();
+    expect(found.booking).toBeUndefined();
+  });
+
+  it('says nothing when it is unknown', () => {
+    expect(check('unknown', 'Windhoek, Namibia')).toMatchObject({ country: undefined, issues: [] });
+  });
 });
 
 describe('comparing the venue', () => {

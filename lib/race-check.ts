@@ -1,3 +1,4 @@
+import { countryInfo } from './countries';
 import { parseDay, todayInJapan } from './day';
 import { classifySources } from './plan-view';
 import { searchKey } from './race-filter';
@@ -34,6 +35,8 @@ export interface PlanRace {
    * nobody is sent to book in the wrong one.
    */
   booking?: { label: string; query: string };
+  /** For an unlisted race: the country the traveller picked, unless the search says otherwise. */
+  country?: string;
   /** Static facts that still hold. Distance and time difference go when the town is in doubt. */
   travel?: RaceTravel;
   issues: RaceIssue[];
@@ -66,6 +69,19 @@ const COUNTRY_NAMES: Record<string, string[]> = {
 function isSameCountry(race: Race, venue: string): boolean {
   const last = searchKey(venue.split(/[,、]/).at(-1) ?? '');
   return [...(COUNTRY_NAMES[race.country] ?? [race.country]), countryLabel(race)].some((n) => searchKey(n) === last);
+}
+
+/**
+ * Whether `venue` names another country than the one the traveller picked. Any part may match:
+ * "Hong Kong, China" is Hong Kong. A town alone says nothing about the country.
+ */
+function isElsewhere(country: string, venue: string): boolean {
+  const parts = venue.split(/[,、]/).map(searchKey).filter(Boolean);
+  const info = countryInfo(country);
+  if (parts.length < 2 || !info) return false;
+  const spellings = ['en', 'ja'].map((l) => new Intl.DisplayNames([l], { type: 'region' }).of(info.id.toUpperCase()) ?? '');
+  const names = [country, info.nameJa, ...(COUNTRY_NAMES[country] ?? []), ...spellings].map(searchKey);
+  return !parts.some((part) => names.includes(part));
 }
 
 /** "Calella, Spain": the spelling booking sites know. */
@@ -102,7 +118,22 @@ export function checkPlanRace(briefing: Briefing): PlanRace {
   const venue = meta?.venue;
 
   if (!race) {
-    return { ...dates, placeText: venue, booking: venue ? { label: venue, query: venue } : undefined, issues: [] };
+    const chosen = briefing.input?.raceCountry;
+    const country = chosen && countryInfo(chosen) ? chosen : undefined;
+    if (country && venue && isElsewhere(country, venue)) {
+      return {
+        ...dates,
+        placeText: '開催地は要確認',
+        issues: [
+          {
+            kind: 'venue',
+            title: '開催国の情報が一致していません',
+            text: `検索では「${venue}」、入力した開催国は「${countryInfo(country)!.nameJa}」です。名前の似た別の大会かもしれません。公式サイトで確認してください。確認できるまで、入国条件と予約の検索は表示しません。`,
+          },
+        ],
+      };
+    }
+    return { ...dates, country, placeText: venue, booking: venue ? { label: venue, query: venue } : undefined, issues: [] };
   }
 
   if (race.ended) {

@@ -162,3 +162,10 @@ export function topicsFor(race: Pick<RaceRecord, 'discipline'>): TopicId[] {
     (id) => TOPICS[id].disciplines?.includes(race.discipline) ?? true,
   );
 }
+
+/** First day of the next edition with a date, however sure it is: only used to see which rules hold by then. */
+export function nextRaceDay({ editions }: RaceRecord, today: Day): Day | undefined {
+  return editions
+    .flatMap(({ dates }) => (dates && 'value' in dates && dates.value.start >= today ? [dates.value.start] : []))
+    .sort()[0];
+}

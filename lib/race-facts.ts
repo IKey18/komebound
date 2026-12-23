@@ -65,7 +65,7 @@ export interface DetailGroup {
   items: ContextItem[];
 }
 
-const readable = (item: ContextItem): ContextItem => ({
+export const readable = (item: ContextItem): ContextItem => ({
   ...item,
   text: readableDays(item.text),
   ...(item.lines && { lines: item.lines.map(readableDays) }),

@@ -3,16 +3,15 @@
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { BriefingInput, isSport, Sport, SPORT_LABELS } from '@/lib/types';
-import { ACTIVE_RACES, Race } from '@/lib/races';
-import { matchesText } from '@/lib/race-filter';
-import { placeLabel } from '@/lib/race-places';
-import Flag from '@/components/Flag';
+import { BriefingInput, isSport, Sport, SPORT_LABELS, UNKNOWN_COUNTRY } from '@/lib/types';
+import RaceCombobox from '@/components/RaceCombobox';
 import LoadingScreen from '@/components/LoadingScreen';
 import Icon, { SPORT_ICONS } from '@/components/ui/Icon';
 import { button, field, label as labelClass, link } from '@/components/ui/styles';
 import { requestBriefing } from '@/lib/generate-client';
-import { MOFA_URL } from '@/lib/countries';
+import { COUNTRY_NEEDED } from '@/lib/briefing-input';
+import { COUNTRIES, MOFA_URL } from '@/lib/countries';
+import { countryDanger } from '@/lib/danger';
 import { namedDanger } from '@/lib/danger-name';
 import DangerNotice from '@/components/DangerNotice';
 import { findRaceByName } from '@/lib/travel';
@@ -22,6 +21,10 @@ const PASSPORT_COUNTRIES = [
   '日本', 'アメリカ', 'イギリス', 'ドイツ', 'フランス',
   'オーストラリア', 'カナダ', '韓国', '中国', 'シンガポール', 'その他',
 ];
+
+const RACE_COUNTRIES = Object.entries(COUNTRIES)
+  .map(([key, { nameJa }]) => ({ key, nameJa }))
+  .sort((a, b) => a.nameJa.localeCompare(b.nameJa, 'ja'));
 
 const DEPARTURE_COUNTRIES = [
   '日本', 'アメリカ', 'イギリス', 'ドイツ', 'フランス',
@@ -42,10 +45,8 @@ export default function InputForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<LiveProgress>(EMPTY_PROGRESS);
-  const [showSuggest, setShowSuggest] = useState(false);
-  const [activeIdx, setActiveIdx] = useState(-1);
+  const [suggesting, setSuggesting] = useState(false);
   const [prefilled, setPrefilled] = useState(false);
-  const raceWrapRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
   const [form, setForm] = useState<BriefingInput>({
@@ -57,26 +58,14 @@ export default function InputForm() {
     travelDate: '',
   });
 
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (raceWrapRef.current && !raceWrapRef.current.contains(e.target as Node)) {
-        setShowSuggest(false);
-      }
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, []);
-
-  const suggestions = (() => {
-    if (!form.raceName.trim()) return [];
-    return ACTIVE_RACES.filter((r) => matchesText(r, form.raceName)).slice(0, 6);
-  })();
-  const suggesting = showSuggest && suggestions.length > 0;
   const matched = findRaceByName(form.raceName);
   const endedRace = matched?.ended ? matched : undefined;
-  const danger = namedDanger(form.raceName);
-  // Not while suggestions are open: half a name matches nothing yet.
-  const unlisted = !matched && !danger && !suggesting && form.raceName.trim().length >= 4;
+  const byName = namedDanger(form.raceName);
+  const needsCountry = !matched && !byName && form.raceName.trim() !== '';
+  const [countryMissing, setCountryMissing] = useState(false);
+  // Not while suggestions are open, nor for the first letters: half a name matches nothing yet.
+  const askCountry = needsCountry && !suggesting && (countryMissing || form.raceName.trim().length >= 4);
+  const danger = byName ?? (needsCountry ? countryDanger(form.raceCountry) : undefined);
   // The reader's own calendar day. Set after mount: the page is prerendered, on an earlier day.
   const [today, setToday] = useState<string>();
   useEffect(() => setToday(new Intl.DateTimeFormat('sv-SE').format(new Date())), []);
@@ -103,7 +92,6 @@ export default function InputForm() {
   const fillExample = (race: string, sport: Sport) => {
     setForm((f) => ({ ...f, raceName: race, sport }));
     setPrefilled(false);
-    setShowSuggest(false);
   };
 
   // The form comes back scrolled to wherever it was, which on phones hides the message.
@@ -111,20 +99,19 @@ export default function InputForm() {
     if (error) errorRef.current?.focus();
   }, [error]);
 
-  const pick = (race: Race) => {
-    setForm((f) => ({ ...f, raceName: race.name, sport: race.sport }));
-    setShowSuggest(false);
-    setActiveIdx(-1);
-  };
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (needsCountry && !form.raceCountry) {
+      setCountryMissing(true);
+      setError(COUNTRY_NEEDED);
+      return;
+    }
     setError(null);
     setProgress(EMPTY_PROGRESS);
     setLoading(true);
 
     try {
-      const { id, briefing } = await requestBriefing(form, (event) =>
+      const { id, briefing } = await requestBriefing({ ...form, raceCountry: needsCountry ? form.raceCountry : undefined }, (event) =>
         setProgress((p) => applyProgress(p, event)),
       );
       try {
@@ -151,12 +138,7 @@ export default function InputForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-      <div
-        ref={raceWrapRef}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setShowSuggest(false);
-        }}
-      >
+      <div>
         {prefilled && (
           <p className="mb-3 flex items-center gap-2 text-sm font-bold text-moss">
             <Icon name="check" size={16} />
@@ -174,83 +156,14 @@ export default function InputForm() {
             一覧から探す
           </Link>
         </div>
-        <div className="relative">
-          <input
-            id="raceName"
-            type="text"
-            required
-            autoComplete="off"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={suggesting}
-            aria-controls="race-suggestions"
-            aria-activedescendant={suggesting && activeIdx >= 0 ? `race-option-${activeIdx}` : undefined}
-            placeholder="大会名・開催地"
-            className={field}
-            value={form.raceName}
-            onChange={(e) => {
-              setForm({ ...form, raceName: e.target.value });
-              setShowSuggest(true);
-              setActiveIdx(-1);
-            }}
-            onFocus={() => setShowSuggest(true)}
-            onKeyDown={(e) => {
-              if (!suggesting) return;
-              if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                setActiveIdx((i) => Math.min(i + 1, suggestions.length - 1));
-              } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                setActiveIdx((i) => Math.max(i - 1, -1));
-              } else if (e.key === 'Enter' && activeIdx >= 0) {
-                e.preventDefault();
-                pick(suggestions[activeIdx]);
-              } else if (e.key === 'Escape') {
-                setShowSuggest(false);
-              }
-            }}
-          />
-
-          {suggesting && (
-            <div className="absolute z-30 left-0 right-0 mt-1 max-h-72 overflow-auto rounded-lg border border-control bg-surface shadow-overlay">
-              <ul id="race-suggestions" role="listbox" aria-label="大会の候補">
-              {suggestions.map((r, i) => (
-                  <li
-                    key={r.slug}
-                    id={`race-option-${i}`}
-                    role="option"
-                    aria-selected={activeIdx === i}
-                    onMouseEnter={() => setActiveIdx(i)}
-                    onMouseDown={(e) => e.preventDefault() /* keep focus in the field */}
-                    onClick={() => pick(r)}
-                    className={
-                      'flex cursor-pointer items-center gap-3 px-3 py-2.5 text-left ' +
-                      (activeIdx === i ? 'bg-sunken' : 'hover:bg-sunken')
-                    }
-                  >
-                    <Flag country={r.country} size={14} />
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-bold text-ink truncate">
-                        {r.name}
-                      </span>
-                      <span className="block text-xs text-muted">
-                        {placeLabel(r)} / {r.month}月
-                      </span>
-                    </span>
-                    <Icon name={SPORT_ICONS[r.sport]} />
-                  </li>
-              ))}
-              </ul>
-                <Link
-                  href="/races"
-                  className="flex border-t border-line min-h-[44px] items-center justify-between px-3 text-sm font-bold text-ink hover:bg-sunken"
-                >
-                  大会一覧をすべて見る
-                  <Icon name="arrowRight" />
-                </Link>
-            </div>
-          )}
-        </div>
+        <RaceCombobox
+          id="raceName"
+          value={form.raceName}
+          onText={(raceName) => setForm({ ...form, raceName })}
+          onPick={(race) => setForm((f) => ({ ...f, raceName: race.name, sport: race.sport }))}
+          onSuggesting={setSuggesting}
+          allRaces
+        />
         <p className="mt-1.5 text-sm text-muted">
           一覧にない大会も、自由に入力できます。
         </p>
@@ -266,20 +179,43 @@ export default function InputForm() {
           </p>
         )}
 
+        {askCountry && (
+          <div className="mt-4 max-w-md">
+            <label htmlFor="raceCountry" className={labelClass}>
+              開催国 <span className="ml-1 text-xs font-normal text-muted">必須</span>
+            </label>
+            <select
+              id="raceCountry"
+              required
+              aria-describedby="raceCountry-note"
+              className={field}
+              value={form.raceCountry ?? ''}
+              onChange={(e) => {
+                setForm({ ...form, raceCountry: e.target.value || undefined });
+                setCountryMissing(false);
+                setError(null);
+              }}
+            >
+              <option value="">選んでください</option>
+              {RACE_COUNTRIES.map(({ key, nameJa }) => (
+                <option key={key} value={key}>{nameJa}</option>
+              ))}
+              <option value={UNKNOWN_COUNTRY}>この中に無い・分からない</option>
+            </select>
+            <p id="raceCountry-note" className="mt-1.5 text-sm leading-relaxed text-muted">
+              大会一覧に無い大会です。国が分かると、入国や持ち込みの条件もプランに入ります。開催地の危険情報は、
+              <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                外務省のページ
+              </a>
+              で確認してください。
+            </p>
+          </div>
+        )}
+
         {danger && (
           <div role="status">
             <DangerNotice danger={danger} className="mt-3" />
           </div>
-        )}
-
-        {unlisted && (
-          <p role="status" className="mt-3 text-sm leading-relaxed text-muted">
-            大会一覧に無い大会です。開催地の危険情報は確かめていないので、作成の前に
-            <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className={link}>
-              外務省のページ
-            </a>
-            で確認してください。
-          </p>
         )}
 
         {!form.raceName && (
@@ -405,13 +341,14 @@ export default function InputForm() {
           <div className="min-w-0 flex-1">
             <p className="mb-1 text-sm font-bold">プランを作成できませんでした</p>
             <p className="text-sm leading-relaxed text-ink">{error}</p>
-            <button
-              type="button"
-              onClick={() => setError(null)}
-              className="mt-1 inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4"
-            >
-              閉じる
-            </button>
+            <div className="mt-1 flex flex-wrap gap-x-5 text-sm font-bold">
+              <Link href="/sample" className="inline-flex min-h-[44px] items-center underline underline-offset-4">
+                サンプルを見る
+              </Link>
+              <button type="button" onClick={() => setError(null)} className="inline-flex min-h-[44px] items-center underline underline-offset-4">
+                閉じる
+              </button>
+            </div>
           </div>
         </div>
       )}

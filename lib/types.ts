@@ -8,12 +8,20 @@ export function isSport(value: unknown): value is Sport {
   return typeof value === 'string' && (SPORTS as readonly string[]).includes(value);
 }
 
+/** The host country is not on file, or the traveller does not know it. */
+export const UNKNOWN_COUNTRY = 'unknown';
+
 export interface BriefingInput {
   raceName: string;
   departureCountry: string;
   departureCity: string;
   sport: Sport;
   passportCountry: string;
+  /**
+   * Host country as the traveller picked it, for a race the directory does not list: a key of
+   * COUNTRIES, or UNKNOWN_COUNTRY. Never set for a listed race, whose country is on file.
+   */
+  raceCountry?: string;
   travelDate?: string;
 }
 

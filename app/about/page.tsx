@@ -48,6 +48,8 @@ const EXTRAS = [
   { title: '時差と現地入り', desc: 'レース当日の夏時間を反映した時差と、到着日の目安' },
   { title: '準備タイムライン', desc: '宿・航空券・保険・入国手続き・機材を、大会日から逆算' },
   { title: '時差調整', desc: '出発前の就寝・起床時刻と、現地での光の浴び方' },
+  { title: '2大会の比較', desc: '開催日、移動、入国、参加条件を、確認した日と出典つきで並べて表示' },
+  { title: '危険情報', desc: '外務省の危険レベルを開催地ごとに確認。レベル2以上の開催地ではプランを作らない' },
 ];
 
 /** Topic and explanation side by side, as a table without the table. */
@@ -134,6 +136,8 @@ export default function AboutPage() {
           <h3 className="mb-3 text-base font-bold text-ink">設計のポイント</h3>
           <ul className="space-y-2.5">
             {[
+              '間違えると困る事実（入国条件・開催日・参加条件）は生成させず、出典・確認日・状態つきの記録から表示。期限を過ぎた記録は自動で「要再確認」に変わる',
+              '正解を公式サイトで確かめた12ケースで生成結果を採点し、指示文やモデルを変える前後で比べる',
               'ウェブ検索と構造化JSONの生成を組み合わせ、9項目を1回のリクエストで作成',
               '生成中は、実際の検索語と作成中の項目をストリーミングで表示',
               'モデル出力を検証・正規化してから保存。実在しない日付や過ぎた開催日は通さず、曜日は計算する。出典URLは http(s) のみ通す',
@@ -162,6 +166,12 @@ export default function AboutPage() {
           >
             遠征プランを作る
           </Link>
+          <Link href="/sample" className={button('secondary')}>
+            サンプルを見る
+          </Link>
+          <a href="https://github.com/IKey18/komebound" target="_blank" rel="noopener noreferrer" className={button('secondary')}>
+            ソースコード（GitHub）
+          </a>
         </div>
       </section>
 

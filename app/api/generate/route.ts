@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateBriefing, lookUpRace, lookUpTravel } from '@/lib/claude';
 import { describeGenerationError, LIMIT_MESSAGES, wasRefusedUnpaid } from '@/lib/api-errors';
 import { cacheLookupByConditions, cacheSave, conditionsKey, planDataVersion, withTravelDate } from '@/lib/cache';
-import { dangerText, dangerTitle } from '@/lib/danger';
+import { countryDanger, dangerText, dangerTitle } from '@/lib/danger';
 import { namedDanger } from '@/lib/danger-name';
 import { parseBriefingInput } from '@/lib/briefing-input';
 import { GenerationResult, isGenerating, recordReuse, reserveGeneration } from '@/lib/generation-budget';
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.ok) return refuse(400, parsed.error);
   const { input } = parsed;
   // Before the cache: a plan made while the level was lower is not handed out either.
-  const danger = namedDanger(input.raceName);
+  const danger = namedDanger(input.raceName) ?? countryDanger(input.raceCountry);
   if (danger) return refuse(403, `${dangerTitle(danger)}。${dangerText(danger)}`);
 
   // Looked up once: the plan is written from these records and stored under their version.

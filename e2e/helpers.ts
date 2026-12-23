@@ -37,7 +37,7 @@ export { expect };
 
 /** A real generation (Gold Coast Marathon, from Tokyo), saved as a fixture. */
 export const BRIEFING: Briefing = JSON.parse(
-  readFileSync(path.join(__dirname, '..', 'data', 'sample-briefing.json'), 'utf8'),
+  readFileSync(path.join(__dirname, 'fixtures', 'gold-coast.json'), 'utf8'),
 );
 /** Stored by global-setup.ts. Not a real ID, so it never touches a plan somebody made. */
 export const BRIEFING_ID = 'e2e0'.repeat(8);

@@ -12,7 +12,7 @@ import { checkPlanRace, RaceIssue, raceSite } from '@/lib/race-check';
 import { EDITION_STATES } from '@/lib/race-data/facts';
 import { raceDetails, raceReference, raceWeekKnown, recordPages, resolveRace, startConditions } from '@/lib/race-facts';
 import { MOFA_URL } from '@/lib/countries';
-import { raceDanger } from '@/lib/danger';
+import { countryDanger, raceDanger } from '@/lib/danger';
 import { venueDanger } from '@/lib/danger-name';
 import { safeHttpUrl } from '@/lib/safe-url';
 import { plainTitle } from '@/lib/text';
@@ -90,7 +90,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
 
   // What the search found, checked against the directory. A race that is not listed, or whose
   // town is in doubt, simply shows fewer facts.
-  const { race, raceDay, dateFromRaceSite: fromSite, lastRaceDay, placeText, booking, travel, issues: found } = useMemo(
+  const { race, raceDay, dateFromRaceSite: fromSite, lastRaceDay, placeText, booking, travel, country, issues: found } = useMemo(
     () => checkPlanRace(shown),
     [shown],
   );
@@ -109,11 +109,11 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
 
   // Today's level, not the one of the day the plan was made: a safety warning has to reach old plans.
   // The venue counts too: an unlisted race, or one that the search puts somewhere else.
-  const danger = race?.ended ? undefined : ((race && raceDanger(race)) ?? venueDanger(briefing.raceMeta?.venue));
+  const danger = race?.ended ? undefined : ((race && raceDanger(race)) ?? venueDanger(briefing.raceMeta?.venue) ?? countryDanger(country));
 
   // The travel facts stored with the plan, unless the search puts the race in another country.
   const stored = briefing.travelRecord;
-  const rules = stored && travel?.race.country === stored.country ? stored : undefined;
+  const rules = stored && (travel?.race.country ?? country) === stored.country ? stored : undefined;
   const tripDay = input?.travelDate ?? (raceDay ? isoDay(raceDay) : undefined);
   const travelFacts = useMemo(() => {
     if (rules) {

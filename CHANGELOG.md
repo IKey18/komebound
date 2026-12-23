@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — Ready to be shown
+
+- The sample plan is now IRONMAN Vietnam, a real plan from the last evaluation, shown with the race
+  and travel records and their evidence
+- When no plan can be made, the message links to the sample
+- README rewritten to be read in a few minutes; the reasoning moved to docs/ENGINEERING.md
+
+## Unreleased — Two races side by side
+
+- `/compare`: date, entry, fee, time difference, flight, entry rules, danger level, course and
+  conditions of two races from the records, each with its state, day and source. No ranking.
+  What nobody has checked is said, and kept apart from what does not apply to the kind of race.
+  Reached from the directory and every race page; the address can be shared
+
 ## Unreleased — What an athlete needs on site (Phase 7F.2)
 
 - Preparation by kind of race: triathlon, road, road ultra, trail, HYROX. It now covers the days
@@ -9,6 +23,9 @@
   details are shown as reference only while the next edition's are not out
 - Food import rules for Hong Kong, Singapore, Vietnam, Malaysia and Indonesia; liquid rules at more
   airports for the flight home; local transport for six countries and regions
+- A race that is not in the directory asks for its host country. Its danger level is checked before
+  anything is generated, and the entry and customs rules of that country go into the plan. If the
+  search finds another country, the page says so and leaves out what depends on it
 - An unlisted race whose name or venue is in a country at danger level 2 or higher is stopped or
   warned about. Any other unlisted race says that its place has not been checked
 

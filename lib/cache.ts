@@ -123,6 +123,8 @@ export function conditionsKey(input: BriefingInput, raceData?: string): string {
     departureCity: input.departureCity.toLowerCase().trim(),
     sport: input.sport,
     passportCountry: input.passportCountry,
+    // Left out for listed races, so that their keys stay as they were.
+    ...(input.raceCountry && { raceCountry: input.raceCountry }),
   };
   return createHash('sha256').update(JSON.stringify(norm)).digest('hex');
 }

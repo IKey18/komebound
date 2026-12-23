@@ -11,6 +11,23 @@ const valid = {
   passportCountry: '日本',
 };
 
+describe('the host country', () => {
+  const unlisted = { ...valid, raceName: 'Desert Night Run' };
+  it('is needed for an unlisted race, from the list or as unknown', () => {
+    for (const raceCountry of [undefined, '', 'Atlantis', 'constructor', 3]) {
+      expect(parseBriefingInput({ ...unlisted, raceCountry }, NOW).ok, String(raceCountry)).toBe(false);
+    }
+    for (const raceCountry of ['Vietnam', 'unknown']) {
+      expect(parseBriefingInput({ ...unlisted, raceCountry }, NOW)).toMatchObject({ ok: true, input: { raceCountry } });
+    }
+  });
+
+  it('is dropped for a listed one, whose country is on file', () => {
+    const parsed = parseBriefingInput({ ...valid, raceCountry: 'Vietnam' }, NOW);
+    expect(parsed.ok && 'raceCountry' in parsed.input).toBe(false);
+  });
+});
+
 describe('sanitizeField', () => {
   it('removes prompt-delimiter characters and collapses whitespace', () => {
     expect(sanitizeField('  IRONMAN\n<b>Texas</b> `x` ')).toBe('IRONMAN bTexas/b x');

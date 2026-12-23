@@ -83,8 +83,10 @@ test.describe('pages', () => {
     await page.goto('/sample');
     await expect(page.getByRole('note')).toContainText('実際の出力例');
     await expect(page.locator('[id^="section-"]')).toHaveCount(9);
-    await expect(page.locator('#travel')).toContainText('AUD');
-    await expect(page.locator('#timeline')).toContainText('7/4(日)');
+    await expect(page.locator('#travel')).toContainText('VND');
+    await expect(page.locator('#timeline')).toContainText('5/9(日)');
+    // The records are shown with their evidence, next to the generated text.
+    await expect(page.locator('#rules')).toContainText('45日以内はビザが要らない');
     expect(generated).toBe(false);
     expect(errors).toEqual([]);
   });
@@ -278,9 +280,23 @@ test.describe('pages', () => {
     await name.fill('Wadi Rum Night Run');
     await expect(page.getByRole('note', { name: '危険情報' })).toContainText('ヨルダン');
     await expect(page.getByRole('button', { name: 'プランは作れません' })).toBeDisabled();
-    await name.fill('Windhoek City Run');
-    await expect(page.getByText('大会一覧に無い大会です')).toBeVisible();
+  });
+
+  test('home: an unlisted race asks for its country and checks the level there', async ({ page }) => {
+    await page.goto('/');
+    const country = page.getByLabel(/開催国/);
+    await page.locator('#raceName').fill('Berlin Marathon');
+    await page.locator('#raceName').press('Escape');
+    await expect(country).toHaveCount(0);
+    await page.locator('#raceName').fill('Windhoek City Run');
+    await expect(country).toBeVisible();
+    await expect(country).toHaveAttribute('required', '');
+    await country.selectOption({ label: 'ヨルダン' });
+    await expect(page.getByRole('note', { name: '危険情報' })).toContainText('ヨルダン');
+    await expect(page.getByRole('button', { name: 'プランは作れません' })).toBeDisabled();
+    await country.selectOption({ label: 'この中に無い・分からない' });
     await expect(page.getByRole('button', { name: '遠征プランを作成' })).toBeEnabled();
+    await expectNoA11yViolations(page);
   });
 
   test('races: what is typed before the page is ready is kept', async ({ page }) => {
@@ -369,7 +385,7 @@ test.describe('pages', () => {
     const berlin = { ...BRIEFING, raceName: 'BMW Berlin Marathon', raceMeta: { ...BRIEFING.raceMeta!, raceDate: '2027-09-26' } };
     await seedBriefing(page, 'berlin0000000000', berlin);
 
-    for (const path of ['/', '/races', '/races/ironman-texas', '/sample', '/about', '/briefing/berlin0000000000']) {
+    for (const path of ['/', '/races', '/races/ironman-texas', '/compare', '/compare?a=ironman-texas&b=ironman-cozumel', '/sample', '/about', '/briefing/berlin0000000000']) {
       await page.goto(path);
       await expect(page.locator('main')).toBeVisible();
       if (path.startsWith('/briefing')) await expect(page.getByRole('list', { name: '時差調整のスケジュール' })).toBeVisible();
@@ -379,6 +395,41 @@ test.describe('pages', () => {
       }));
       expect(scroll, path).toBeLessThanOrEqual(client);
     }
+  });
+
+  test('compare: from a race page to two races side by side', async ({ page }) => {
+    const errors = trackConsoleErrors(page);
+    await page.goto('/races/ironman-texas');
+    await page.getByRole('link', { name: '他の大会と比べる' }).click();
+    await expect(page.getByLabel('1つ目の大会')).toHaveValue('IRONMAN Texas');
+    await expect(page.getByRole('heading', { name: 'IRONMAN Texasと条件の近い大会' })).toBeVisible();
+
+    await page.getByLabel('2つ目の大会').fill('コスメル');
+    await page.getByRole('option', { name: /^IRONMAN Cozumel/ }).click();
+    await page.getByRole('button', { name: '比べる' }).click();
+    await expect(page).toHaveURL(/\/compare\?a=.+&b=ironman-cozumel$/);
+    await expect(page.locator('[data-row="place"]')).toContainText('アメリカ・テキサス州ザ・ウッドランズ');
+    await expect(page.locator('[data-row="place"]')).toContainText('メキシコ・コスメル');
+    await expect(page.locator('[data-row="entry"] a').first()).toHaveAttribute('href', /^https:/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expectNoA11yViolations(page);
+    expect(errors).toEqual([]);
+  });
+
+  test('compare: what cannot be compared is said, and a dangerous place gets no plan button', async ({ page }) => {
+    await page.goto('/compare?a=berlin-marathon&b=No%20Such%20Run');
+    await expect(page.locator('main').getByRole('alert')).toContainText('「No Such Run」は大会一覧に見つかりません');
+    await page.goto('/compare?a=berlin-marathon&b=berlin-marathon');
+    await expect(page.locator('main').getByRole('alert')).toContainText('同じ大会');
+
+    await page.goto('/compare?a=berlin-marathon&b=dubai-marathon');
+    await expect(page.getByRole('note', { name: '危険情報' })).toContainText('不要不急の渡航は止めてください');
+    await expect(page.getByRole('link', { name: 'プランを作る：Berlin Marathon' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'プランを作る：Dubai Marathon' })).toHaveCount(0);
+
+    await page.goto('/compare');
+    await page.getByRole('link', { name: 'Berlin Marathon と Chicago Marathon' }).click();
+    await expect(page.locator('[data-row="offset"]')).toContainText('日本より');
   });
 
   test('about and 404', async ({ page }) => {

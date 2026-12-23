@@ -45,7 +45,8 @@ test.describe('plan page', () => {
   });
 
   test('a closed topic is still in the printed page', async ({ page }) => {
-    await page.goto('/sample');
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
     const topic = page.locator('#section-food');
     await topic.getByRole('button').first().click();
     await expect(topic.getByText('Woolworths')).toBeHidden();
@@ -55,7 +56,8 @@ test.describe('plan page', () => {
   });
 
   test('says which information is official, unconfirmed or without a source', async ({ page }) => {
-    await page.goto('/sample');
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
     const critical = page.getByRole('region', { name: '優先して確認すること' });
     await expect(critical.getByRole('listitem')).toHaveCount(4);
     await expect(critical.getByRole('link', { name: /公的機関のサイトで確認/ })).toHaveAttribute('href', /homeaffairs\.gov\.au/);
@@ -393,6 +395,27 @@ test.describe('travel facts stored with the plan', () => {
     await expectNoA11yViolations(page);
   });
 
+  test('are shown for an unlisted race in the country that was picked, and not when the search disagrees', async ({ page }) => {
+    const unlisted = (venue: string): Briefing => ({
+      ...BRIEFING,
+      raceName: 'Outback Night Run',
+      raceMeta: { registrationStatus: 'unknown', venue },
+      input: { ...BRIEFING.input!, raceName: 'Outback Night Run', passportCountry: 'アメリカ', raceCountry: 'Australia' },
+      travelRecord: record,
+    });
+    await seedBriefing(page, BRIEFING_ID, unlisted('Alice Springs, Northern Territory, Australia'));
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await expect(page.locator('#rules')).toContainText('食品は申告');
+    await expect(page.locator('#overview')).toContainText('開催地の危険情報を確かめていません');
+
+    await seedBriefing(page, BRIEFING_ID, unlisted('Swakopmund, Namibia'));
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await expect(page.locator('#overview')).toContainText('開催国の情報が一致していません');
+    await expect(page.locator('#rules')).toHaveCount(0);
+    await expect(page.locator('#booking')).toContainText('開催地を確認できていないため');
+    await expect(page.locator('a[href*="booking.com"], a[href*="google.com/search"]')).toHaveCount(0);
+  });
+
   test('a plan from before they were stored still opens, with the short rule', async ({ page }) => {
     await seedBriefing(page, BRIEFING_ID, BRIEFING);
     await page.goto(`/briefing/${BRIEFING_ID}`);
@@ -402,7 +425,7 @@ test.describe('travel facts stored with the plan', () => {
 });
 
 test.describe('travel date checks on the server', () => {
-  const body = { raceName: 'x', departureCountry: '日本', departureCity: '東京', sport: 'marathon', passportCountry: '日本' };
+  const body = { raceName: 'x', raceCountry: 'unknown', departureCountry: '日本', departureCity: '東京', sport: 'marathon', passportCountry: '日本' };
   for (const travelDate of ['2020-01-01', '2027-99-99', '2027-02-30']) {
     test(`rejects ${travelDate} before anything is generated`, async ({ request }) => {
       const res = await request.post('/api/generate', { data: { ...body, travelDate } });

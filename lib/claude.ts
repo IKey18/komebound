@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { Briefing, BriefingInput } from './types';
+import { Briefing, BriefingInput, UNKNOWN_COUNTRY } from './types';
 import { buildBriefingPrompt, SYSTEM_PROMPT } from './prompts';
 import { extractBriefingJson, normalizeBriefing } from './briefing-parse';
 import { addTurn, addUnfinishedTurn, emptyUsage, GenerationUsage } from './generation-cost';
@@ -81,10 +81,12 @@ export async function lookUpRace(raceName: string, now: Date): Promise<RaceConte
  */
 export async function lookUpTravel(input: BriefingInput, now: Date): Promise<TravelRecord | undefined> {
   const race = findRaceByName(input.raceName);
-  if (!race || race.ended) return undefined;
+  if (race?.ended) return undefined;
+  const country = race?.country ?? input.raceCountry;
+  if (!country || country === UNKNOWN_COUNTRY) return undefined;
   try {
     return await findTravelRecord(
-      { country: race.country, raceId: race.slug },
+      { country, raceId: race?.slug },
       { passport: input.passportCountry, departureCountry: input.departureCountry },
       todayInJapan(now),
     );

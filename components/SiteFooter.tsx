@@ -7,6 +7,7 @@ const REPO = 'https://github.com/IKey18/komebound';
 const PAGES = [
   { href: '/', label: '遠征プランを作る' },
   { href: '/races', label: '大会を探す' },
+  { href: '/compare', label: '2つの大会を比べる' },
   { href: '/sample', label: 'サンプルプラン' },
   { href: '/about', label: 'このサービスについて' },
 ];

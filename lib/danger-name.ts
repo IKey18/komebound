@@ -1,5 +1,5 @@
 import { COUNTRIES } from './countries';
-import { raceDanger, RaceDanger } from './danger';
+import { countryDanger, raceDanger, RaceDanger } from './danger';
 import { RACES } from './races';
 import { findRaceByName } from './travel';
 
@@ -43,9 +43,7 @@ function dangerInText(text: string, isVenue: boolean): RaceDanger | undefined {
     if (!danger?.whole) continue;
     const { names = [], venueOnly = [] } = Object.hasOwn(PLACES, country) ? PLACES[country] : {};
     const all = [country, nameJa, ...names].filter((name) => isVenue || !venueOnly.includes(name));
-    if (!all.some((name) => mentions(text, name))) continue;
-    const { level, area } = danger.whole;
-    return { level, area: `${nameJa}（${area}）`, source: danger.source, checkedOn: danger.checkedOn };
+    if (all.some((name) => mentions(text, name))) return countryDanger(country);
   }
   // Countries where only some areas are at level 2: the host towns that were matched to one.
   for (const race of RACES) {

@@ -1,5 +1,7 @@
+import { countryInfo } from './countries';
 import { earliestToday, parseDay } from './day';
-import { BriefingInput, isSport } from './types';
+import { findRaceByName } from './travel';
+import { BriefingInput, isSport, UNKNOWN_COUNTRY } from './types';
 
 const MAX_FIELD_LENGTH = 120;
 
@@ -15,6 +17,8 @@ export function sanitizeField(value: unknown): string {
     .trim()
     .slice(0, MAX_FIELD_LENGTH);
 }
+
+export const COUNTRY_NEEDED = '大会一覧に無い大会です。開催国を選んでください。';
 
 export type ParseResult = { ok: true; input: BriefingInput } | { ok: false; error: string };
 
@@ -37,6 +41,13 @@ export function parseBriefingInput(body: unknown, now: Date = new Date()): Parse
     return { ok: false, error: '無効な競技種目です' };
   }
 
+  // Asked only where the directory cannot tell; whatever is sent along with a listed race is dropped.
+  const listed = findRaceByName(input.raceName) !== undefined;
+  const raceCountry = listed ? undefined : sanitizeField(raw.raceCountry);
+  if (raceCountry !== undefined && raceCountry !== UNKNOWN_COUNTRY && !countryInfo(raceCountry)) {
+    return { ok: false, error: COUNTRY_NEEDED };
+  }
+
   const travelDate = sanitizeField(raw.travelDate);
   if (travelDate && !parseDay(travelDate)) {
     return { ok: false, error: '出発予定日が正しい日付ではありません。カレンダーから選び直してください。' };
@@ -47,6 +58,6 @@ export function parseBriefingInput(body: unknown, now: Date = new Date()): Parse
 
   return {
     ok: true,
-    input: { ...input, sport: raw.sport, travelDate: travelDate || undefined },
+    input: { ...input, sport: raw.sport, ...(raceCountry && { raceCountry }), travelDate: travelDate || undefined },
   };
 }

@@ -1,11 +1,8 @@
 import { devices } from '@playwright/test';
 import {
-  BRIEFING,
-  BRIEFING_ID,
   expect,
   fillForm,
   PROGRESS,
-  seedBriefing,
   stubSlowGeneration,
   test,
 } from './helpers';
@@ -34,8 +31,7 @@ test.describe('desktop', () => {
   });
 
   test('result page', async ({ page }) => {
-    await seedBriefing(page, BRIEFING_ID, BRIEFING);
-    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await page.goto('/sample');
     await expect(page.locator('[id^="section-"]')).toHaveCount(9);
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: `${OUT}/briefing.png` });
@@ -50,7 +46,7 @@ test.describe('desktop', () => {
   });
 
   test('race guide', async ({ page }) => {
-    await page.goto('/races/ironman-texas');
+    await page.goto('/races/berlin-marathon');
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: `${OUT}/race-guide.png` });
     await page.evaluate(() => {
@@ -72,6 +68,12 @@ test.describe('desktop', () => {
     await page.screenshot({ path: `${OUT}/home-sample.png` });
   });
 
+  test('two races side by side', async ({ page }) => {
+    await page.goto('/compare?a=berlin-marathon&b=chicago-marathon');
+    await page.waitForLoadState('networkidle');
+    await page.screenshot({ path: `${OUT}/compare.png` });
+  });
+
   test('race map', async ({ page }) => {
     await page.goto('/races');
     await page.getByRole('button', { name: '地図' }).click();
@@ -88,8 +90,7 @@ test.describe('mobile', () => {
   test.use({ ...pixel7, deviceScaleFactor: 2 });
 
   test('result page (mobile)', async ({ page }) => {
-    await seedBriefing(page, BRIEFING_ID, BRIEFING);
-    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await page.goto('/sample');
     await expect(page.locator('[id^="section-"]')).toHaveCount(9);
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: `${OUT}/mobile-briefing.png` });

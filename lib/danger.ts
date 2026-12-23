@@ -25,6 +25,14 @@ export const LEVEL_WORDS = {
   4: '退避してください。渡航は止めてください（退避勧告）',
 } as const;
 
+/** Where one level of 2 or higher holds for the whole country. Elsewhere it depends on the town. */
+export function countryDanger(country: string | undefined): RaceDanger | undefined {
+  const info = country === undefined ? undefined : countryInfo(country);
+  if (!info?.danger?.whole) return undefined;
+  const { whole, source, checkedOn } = info.danger;
+  return { level: whole.level, area: `${info.nameJa}（${whole.area}）`, source, checkedOn };
+}
+
 export function raceDanger({ country, slug }: Pick<Race, 'country' | 'slug'>): RaceDanger | undefined {
   const danger = countryInfo(country)?.danger;
   const here = danger?.races?.[slug] ?? danger?.whole;

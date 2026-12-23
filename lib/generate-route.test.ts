@@ -96,7 +96,7 @@ describe('POST /api/generate', () => {
     expect(race).toMatchObject({ id: 'ironman-vietnam', edition: { year: 2027 } });
     expect([...plans.keys()]).toEqual([conditionsKey(body() as BriefingInput, planDataVersion(race, travel))]);
 
-    await events(await post({ raceName: 'IRONMAN Kathmandu Nepal' }));
+    await events(await post({ raceName: 'IRONMAN Kathmandu Nepal', raceCountry: 'unknown' }));
     expect(generateBriefing.mock.calls[1][1]).toMatchObject({ race: null, travel: null });
 
     // The rules for another passport are other rules, so it is another plan.
@@ -105,9 +105,24 @@ describe('POST /api/generate', () => {
     expect(plans.size).toBe(3);
   });
 
+  it('asks for the country of an unlisted race, and uses its danger level and travel facts', async () => {
+    const missing = await post({ raceName: 'Desert Night Run' });
+    expect(missing.status).toBe(400);
+    expect((await missing.json()).error).toContain('開催国');
+    // Nothing in the name gives it away.
+    expect((await post({ raceName: 'Desert Night Run', raceCountry: 'Jordan' })).status).toBe(403);
+    expect(generateBriefing).not.toHaveBeenCalled();
+
+    await events(await post({ raceName: 'Desert Night Run', raceCountry: 'Vietnam' }));
+    expect(generateBriefing.mock.calls[0][1].travel).toMatchObject({ country: 'Vietnam' });
+    // Another country is another plan.
+    await events(await post({ raceName: 'Desert Night Run', raceCountry: 'Thailand' }));
+    expect(plans.size).toBe(2);
+  });
+
   it('makes and hands out no plan for a race in an area of danger level 2', async () => {
     for (const raceName of ['Dubai Marathon', 'ドバイマラソン', 'Dubai Marathon 2027 10km', 'Ras Al Khaimah Half Marathon', 'Berlin Marathon Dubai']) {
-      const res = await post({ raceName });
+      const res = await post({ raceName, raceCountry: 'unknown' });
       expect(res.status, raceName).toBe(403);
       expect((await res.json()).error).toContain('不要不急の渡航は止めてください');
     }
@@ -212,7 +227,7 @@ describe('POST /api/generate', () => {
   });
 
   it('logs the cost and nothing about the person', async () => {
-    await events(await post({ raceName: '秘密の大会' }));
+    await events(await post({ raceName: '秘密の大会', raceCountry: 'unknown' }));
     const line = vi.mocked(console.info).mock.calls.flat().join(' ');
     expect(JSON.parse(line)).toMatchObject({ event: 'generation', ok: true, searches: 5, usd: 0.06 });
     expect(line).not.toMatch(/秘密|東京|日本|address/);

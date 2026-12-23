@@ -12,13 +12,14 @@ import {
 import { parseDay } from './day';
 import { normalizeBriefing } from './briefing-parse';
 import { buildPrepTimeline } from './prep-timeline';
-import { SAMPLE_BRIEFING } from './sample';
+import goldCoastPlan from '../e2e/fixtures/gold-coast.json';
 import { COUNTRIES, MOFA_URL } from './countries';
 import { RACES } from './races';
 import { indexEntryView } from './travel-facts';
-import { Sport } from './types';
+import { Briefing, Sport } from './types';
 import { raceTravel } from './travel';
 
+const SAMPLE_BRIEFING = goldCoastPlan as Briefing;
 const goldCoast = RACES.find((r) => r.slug === 'gold-coast-marathon')!;
 const travel = raceTravel(goldCoast, new Date('2027-07-04T12:00:00Z'));
 

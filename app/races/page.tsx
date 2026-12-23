@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import RaceList, { RaceBrowser } from '@/components/RaceList';
 import Icon from '@/components/ui/Icon';
-import { button } from '@/components/ui/styles';
+import { button, link } from '@/components/ui/styles';
 import { ACTIVE_RACES } from '@/lib/races';
 
 // The default order is "soonest first", so the prerendered list follows the calendar.
@@ -27,6 +28,9 @@ export default function RacesPage() {
         <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           {countries}の国と地域の{total}大会を、日本からの時差や移動時間といっしょに見比べられます。
         </p>
+        <Link href="/compare" className={`${link} inline-flex min-h-[44px] items-center text-sm`}>
+          2つの大会を並べて比べる
+        </Link>
       </section>
 
       {/* The whole list is in the HTML; conditions from the URL are applied in the browser. */}
