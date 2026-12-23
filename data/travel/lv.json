@@ -1,0 +1,67 @@
+{
+  "id": "lv",
+  "country": "Latvia",
+  "nameJa": "ラトビア",
+  "timeZone": "Europe/Riga",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/latvia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ラトビア語",
+      "source": "https://www.mofa.go.jp/mofaj/area/latvia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_186.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10%程度"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "衛生上の問題はないが、石灰分が多い",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_186.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_186.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

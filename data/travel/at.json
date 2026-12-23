@@ -1,0 +1,67 @@
+{
+  "id": "at",
+  "country": "Austria",
+  "nameJa": "オーストリア",
+  "timeZone": "Europe/Vienna",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/austria/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ドイツ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/austria/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112 / 133（警察） / 144（救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_156.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "5–10%を上乗せして伝えるのが一般的"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのまま飲める",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_156.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_156.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

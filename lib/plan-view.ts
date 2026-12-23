@@ -1,9 +1,11 @@
-import { CO2_LINKS, co2Advice, MENTIONS_CO2 } from './co2';
-import { COUNTRY_INFO_AS_OF, MOFA_URL } from './countries';
-import { daysBetween, parseDay } from './day';
+import { CO2_AS_OF, CO2_LINKS, co2Advice, MENTIONS_CO2 } from './co2';
+import { MOFA_URL } from './countries';
+import { daysBetween, parseDay, plainDate } from './day';
 import { safeHttpUrl } from './safe-url';
 import { isPublicBody } from './source-kind';
 import { RaceTravel } from './travel';
+import type { TravelItem } from './travel-data/context';
+import type { EntryView } from './travel-facts';
 import { TimelineItem } from './prep-timeline';
 import { Briefing, BriefingSection, RaceMeta, SectionKey, Sport } from './types';
 
@@ -107,13 +109,16 @@ const strip = (text: string) => text.replace(/\*\*(.+?)\*\*/g, '$1');
 
 /**
  * Entry rules, goods at customs, equipment, CO2 cartridges and insurance. Lines from the generated plan are
- * quoted as they are and flagged when they name no source or say they are unconfirmed.
+ * quoted as they are and flagged when they name no source or say they are unconfirmed. `facts`
+ * are the entry rule and the food rule on file for this passport and country (lib/travel-facts.ts):
+ * where there is one, it is shown instead of the generated line.
  */
 export function criticalItems(
   briefing: Briefing,
   travel: RaceTravel | undefined,
   japanesePassport: boolean,
   sport: Sport,
+  facts: { entry?: EntryView; food?: TravelItem } = {},
 ): CriticalItem[] {
   const { visa, safety, equipment } = briefing.sections;
   const items: CriticalItem[] = [];
@@ -140,7 +145,7 @@ export function criticalItems(
     return true;
   };
 
-  const entry = japanesePassport ? travel?.country?.entry : undefined;
+  const { entry, food } = facts;
   // Without checked entry rules, name the place that has them.
   const links = japanesePassport ? [{ label: '外務省の海外安全ホームページ', url: MOFA_URL }] : undefined;
   if (entry) {
@@ -148,10 +153,10 @@ export function criticalItems(
       id: 'entry',
       title: '入国・渡航認証',
       level: 'legal',
-      text: entry.summary,
-      unverified: false,
-      basis: `${COUNTRY_INFO_AS_OF}時点の目安`,
-      links: [{ label: '公的機関のサイトで確認', url: entry.url }],
+      text: entry.text,
+      unverified: entry.unverified,
+      basis: entry.basis,
+      links: entry.link && [entry.link],
       section: 'visa',
     });
   } else if (!fromPlan({ id: 'entry', title: '入国・渡航認証', level: 'legal', links }, 'visa', quote(visa))) {
@@ -168,7 +173,16 @@ export function criticalItems(
   }
 
   const goods = { id: 'goods', title: '食品・サプリの持ち込み', level: 'legal' } as const;
-  if (!fromPlan(goods, 'visa', quote(visa, GOODS))) fromPlan(goods, 'safety', quote(safety, GOODS));
+  if (food) {
+    items.push({
+      ...goods,
+      text: [food.text, food.athletes].filter(Boolean).join(''),
+      unverified: food.trust !== 'confirmed',
+      basis: food.trust === 'confirmed' ? `${plainDate(food.checkedOn!)}に公的機関のページで確認` : (food.reason ?? '未確認'),
+      links: food.source ? [{ label: '公的機関のサイトで確認', url: food.source }] : undefined,
+      section: 'visa',
+    });
+  } else if (!fromPlan(goods, 'visa', quote(visa, GOODS))) fromPlan(goods, 'safety', quote(safety, GOODS));
 
   fromPlan({ id: 'equipment', title: '機材・用具の輸送', level: 'advice' }, 'equipment', quote(equipment));
 
@@ -179,7 +193,7 @@ export function criticalItems(
       level: 'legal',
       text: co2Advice(travel?.race.country),
       unverified: false,
-      basis: `${COUNTRY_INFO_AS_OF}時点の規則。航空会社ごとの決まりは含みません`,
+      basis: `${CO2_AS_OF}に確認した規則。航空会社ごとの決まりは含みません`,
       links: CO2_LINKS,
     });
   }

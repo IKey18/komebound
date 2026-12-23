@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { withoutTravelFacts } from '../race-tools/no-travel';
 import { countryNameJa } from './countries';
 import {
   estimateFlightHours,
@@ -94,13 +95,13 @@ describe('raceTravel', () => {
     expect(raceTravel(race('ironman-lanzarote'), new Date()).timeZone).toBe('Atlantic/Canary');
   });
 
-  it('works out time and distance for a country without travel facts', () => {
+  it('works out time and distance for a country without travel facts', () => withoutTravelFacts('Malta', () => {
     const t = raceTravel(race('malta-marathon'), new Date('2027-02-21T00:00:00Z'));
     expect(t.country).toBeUndefined();
     expect(t.timeZone).toBe('Europe/Malta');
     expect(t.distanceKm).toBeGreaterThan(9000);
     expect(countryNameJa('Malta')).toBe('マルタ');
-  });
+  }));
 
   it('asks a triathlete to arrive earlier for a long-haul race', () => {
     const t = raceTravel(race('ironman-frankfurt'), new Date('2027-06-27T00:00:00Z'));
@@ -182,7 +183,7 @@ describe('findRaceByName', () => {
 
 describe('buildPrepTimeline', () => {
   it('is ordered from furthest out to after the race', () => {
-    const items = buildPrepTimeline({ sport: 'marathon', arrivalDays: 2 });
+    const items = buildPrepTimeline({ kind: 'road', arrivalDays: 2 });
     const days = items.map((i) => i.daysBefore);
     expect(days).toEqual([...days].sort((a, b) => b - a));
     expect(days[days.length - 1]).toBe(-1);
@@ -190,14 +191,14 @@ describe('buildPrepTimeline', () => {
 
   it('adds jet-lag advice only when the time difference matters', () => {
     const lag = jetLag(-7, 13.4);
-    const withLag = buildPrepTimeline({ sport: 'triathlon', jetLag: lag, arrivalDays: 5 });
+    const withLag = buildPrepTimeline({ kind: 'triathlon', jetLag: lag, arrivalDays: 5 });
     expect(withLag.some((i) => i.title === '時差調整を始める' && i.detail.includes('後ろ倒し'))).toBe(true);
-    const none = buildPrepTimeline({ sport: 'marathon', jetLag: jetLag(0, 127), arrivalDays: 2 });
+    const none = buildPrepTimeline({ kind: 'road', jetLag: jetLag(0, 127), arrivalDays: 2 });
     expect(none.some((i) => i.title === '時差調整を始める')).toBe(false);
   });
 
   it('puts the host country entry requirement into the 30-day item', () => {
-    const items = buildPrepTimeline({ sport: 'marathon', arrivalDays: 2, entrySummary: 'ESTA が必要' });
+    const items = buildPrepTimeline({ kind: 'road', arrivalDays: 2, entrySummary: 'ESTA が必要' });
     expect(items.find((i) => i.daysBefore === 30)?.detail).toContain('ESTA が必要');
   });
 });

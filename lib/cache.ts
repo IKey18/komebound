@@ -3,6 +3,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import os from 'os';
 import type { RaceContext } from './race-data/context';
+import type { TravelRecord } from './travel-data/context';
 import { BriefingInput, Briefing } from './types';
 import { getRedis } from './redis';
 
@@ -94,22 +95,24 @@ export function isValidBriefingId(id: unknown): id is string {
  * a rule, the prompt or the model changed. Links to the old plans keep working until they expire.
  * 2 (2026-12): venue and checked dates in raceMeta, CO2 rules, no travel date in the text.
  * 3 (2026-12): the race directory's record is part of the prompt.
+ * 4 (2026-12): the travel facts for the passport are part of the prompt and stored with the plan.
  */
-export const PLAN_VERSION = 3;
+export const PLAN_VERSION = 4;
 
 /**
- * Which record of the race directory a plan was written from. When the record changes (a date is
- * announced, a fact grows old) the plans written from the old one are no longer handed out.
- * Undefined for a race the directory does not list.
+ * Which records a plan was written from: the race's and the country's. When one changes (a date
+ * is announced, an entry rule changes, a fact grows old) the plans written from the old one are no
+ * longer handed out. Undefined for a race the directory does not list.
  */
-export function raceDataVersion(race: RaceContext | undefined): string | undefined {
-  return race && createHash('sha256').update(JSON.stringify(race)).digest('hex').slice(0, 16);
+export function planDataVersion(race: RaceContext | undefined, travel?: TravelRecord): string | undefined {
+  if (!race && !travel) return undefined;
+  return createHash('sha256').update(JSON.stringify([race ?? null, travel ?? null])).digest('hex').slice(0, 16);
 }
 
 /**
  * Everything the generated text depends on. The same conditions give the same plan, shared by
  * everyone who asks. The travel date is not one of them: it changes nothing in the text, and
- * the plan never contains it. `raceData` is raceDataVersion() of the record given to the model.
+ * the plan never contains it. `raceData` is planDataVersion() of the records given to the model.
  */
 export function conditionsKey(input: BriefingInput, raceData?: string): string {
   const norm = {

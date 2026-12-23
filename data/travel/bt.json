@@ -1,0 +1,96 @@
+{
+  "id": "bt",
+  "country": "Bhutan",
+  "nameJa": "ブータン",
+  "timeZone": "Asia/Thimphu",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "BTN",
+        "nameJa": "ニュルタム"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/bhutan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ゾンカ語（公用語）等",
+      "source": "https://www.mofa.go.jp/mofaj/area/bhutan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "D",
+          "G"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "113（警察） / 112（救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_039.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "ガイドとドライバーに渡すのが慣例"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "水道水は直接飲まない。封のされたミネラルウォーターを選ぶ",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_039.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "入国許可（Visa Clearance）を事前に取る",
+      "text": "事前にブータン政府の入国許可が要る。公式サイトか、指定の旅行会社から申請する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_039.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-02-29",
+      "action": "ブータンの入国許可を申請",
+      "apply": "https://bhutan.travel/",
+      "note": "滞在1泊ごとに観光税（SDF）もかかる。金額は公式で確かめる。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2022T045.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2022-04-28",
+    "areas": [
+      {
+        "level": 1,
+        "area": "南部の国境地域"
+      }
+    ],
+    "races": {
+      "bhutan-international-marathon": {
+        "level": 0,
+        "area": "南部の国境地域の外",
+        "basis": "rest"
+      }
+    }
+  }
+}

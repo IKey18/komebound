@@ -1,0 +1,76 @@
+{
+  "id": "ie",
+  "country": "Ireland",
+  "nameJa": "アイルランド",
+  "timeZone": "Europe/Dublin",
+  "areas": [
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/ireland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "アイルランド語（ゲール語）及び英語",
+      "source": "https://www.mofa.go.jp/mofaj/area/ireland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "G"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "999 / 112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_151.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_151.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10%程度"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光はビザが要らない。入国時に最長90日の滞在が認められる。シェンゲン協定の国ではない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_151.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-08-08"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_151.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

@@ -1,18 +1,26 @@
-import { ChecklistItem, checklistFor } from '@/lib/checklist';
-import { Sport } from '@/lib/types';
+import { ChecklistItem } from '@/lib/checklist';
 import { card, checkbox } from './ui/styles';
 
 interface Props {
-  sport: Sport;
+  /** buildChecklist() for this race. */
+  items: ChecklistItem[];
   checked: ReadonlySet<string>;
   onToggle: (id: string, done: boolean) => void;
   /** False when the browser refused to store the last change. */
   saved: boolean;
 }
 
-export default function Checklist({ sport, checked, onToggle, saved }: Props) {
-  const items = checklistFor(sport);
+/** What the race asks for comes first and is named as such; the rest is general advice. */
+const GROUPS: { category: ChecklistItem['category']; title: string; note?: string }[] = [
+  { category: 'race', title: 'この大会で必要なもの', note: '大会の公式ページで確認した規定です。' },
+  { category: 'task', title: '出発までに' },
+  { category: 'pack', title: '持ち物' },
+  { category: 'onsite', title: '現地に着いてから' },
+];
+
+export default function Checklist({ items, checked, onToggle, saved }: Props) {
   const done = items.filter((i) => checked.has(i.id)).length;
+  const hasRaceItems = items.some((i) => i.category === 'race');
 
   return (
     <div className={card}>
@@ -34,33 +42,44 @@ export default function Checklist({ sport, checked, onToggle, saved }: Props) {
       </div>
 
       <div className="grid gap-6 p-5 sm:grid-cols-2 lg:grid-cols-1">
-        <Group title="出発までに" items={items.filter((i) => i.category === 'task')} checked={checked} onToggle={onToggle} />
-        <Group title="持ち物" items={items.filter((i) => i.category === 'pack')} checked={checked} onToggle={onToggle} />
+        {GROUPS.map(({ category, title, note }) => {
+          const own = items.filter((i) => i.category === category);
+          return own.length > 0 && <Group key={category} title={title} note={note} items={own} checked={checked} onToggle={onToggle} />;
+        })}
       </div>
+      <p className="border-t border-line p-5 text-xs leading-relaxed text-muted">
+        {hasRaceItems
+          ? '「この大会で必要なもの」以外は、競技ごとの一般的な準備です。'
+          : '競技ごとの一般的な準備で、この大会の規定ではありません。必携のものは、大会の案内で確かめてください。'}
+      </p>
     </div>
   );
 }
 
-interface GroupProps extends Pick<Props, 'checked' | 'onToggle'> {
+interface GroupProps extends Pick<Props, 'items' | 'checked' | 'onToggle'> {
   title: string;
-  items: ChecklistItem[];
+  note?: string;
 }
 
-function Group({ title, items, checked, onToggle }: GroupProps) {
+function Group({ title, note, items, checked, onToggle }: GroupProps) {
   return (
     <fieldset>
       <legend className="mb-1 text-sm font-bold text-ink">{title}</legend>
+      {note && <p className="text-xs leading-relaxed text-muted">{note}</p>}
       {items.map((item) => {
         const done = checked.has(item.id);
         return (
-          <label key={item.id} className="flex min-h-[44px] cursor-pointer items-center gap-3 py-1 lg:min-h-[36px]">
+          <label key={item.id} className="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 lg:min-h-[36px]">
             <input
               type="checkbox"
               checked={done}
               onChange={(e) => onToggle(item.id, e.target.checked)}
               className={checkbox}
             />
-            <span className={`text-sm leading-snug ${done ? 'text-muted line-through' : 'text-ink'}`}>{item.label}</span>
+            <span className="min-w-0 text-sm leading-snug">
+              <span className={done ? 'text-muted line-through' : 'text-ink'}>{item.label}</span>
+              {item.detail && !done && <span className="mt-0.5 block text-xs leading-relaxed text-muted">{item.detail}</span>}
+            </span>
           </label>
         );
       })}

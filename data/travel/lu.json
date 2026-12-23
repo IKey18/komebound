@@ -1,0 +1,69 @@
+{
+  "id": "lu",
+  "country": "Luxembourg",
+  "nameJa": "ルクセンブルク",
+  "timeZone": "Europe/Luxembourg",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/luxembourg/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ルクセンブルク語、フランス語、ドイツ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/luxembourg/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "113（警察） / 112（救急・消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_176.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_176.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込みが基本。端数の切り上げ程度"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "水質は良いが硬水。長期間の飲用は避けたほうがよい",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_176.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_176.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

@@ -1,5 +1,6 @@
-import { COUNTRY_INFO_AS_OF, MOFA_URL } from '@/lib/countries';
+import { MOFA_URL, UnsourcedField } from '@/lib/countries';
 import { RaceTravel } from '@/lib/travel';
+import type { EntryView } from '@/lib/travel-facts';
 import Icon, { IconName } from './ui/Icon';
 import { link } from './ui/styles';
 
@@ -54,16 +55,23 @@ interface Props {
   whenLabel: string;
   /** Time difference, flight and arrival are measured from Japan; hidden for other departures. */
   fromJapan?: boolean;
-  /** The entry rule is the one for Japanese nationals; hidden for other passports. */
   japanesePassport?: boolean;
+  /** The entry rule for this passport. Missing: nobody has checked it. */
+  entry?: EntryView;
+  /** Where the page lists the rules one by one. */
+  details?: string;
 }
 
 /**
  * Static, verifiable travel facts for a race in the directory: time difference (DST-aware
  * at race time), flight distance, entry requirement, money, power, emergency number.
  */
-export default function TravelEssentials({ travel, whenLabel, fromJapan = true, japanesePassport = true }: Props) {
+export default function TravelEssentials({ travel, whenLabel, fromJapan = true, japanesePassport = true, entry, details }: Props) {
   const { country, jetLag, distanceKm, flightHours, arrivalDays, race } = travel;
+
+  const abroad = race.country !== 'Japan';
+  /** Kept from before sources were recorded, or not checked at all. */
+  const unsourced = (field: UnsourcedField) => (country?.unsourced.includes(field) ? '（出典未確認）' : '');
 
   return (
     <div>
@@ -98,20 +106,20 @@ export default function TravelEssentials({ travel, whenLabel, fromJapan = true, 
             note={race.sport === 'triathlon' ? 'バイクの組み立てと前日チェックインを含む' : '時差と移動疲れを抜く日数'}
           />
         )}
-        {country && (
+        {country?.currency && (
           <Tile
             icon="coin"
-            label="通貨"
+            label={`通貨${unsourced('currency')}`}
             value={`${country.currency.code} · ${country.currency.nameJa}`}
             note="カードは国際ブランド2枚（Visa / Mastercard）が安心"
           />
         )}
-        {!country && (
+        {abroad && !entry && (
           <Tile
             icon="passport"
-            label="入国・通貨・電源"
+            label={country ? '入国' : '入国・通貨・電源'}
             wide
-            value="この国の渡航情報は、まだ確認していません"
+            value={country ? `${country.nameJa}の入国条件は、まだ確認していません` : 'この国の渡航情報は、まだ確認していません'}
             note={
               <>
                 {japanesePassport
@@ -122,41 +130,51 @@ export default function TravelEssentials({ travel, whenLabel, fromJapan = true, 
             }
           />
         )}
-        {country && japanesePassport && (
+        {abroad && entry && (
           <Tile
             icon="passport"
-            label="入国（日本国籍）"
+            label={`入国${japanesePassport ? '（日本国籍）' : ''}${entry.unverified ? '（要再確認）' : ''}`}
             wide
-            value={country.entry.summary}
+            value={entry.text}
             note={
-              <OfficialLink href={country.entry.url}>公式サイトで確認</OfficialLink>
+              <>
+                {entry.basis}
+                <span className="flex flex-wrap gap-x-5">
+                  {entry.link && <OfficialLink href={entry.link.url}>{entry.link.label}</OfficialLink>}
+                  {details && (
+                    <a href={details} className={`${link} no-print inline-flex min-h-[44px] items-center sm:min-h-[32px]`}>
+                      条件を1つずつ見る
+                    </a>
+                  )}
+                </span>
+              </>
             }
           />
         )}
-        {country && (
+        {country?.plugs && (
           <Tile
             icon="plug"
-            label="電源"
+            label={`電源${unsourced('power')}`}
             value={`${country.plugs.join(' / ')} 型 · ${country.voltage}`}
             note={country.japanesePlugFits ? '日本のプラグがそのまま使える' : '変換プラグが必要'}
           />
         )}
-        {country && <Tile icon="medical" label="緊急通報" value={country.emergency} />}
-        {country && (
+        {country?.emergency && <Tile icon="medical" label={`緊急通報${unsourced('emergency')}`} value={country.emergency} />}
+        {country?.drivesOnLeft !== undefined && (
           <Tile
             icon="car"
-            label="通行"
+            label={`通行${unsourced('driving')}`}
             value={country.drivesOnLeft ? '左側通行（日本と同じ）' : '右側通行'}
             note={country.drivesOnLeft ? undefined : 'バイク練習・レンタカーは逆走に注意'}
           />
         )}
-        {country && <Tile icon="tip" label="チップ" value={country.tipping} wide />}
+        {country?.tipping && <Tile icon="tip" label={`チップ${unsourced('tipping')}`} value={country.tipping} wide />}
       </dl>
       <p className="mt-3 text-xs text-muted">
         {country
-          ? `${COUNTRY_INFO_AS_OF}時点の目安です。入国条件は変わることがあるため、出発前に必ず公式サイトで確認してください。`
+          ? '「出典未確認」は、公的な出典をまだ記録していない目安の値です。表示の無い項目は、確認できていません。入国条件は変わることがあるため、出発前に必ず公式サイトで確認してください。'
           : '時差と移動は、開催地の位置から計算した目安です。'}
-        {race.country !== 'Japan' && country && (
+        {abroad && country && !details && (
           <>
             危険情報は同じ国でも地域ごとに違います。開催地の情報は
             <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className={link}>

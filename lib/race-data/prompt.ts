@@ -1,6 +1,7 @@
 import { CONDITION_KEYS } from '../race-facts';
 import type { ContextItem, RaceContext, Trust } from './context';
 import { EDITION_STATES } from './facts';
+import type { TopicId } from './schema';
 
 /**
  * What the directory knows about a race, written for the model that drafts the plan. The rules
@@ -26,6 +27,12 @@ export const RACE_RECORD_RULES = `## 記録の扱い
 - 大会に出るための条件（出場資格・競技ライセンス・健康診断書・必要書類・必携装備・制限時間）は、最後の「本文に書く大会の参加条件」のとおりに書く
 - 本文では、この記録を「記録」「データベース」「KomeBound」と呼ばない。読む人には大会のタイム記録と紛らわしい。出典は「公式サイトで確認（2026-12-18時点）」、未確認の項目は「確認できていない」と書く
 - 記録の出典URLは、その内容を書いたセクションの sources に入れてよい`;
+
+/**
+ * Shown on the page straight from the record, and not given to the model yet: what they do to the
+ * length and the wording of a plan has not been measured (docs/PHASE_7F2_REPORT.md §11).
+ */
+const PAGE_ONLY: readonly string[] = ['startFinish', 'transition', 'bags', 'access', 'stay', 'rental'] satisfies TopicId[];
 
 function itemLine(item: ContextItem): string {
   const head = `- ${item.label}【${MARK[item.trust]}${item.checkedOn ? `・${item.checkedOn}確認` : ''}】`;
@@ -84,8 +91,9 @@ export function raceRecordPrompt(context: RaceContext): string {
 
   if (context.officialUrls.length) lines.push(`- 公式ページ：${context.officialUrls.join(' / ')}`);
 
-  if (context.items.length) {
-    lines.push('', '## 記録している項目', ...context.items.map(itemLine));
+  const items = context.items.filter(({ key }) => !PAGE_ONLY.includes(key));
+  if (items.length) {
+    lines.push('', '## 記録している項目', ...items.map(itemLine));
   }
   if (!context.ended) lines.push(...conditionLines(context));
   return lines.join('\n');

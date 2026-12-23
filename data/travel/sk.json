@@ -1,0 +1,71 @@
+{
+  "id": "sk",
+  "country": "Slovakia",
+  "nameJa": "スロバキア",
+  "timeZone": "Europe/Bratislava",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/slovak/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "スロバキア語",
+      "source": "https://www.mofa.go.jp/mofaj/area/slovak/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "E"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "112"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは5〜10%程度"
+    }
+  },
+  "rules": [
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "個人で使う範囲なら持ち込める。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_184.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-11-27"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_184.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

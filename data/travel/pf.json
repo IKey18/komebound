@@ -1,0 +1,86 @@
+{
+  "id": "pf",
+  "country": "French Polynesia",
+  "nameJa": "フランス領ポリネシア",
+  "partOf": "fr",
+  "timeZone": "Pacific/Tahiti",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "XPF",
+        "nameJa": "CFPフラン"
+      },
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_079.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_079.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲めるのはパペーテ市内だけ。それ以外の地域では飲用に適さない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_079.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "6か月の間に90日以内はビザ不要",
+      "text": "観光は、最初の入国から6か月の間に90日以内ならビザが要らない。フランス本土の決まりとは別に数える。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_079.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-24"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は3か月以上",
+      "text": "パスポートの残存期間が3か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_079.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-24",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "動物性の食品・果物は持ち込めない",
+      "text": "肉製品など動物性の食料品、果物、植物、生花は持ち込めない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_079.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-24",
+      "athletes": "乳成分の入った補給食は、対象になるかを確かめる。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_079.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

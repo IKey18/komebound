@@ -79,9 +79,48 @@
       "pages": { "race": "https://www.cairnsmarathon.com.au/" },
       "facts": {
         "cutoff": {
+          "status": "conflict",
+          "claims": [
+            {
+              "value": [{ "text": "フルは6時間" }],
+              "source": "https://www.cairnsmarathon.com.au/faq",
+              "checkedOn": "2026-12-23"
+            },
+            {
+              "value": [{ "text": "フルは6時間15分（号砲から）" }],
+              "source": "https://www.cairnsmarathon.com.au/7news-marathon",
+              "checkedOn": "2026-12-23"
+            }
+          ]
+        },
+        "checkIn": {
           "status": "confirmed",
-          "value": [{ "text": "フルは6時間" }],
-          "source": "https://www.cairnsmarathon.com.au/faq",
+          "value": [{ "text": "7月10日 8〜16時、Fogarty Park。当日の受け取りは無い。確認メールのQRコードか、写真付き身分証を持っていく" }],
+          "source": "https://www.cairnsmarathon.com.au/bib-and-expo",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [{ "text": "会場はケアンズ・エスプラネードの Fogarty Park" }],
+          "source": "https://www.cairnsmarathon.com.au/travel-and-parking",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [{ "text": "会場に荷物を預ける場所がある" }],
+          "source": "https://www.cairnsmarathon.com.au/travel-and-parking",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [{ "text": "当日は道路が閉まる。歩いて行ける宿が便利。配車とタクシーの降車場所は会場の近くにある" }],
+          "source": "https://www.cairnsmarathon.com.au/travel-and-parking",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "公式の宿泊パートナーは Oaks Hotels。会場はエスプラネード沿い" }],
+          "source": "https://www.cairnsmarathon.com.au/hotels-and-accommodation",
           "checkedOn": "2026-12-23"
         }
       }

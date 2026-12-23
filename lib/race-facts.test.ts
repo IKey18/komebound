@@ -215,7 +215,8 @@ describe('what the race page and the condition list show', () => {
   it('lists the details in order, with readable days, and leaves out unknown background', () => {
     const record = { items: [row('course', 'unknown'), row('fee', 'confirmed', { text: '100 EUR' }), row('dates', 'confirmed', { text: '2027-05-09' }), row('registration', 'unknown')] } as RaceContext;
     const details = raceDetails(record);
-    expect(details.map((i) => i.key)).toEqual(['dates', 'registration', 'fee']);
-    expect(details[0].text).toContain('2027年5月9日');
+    expect(details.map((g) => g.id)).toEqual(['basics']);
+    expect(details[0].items.map((i) => i.key)).toEqual(['dates', 'registration', 'fee']);
+    expect(details[0].items[0].text).toContain('2027年5月9日');
   });
 });

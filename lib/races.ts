@@ -1,4 +1,6 @@
 import index from '../data/race-index.json';
+import { isUnlisted } from './danger';
+import type { Discipline } from './race-data/schema';
 import { Sport } from './types';
 
 /**
@@ -15,6 +17,8 @@ export interface Race {
   /** Earlier official names that people still type or have in a saved plan. */
   formerNames?: string[];
   sport: Sport;
+  /** Set where the sport leaves it open: ultramarathons and "other". */
+  discipline?: Discipline;
   /** Ready to show: 226km, 約87–90km. Missing when nobody has recorded it. */
   distance?: string;
   country: string;
@@ -48,5 +52,8 @@ export interface EndedRace {
 /** Every entry, ended races included: for pages, URLs and matching a typed name. */
 export const RACES = index as unknown as Race[];
 
-/** Races someone can still enter: for every list, map, suggestion and count. */
-export const ACTIVE_RACES: Race[] = RACES.filter((race) => !race.ended);
+/**
+ * Races someone can still enter: for every list, map, suggestion and count. Without those in an
+ * area of danger level 3 and up; level 2 stays, with a warning (lib/danger.ts).
+ */
+export const ACTIVE_RACES: Race[] = RACES.filter((race) => !race.ended && !isUnlisted(race));

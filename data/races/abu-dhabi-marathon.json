@@ -1,0 +1,51 @@
+{
+  "id": "abu-dhabi-marathon",
+  "name": "ADNOC Abu Dhabi Marathon",
+  "nameJa": "アブダビマラソン",
+  "discipline": "road-running",
+  "website": "https://www.adnocabudhabimarathon.com/",
+  "place": { "country": "UAE", "city": "Abu Dhabi", "cityJa": "アブダビ", "coords": [54.35, 24.47] },
+  "month": 12,
+  "basics": {
+    "status": "confirmed",
+    "source": "https://www.adnocabudhabimarathon.com/",
+    "checkedOn": "2026-12-23"
+  },
+  "description": "海沿いのコーニッシュが舞台のマラソン。2人リレーや10kmもある。",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "マラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.adnocabudhabimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.adnocabudhabimarathon.com/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-12-18" },
+        "source": "https://www.adnocabudhabimarathon.com/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.adnocabudhabimarathon.com/" }
+    }
+  ]
+}

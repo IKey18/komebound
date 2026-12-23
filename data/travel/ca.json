@@ -1,0 +1,132 @@
+{
+  "id": "ca",
+  "country": "Canada",
+  "nameJa": "カナダ",
+  "timeZone": "America/Toronto",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "CAD",
+        "nameJa": "カナダ・ドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/canada/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語、フランス語が公用語",
+      "source": "https://www.mofa.go.jp/mofaj/area/canada/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B"
+        ],
+        "voltage": "120V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "911",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_222.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは15〜20%が目安"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "短期の観光はビザ不要（空路は eTA が条件）",
+      "text": "日本国籍で短期の観光をする場合、ビザは要らない。空路では eTA が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_222.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-30"
+    },
+    {
+      "id": "eta",
+      "topic": "authorisation",
+      "short": "空路は eTA（電子渡航認証）が必要",
+      "text": "ビザ免除の国の人が空路で入国するには eTA が要る。5年間か、パスポートの期限まで有効。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "by": "air"
+      },
+      "status": "confirmed",
+      "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html",
+      "checkedOn": "2026-12-23",
+      "action": "eTA を申請",
+      "apply": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html"
+    },
+    {
+      "id": "eta-transit",
+      "topic": "authorisation",
+      "short": "カナダでの乗り継ぎにも eTA が必要",
+      "text": "ビザ免除の国の人がカナダの空港で乗り継ぐときも eTA が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "by": "air",
+        "trip": "transit"
+      },
+      "status": "confirmed",
+      "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html",
+      "checkedOn": "2026-12-23",
+      "apply": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "肉類、乳製品、青果、ナッツ類などには規制や制限がかかる場合がある。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_222.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-30",
+      "athletes": "ナッツバーなどの補給食も対象になりうる。申告する。"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "医薬品を一定量以上持ち込むときは、日本からの書類が要る場合がある。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_222.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-30"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_222.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "vn",
+  "country": "Vietnam",
+  "nameJa": "ベトナム",
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "VND",
+        "nameJa": "ベトナム・ドン"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/vietnam/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ベトナム語",
+      "source": "https://www.mofa.go.jp/mofaj/area/vietnam/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "C"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "113（警察） / 115（救急） / 114（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_015.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要（高級店はサービス料込みが多い）"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "45日以内はビザ不要",
+      "text": "45日以内はビザが要らない。帰りか次の目的地への航空券が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 45
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_015.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-03-13"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が、入国時に6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_015.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-03-13",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "到着前のオンライン入国申告。空港によって求められる",
+      "text": "到着の前にオンラインで入国情報を申告する仕組みが、空港ごとに始まっている。必須かどうかは空港と時期で変わる。",
+      "for": {
+        "passports": "any",
+        "condition": "対象の空港に着く場合"
+      },
+      "status": "confirmed",
+      "source": "https://en.mps.gov.vn/article/immigration-department-launches-pre-arrival-information-system-1778670404",
+      "checkedOn": "2026-12-23",
+      "action": "到着前の入国申告を登録",
+      "apply": "https://prearrival.immigration.gov.vn/",
+      "window": "到着の3日前から"
+    },
+    {
+      "topic": "food",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "checkedOn": "2026-12-23",
+      "id": "food",
+      "short": "肉などの動物製品は、加工済み・包装済みで5kgまで",
+      "text": "動物製品は、加工して包装した自分用の食品で、5kg以下、輸出入禁止の品目でなければ、動物検疫が免除される。生のものや下処理だけのものは、携帯品として持ち込めない。",
+      "source": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/01-bnnmt.pdf",
+      "athletes": "手作りのおにぎりなど、包装されていないものは免除の条件に合わない。肉の入ったものは市販の包装のまま持つ。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_015.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  },
+  "practical": {
+    "transport": {
+      "status": "confirmed",
+      "value": "ホテルや飲食店に呼んでもらうか、大手のタクシー会社、車両を追跡できる配車サービスが勧められている。空港での客引きには乗らない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_015.html",
+      "checkedOn": "2026-12-23"
+    }
+  }
+}

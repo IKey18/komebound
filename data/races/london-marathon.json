@@ -44,7 +44,48 @@
         "checkedOn": "2026-12-21",
         "note": "抽選は終了。チャリティ枠と海外の旅行会社の枠の案内あり"
       },
-      "pages": { "race": "https://www.londonmarathonevents.co.uk/london-marathon" }
+      "pages": { "race": "https://www.londonmarathonevents.co.uk/london-marathon" },
+      "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "24日は、17:30にフィニッシュが閉まる（最長で7時間45分）。25日は、Green Park の第2フィニッシュが23:59まで開いている" }],
+          "source": "https://www.londonmarathonevents.co.uk/london-marathon/2027-tcs-london-marathon-double-faqs",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "Running Show で受け取る。4月20〜24日で検討中と案内されている" }],
+          "source": "https://www.londonmarathonevents.co.uk/london-marathon/2027-tcs-london-marathon-double-faqs",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "2027年は4月24日と25日の2日開催。自分の走る日は変えられない" },
+            { "text": "スタートはグリニッジとブラックヒース、フィニッシュは The Mall" },
+            { "text": "24日は9:00ごろ、25日は9:30ごろに始まる見込み。自分のスタート時刻は、大会の約3週間前にメールで届く" }
+          ],
+          "source": "https://www.londonmarathonevents.co.uk/london-marathon/2027-tcs-london-marathon-double-faqs",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "海外からの参加者向けに、出走権と宿を組み合わせた公式ツアー会社の一覧がある" }],
+          "source": "https://www.londonmarathonevents.co.uk/london-marathon/international-participants",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            { "text": "水：3〜12マイルは3マイルごと、12〜24マイルは2マイルごと" },
+            { "text": "Lucozade Sport：7・15・21・23マイル" },
+            { "text": "ジェル（Lucozade Sport）：13・19マイル" },
+            { "text": "ボトルやベストへの給水：5・10・14・17・20マイル" }
+          ],
+          "source": "https://www.londonmarathonevents.co.uk/london-marathon/course",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

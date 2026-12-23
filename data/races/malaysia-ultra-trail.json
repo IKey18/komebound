@@ -78,7 +78,20 @@
         },
         "kit": {
           "status": "confirmed",
-          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "value": [
+            { "text": "携帯電話" },
+            { "text": "カップ" },
+            { "text": "スプーンと器" },
+            { "text": "防水の密閉袋" },
+            { "text": "トレイルシューズ" },
+            { "text": "水の容器 1L以上", "for": { "events": ["98k", "55k"] } },
+            { "text": "水の容器 500ml以上", "for": { "events": ["26k", "14k"] } },
+            { "text": "ヘッドライト2個と予備電池", "for": { "events": ["98k"] } },
+            { "text": "ヘッドライトと予備電池", "for": { "events": ["55k"] } },
+            { "text": "ヘッドライト", "for": { "events": ["26k"] } },
+            { "text": "サバイバルブランケット、笛、救急用品、行動食、バフか帽子", "for": { "events": ["98k", "55k", "26k"] } },
+            { "text": "防水ジャケットかポンチョ、コンパス、手袋", "for": { "events": ["98k", "55k"] } }
+          ],
           "source": "https://malaysia.utmb.world/runners/mandatory-gear",
           "checkedOn": "2026-12-23"
         },
@@ -86,6 +99,61 @@
           "status": "confirmed",
           "value": [{ "text": "MYULTRA100：30時間、MYULTRA50：16時間、MYULTRA25：9時間、MYULTRA13：4時間" }],
           "source": "https://malaysia.utmb.world/races/MYULTRA100",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "9月2日 14〜18時、3日 10〜22時。レース当日の受付は無い" }],
+          "source": "https://malaysia.utmb.world/runners/event-schedule",
+          "checkedOn": "2026-12-23",
+          "note": "2027年の日程は更新される予定と書かれている"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "会場はタイピンの Dataran Warisan Taiping（Jalan Kota）" },
+            { "text": "9月4日 5:00ごろスタート", "for": { "events": ["98k", "55k"] } },
+            { "text": "9月4日 7:00スタート", "for": { "events": ["26k"] } },
+            { "text": "9月4日 8:00スタート", "for": { "events": ["14k"] } }
+          ],
+          "source": "https://malaysia.utmb.world/runners/event-schedule",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "ドロップバッグは AS6 に1つ。口の閉まる柔らかい袋を使い、ビニール袋・箱・ガラスは不可",
+              "for": { "events": ["98k"] }
+            },
+            { "text": "フィニッシュで受け取る荷物を預けられる。引き取りは9月5日 14時まで" }
+          ],
+          "source": "https://malaysia.utmb.world/runners/pre-race-info",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "クアラルンプールの空港から車で2.5〜3時間、ペナンから約1.5時間、イポーから1〜1.5時間" },
+            { "text": "KLセントラル駅からタイピン駅まで、特急のETSで約3時間" }
+          ],
+          "source": "https://malaysia.utmb.world/destination/how-to-get-there",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "会場まで歩ける範囲に宿が多い" }],
+          "source": "https://malaysia.utmb.world/destination/accommodation",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            { "text": "電解質ドリンク、水、果物、パン類、温かい飲み物とスープ。使い捨てのカップは無い" },
+            { "text": "温かい食事は AS6 と AS9", "for": { "events": ["98k"] } },
+            { "text": "温かい食事は AS3", "for": { "events": ["55k"] } }
+          ],
+          "source": "https://malaysia.utmb.world/runners/pre-race-info",
           "checkedOn": "2026-12-23"
         }
       }

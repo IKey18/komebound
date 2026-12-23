@@ -34,6 +34,7 @@ import {
   Registration,
   SERIES,
   TOPICS,
+  TopicId,
 } from './schema';
 
 /**
@@ -60,6 +61,8 @@ export interface ContextItem {
   trust: Trust;
   /** Ready to quote, in Japanese. Empty for "unknown". */
   text: string;
+  /** The same, one statement each, when there are several: a list on the page, items on the checklist. */
+  lines?: string[];
   source?: string;
   checkedOn?: Day;
   reason?: string;
@@ -94,6 +97,11 @@ export interface RaceContext {
   /** The one before, for "last time it was …". Its rules may no longer hold. */
   previousYear?: number;
   items: ContextItem[];
+  /**
+   * What the edition before did, for what this one has not said yet. Kept out of `items`, so that
+   * nothing can take it for this year's. For the page only: the prompt does not mention it.
+   */
+  reference?: { year: number; items: ContextItem[] };
   /** Addresses worth reading, best first. */
   officialUrls: string[];
   /** Sites whose word counts as official. */
@@ -149,6 +157,26 @@ export function noteText(note: Note, race: RaceRecord): string {
 export const notesText = (notes: Note[], race: RaceRecord): string => notes.map((n) => noteText(n, race)).join('。');
 
 /* ---------- The context ---------- */
+
+/** What tends to stay alike from year to year and helps to plan before the guide is out. */
+const REFERENCE_TOPICS: TopicId[] = [
+  'kit', 'wetsuit', 'cutoff', 'checkIn', 'startFinish', 'transition', 'bags', 'access', 'stay', 'aid', 'equipment', 'rental',
+];
+
+function referenceItems(race: RaceRecord, edition: Edition | undefined, previous: Edition, today: Day): ContextItem[] {
+  return REFERENCE_TOPICS.flatMap((id) => {
+    const fact = previous.facts?.[id];
+    if (!fact || edition?.facts?.[id] || (fact.status !== 'confirmed' && fact.status !== 'reported')) return [];
+    const { key, label, text, lines, source, checkedOn } = topicItem(id, fact, race, today);
+    return [{ key, label, text, lines, source, checkedOn, trust: 'verify' as const, reason: `${previous.year}年大会の内容` }];
+  });
+}
+
+function topicItem(id: TopicId, fact: Fact<Note[]> | undefined, race: RaceRecord, today: Day): ContextItem {
+  const found = item(id, TOPICS[id].label, fact, (v) => notesText(v, race), today);
+  const notes = fact && 'value' in fact ? fact.value : [];
+  return notes.length > 1 ? { ...found, lines: notes.map((note) => noteText(note, race)) } : found;
+}
 
 const NOTHING: Record<string, string> = { dates: '公式に未発表', registration: 'エントリー不要', fee: '無料' };
 
@@ -225,16 +253,17 @@ export function raceContext(race: RaceRecord, today: Day): RaceContext {
         item('registration', 'エントリー', registration, (v) => registrationText(v, race), today, overtaken, entry && lastEntryDay(entry)),
         ...(edition?.fee ? [item('fee', '参加費', edition.fee, (v) => feeText(v, race), today)] : []),
         ...topicsFor(race).flatMap((id) => {
-          const { label, scope, critical } = TOPICS[id];
+          const { scope, critical } = TOPICS[id];
           const fact = scope === 'race' ? race.facts?.[id] : edition?.facts?.[id];
           // "Unknown" is only worth saying where it can keep someone from starting.
           if (!fact && !critical) return [];
-          const found = item(id, label, fact, (v) => notesText(v, race), today);
+          const found = topicItem(id, fact, race, today);
           return [!fact && isLikely(id, race, entry) ? { ...found, likely: true } : found];
         }),
       ];
 
   const pages = edition?.pages;
+  const reference = !race.ended && previous ? referenceItems(race, edition, previous, today) : [];
   return {
     id: race.id,
     name: race.name,
@@ -259,6 +288,7 @@ export function raceContext(race: RaceRecord, today: Day): RaceContext {
     },
     previousYear: previous?.year,
     items,
+    ...(previous && reference.length > 0 && { reference: { year: previous.year, items: reference } }),
     officialUrls: [
       ...new Set([pages?.race, pages?.entry, pages?.guide, race.website].filter((u): u is string => Boolean(u))),
     ],

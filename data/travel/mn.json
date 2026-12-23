@@ -1,0 +1,95 @@
+{
+  "id": "mn",
+  "country": "Mongolia",
+  "nameJa": "モンゴル",
+  "timeZone": "Asia/Ulaanbaatar",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "MNT",
+        "nameJa": "トゥグルグ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/mongolia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "モンゴル語（国家公用語）、カザフ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/mongolia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "E"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "102（警察） / 103（救急） / 101（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_019.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_019.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "義務ではない。レストランは5〜10%程度"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "生水や氷は避ける",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_019.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日以内はビザ不要",
+      "text": "観光などの短期滞在は、30日以内ならビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 30
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_019.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-06"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "自分で使う医薬品は原則持ち込めるが、種類によって禁止・制限がある。英文の処方箋か診断書が勧められている。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_019.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-06"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_019.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

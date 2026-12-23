@@ -1,0 +1,118 @@
+{
+  "id": "np",
+  "country": "Nepal",
+  "nameJa": "ネパール",
+  "timeZone": "Asia/Kathmandu",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "NPR",
+        "nameJa": "ネパール・ルピー"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/nepal/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ネパール語（公用語）。そのほか、124の言語グループがある。",
+      "source": "https://www.mofa.go.jp/mofaj/area/nepal/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "D",
+          "M"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "100（警察） / 101（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_010.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込みが多い。ガイドとポーターには別に渡すのが慣例"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのまま飲まない。大腸菌が検出されている",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_010.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "観光ビザが必要（空港でも取れる）",
+      "text": "観光ビザが要る。空港で取れるのは15日、30日、90日。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_010.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-07-18",
+      "action": "観光ビザを準備",
+      "fee": "15日30米ドル、30日50米ドル、90日125米ドル"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_010.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-07-18",
+      "action": "パスポートの残存期間を確かめる"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T077.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-07-09",
+    "areas": [
+      {
+        "level": 1,
+        "area": "全土（フムラ、ムグ、ムスタン、マナン、ラスワの各郡と、ソルクンブ郡クンブ地区を除く）"
+      }
+    ],
+    "races": {
+      "himalayan-xtri": {
+        "level": 1,
+        "area": "山岳地帯を除く全土",
+        "basis": "rest",
+        "note": "レベルの対象から除かれているムスタン郡やマナン郡に、コースが入る場合がある。"
+      },
+      "everest-marathon": {
+        "level": 0,
+        "area": "ソルクンブ郡クンブ地区",
+        "basis": "named",
+        "note": "危険レベルは出ていないが、高山病などへの注意は別に必要。行き帰りに通るカトマンズはレベル1。"
+      }
+    }
+  }
+}

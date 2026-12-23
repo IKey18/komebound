@@ -1,0 +1,98 @@
+{
+  "id": "jo",
+  "country": "Jordan",
+  "nameJa": "ヨルダン",
+  "timeZone": "Asia/Amman",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "JOD",
+        "nameJa": "ヨルダン・ディナール"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/jordan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "アラビア語（英語も通用）",
+      "source": "https://www.mofa.go.jp/mofaj/area/jordan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "911（警察・救急・消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_054.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "ボトル入りの水の飲用が勧められている",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_054.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "到着時に無料のビザ（90日）",
+      "text": "ビザ免除は無いが、空港や陸路の国境で、90日の滞在許可を無料で取れる。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_054.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-04-22"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上、余白2ページ以上",
+      "text": "入国のとき、6か月以上の残存期間と、未使用の査証欄が2ページ以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_054.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-04-22",
+      "action": "パスポートの残存期間と余白を確かめる"
+    },
+    {
+      "id": "documents",
+      "topic": "documents",
+      "short": "2週間以上の滞在は警察に届け出",
+      "text": "2週間以上滞在する外国人は、到着日を含めて13日以内に、滞在場所を最寄りの警察署に届け出る。",
+      "for": {
+        "passports": "any",
+        "condition": "2週間以上の滞在"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_054.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-04-22"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T073.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-06-25",
+    "areas": [
+      {
+        "level": 2,
+        "area": "全土",
+        "whole": true
+      }
+    ]
+  }
+}

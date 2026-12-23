@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateBriefing, lookUpRace } from '@/lib/claude';
+import { generateBriefing, lookUpRace, lookUpTravel } from '@/lib/claude';
 import { describeGenerationError, LIMIT_MESSAGES, wasRefusedUnpaid } from '@/lib/api-errors';
-import { cacheLookupByConditions, cacheSave, conditionsKey, raceDataVersion, withTravelDate } from '@/lib/cache';
+import { cacheLookupByConditions, cacheSave, conditionsKey, planDataVersion, withTravelDate } from '@/lib/cache';
+import { dangerText, dangerTitle } from '@/lib/danger';
+import { namedDanger } from '@/lib/danger-name';
 import { parseBriefingInput } from '@/lib/briefing-input';
 import { GenerationResult, isGenerating, recordReuse, reserveGeneration } from '@/lib/generation-budget';
 import { emptyUsage } from '@/lib/generation-cost';
@@ -9,6 +11,7 @@ import { generationLimits } from '@/lib/generation-limits';
 import { clientIdentifier, limitGeneration } from '@/lib/rate-limit';
 import { GenerateEvent, NDJSON_CONTENT_TYPE } from '@/lib/generate-events';
 import type { RaceContext } from '@/lib/race-data/context';
+import type { TravelRecord } from '@/lib/travel-data/context';
 import { BriefingInput } from '@/lib/types';
 
 // A generation with web search takes 50–100 s; GENERATION_TIMEOUT_SECONDS ends a slow one first.
@@ -22,10 +25,11 @@ interface Connection {
   isOpen(): boolean;
 }
 
-/** The conditions as asked, and the directory's record the plan is written from. */
+/** The conditions as asked, and the records of race and country the plan is written from. */
 interface PlanRequest {
   input: BriefingInput;
   race: RaceContext | undefined;
+  travel: TravelRecord | undefined;
   raceData: string | undefined;
 }
 
@@ -47,9 +51,14 @@ export async function POST(req: NextRequest) {
   const parsed = parseBriefingInput(body);
   if (!parsed.ok) return refuse(400, parsed.error);
   const { input } = parsed;
-  // Looked up once: the plan is written from this record and stored under its version.
-  const race = await lookUpRace(input.raceName, new Date());
-  const request: PlanRequest = { input, race, raceData: raceDataVersion(race) };
+  // Before the cache: a plan made while the level was lower is not handed out either.
+  const danger = namedDanger(input.raceName);
+  if (danger) return refuse(403, `${dangerTitle(danger)}。${dangerText(danger)}`);
+
+  // Looked up once: the plan is written from these records and stored under their version.
+  const now = new Date();
+  const [race, travel] = await Promise.all([lookUpRace(input.raceName, now), lookUpTravel(input, now)]);
+  const request: PlanRequest = { input, race, travel, raceData: planDataVersion(race, travel) };
   const conditions = conditionsKey(input, request.raceData);
 
   try {
@@ -89,7 +98,7 @@ function refuse(status: number, error: string, retryAfterSeconds?: number) {
 }
 
 async function makePlan(
-  { input, race, raceData }: PlanRequest,
+  { input, race, travel, raceData }: PlanRequest,
   timeoutSeconds: number,
   finish: (result: GenerationResult) => Promise<void>,
   to: Connection,
@@ -101,6 +110,7 @@ async function makePlan(
   try {
     const briefing = await generateBriefing(input, {
       race: race ?? null,
+      travel: travel ?? null,
       onProgress: to.send,
       onUsage: (total) => (usage = total),
       timeoutMs: timeoutSeconds * 1000,

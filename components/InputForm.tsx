@@ -12,6 +12,9 @@ import LoadingScreen from '@/components/LoadingScreen';
 import Icon, { SPORT_ICONS } from '@/components/ui/Icon';
 import { button, field, label as labelClass, link } from '@/components/ui/styles';
 import { requestBriefing } from '@/lib/generate-client';
+import { MOFA_URL } from '@/lib/countries';
+import { namedDanger } from '@/lib/danger-name';
+import DangerNotice from '@/components/DangerNotice';
 import { findRaceByName } from '@/lib/travel';
 import { applyProgress, EMPTY_PROGRESS, LiveProgress } from '@/lib/generate-events';
 
@@ -71,6 +74,9 @@ export default function InputForm() {
   const suggesting = showSuggest && suggestions.length > 0;
   const matched = findRaceByName(form.raceName);
   const endedRace = matched?.ended ? matched : undefined;
+  const danger = namedDanger(form.raceName);
+  // Not while suggestions are open: half a name matches nothing yet.
+  const unlisted = !matched && !danger && !suggesting && form.raceName.trim().length >= 4;
   // The reader's own calendar day. Set after mount: the page is prerendered, on an earlier day.
   const [today, setToday] = useState<string>();
   useEffect(() => setToday(new Intl.DateTimeFormat('sv-SE').format(new Date())), []);
@@ -260,6 +266,22 @@ export default function InputForm() {
           </p>
         )}
 
+        {danger && (
+          <div role="status">
+            <DangerNotice danger={danger} className="mt-3" />
+          </div>
+        )}
+
+        {unlisted && (
+          <p role="status" className="mt-3 text-sm leading-relaxed text-muted">
+            大会一覧に無い大会です。開催地の危険情報は確かめていないので、作成の前に
+            <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              外務省のページ
+            </a>
+            で確認してください。
+          </p>
+        )}
+
         {!form.raceName && (
           <div className="mt-3 flex flex-wrap gap-1.5">
             <span className="text-xs text-muted self-center mr-1">
@@ -371,9 +393,9 @@ export default function InputForm() {
             onChange={(e) => setForm({ ...form, travelDate: e.target.value })}
           />
         </div>
-        <button type="submit" disabled={loading} className={`${button('primary', 'lg')} w-full sm:col-span-2 lg:col-span-1 lg:!min-h-[48px] lg:px-3`}>
-          {loading ? '作成中…' : '遠征プランを作成'}
-          {!loading && <Icon name="arrowRight" size={20} />}
+        <button type="submit" disabled={loading || danger !== undefined} className={`${button('primary', 'lg')} w-full sm:col-span-2 lg:col-span-1 lg:!min-h-[48px] lg:px-3`}>
+          {loading ? '作成中…' : danger ? 'プランは作れません' : '遠征プランを作成'}
+          {!loading && !danger && <Icon name="arrowRight" size={20} />}
         </button>
       </div>
 

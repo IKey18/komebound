@@ -71,5 +71,8 @@ export const COUNTRY_BOXES: Record<string, [number, number, number, number]> = {
   Cambodia: [102.3, 9.9, 107.7, 14.7],
   'French Polynesia': [-154.8, -28, -134.4, -7.8],
   Réunion: [55.2, -21.4, 55.9, -20.8],
+  UAE: [51.4, 22.6, 56.5, 26.2],
+  Oman: [51.9, 16.6, 59.9, 26.5],
+  Jordan: [34.9, 29.1, 39.4, 33.4],
   Japan: [122.5, 24, 146, 46],
 };

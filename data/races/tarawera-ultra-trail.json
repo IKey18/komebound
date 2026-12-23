@@ -107,7 +107,19 @@
         },
         "kit": {
           "status": "confirmed",
-          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "value": [
+            {
+              "text": "ヘッドライトと予備電池、携帯電話、水の容器、サバイバルバッグ（ブランケットは不可）、反射ベスト、伸縮包帯",
+              "for": { "events": ["163k"] }
+            },
+            { "text": "保温の長袖、防水ジャケット、帽子かバフ、保温のタイツ、手袋", "for": { "events": ["163k"] } },
+            { "text": "携帯電話、水の容器、サバイバルバッグ（ブランケットは不可）", "for": { "events": ["102k", "52k"] } },
+            {
+              "text": "保温の長袖、防水ジャケット、帽子かバフ、保温のタイツ、手袋（要るかどうかは、天候により2月10日 12時に発表）",
+              "for": { "events": ["102k", "52k", "23k"] }
+            },
+            { "text": "ヘッドライトと予備電池（条件つき。公式の表で確かめる）", "for": { "events": ["102k", "52k"] } }
+          ],
           "source": "https://tarawera.utmb.world/runners/mandatory-gear",
           "checkedOn": "2026-12-23"
         },
@@ -115,6 +127,70 @@
           "status": "confirmed",
           "value": [{ "text": "TMiler：36時間、T102：30時間、T50：14時間、T21：7時間、T14：4時間" }],
           "source": "https://tarawera.utmb.world/races/t-miler",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [
+            { "text": "ロトルアの Village Green。2月11日 14〜20時、12日 9〜20時" },
+            { "text": "2月13日 7〜9時も受付", "for": { "events": ["23k"] } },
+            { "text": "2月13日 9〜21時も受付", "for": { "events": ["14k"] } },
+            { "text": "ゼッケンを受け取る前に、必携装備の検査がある", "for": { "events": ["163k", "102k"] } },
+            { "text": "2月12日 11時か16時の説明会に出席する", "for": { "events": ["163k"] } }
+          ],
+          "source": "https://tarawera.utmb.world/runners/event-schedule",
+          "checkedOn": "2026-12-23",
+          "note": "日程は暫定版"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "2月13日 4:00、Te Puia", "for": { "events": ["163k"] } },
+            { "text": "2月13日 7:00〜7:20、カウェラウの Firmin Field", "for": { "events": ["102k"] } },
+            { "text": "2月13日 7:00〜7:36、Te Puia", "for": { "events": ["52k"] } },
+            { "text": "2月13日 10:00〜10:30、Lake Tikitapu", "for": { "events": ["23k"] } },
+            { "text": "2月14日 7:30〜7:50、Te Puia", "for": { "events": ["14k"] } },
+            { "text": "フィニッシュはどの種目も Village Green" }
+          ],
+          "source": "https://tarawera.utmb.world/runners/event-schedule",
+          "checkedOn": "2026-12-23",
+          "note": "日程は暫定版"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "ドロップバッグは2月12日 20時までに預ける。エイドごとに1つ、柔らかい袋で、ガラスは不可",
+              "for": { "events": ["163k", "102k", "52k"] }
+            },
+            { "text": "引き取りは2月14日 17時まで", "for": { "events": ["163k", "102k", "52k"] } }
+          ],
+          "source": "https://tarawera.utmb.world/runners/pre-race-info",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "オークランドからロトルアまで、国内線で約40分、車で約3時間" },
+            { "text": "スタート地点へは Village Green からのバスがある。乗車券は申込のアカウントで取る" },
+            { "text": "バスは 3:00〜3:30", "for": { "events": ["163k"] } },
+            { "text": "バスは 5:00〜5:30", "for": { "events": ["102k"] } },
+            { "text": "バスは 5:45〜6:30", "for": { "events": ["52k"] } },
+            { "text": "バスは 8:30〜9:15", "for": { "events": ["23k"] } }
+          ],
+          "source": "https://tarawera.utmb.world/destination/transport-parking",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "フィニッシュと受付のある Village Green の近くが便利" }],
+          "source": "https://tarawera.utmb.world/destination/accommodation",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [{ "text": "水、Näak の補給品、炭酸飲料、サンドイッチ、果物、菓子など。使い捨てのカップは無い" }],
+          "source": "https://tarawera.utmb.world/runners/pre-race-info",
           "checkedOn": "2026-12-23"
         }
       }

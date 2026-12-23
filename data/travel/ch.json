@@ -1,0 +1,70 @@
+{
+  "id": "ch",
+  "country": "Switzerland",
+  "nameJa": "スイス",
+  "timeZone": "Europe/Zurich",
+  "areas": [
+    "schengen"
+  ],
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "CHF",
+        "nameJa": "スイス・フラン"
+      }
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ドイツ語、フランス語、イタリア語、ロマンシュ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/switzerland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "J"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "117（警察） / 144（救急） / 118（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_159.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込み。端数の切り上げ程度"
+    }
+  },
+  "rules": [
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "肉・魚製品、乳製品、野菜は、持ち込みが規制または禁止されている。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_159.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-11-05"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_159.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

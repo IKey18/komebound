@@ -1,0 +1,59 @@
+{
+  "id": "gr",
+  "country": "Greece",
+  "nameJa": "ギリシャ",
+  "timeZone": "Europe/Athens",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/greece/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "現代ギリシャ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/greece/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112 / 100（警察）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_158.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは端数の切り上げ〜5–10%程度。必須ではない"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_158.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

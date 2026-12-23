@@ -1,0 +1,111 @@
+{
+  "id": "tw",
+  "country": "Taiwan",
+  "nameJa": "台湾",
+  "timeZone": "Asia/Taipei",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "TWD",
+        "nameJa": "台湾ドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/taiwan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "中国語、台湾語、客家語等",
+      "source": "https://www.mofa.go.jp/mofaj/area/taiwan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B"
+        ],
+        "voltage": "110V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "110（警察） / 119（救急）"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_008.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要（サービス料10%込みが多い）"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのまま飲むのには適さない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_008.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光などは90日以内ならビザが要らない。滞在の終わりまで有効なパスポートと、帰りか次の目的地への航空券が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_008.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-11-28"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "TWAC（オンライン入国カード）が必要",
+      "text": "入国カードは2025年10月からオンラインだけになった。無料。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://roc-taiwan.org/in_en/post/8153.html",
+      "checkedOn": "2026-12-23",
+      "action": "TWAC を登録",
+      "apply": "https://twac.immigration.gov.tw/",
+      "window": "到着の7日前から",
+      "fee": "無料",
+      "note": "以前の案内には「3日前から」とあるが、7日前からに延びた。"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "肉製品は持ち込めない。違反は高額の罰金",
+      "text": "牛、豚、鳥などの肉製品は厳しく制限されている。違反すると高額の罰金があり、払えないと入境できない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_008.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-11-28",
+      "athletes": "ビーフジャーキーや肉エキス入りの食品は入れない。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_008.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

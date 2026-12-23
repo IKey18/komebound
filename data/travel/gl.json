@@ -1,0 +1,59 @@
+{
+  "id": "gl",
+  "country": "Greenland",
+  "nameJa": "グリーンランド",
+  "partOf": "dk",
+  "timeZone": "America/Nuuk",
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "DKK",
+        "nameJa": "デンマーク・クローネ"
+      }
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "E",
+          "F",
+          "K"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "112"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要とされる。シェンゲン圏の条件とは別",
+      "text": "グリーンランドの観光局の一覧では、日本国籍はビザが要らない。シェンゲン圏には入っていない。コペンハーゲンなどを経由するなら、シェンゲン圏の入国条件も満たす必要がある。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "reported",
+      "source": "https://visitgreenland.com/plan-your-trip/visa/",
+      "checkedOn": "2026-12-23",
+      "action": "経由するデンマークなどの入国条件を確かめる"
+    }
+  ]
+}

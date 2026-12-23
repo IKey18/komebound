@@ -1,0 +1,140 @@
+{
+  "id": "cn",
+  "country": "China",
+  "nameJa": "中国",
+  "timeZone": "Asia/Shanghai",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "CNY",
+        "nameJa": "人民元"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/china/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "中国語",
+      "source": "https://www.mofa.go.jp/mofaj/area/china/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "C",
+          "I"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "110（警察） / 120（救急）"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_009.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "硬度が高い。飲用・料理には必ず沸かす",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_009.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日以内はビザ不要（2028年12月31日まで）",
+      "text": "普通旅券なら、観光、商用、親族訪問、交流、乗り継ぎで30日以内はビザが要らない。スポーツ大会への参加も対象になると、国家移民管理局が答えている。",
+      "for": {
+        "passports": [
+          "日本",
+          "ドイツ",
+          "フランス",
+          "イギリス",
+          "オーストラリア",
+          "カナダ",
+          "韓国"
+        ],
+        "maxDays": 30,
+        "condition": "普通旅券"
+      },
+      "status": "confirmed",
+      "source": "https://en.nia.gov.cn/n147418/n147463/c243290/content.html",
+      "checkedOn": "2026-12-23",
+      "until": "2028-12-31"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "動植物とその製品は原則禁止。肉、魚とその加工品、乳製品、卵、マヨネーズ、果物、野菜など。日本産かどうかは問わない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_009.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-04-23",
+      "athletes": "乳成分の入った補給食やプロテインは、対象になるかを税関に確かめる。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2024T086.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2024-09-25",
+    "areas": [
+      {
+        "level": 1,
+        "area": "新疆ウイグル自治区、チベット自治区"
+      }
+    ],
+    "races": {
+      "challenge-shanghai": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "challenge-xiamen": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "great-wall-marathon": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "hyrox-shanghai": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "ironman-70-3-hengqin": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "ultra-trail-mogan": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      }
+    }
+  }
+}

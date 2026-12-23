@@ -23,6 +23,8 @@ export const CO2_LINKS: CriticalLink[] = [
   },
 ];
 
+export const CO2_AS_OF = '2026年12月18日';
+
 const ALTERNATIVE = '現地で買うか、携帯ポンプを使ってください';
 
 export function co2Advice(country: string | undefined): string {

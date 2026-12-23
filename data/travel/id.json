@@ -1,0 +1,164 @@
+{
+  "id": "id",
+  "country": "Indonesia",
+  "nameJa": "インドネシア",
+  "timeZone": "Asia/Jakarta",
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "IDR",
+        "nameJa": "ルピア"
+      }
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "インドネシア語",
+      "source": "https://www.mofa.go.jp/mofaj/area/indonesia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "110（警察） / 119（救急） / 112（共通）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込みが多い。無ければ5〜10%"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "一般に飲用には適さない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23"
+    },
+    "transport": {
+      "status": "confirmed",
+      "value": "比較的安全とされるタクシー会社（ブルーバードなど）を使う。配車アプリでは、乗る前に車のナンバー・運転手・行き先を確かめる",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23"
+    },
+    "atm": {
+      "status": "confirmed",
+      "value": "空港や商業施設のATMで、カード情報を盗む装置の被害がある。暗証番号を隠し、不審な装置があれば使わない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "到着ビザ（VOA、30日）で入国できる",
+      "text": "日本国籍のビザ免除は止まっている。観光は、空港か、事前のオンライン申請で取れる到着ビザで30日まで滞在できる。1回だけ延長できる。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 30
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-30",
+      "action": "到着ビザ（VOA）を準備",
+      "apply": "https://evisa.imigrasi.go.id/",
+      "note": "手数料は公式で確かめる。"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-30",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "All Indonesia（入国申告）が必要",
+      "text": "税関・検疫・入国の申告を、オンラインでまとめて提出する。2025年9月から。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_002.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-30",
+      "action": "All Indonesia を提出",
+      "apply": "https://allindonesia.imigrasi.go.id/"
+    },
+    {
+      "topic": "food",
+      "for": {
+        "passports": "any"
+      },
+      "status": "reported",
+      "checkedOn": "2026-12-23",
+      "id": "food",
+      "short": "加工食品は1人5kgまで",
+      "text": "自分用の加工食品は、1人5kgまでと報じられている。食品当局（BPOM）の公式の文書では確認できていない。肉や果物などは検疫の対象で、All Indonesia で申告する。",
+      "source": "https://news.ddtc.co.id/berita/nasional/1801166/bawa-oleh-oleh-makanan-dari-luar-negeri-maksimal-5-kg-per-penumpang",
+      "athletes": "補給食は元の包装のまま持ち、食品として申告する。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2025T028.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2025-03-24",
+    "areas": [
+      {
+        "level": 2,
+        "area": "中部パプア州、山岳パプア州"
+      },
+      {
+        "level": 1,
+        "area": "上記を除く全土"
+      }
+    ],
+    "races": {
+      "bali-marathon": {
+        "level": 1,
+        "area": "パプアの一部を除く全土",
+        "basis": "rest"
+      },
+      "borobudur-marathon": {
+        "level": 1,
+        "area": "パプアの一部を除く全土",
+        "basis": "rest"
+      },
+      "lake-toba-trail": {
+        "level": 1,
+        "area": "パプアの一部を除く全土",
+        "basis": "rest"
+      }
+    }
+  }
+}

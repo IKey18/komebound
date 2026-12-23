@@ -5,6 +5,9 @@ import { extractBriefingJson, normalizeBriefing } from './briefing-parse';
 import { addTurn, addUnfinishedTurn, emptyUsage, GenerationUsage } from './generation-cost';
 import { GenerationProgress, SectionTracker } from './generate-events';
 import { findRaceContext, RaceContext } from './race-data/context';
+import { todayInJapan } from './day';
+import { findRaceByName } from './travel';
+import { findTravelRecord, TravelRecord } from './travel-data/context';
 
 export const MODEL = 'claude-haiku-5-5';
 
@@ -58,6 +61,8 @@ interface GenerateOptions {
    * "write the plan without it". The API route passes the one its cache key was made from.
    */
   race?: RaceContext | null;
+  /** The travel facts for this passport and departure; the same rules as for `race`. */
+  travel?: TravelRecord | null;
 }
 
 /** The directory helps; a plan can still be written without it. */
@@ -70,16 +75,36 @@ export async function lookUpRace(raceName: string, now: Date): Promise<RaceConte
   }
 }
 
+/**
+ * Entry rules and the like for the country of the race. They hold for another event in the same
+ * town too, so the name only has to lead to the town.
+ */
+export async function lookUpTravel(input: BriefingInput, now: Date): Promise<TravelRecord | undefined> {
+  const race = findRaceByName(input.raceName);
+  if (!race || race.ended) return undefined;
+  try {
+    return await findTravelRecord(
+      { country: race.country, raceId: race.slug },
+      { passport: input.passportCountry, departureCountry: input.departureCountry },
+      todayInJapan(now),
+    );
+  } catch (error) {
+    console.error('travel record lookup failed:', error);
+    return undefined;
+  }
+}
+
 export async function generateBriefing(
   input: BriefingInput,
-  { client = getClient(), now = new Date(), onProgress, onUsage, timeoutMs, race }: GenerateOptions = {},
+  { client = getClient(), now = new Date(), onProgress, onUsage, timeoutMs, race, travel }: GenerateOptions = {},
 ): Promise<Briefing> {
   const record = race === undefined ? await lookUpRace(input.raceName, now) : (race ?? undefined);
+  const facts = travel === undefined ? await lookUpTravel(input, now) : (travel ?? undefined);
   let usage = emptyUsage();
   const abort = new AbortController();
   const timer = timeoutMs === undefined ? undefined : setTimeout(() => abort.abort(), timeoutMs);
   try {
-    return await runGeneration(input, record, client, now, abort.signal, onProgress, (update) => {
+    return await runGeneration(input, record, facts, client, now, abort.signal, onProgress, (update) => {
       usage = update(usage);
     });
   } catch (error) {
@@ -94,6 +119,7 @@ export async function generateBriefing(
 async function runGeneration(
   input: BriefingInput,
   race: RaceContext | undefined,
+  travel: TravelRecord | undefined,
   client: MessagesClient,
   now: Date,
   signal: AbortSignal,
@@ -101,7 +127,7 @@ async function runGeneration(
   updateUsage: (update: (usage: GenerationUsage) => GenerationUsage) => void,
 ): Promise<Briefing> {
   const messages: Anthropic.MessageParam[] = [
-    { role: 'user', content: buildBriefingPrompt(input, now, race) },
+    { role: 'user', content: buildBriefingPrompt(input, now, race, travel) },
   ];
   const report = (progress: GenerationProgress) => {
     // Progress is cosmetic: a failing listener must never break generation.
@@ -184,6 +210,7 @@ async function runGeneration(
       sections,
       input,
       ...(race && { raceRecord: race }),
+      ...(travel && { travelRecord: travel }),
     };
   }
 

@@ -1,0 +1,59 @@
+{
+  "id": "se",
+  "country": "Sweden",
+  "nameJa": "スウェーデン",
+  "timeZone": "Europe/Stockholm",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "SEK",
+        "nameJa": "スウェーデン・クローナ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/sweden/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "スウェーデン語",
+      "source": "https://www.mofa.go.jp/mofaj/area/sweden/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_160.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要。良いサービスに端数程度。キャッシュレス化が進み現金不可の店も多い"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_160.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

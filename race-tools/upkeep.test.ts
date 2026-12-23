@@ -3,6 +3,7 @@ import type { RaceRecord } from '../lib/race-data/schema';
 import { readRaceFiles } from './files';
 import { planImport } from './import';
 import { handChecks } from './manual';
+import { withoutTravelFacts } from './no-travel';
 import { byPage, review } from './review';
 import { addDays, interval } from './schedule';
 import { seenPatch } from './seen';
@@ -38,14 +39,14 @@ describe('what to read first', () => {
     expect(page?.items.map((i) => i.race).sort()).toEqual(['one', 'two']);
   });
 
-  it('asks once for a country without travel facts, however many races it has', () => {
+  it('asks once for a country without travel facts, however many races it has', () => withoutTravelFacts('Belgium', () => {
     const inBelgium = (id: string) => {
       const race = reported(id, '2027-06-13');
       return { ...race, place: { ...race.place, country: 'Belgium', timeZone: 'Europe/Brussels' } };
     };
     const items = review([inBelgium('one'), inBelgium('two')], TODAY).filter((i) => i.reason === 'noCountry');
     expect(items).toHaveLength(1);
-  });
+  }));
 });
 
 describe('nothing has changed', () => {

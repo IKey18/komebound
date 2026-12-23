@@ -51,11 +51,58 @@
           "source": "https://www.generali-berlin-marathon.com/en/registration",
           "checkedOn": "2026-12-23"
         },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "6時間15分（スタートラインを越えてから）。33km地点は15:50に閉まる" }],
+          "source": "https://www.generali-berlin-marathon.com/das-rennen/renntag-fuer-teilnehmende",
+          "checkedOn": "2026-12-23"
+        },
         "checkIn": {
           "status": "confirmed",
           "value": [{ "text": "受け取りは、会場のマラソンエキスポだけ" }],
           "source": "https://www.generali-berlin-marathon.com/en/registration",
           "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "スタートは Straße des 17. Juni（ブランデンブルク門と Kleiner Stern の間）" },
+            { "text": "8:45〜10:27に6回に分けてスタート。自分のブロックはゼッケンに書かれている" },
+            { "text": "会場への入場は、A〜Dが7:00、E・Fが7:30、G・H・Jが8:00、Kが8:30から。ゼッケンとリストバンドが要る" }
+          ],
+          "source": "https://www.generali-berlin-marathon.com/das-rennen/renntag-fuer-teilnehmende",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [{ "text": "荷物預けは、申込のときに選んだ人だけ。選んでいない人は、フィニッシュでポンチョを受け取る" }],
+          "source": "https://www.generali-berlin-marathon.com/das-rennen/renntag-fuer-teilnehmende",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "最寄りは、地下鉄の Unter den Linden・Bundestag・Brandenburger Tor、SバーンのBrandenburger Tor、ベルリン中央駅"
+            },
+            { "text": "ゼッケンは9月23〜26日、ABC区間の乗車券になる" }
+          ],
+          "source": "https://www.generali-berlin-marathon.com/das-rennen/renntag-fuer-teilnehmende",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            { "text": "水は約2〜5kmおき。給水所は15か所" },
+            { "text": "9・15・20・25・30・36km：水、果物、お茶、Maurten Drink Mix 160" },
+            { "text": "27.5km：Maurten Gel 100" },
+            {
+              "text": "自分の補給品は、5・9・15・20・25・30・36・40kmに運んでもらえる。当日の7:00〜7:45に、名前・番号・地点を書いて預ける（ガラスは不可）"
+            }
+          ],
+          "source": "https://www.generali-berlin-marathon.com/das-rennen/strecken",
+          "checkedOn": "2026-12-23",
+          "note": "コース図は2026年版"
         }
       }
     }

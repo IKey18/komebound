@@ -1,0 +1,69 @@
+{
+  "id": "cz",
+  "country": "Czech Republic",
+  "nameJa": "チェコ",
+  "timeZone": "Europe/Prague",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "CZK",
+        "nameJa": "チェコ・コルナ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/czech/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "チェコ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/czech/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "E"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112 / 158（警察） / 155（救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_163.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_163.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "10%程度を上乗せするのが一般的"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのまま飲める",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_163.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_163.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

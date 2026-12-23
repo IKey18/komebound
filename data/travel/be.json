@@ -1,0 +1,64 @@
+{
+  "id": "be",
+  "country": "Belgium",
+  "nameJa": "ベルギー",
+  "timeZone": "Europe/Brussels",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/belgium/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "オランダ語（フラマン語）、フランス語、ドイツ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/belgium/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "101（警察） / 112（共通）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_172.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲めるが石灰分が多く、ミネラルウォーターが勧められている",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_172.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "emergency-passport",
+      "topic": "passport",
+      "short": "緊急旅券では入国できない",
+      "text": "大使館などが出す緊急旅券での入国は認められていない。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_172.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-03-19"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_172.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

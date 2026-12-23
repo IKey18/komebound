@@ -1,0 +1,106 @@
+{
+  "id": "zw",
+  "country": "Zimbabwe",
+  "nameJa": "ジンバブエ",
+  "timeZone": "Africa/Harare",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "ZWG",
+        "nameJa": "ジンバブエ・ゴールド（米ドルも流通）"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/zimbabwe/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語、ショナ語、ンデベレ語など",
+      "source": "https://www.mofa.go.jp/mofaj/area/zimbabwe/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "D",
+          "G"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "995（警察） / 991（救急・消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_106.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_106.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10%程度"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲用にふさわしくない場合が多い",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_106.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "ビザが必要（空港や国境で取れる）",
+      "text": "観光でもビザが要る。空港や国境で取れる。隣のザンビアにも行くなら KAZA ビザがある。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_106.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-07-13",
+      "action": "到着ビザの費用を準備",
+      "fee": "1回30米ドル、2回45米ドル、KAZA 50米ドル"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "オンラインの入国申告書が必要",
+      "text": "到着の前に、オンラインで入国申告をする。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_106.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-07-13",
+      "action": "オンラインの入国申告を提出"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2024T116.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2024-12-18",
+    "areas": [
+      {
+        "level": 1,
+        "area": "全土",
+        "whole": true
+      }
+    ]
+  }
+}

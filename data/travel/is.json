@@ -1,0 +1,93 @@
+{
+  "id": "is",
+  "country": "Iceland",
+  "nameJa": "アイスランド",
+  "timeZone": "Atlantic/Reykjavik",
+  "areas": [
+    "schengen"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "ISK",
+        "nameJa": "アイスランド・クローナ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/iceland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "アイスランド語",
+      "source": "https://www.mofa.go.jp/mofaj/area/iceland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_282.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要（サービス料込み）"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲める",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_282.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "生の肉製品・生乳・生卵は持ち込めない",
+      "text": "加熱していない肉と肉製品（乾燥肉、ハム、ベーコン、サラミなどを含む）、生乳、生卵は持ち込めない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_282.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-11-27"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "100日分を超える薬は、許可が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_282.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-11-27"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_282.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

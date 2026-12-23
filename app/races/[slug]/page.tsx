@@ -8,8 +8,10 @@ import { photoUrl, RACE_PHOTOS } from '@/lib/photos';
 import { placeLabel } from '@/lib/race-places';
 import { SPORT_LABELS } from '@/lib/types';
 import { raceTravel, typicalRaceDate } from '@/lib/travel';
+import { findTravelRecord } from '@/lib/travel-data/context';
+import { entryView, travelRecordOn } from '@/lib/travel-facts';
+import { prepKind } from '@/lib/athlete-prep';
 import { buildPrepTimeline } from '@/lib/prep-timeline';
-import TravelEssentials from '@/components/TravelEssentials';
 import PrepTimeline from '@/components/PrepTimeline';
 import SectionHeading from '@/components/SectionHeading';
 import Flag from '@/components/Flag';
@@ -19,10 +21,14 @@ import JetLagPlan from '@/components/JetLagPlan';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
 import { todayInJapan } from '@/lib/day';
 import { raceContext } from '@/lib/race-data/context';
+import { raceDanger } from '@/lib/danger';
 import { loadRaceRecord } from '@/lib/race-data/load';
-import { raceDetails, recordPages, startConditions } from '@/lib/race-facts';
+import type { RaceRecord } from '@/lib/race-data/schema';
+import { raceDetails, raceReference, recordPages, startConditions } from '@/lib/race-facts';
 import RaceConditions from '@/components/RaceConditions';
+import DangerNotice from '@/components/DangerNotice';
 import RaceDetails from '@/components/RaceDetails';
+import RaceTravelRules, { RacePracticalInfo, RaceTravelEssentials } from '@/components/RaceTravelRules';
 import Icon, { IconName, SECTION_ICONS, SPORT_ICONS } from '@/components/ui/Icon';
 import { badge, button, cardLink, link } from '@/components/ui/styles';
 
@@ -58,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${race.nameJa || race.name} 遠征ガイド — KomeBound`;
-  const description = `${race.name}（${race.city}）への海外遠征準備。時差・入国手続き・通貨・電源と、レース日から逆算した準備タイムライン。ビザ・フライト・宿泊・機材輸送まで1ページの遠征プランも作成できます。`;
+  const description = `${race.name}（${race.city}）への海外遠征準備。時差・入国手続き・通貨・電源と、レース日から逆算した準備タイムライン。${raceDanger(race) ? '' : 'ビザ・フライト・宿泊・機材輸送まで1ページの遠征プランも作成できます。'}`;
 
   return {
     title,
@@ -70,6 +76,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: { card: 'summary_large_image', title, description },
   };
+}
+
+/** First day of the next edition with a date, however sure it is: only used to see which rules hold by then. */
+function nextRaceDay({ editions }: RaceRecord, today: string): string | undefined {
+  return editions
+    .flatMap(({ dates }) => (dates && 'value' in dates && dates.value.start >= today ? [dates.value.start] : []))
+    .sort()[0];
 }
 
 function relatedRaces(race: Race): Race[] {
@@ -85,19 +98,26 @@ export default async function RaceDetailPage({ params }: Props) {
 
   // Evaluated at a date in the race month, so the time difference reflects that season's DST.
   const travel = raceTravel(race, typicalRaceDate(race));
-  const timeline = buildPrepTimeline({
-    sport: race.sport,
-    jetLag: travel.jetLag,
-    arrivalDays: travel.arrivalDays,
-    entrySummary: travel.country?.entry.action,
-  });
-  const jetLagPlan = buildJetLagPlan(travel.jetLag, travel.arrivalDays);
   const builtOn = todayInJapan(new Date());
   const record = race.ended ? undefined : await loadRaceRecord(race.slug);
   const facts = record && raceContext(record, builtOn);
   const conditions = startConditions(facts, builtOn);
+  // The page is written for a runner from Japan; a plan has the rules for the passport asked for.
+  const rules = race.ended
+    ? undefined
+    : await findTravelRecord({ country: race.country, raceId: race.slug }, { passport: '日本', departureCountry: '日本' }, builtOn);
+  const raceDay = record && nextRaceDay(record, builtOn);
+  const entry = rules && entryView(travelRecordOn(rules, builtOn, raceDay));
+  const timeline = buildPrepTimeline({
+    kind: prepKind(race.sport, race.discipline),
+    jetLag: travel.jetLag,
+    arrivalDays: travel.arrivalDays,
+    entrySummary: entry?.action,
+  });
+  const jetLagPlan = buildJetLagPlan(travel.jetLag, travel.arrivalDays);
 
   const related = relatedRaces(race);
+  const danger = race.ended ? undefined : raceDanger(race);
   const ctaHref = `/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`;
   const photo = RACE_PHOTOS[race.slug];
   const sportLabel = SPORT_LABELS[race.sport];
@@ -145,10 +165,14 @@ export default async function RaceDetailPage({ params }: Props) {
               <EndedNotice ended={race.ended} />
             ) : (
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link href={ctaHref} className={button('primary', 'lg')}>
-                  この大会の遠征プランを作る
-                  <Icon name="arrowRight" size={20} />
-                </Link>
+                {danger ? (
+                  <DangerNotice danger={danger} className="w-full" />
+                ) : (
+                  <Link href={ctaHref} className={button('primary', 'lg')}>
+                    この大会の遠征プランを作る
+                    <Icon name="arrowRight" size={20} />
+                  </Link>
+                )}
                 <a
                   href={race.website}
                   target="_blank"
@@ -191,7 +215,7 @@ export default async function RaceDetailPage({ params }: Props) {
                   title={facts.edition ? `大会の情報（${facts.edition.year}年）` : '大会の情報'}
                   description="調べた日と出典を一緒に表示しています。申し込む前に、公式サイトで最新の内容を確かめてください。"
                 />
-                <RaceDetails items={raceDetails(facts)} pages={recordPages(facts)} builtOn={builtOn} />
+                <RaceDetails groups={raceDetails(facts)} reference={raceReference(facts)} pages={recordPages(facts)} builtOn={builtOn} />
               </section>
             )}
 
@@ -218,9 +242,32 @@ export default async function RaceDetailPage({ params }: Props) {
                 title="渡航の基本"
                 description={`日本から${race.month}月に行く場合の目安。時差はその時期の夏時間を反映しています。`}
               />
-              <TravelEssentials travel={travel} whenLabel={`${race.month}月の開催時期`} />
+              <RaceTravelEssentials travel={travel} record={rules} builtOn={builtOn} raceDay={raceDay} />
             </section>
 
+            {rules?.practical && (
+              <section aria-labelledby="practical-heading">
+                <SectionHeading id="practical-heading" title="現地での移動・支払い・通信" />
+                <RacePracticalInfo record={rules} builtOn={builtOn} />
+              </section>
+            )}
+
+            {rules && !rules.ownCountry && (
+              <section aria-labelledby="rules-heading">
+                <SectionHeading
+                  id="rules-heading"
+                  title="入国と持ち込み"
+                  description="日本の普通旅券で、日本から行く場合。確認した日と出典を一緒に表示しています。"
+                />
+                <div className="max-w-4xl">
+                  <RaceTravelRules record={rules} builtOn={builtOn} raceDay={raceDay} />
+                </div>
+              </section>
+            )}
+
+            {/* No steps towards a trip the ministry advises against. */}
+            {!danger && (
+              <>
             <section aria-labelledby="timeline-heading">
               <SectionHeading
                 id="timeline-heading"
@@ -261,6 +308,8 @@ export default async function RaceDetailPage({ params }: Props) {
               </Link>
               <p className="mt-4 text-sm text-muted-on-dark">出発地とパスポートは次の画面で選べます。</p>
             </section>
+              </>
+            )}
           </>
         )}
 

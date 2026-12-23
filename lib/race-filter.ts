@@ -17,7 +17,7 @@ const REGION_COUNTRIES: Record<Region, string[]> = {
   asia: [
     'Japan', 'South Korea', 'Taiwan', 'Hong Kong', 'Philippines', 'Vietnam', 'Malaysia', 'Singapore',
     'Thailand', 'China', 'Macau', 'India', 'Indonesia', 'Nepal', 'Bhutan', 'Mongolia', 'Uzbekistan', 'Turkey',
-    'Sri Lanka', 'Cambodia',
+    'Sri Lanka', 'Cambodia', 'UAE', 'Oman', 'Jordan',
   ],
   oceania: ['Australia', 'New Zealand', 'French Polynesia'],
   europe: [

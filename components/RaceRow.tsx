@@ -7,7 +7,8 @@ import { RaceTravel, raceTravel, typicalRaceDate } from '@/lib/travel';
 import { SPORT_LABELS } from '@/lib/types';
 import Flag from './Flag';
 import Icon, { SPORT_ICONS } from './ui/Icon';
-import { button } from './ui/styles';
+import { raceDanger } from '@/lib/danger';
+import { badge as badgeStyle, button } from './ui/styles';
 
 const travelBySlug = new Map<string, RaceTravel>();
 
@@ -38,6 +39,7 @@ function RaceRow({ race }: { race: Race }) {
   const said = `${race.nameJa}${race.description ?? ''}`;
   const note = badge && !said.includes(badge) && !said.includes('World Marathon Majors') ? badge : undefined;
   const abroad = race.country !== 'Japan';
+  const danger = raceDanger(race);
 
   return (
     <li
@@ -62,6 +64,12 @@ function RaceRow({ race }: { race: Race }) {
             <Flag country={race.country} size={14} className="mt-[7px]" />
             <span className="text-balance">{placeLabel(race)}</span>
           </p>
+          {danger && (
+            <p className={`${badgeStyle('caution')} my-1`}>
+              <Icon name="alert" size={12} />
+              外務省 危険レベル{danger.level}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap gap-x-4 text-sm leading-6 md:block md:leading-7">
@@ -94,13 +102,15 @@ function RaceRow({ race }: { race: Race }) {
         </dl>
 
         <div className="relative z-10 mt-2 flex w-fit items-center gap-4 md:row-span-2 md:mt-0 md:w-auto md:flex-col md:items-stretch md:gap-1">
-          <Link
-            href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
-            aria-label={`プランを作る：${race.name}`}
-            className={`${button('secondary', 'sm')} !min-h-[44px] scroll-mt-40 md:!min-h-[40px]`}
-          >
-            プランを作る
-          </Link>
+          {!danger && (
+            <Link
+              href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
+              aria-label={`プランを作る：${race.name}`}
+              className={`${button('secondary', 'sm')} !min-h-[44px] scroll-mt-40 md:!min-h-[40px]`}
+            >
+              プランを作る
+            </Link>
+          )}
           <a
             href={race.website}
             target="_blank"

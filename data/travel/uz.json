@@ -1,0 +1,97 @@
+{
+  "id": "uz",
+  "country": "Uzbekistan",
+  "nameJa": "ウズベキスタン",
+  "timeZone": "Asia/Samarkand",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "UZS",
+        "nameJa": "スム"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/uzbekistan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ウズベク語。ロシア語も広く通じる",
+      "source": "https://www.mofa.go.jp/mofaj/area/uzbekistan/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "102（警察） / 103（救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_183.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込みが多い"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲用に適さない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_183.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日未満はビザ不要",
+      "text": "30日未満の滞在はビザが要らない。現地での延長はできない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 29
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_183.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-06-13"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T046.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-05-13",
+    "areas": [
+      {
+        "level": 2,
+        "area": "アフガニスタン国境の立ち入り制限地域、フェルガナ盆地の国境沿いの山岳地帯"
+      },
+      {
+        "level": 1,
+        "area": "上記を除く地域"
+      }
+    ],
+    "races": {
+      "challenge-samarkand": {
+        "level": 1,
+        "area": "国境地域を除く全土",
+        "basis": "rest"
+      }
+    }
+  }
+}

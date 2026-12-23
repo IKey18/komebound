@@ -78,7 +78,15 @@
         "source": "https://challengefamily.com/races/challenge-taiwan/",
         "checkedOn": "2026-12-23"
       },
-      "pages": { "race": "https://challengefamily.com/races/challenge-taiwan/" }
+      "pages": { "race": "https://challengefamily.com/races/challenge-taiwan/" },
+      "facts": {
+        "access": {
+          "status": "confirmed",
+          "value": [{ "text": "台北を経由し、国内線か列車で台東へ" }],
+          "source": "https://challengefamily.com/event/challenge-taiwan/",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

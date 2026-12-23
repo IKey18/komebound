@@ -1,0 +1,97 @@
+{
+  "id": "ae",
+  "country": "UAE",
+  "nameJa": "アラブ首長国連邦",
+  "timeZone": "Asia/Dubai",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "AED",
+        "nameJa": "ディルハム"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/uae/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "アラビア語（公用語）、英語",
+      "source": "https://www.mofa.go.jp/mofaj/area/uae/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "999（警察） / 998（救急。アブダビなど。ほかの地域は999） / 997（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_042.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲用に適さない。市販のミネラルウォーターを飲む",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_042.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日以内はビザ不要",
+      "text": "観光などの短期滞在は、事前にビザを取らなくても入国でき、30日間の滞在許可が付く。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 30
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_042.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-04-02"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "残存期間が6か月に足りないと、入国を断られることがある。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_042.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-04-02",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "常備薬も没収されることがある",
+      "text": "個人の常備薬でも、規制の対象なら没収されることがある。持ち込める薬は、駐日アラブ首長国連邦大使館に事前に確かめる。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_042.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-04-02"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T066.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-06-25",
+    "areas": [
+      {
+        "level": 2,
+        "area": "全土",
+        "whole": true
+      }
+    ]
+  }
+}

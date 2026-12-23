@@ -1,0 +1,80 @@
+{
+  "id": "no",
+  "country": "Norway",
+  "nameJa": "ノルウェー",
+  "timeZone": "Europe/Oslo",
+  "areas": [
+    "schengen"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "NOK",
+        "nameJa": "ノルウェー・クローネ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/norway/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ノルウェー語、サーミ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/norway/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112（警察） / 113（救急） / 110（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_166.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要。良いサービスに5〜10%"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲める",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_166.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "個人で使う少量の医薬品は持ち込める。それ以外は許可が要ることがある。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_166.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-03-31"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_166.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

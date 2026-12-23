@@ -1,0 +1,148 @@
+{
+  "id": "in",
+  "country": "India",
+  "nameJa": "インド",
+  "timeZone": "Asia/Kolkata",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "INR",
+        "nameJa": "インド・ルピー"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/india/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "連邦公用語はヒンディー語。ほかに21の言語が憲法で認められている",
+      "source": "https://www.mofa.go.jp/mofaj/area/india/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "D",
+          "M"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112（警察） / 102（救急） / 101（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_001.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは5〜10%程度。サービス料込みなら不要"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのまま飲むことはできない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_001.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "ビザが必要（e-VISA か、一部空港の到着ビザ）",
+      "text": "短期の観光でもビザが要る。オンラインの e-VISA か、6つの空港の到着ビザが使える。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_001.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-08-22",
+      "action": "ビザ（e-VISA）を申請",
+      "apply": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_001.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-08-22",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "e-Arrival Card をオンラインで提出",
+      "text": "外国人は、到着の72時間前からオンラインで到着情報を提出できる。ビザの代わりにはならない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "checkedOn": "2026-12-23",
+      "action": "e-Arrival Card を提出",
+      "apply": "https://indianvisaonline.gov.in/earrival/",
+      "window": "到着の72時間前から"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T099.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-11-16",
+    "areas": [
+      {
+        "level": 4,
+        "area": "ジャンム・カシミールの管理ライン付近"
+      },
+      {
+        "level": 3,
+        "area": "ジャンム・カシミール準州（スリナガルなどを除く）"
+      },
+      {
+        "level": 2,
+        "area": "スリナガルと近郊、北東部の一部、中・東部の一部の農村や高原"
+      },
+      {
+        "level": 1,
+        "area": "デリー、ムンバイ、ベンガルールなどを含む、そのほかの全域"
+      }
+    ],
+    "races": {
+      "hyrox-bengaluru": {
+        "level": 1,
+        "area": "国境地域などを除く全土",
+        "basis": "rest"
+      },
+      "hyrox-noida": {
+        "level": 1,
+        "area": "国境地域などを除く全土",
+        "basis": "rest"
+      },
+      "tata-mumbai-marathon": {
+        "level": 1,
+        "area": "国境地域などを除く全土",
+        "basis": "rest"
+      }
+    }
+  }
+}

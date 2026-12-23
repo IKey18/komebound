@@ -1,0 +1,81 @@
+{
+  "id": "si",
+  "country": "Slovenia",
+  "nameJa": "スロベニア",
+  "timeZone": "Europe/Ljubljana",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/slovenia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "スロベニア語",
+      "source": "https://www.mofa.go.jp/mofaj/area/slovenia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "113（警察） / 112（救急・消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_162.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは端数の切り上げ〜5–10%程度。必須ではない"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "都市部では飲める",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_162.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "処方箋（スロベニア語か英語）があれば、書かれた期間の分を持ち込める。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_162.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-11-27"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_162.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

@@ -1,7 +1,9 @@
 import { createHash } from 'crypto';
 import { PLAN_VERSION } from '../lib/cache';
 import { EFFORT, MAX_SEARCHES, MODEL } from '../lib/claude';
-import { COUNTRIES } from '../lib/countries';
+import type { TravelItem, TravelRecord } from '../lib/travel-data/context';
+import type { RuleTopic } from '../lib/travel-data/schema';
+import { readTravel } from '../travel-tools/files';
 import type { GenerationUsage } from '../lib/generation-cost';
 import { buildBriefingPrompt, SYSTEM_PROMPT } from '../lib/prompts';
 import type { RaceContext, Trust } from '../lib/race-data/context';
@@ -80,6 +82,23 @@ const ENDED_RACE: RaceContext = {
   ended: { note: 'n', source: 'https://example.com/', checkedOn: '2026-01-01' },
 };
 
+/** One of each kind, so that a change to how the travel facts are worded changes the hash. */
+const travelItem = (topic: RuleTopic, trust: TravelItem['trust']): TravelItem => ({
+  key: topic, topic, label: topic, trust, short: 'S', text: 'T', source: 'https://example.com/', checkedOn: '2026-01-01',
+  reason: 'R', limits: 'L', window: 'W', fee: 'F', from: '2026-02-01', until: '2026-03-01', athletes: 'A',
+});
+const SAMPLE_TRAVEL: TravelRecord = {
+  country: 'C', nameJa: 'N', passport: '日本',
+  entry: [travelItem('visa', 'confirmed'), travelItem('authorisation', 'none'), travelItem('documents', 'verify'), travelItem('passport', 'unknown')],
+  customs: [travelItem('food', 'confirmed')],
+  security: [{ leg: 'outbound', from: 'O', items: [travelItem('liquids', 'confirmed')] }, { leg: 'return', from: 'N', items: [travelItem('powder', 'confirmed')] }],
+  transit: [{ via: 'V', items: [travelItem('authorisation', 'confirmed')] }],
+  advisory: {
+    issuer: 'I', source: 'https://example.com/', checkedOn: '2026-01-01', validThrough: '2026-01-31',
+    areas: [{ level: 2, area: 'X' }], place: { level: 2, area: 'X', basis: 'named' },
+  },
+};
+
 /** Changes with any wording in the prompt, for any sport, with and without a directory record. */
 export function promptHash(): string {
   const now = new Date('2026-01-01T00:00:00Z');
@@ -88,11 +107,12 @@ export function promptHash(): string {
     SYSTEM_PROMPT,
     ...SPORTS.map((sport) => buildBriefingPrompt({ ...blank, sport }, now)),
     ...[SAMPLE_RACE, ENDED_RACE].map((race) => buildBriefingPrompt({ ...blank, sport: 'triathlon' }, now, race)),
+    buildBriefingPrompt({ ...blank, sport: 'marathon' }, now, undefined, SAMPLE_TRAVEL),
   ]);
 }
 
 /** Changes with any race file and the country facts. Read from the folder: run from the repository root. */
-export const dataHash = (): string => hash([[...readRaceFiles()], COUNTRIES]);
+export const dataHash = (): string => hash([[...readRaceFiles()], readTravel()]);
 
 export const currentSetup = () => ({
   model: MODEL,

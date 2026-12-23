@@ -106,7 +106,8 @@ test.describe('pages', () => {
     await page.getByRole('button', { name: /^絞り込み/ }).click();
     return page.getByRole('dialog', { name: '絞り込み' });
   }
-  const rows = (page: Page) => page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /^プランを作る/ }) });
+  // Every row has the official link; races under a danger warning have no plan button.
+  const rows = (page: Page) => page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /^公式サイト：/ }) });
 
   /** The list opens with one page of rows. */
   const firstPage = (count: number) => Math.min(count, PAGE_SIZE);
@@ -231,12 +232,75 @@ test.describe('pages', () => {
     expect(errors).toEqual([]);
   });
 
-  test('race detail: a country without travel facts says so and still leads to a plan', async ({ page }) => {
-    await page.goto('/races/malta-marathon');
-    await expect(page.getByText('この国の渡航情報は、まだ確認していません')).toBeVisible();
+  test('race detail: a territory whose entry rules nobody has checked says so and still leads to a plan', async ({ page }) => {
+    await page.goto('/races/grand-raid-reunion');
+    await expect(page.getByText('レユニオン（フランス）の入国条件は、まだ確認していません')).toBeVisible();
     await expect(page.getByRole('link', { name: '外務省の海外安全ホームページで確認' })).toHaveAttribute('href', 'https://www.anzen.mofa.go.jp/');
     await expect(page.getByText('時差', { exact: true }).first()).toBeVisible();
     await expect(page.locator('a[href*="race="]').first()).toBeVisible();
+  });
+
+  test('race detail: the entry and customs rules come with their state, date and source', async ({ page }) => {
+    await page.goto('/races/buriram-marathon');
+    const rules = page.getByRole('region', { name: '入国と持ち込み' });
+    await expect(rules).toContainText('入国の条件（日本の普通旅券）');
+    await expect(rules).toContainText('空港の保安検査：行き（日本の空港）');
+    await expect(rules).toContainText('空港の保安検査：帰り（タイの空港）');
+    // The province has several levels, by distance from the border.
+    await expect(rules).toContainText('開催地のレベルは確認できていません');
+    await expect(rules.getByRole('link', { name: '外務省 海外安全ホームページ' })).toHaveAttribute('href', /^https:\/\/www\.anzen\.mofa\.go\.jp\//);
+    await expect(page.locator('a[href*="race="]').first()).toBeVisible();
+  });
+
+  test('a race in an area of danger level 2 is listed with a warning, and no plan can be made', async ({ page }) => {
+    await page.goto('/races?q=Dubai');
+    const row = page.getByRole('listitem').filter({ hasText: 'Dubai Marathon' });
+    await expect(row).toContainText('危険レベル2');
+    await expect(row.getByRole('link', { name: /プランを作る/ })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.goto('/races/dubai-marathon');
+    const warning = page.getByRole('note', { name: '危険情報' });
+    await expect(warning).toContainText('不要不急の渡航は止めてください');
+    await expect(warning.getByRole('link')).toHaveAttribute('href', /^https:\/\/www\.anzen\.mofa\.go\.jp\//);
+    await expect(page.locator('main a[href*="race="]')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'レース日から逆算した準備' })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.goto('/?race=Dubai%20Marathon&sport=marathon');
+    await expect(page.getByRole('note', { name: '危険情報' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'プランは作れません' })).toBeDisabled();
+  });
+
+  test('home: a place at danger level 2 in the name of an unlisted race stops the form', async ({ page }) => {
+    await page.goto('/');
+    const name = page.locator('#raceName');
+    await name.fill('Wadi Rum Night Run');
+    await expect(page.getByRole('note', { name: '危険情報' })).toContainText('ヨルダン');
+    await expect(page.getByRole('button', { name: 'プランは作れません' })).toBeDisabled();
+    await name.fill('Windhoek City Run');
+    await expect(page.getByText('大会一覧に無い大会です')).toBeVisible();
+    await expect(page.getByRole('button', { name: '遠征プランを作成' })).toBeEnabled();
+  });
+
+  test('races: what is typed before the page is ready is kept', async ({ page }) => {
+    // Hold every script back, as a slow device would, and type into the prerendered page.
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/_next/static/chunks/**', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/races', { waitUntil: 'commit' });
+    const box = page.getByLabel('大会を検索');
+    await box.click();
+    await page.keyboard.type('Berlin');
+    release();
+    await expect(page).toHaveURL(/q=Berlin/);
+    await expect(box).toHaveValue('Berlin');
+    await expect(box).toBeFocused();
+    await page.keyboard.type(' M');
+    await expect(box).toHaveValue('Berlin M');
   });
 
   test('ended races keep their page, which says so and offers no plan', async ({ page, request }) => {

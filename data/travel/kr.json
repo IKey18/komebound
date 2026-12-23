@@ -1,0 +1,130 @@
+{
+  "id": "kr",
+  "country": "South Korea",
+  "nameJa": "韓国",
+  "officialName": "大韓民国",
+  "timeZone": "Asia/Seoul",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "KRW",
+        "nameJa": "ウォン"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/korea/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "韓国語",
+      "source": "https://www.mofa.go.jp/mofaj/area/korea/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112（警察） / 119（救急・消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_003.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_003.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "市販のミネラルウォーターを飲む人が多い",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_003.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光などの短期滞在は、90日以内ならビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_003.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-12-14"
+    },
+    {
+      "id": "k-eta",
+      "topic": "authorisation",
+      "short": "K-ETA は2027年12月31日まで免除",
+      "text": "日本を含む国の人は、K-ETA（電子渡航認証）が一時的に免除されている。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.k-eta.go.kr/portal/newapply/index.do",
+      "checkedOn": "2026-12-23",
+      "until": "2027-12-31"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "入国申告書を提出（紙か e-Arrival Card）",
+      "text": "入国申告書を、紙か、オンラインの e-Arrival Card で提出する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_003.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-12-14",
+      "action": "入国申告書を用意",
+      "apply": "https://www.e-arrivalcard.go.kr/",
+      "note": "オンラインの受付は2027年1月6日まで点検で止まっている。その間は紙を使う。"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "肉・乳・卵の製品、一部の水産物、果物、野菜、種子などは検疫の対象で、持ち込めないものもある。検疫を受けずに持ち込むと罰金がある。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_003.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-12-14",
+      "athletes": "肉や乳の成分を含む補給食は、原材料名が分かる未開封の市販品にし、迷うものは申告する。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_003.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SectionHeading from '@/components/SectionHeading';
 import { button, card } from '@/components/ui/styles';
-import { COUNTRY_INFO_AS_OF } from '@/lib/countries';
 import { allPhotos } from '@/lib/photos';
 
 export const metadata: Metadata = {
@@ -102,7 +101,7 @@ export default function AboutPage() {
 
         <h3 className="mb-2 mt-10 text-lg font-bold text-ink">一覧にある大会では、渡航の基本も</h3>
         <p className="mb-5 text-sm leading-relaxed text-muted">
-          時差や入国条件のように間違えると困る情報は、検索結果ではなく、あらかじめ用意したデータ（{COUNTRY_INFO_AS_OF}時点）から表示します。
+          時差や入国条件のように間違えると困る情報は、検索結果ではなく、あらかじめ用意したデータから、確認した日と出典をつけて表示します。
         </p>
         <Topics items={EXTRAS} />
       </section>

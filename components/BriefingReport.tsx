@@ -2,16 +2,21 @@
 
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useChecklist } from '@/lib/checklist';
-import { daysBetween, longDate, parseDay, plainDate, shortDate, todayInJapan } from '@/lib/day';
+import { prepKind, GUIDE_CHECKS } from '@/lib/athlete-prep';
+import { buildChecklist, useChecklist } from '@/lib/checklist';
+import { daysBetween, isoDay, longDate, parseDay, plainDate, shortDate, todayInJapan } from '@/lib/day';
 import { buildJetLagPlan } from '@/lib/jetlag-plan';
 import { criticalItems, stepProgress, withDeparture, withEntryDeadline } from '@/lib/plan-view';
 import { addDays, buildPrepTimeline } from '@/lib/prep-timeline';
 import { checkPlanRace, RaceIssue, raceSite } from '@/lib/race-check';
 import { EDITION_STATES } from '@/lib/race-data/facts';
-import { recordPages, resolveRace, startConditions } from '@/lib/race-facts';
+import { raceDetails, raceReference, raceWeekKnown, recordPages, resolveRace, startConditions } from '@/lib/race-facts';
+import { MOFA_URL } from '@/lib/countries';
+import { raceDanger } from '@/lib/danger';
+import { venueDanger } from '@/lib/danger-name';
 import { safeHttpUrl } from '@/lib/safe-url';
 import { plainTitle } from '@/lib/text';
+import { entryView, indexEntryView, travelRecordOn } from '@/lib/travel-facts';
 import { Briefing, BRIEFING_PHASES, RegistrationStatus, SECTION_TITLES, SPORT_LABELS } from '@/lib/types';
 import AddToCalendarButton from './AddToCalendarButton';
 import Checklist from './Checklist';
@@ -20,13 +25,17 @@ import JetLagPlan from './JetLagPlan';
 import NextStep from './NextStep';
 import { NavGroup, PlanSidebar, PlanTabs } from './PlanNav';
 import PlanSection from './PlanSection';
+import PracticalInfo from './PracticalInfo';
 import PrepTimeline from './PrepTimeline';
 import QuickLinks from './QuickLinks';
+import RaceDetails from './RaceDetails';
 import RecordFact, { StateBadge } from './RecordFact';
 import { offsetLabel } from './RaceRow';
 import SectionHeading from './SectionHeading';
 import ShareBar from './ShareBar';
 import TravelEssentials from './TravelEssentials';
+import TravelRules from './TravelRules';
+import DangerNotice from './DangerNotice';
 import Icon, { IconName, SPORT_ICONS } from './ui/Icon';
 import { card, link } from './ui/styles';
 
@@ -92,29 +101,50 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
   const fromJapan = isJapan(input?.departureCountry);
   const japanesePassport = isJapan(input?.passportCountry);
   const sport = input?.sport ?? race?.sport ?? 'other';
+  // Whether an ultramarathon is on roads or trails is only known for a listed race of that sport.
+  const kind = prepKind(sport, race?.sport === sport ? race.discipline : undefined);
+  const checklist = useMemo(() => buildChecklist(kind, record, factDay), [kind, record, factDay]);
   const lag = fromJapan ? travel?.jetLag : undefined;
   const arrivalDays = (fromJapan && travel?.arrivalDays) || 3;
+
+  // Today's level, not the one of the day the plan was made: a safety warning has to reach old plans.
+  // The venue counts too: an unlisted race, or one that the search puts somewhere else.
+  const danger = race?.ended ? undefined : ((race && raceDanger(race)) ?? venueDanger(briefing.raceMeta?.venue));
+
+  // The travel facts stored with the plan, unless the search puts the race in another country.
+  const stored = briefing.travelRecord;
+  const rules = stored && travel?.race.country === stored.country ? stored : undefined;
+  const tripDay = input?.travelDate ?? (raceDay ? isoDay(raceDay) : undefined);
+  const travelFacts = useMemo(() => {
+    if (rules) {
+      const now = travelRecordOn(rules, factDay, tripDay);
+      return { entry: entryView(now), food: now.customs.find((i) => i.topic === 'food') };
+    }
+    // Plans made before the travel facts were stored: the short rule, which is for Japanese passports.
+    const entry = japanesePassport ? travel?.country?.entry : undefined;
+    return { entry: entry && indexEntryView(entry, factDay) };
+  }, [rules, factDay, tripDay, japanesePassport, travel]);
 
   const timeline = useMemo(
     () =>
       withDeparture(
         withEntryDeadline(
           buildPrepTimeline({
-            sport,
+            kind,
             jetLag: lag,
             arrivalDays,
-            entrySummary: japanesePassport ? travel?.country?.entry.action : undefined,
+            entrySummary: travelFacts.entry?.action,
           }),
           meta,
         ),
         departure,
         raceDay,
       ),
-    [sport, lag, arrivalDays, japanesePassport, travel, meta, departure, raceDay],
+    [kind, lag, arrivalDays, travelFacts, meta, departure, raceDay],
   );
   const progress = stepProgress(timeline, checked, today, raceDay);
   const jetLagPlan = lag ? buildJetLagPlan(lag, arrivalDays) : null;
-  const critical = criticalItems(briefing, travel, japanesePassport, sport);
+  const critical = criticalItems(briefing, travel, japanesePassport, sport, travelFacts);
 
   const days = raceDay && today ? daysBetween(today, raceDay) : null;
   const arrival = raceDay ? addDays(raceDay, -arrivalDays) : null;
@@ -129,6 +159,11 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
 
   const site = raceSite(race, safeHttpUrl(meta?.raceWebsite));
   const pages = recordPages(record);
+  const builtOn = todayInJapan(new Date(briefing.generatedAt));
+  const current = record && !record.ended ? record : undefined;
+  const stayDetails = current ? raceDetails(current, ['stay']) : [];
+  const raceWeek = current ? raceDetails(current, ['flow', 'course']) : [];
+  const reference = raceReference(current);
   const entry = resolved.entry;
   const edition = record && !record.ended ? record.edition : undefined;
   const deadline = parseDay(meta?.registrationDeadline);
@@ -153,8 +188,15 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
             ]
           : []),
         ...(phase.id === 'travel'
-          ? [...(travel ? [{ id: 'travel', label: '渡航の基本' }] : []), { id: 'booking', label: '予約・検索' }]
+          ? [
+              ...(travel ? [{ id: 'travel', label: '渡航の基本' }] : []),
+              ...(rules?.practical ? [{ id: 'practical', label: '現地での生活' }] : []),
+              ...(rules ? [{ id: 'rules', label: '入国と持ち込み' }] : []),
+              ...(stayDetails.length > 0 ? [{ id: 'race-stay', label: '会場への移動と宿泊' }] : []),
+              ...(danger ? [] : [{ id: 'booking', label: '予約・検索' }]),
+            ]
           : []),
+        ...(phase.id === 'local' ? [{ id: 'race-week', label: '大会の案内' }] : []),
         ...phase.sections.map((key) => ({
           id: `section-${key}`,
           label: plainTitle(briefing.sections[key]?.title || SECTION_TITLES[key]),
@@ -214,6 +256,19 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
         <PlanTabs groups={groups} />
 
         <section id="overview" aria-label="概要" className="scroll-mt-12 pt-6 focus:outline-none lg:scroll-mt-0">
+          {danger && <DangerNotice danger={danger} className="mb-6" />}
+          {!race && !danger && (
+            <p className="mb-6 flex max-w-2xl items-start gap-2 text-sm leading-relaxed text-ink">
+              <Icon name="alert" className="mt-0.5 text-caution" />
+              <span>
+                大会一覧に無い大会のため、開催地の危険情報を確かめていません。予約の前に
+                <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                  外務省 海外安全ホームページ
+                </a>
+                で確認してください。
+              </span>
+            </p>
+          )}
           <RaceIssues issues={issues} successor={race?.ended?.successor} />
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5 sm:grid-cols-4">
             <Fact label="レースまで">
@@ -360,7 +415,7 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
               <>
                 <div className="grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-8">
                   <div id="checklist" className="scroll-mt-12 lg:scroll-mt-0">
-                    <Checklist sport={sport} checked={checked} onToggle={(id, done) => setItems([id], done)} saved={saved} />
+                    <Checklist items={checklist} checked={checked} onToggle={(id, done) => setItems([id], done)} saved={saved} />
                   </div>
                   <div id="timeline" className="scroll-mt-12 lg:scroll-mt-0">
                     <h3 className="text-lg font-bold text-ink">準備タイムライン</h3>
@@ -390,15 +445,57 @@ export default function BriefingReport({ briefing, briefingId, sample = false }:
                       travel={travel}
                       whenLabel={raceDay ? 'レース当日' : `${travel.race.month}月の開催時期`}
                       fromJapan={fromJapan}
+                      entry={travelFacts.entry}
+                      details={rules ? '#rules' : undefined}
                       japanesePassport={japanesePassport}
                     />
                   </div>
                 )}
-                <div id="booking" className="no-print mb-8 scroll-mt-12 lg:scroll-mt-0">
-                  <h3 className="mb-3 text-lg font-bold text-ink">予約・検索</h3>
-                  <QuickLinks place={booking} departureCity={input?.departureCity} />
-                </div>
+                {rules?.practical && (
+                  <div id="practical" className="mb-8 scroll-mt-12 lg:scroll-mt-0">
+                    <h3 className="mb-3 text-lg font-bold text-ink">現地での移動・支払い・通信</h3>
+                    <PracticalInfo record={rules} today={factDay} />
+                  </div>
+                )}
+                {rules && (
+                  <div id="rules" className="mb-8 scroll-mt-12 lg:scroll-mt-0">
+                    <h3 className="mb-4 text-lg font-bold text-ink">入国と持ち込み</h3>
+                    <TravelRules record={rules} today={factDay} tripDay={tripDay} />
+                  </div>
+                )}
+                {stayDetails.length > 0 && (
+                  <div id="race-stay" className="mb-8 scroll-mt-12 lg:scroll-mt-0">
+                    <h3 className="mb-3 text-lg font-bold text-ink">会場への移動と宿泊</h3>
+                    <RaceDetails groups={stayDetails} builtOn={builtOn} heading="h4" />
+                  </div>
+                )}
+                {!danger && (
+                  <div id="booking" className="no-print mb-8 scroll-mt-12 lg:scroll-mt-0">
+                    <h3 className="mb-3 text-lg font-bold text-ink">予約・検索</h3>
+                    <QuickLinks place={booking} departureCity={input?.departureCity} />
+                  </div>
+                )}
               </>
+            )}
+
+            {phase.id === 'local' && (
+              <div id="race-week" className="mb-8 scroll-mt-12 lg:scroll-mt-0">
+                <h3 className="text-lg font-bold text-ink">大会の案内</h3>
+                {(raceWeek.length > 0 || reference) && (
+                  <>
+                    <p className="mb-5 mt-1 text-sm leading-relaxed text-muted">
+                      大会の公式ページで確認した内容を、確認した日と一緒に表示しています。直前の変更は公式の案内を優先してください。
+                    </p>
+                    <RaceDetails groups={raceWeek} reference={reference} builtOn={builtOn} heading="h4" />
+                  </>
+                )}
+                {!raceWeekKnown(current) && (
+                  <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink">
+                    当日の案内は、まだ確認できていない項目があります。選手向けの案内が出たら、次のことを確かめてください：
+                    {GUIDE_CHECKS[kind]}。
+                  </p>
+                )}
+              </div>
             )}
 
             <div className="border-b border-line">

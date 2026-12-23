@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ACTIVE_RACES, Race, RACES } from '@/lib/races';
@@ -26,28 +26,54 @@ import Icon from './ui/Icon';
 import Sheet from './ui/Sheet';
 import { button, field, link, toggle } from './ui/styles';
 
+const SEARCH_ID = 'race-search';
+
 const flightHours = (race: Race) => cachedTravel(race).flightHours ?? Infinity;
 
 /** The directory with its conditions read from the URL, so "back" and shared links keep them. */
 export default function RaceList() {
   const params = useSearchParams();
-  return <RaceBrowser initial={parseQuery(params)} urlKey={params.toString()} />;
+  const [early] = useState(earlyTyping);
+  return <RaceBrowser initial={parseQuery(params)} urlKey={params.toString()} early={early} />;
+}
+
+interface EarlyTyping {
+  text: string;
+  focused: boolean;
+}
+
+/**
+ * On a slow device people type into the prerendered list before this one takes its place, and
+ * its search box is thrown away with it. Read while that box is still on the page.
+ */
+function earlyTyping(): EarlyTyping | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const box = document.getElementById(SEARCH_ID);
+  if (!(box instanceof HTMLInputElement)) return undefined;
+  return { text: box.value, focused: document.activeElement === box };
 }
 
 interface Props {
   initial?: RaceQuery;
   urlKey?: string;
+  early?: EarlyTyping;
 }
 
 /** Without props this is also the prerendered version: every race, no conditions. */
-export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
-  const [query, setQuery] = useState(initial);
+export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '', early }: Props) {
+  const [query, setQuery] = useState(early?.text ? { ...initial, q: early.text } : initial);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const resultsRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const firstNewRow = useRef<number | undefined>(undefined);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const written = useRef(toQueryString(initial));
+
+  const keepFocus = early?.focused;
+  useLayoutEffect(() => {
+    if (keepFocus) searchRef.current?.focus({ preventScroll: true });
+  }, [keepFocus]);
 
   // State → URL. Typing is debounced: Safari rejects too many history calls.
   const queryString = toQueryString(query);
@@ -126,7 +152,7 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
   return (
     <div>
       <div className="relative mb-4 lg:mb-8">
-        <label htmlFor="race-search" className="sr-only">
+        <label htmlFor={SEARCH_ID} className="sr-only">
           大会を検索
         </label>
         <Icon
@@ -135,7 +161,8 @@ export function RaceBrowser({ initial = EMPTY_QUERY, urlKey = '' }: Props) {
           className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink"
         />
         <input
-          id="race-search"
+          ref={searchRef}
+          id={SEARCH_ID}
           type="search"
           enterKeyHint="search"
           placeholder="大会名・国・都市で検索"

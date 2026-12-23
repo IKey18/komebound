@@ -1,0 +1,151 @@
+{
+  "id": "mx",
+  "country": "Mexico",
+  "nameJa": "メキシコ",
+  "timeZone": "America/Mexico_City",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "MXN",
+        "nameJa": "メキシコ・ペソ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/mexico/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "スペイン語",
+      "source": "https://www.mofa.go.jp/mofaj/area/mexico/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B"
+        ],
+        "voltage": "127V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "911",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_264.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_264.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10–15%"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "生水、水道水、氷水は避け、未開封のミネラルウォーターを飲む",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_264.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "180日以内の観光はビザ不要",
+      "text": "観光は180日までビザが要らない。滞在できる日数は、入国時に係官が決める。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 180
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_264.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-02-09"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "米、野菜、果物、種子などの植物、肉類、魚類は持ち込めない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_264.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-02-09"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "日本の市販薬に、メキシコで禁止の成分が含まれることがある。薬やビタミン剤は、元の容器のまま、滞在に要る量だけにし、医師の書類を付ける。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_264.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-02-09",
+      "athletes": "サプリメントも元の容器のまま持って行く。小分けにしない。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T040.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-04-08",
+    "areas": [
+      {
+        "level": 3,
+        "area": "ゲレロ州チルパンシンゴ市と周辺"
+      },
+      {
+        "level": 2,
+        "area": "タマウリパス州、ハリスコ州南部（トマトラン市、チャパラ湖など）、グアナファト州南部、ゲレロ州の大部分、コリマ州、サカテカス州、シナロア州、チワワ州フアレス市、ティファナ市、ミチョアカン州の大部分"
+      },
+      {
+        "level": 1,
+        "area": "キンタナ・ロー州、チワワ州（フアレス市を除く）、ハリスコ州（南部を除く）、メキシコ市など"
+      }
+    ],
+    "races": {
+      "chihuahua-trail": {
+        "level": 1,
+        "area": "チワワ州（フアレス市を除く）",
+        "basis": "named"
+      },
+      "hyrox-cancun": {
+        "level": 1,
+        "area": "キンタナ・ロー州",
+        "basis": "named"
+      },
+      "ironman-70-3-cozumel": {
+        "level": 1,
+        "area": "キンタナ・ロー州",
+        "basis": "named"
+      },
+      "ironman-cozumel": {
+        "level": 1,
+        "area": "キンタナ・ロー州",
+        "basis": "named"
+      },
+      "puerto-vallarta-trail": {
+        "level": 1,
+        "area": "ハリスコ州（南部を除く）",
+        "basis": "unclear",
+        "note": "レベル2の「ハリスコ州南部」は、同じ太平洋岸のトマトラン市を含む。コースが掛からないかを地図で確かめる。"
+      }
+    }
+  }
+}

@@ -72,6 +72,14 @@ export default function RecordFact({ item, small = false, quiet = false }: Props
             </li>
           ))}
         </ul>
+      ) : item.lines ? (
+        <ul className="list-disc space-y-1 pl-5 marker:text-muted">
+          {item.lines.map((line) => (
+            <li key={line} className={`${size} leading-relaxed text-ink`}>
+              {line}
+            </li>
+          ))}
+        </ul>
       ) : item.text ? (
         <p className={`${size} leading-relaxed text-ink`}>{item.text}</p>
       ) : (

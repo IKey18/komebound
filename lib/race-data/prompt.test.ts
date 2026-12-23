@@ -23,6 +23,22 @@ describe('raceRecordPrompt', () => {
     expect(text).toContain('利用者の入力ではありません');
   });
 
+  it('keeps the logistics shown on the page, and last year’s, out of the prompt', async () => {
+    const vietnam = await record('Vietnam Highlands Trail by UTMB');
+    expect(vietnam.items.map((i) => i.key)).toEqual(expect.arrayContaining(['startFinish', 'bags', 'access', 'stay', 'kit']));
+    const text = raceRecordPrompt(vietnam);
+    expect(lineOf(text, '必携装備')).toBeDefined();
+    expect(text).not.toContain('Clay Tunnel');
+
+    const roth = await record('Challenge Roth');
+    expect(roth.edition?.year).toBe(2027);
+    expect(roth.reference?.year).toBe(2026);
+    expect(roth.reference?.items.map((i) => i.key)).toEqual(expect.arrayContaining(['transition', 'bags', 'checkIn']));
+    // Never as something that holds for the coming edition.
+    expect(roth.items.some((i) => i.key === 'transition' && i.trust === 'confirmed')).toBe(false);
+    expect(raceRecordPrompt(roth)).not.toContain('Triathlon Park');
+  });
+
   it('marks what nobody has checked as unknown, with no value that could pass for "not needed"', async () => {
     const text = raceRecordPrompt(await record('IRONMAN Malaysia'));
     expect(lineOf(text, '健康診断書')).toBe('- 健康診断書【未確認】');

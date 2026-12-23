@@ -1,0 +1,142 @@
+{
+  "id": "us",
+  "country": "USA",
+  "nameJa": "アメリカ",
+  "officialName": "アメリカ合衆国",
+  "timeZone": "America/New_York",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "USD",
+        "nameJa": "米ドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/usa/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語",
+      "source": "https://www.mofa.go.jp/mofaj/area/usa/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B"
+        ],
+        "voltage": "120V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "911",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_221.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは18–20%、タクシー・配車は15–20%が目安"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要（ESTA が条件）",
+      "text": "観光や短期の商用は、ビザ免除プログラムで90日まで滞在できる。IC旅券と、往復か次の目的地への航空券が要る。特定の国や地域に渡航したことがある人は対象外で、ビザが要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_221.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-05-14"
+    },
+    {
+      "id": "visa-vwp",
+      "topic": "visa",
+      "short": "90日以内はビザ免除プログラムの対象（ESTA が条件）",
+      "text": "ビザ免除プログラムの参加国。渡航の前に ESTA の認証を受ける。",
+      "for": {
+        "passports": [
+          "イギリス",
+          "ドイツ",
+          "フランス",
+          "オーストラリア",
+          "韓国",
+          "シンガポール"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.dhs.gov/visa-waiver-program",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "esta",
+      "topic": "authorisation",
+      "short": "ESTA（電子渡航認証）が必要",
+      "text": "ビザ免除で渡航するには、出発前に ESTA の認証を受ける。遅くとも搭乗の72時間前までに申請することが勧められている。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_221.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-05-14",
+      "action": "ESTA を申請（搭乗の72時間前まで）",
+      "apply": "https://esta.cbp.dhs.gov/",
+      "window": "搭乗の72時間前まで",
+      "note": "手数料は改定が続いているため、公式の申請画面で確かめる。"
+    },
+    {
+      "id": "esta-transit",
+      "topic": "authorisation",
+      "short": "米国での乗り継ぎにも ESTA が必要",
+      "text": "米国を経由して別の国へ行くだけでも手続きが要る。IC旅券なら ESTA、緊急旅券なら通過ビザ。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "trip": "transit"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_221.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-05-14",
+      "apply": "https://esta.cbp.dhs.gov/"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "農産物・食品はすべて申告",
+      "text": "農産物はすべて申告し、係官の検査を受ける。肉、生の果物・野菜、植物、種子などは禁止・制限されることがある。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.cbp.gov/travel/international-visitors/agricultural-items",
+      "checkedOn": "2026-12-23",
+      "athletes": "肉や乳の成分を含む補給食は、原材料名が分かる未開封の市販品にし、迷うものは申告する。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_221.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

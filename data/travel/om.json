@@ -1,0 +1,106 @@
+{
+  "id": "om",
+  "country": "Oman",
+  "nameJa": "オマーン",
+  "timeZone": "Asia/Muscat",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "OMR",
+        "nameJa": "オマーン・リアル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/oman/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "アラビア語（公用語）、英語も広く通用する",
+      "source": "https://www.mofa.go.jp/mofaj/area/oman/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "9999（警察・消防・救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_047.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_047.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "飲んでも問題ないが、市販のミネラルウォーターが勧められている",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_047.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "14日以内の観光はビザ不要",
+      "text": "観光などの短期滞在は、入国から14日間までビザが要らない。滞在の延長はできない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 14
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_047.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-09-25"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "入国の審査で、6か月以上の残存期間が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_047.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-09-25",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "documents",
+      "topic": "documents",
+      "short": "復路の航空券とホテルの予約確認書",
+      "text": "入国の審査で、復路の航空券とホテルの予約確認書が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_047.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-09-25",
+      "action": "復路の航空券とホテルの予約確認書を用意"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T067.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-06-25",
+    "areas": [
+      {
+        "level": 2,
+        "area": "全土",
+        "whole": true
+      }
+    ]
+  }
+}

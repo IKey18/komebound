@@ -32,7 +32,7 @@ export default async function RaceOG({ params }: { params: Params | Promise<Para
         ...(travel.flightHours !== undefined && race.country !== 'Japan'
           ? [{ label: '直行便換算', value: `約${travel.flightHours}時間` }]
           : []),
-        ...(travel.country ? [{ label: '通貨', value: travel.country.currency.code }] : []),
+        ...(travel.country?.currency ? [{ label: '通貨', value: travel.country.currency.code }] : []),
         { label: '現地入り', value: `${travel.arrivalDays}日前` },
       ];
   const nameSize = race.name.length > 34 ? 84 : race.name.length > 22 ? 104 : 128;

@@ -93,15 +93,92 @@
         },
         "kit": {
           "status": "confirmed",
-          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "value": [
+            { "text": "身分証（パスポートかその写し）" },
+            { "text": "電源を入れた携帯電話" },
+            { "text": "笛" },
+            { "text": "計測チップを付けられるベストかベルト" },
+            { "text": "15cl以上のカップ" },
+            { "text": "予備のバッテリー", "for": { "events": ["101k", "54k"] } },
+            {
+              "text": "公式のGPXファイルを入れたGPS機器、水の容器 1L以上、サバイバルブランケット（1.4×2m以上）、フード付き防水ジャケット",
+              "for": { "events": ["101k", "54k", "22k"] }
+            },
+            { "text": "水の容器 0.5L以上", "for": { "events": ["11k"] } },
+            { "text": "ヘッドライト2個と、外付けバッテリー", "for": { "events": ["101k"] } },
+            { "text": "ヘッドライト1個と、外付けバッテリー1個", "for": { "events": ["54k"] } },
+            { "text": "満充電のヘッドライト1個", "for": { "events": ["22k"] } },
+            {
+              "text": "救急用品、伸縮包帯（100×6cm以上）、点滅灯か反射ベスト、日よけの帽子かバフ、器とスプーン、行動食",
+              "for": { "events": ["101k", "54k", "22k"] }
+            },
+            { "text": "防風ジャケット", "for": { "events": ["22k"] } }
+          ],
           "source": "https://vietnamhighlands.utmb.world/runners/mandatory-gear",
-          "checkedOn": "2026-12-23"
+          "checkedOn": "2026-12-23",
+          "note": "天候により、長いタイツ・保温着・日焼け止め・現金などが追加されることがある"
         },
         "cutoff": {
           "status": "confirmed",
           "value": [
             {
               "text": "100K LANGBIANG：29時間、50K ELEPHANT：18時間30分、20K PINHATT：9時間30分、10K TUYENLAM：5時間"
+            }
+          ],
+          "source": "https://vietnamhighlands.utmb.world/races/100Klangbiang",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "ダラットの Lam Vien Square。1月7日 8〜18時、8日 8〜20時。レース当日の受付は無い" }],
+          "source": "https://vietnamhighlands.utmb.world/runners/event-schedule",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "1月9日 3:00、Lam Vien Square", "for": { "events": ["101k"] } },
+            { "text": "1月9日 5:00、Lam Vien Square", "for": { "events": ["54k"] } },
+            { "text": "1月9日 7:30、Clay Tunnel", "for": { "events": ["22k"] } },
+            { "text": "1月9日 8:30、Clay Tunnel", "for": { "events": ["11k"] } },
+            { "text": "フィニッシュは Clay Tunnel。スタートとは別の場所", "for": { "events": ["101k"] } }
+          ],
+          "source": "https://vietnamhighlands.utmb.world/runners/event-schedule",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "途中で受け取るドロップバッグは AS5 に1つ。1月9日 1:00から、スタート会場で預ける",
+              "for": { "events": ["101k"] }
+            },
+            { "text": "フィニッシュ用の袋も預けられる", "for": { "events": ["101k"] } }
+          ],
+          "source": "https://vietnamhighlands.utmb.world/races/100Klangbiang",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "ホーチミン市のタンソンニャット空港から、国内線でリエンクオン空港へ。そこからタクシーかバスでダラット市内へ" },
+            { "text": "ホーチミン市から車か長距離バスなら、約6〜7時間" }
+          ],
+          "source": "https://vietnamhighlands.utmb.world/destination/how-to-get-there",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "ダラット市内に宿が多く、公式サイトに一覧がある" }],
+          "source": "https://vietnamhighlands.utmb.world/destination/accommodation",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "電解質ドリンク、水、果物、パン類、温かい飲み物とスープ、温かい食事。すべてのエイドに全部そろうとは限らない。使い捨てのカップは無い",
+              "for": { "events": ["101k"] }
             }
           ],
           "source": "https://vietnamhighlands.utmb.world/races/100Klangbiang",

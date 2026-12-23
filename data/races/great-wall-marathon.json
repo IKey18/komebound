@@ -39,6 +39,14 @@
       }
     }
   ],
+  "facts": {
+    "airports": {
+      "status": "confirmed",
+      "value": [{ "text": "北京首都空港（PEK）か、北京大興空港（PKX）" }],
+      "source": "https://great-wall-marathon.com/package/great-wall-marathon-6-day-package",
+      "checkedOn": "2026-12-23"
+    }
+  },
   "editions": [
     {
       "year": 2027,
@@ -60,6 +68,46 @@
           "status": "confirmed",
           "value": [{ "text": "申し込みは、主催者のパッケージ（宿泊や送迎を含む）で受け付ける" }],
           "source": "https://great-wall-marathon.com/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "8時間。35km地点の門は14:00に閉まり、間に合わないと先へ進めない" }],
+          "source": "https://great-wall-marathon.com/race",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [
+            { "text": "ゼッケンは、宿か下見の日に、ツアーのガイドから受け取る" },
+            { "text": "大会の2日前の下見では、長城の区間3.5kmを歩く。選手は参加が求められている" }
+          ],
+          "source": "https://great-wall-marathon.com/package/great-wall-marathon-6-day-package",
+          "checkedOn": "2026-12-23",
+          "note": "6日間パッケージの日程"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [{ "text": "黄崖関の陰陽広場（Yin Yang Square）を7:30にスタート" }],
+          "source": "https://great-wall-marathon.com/package/great-wall-marathon-6-day-package",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [{ "text": "スタートとフィニッシュの会場で預けられる。袋に名前とゼッケン番号を書く" }],
+          "source": "https://great-wall-marathon.com/race",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [{ "text": "宿から会場まで、パッケージのバスで移動する。北京へ戻るバスは12:00〜16:30" }],
+          "source": "https://great-wall-marathon.com/package/great-wall-marathon-6-day-package",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "海外からの参加は、宿つきのパッケージでの申込になる。宿泊地はプランにより、北京か、会場に近い薊州など" }],
+          "source": "https://great-wall-marathon.com/registration",
           "checkedOn": "2026-12-23"
         }
       }

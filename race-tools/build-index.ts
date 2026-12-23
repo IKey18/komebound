@@ -28,6 +28,8 @@ export function buildIndex(records: RaceRecord[]): Race[] {
     aliases: race.aliases,
     formerNames: race.formerNames,
     sport: raceSport(race),
+    // Only where the sport leaves it open: an ultramarathon can be on roads or on trails.
+    discipline: raceSport(race) === 'ultramarathon' || raceSport(race) === 'other' ? race.discipline : undefined,
     distance: distanceOf(race),
     country: race.place.country,
     city: race.place.city,

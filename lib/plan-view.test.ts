@@ -15,6 +15,7 @@ import { buildPrepTimeline } from './prep-timeline';
 import { SAMPLE_BRIEFING } from './sample';
 import { COUNTRIES, MOFA_URL } from './countries';
 import { RACES } from './races';
+import { indexEntryView } from './travel-facts';
 import { Sport } from './types';
 import { raceTravel } from './travel';
 
@@ -69,9 +70,9 @@ describe('sources', () => {
     }
   });
 
-  it('counts every official link in the country data as a public body', () => {
-    for (const [country, info] of Object.entries(COUNTRIES)) {
-      expect(kind(info.entry.url), `${country} ${info.entry.url}`).toBe('government');
+  it('counts every entry link as a public body, unless the rule is marked as doubtful', () => {
+    for (const [country, { entry }] of Object.entries(COUNTRIES)) {
+      if (entry && !entry.doubtful) expect(kind(entry.url), `${country} ${entry.url}`).toBe('government');
     }
   });
 
@@ -83,7 +84,8 @@ describe('sources', () => {
 
 describe('what to check first', () => {
   it('uses the maintained entry rule for a Japanese passport', () => {
-    const items = criticalItems(SAMPLE_BRIEFING, travel, true, 'marathon');
+    const entry = indexEntryView(COUNTRIES.Australia.entry!, '2026-12-23');
+    const items = criticalItems(SAMPLE_BRIEFING, travel, true, 'marathon', { entry });
     expect(items.map((i) => i.id)).toEqual(['entry', 'goods', 'equipment', 'insurance']);
     expect(items[0].links![0].url).toContain('homeaffairs.gov.au');
     expect(items[1].text).toContain('プロテイン');
@@ -150,7 +152,7 @@ describe('CO2 cartridges', () => {
 });
 
 describe('preparation progress', () => {
-  const items = buildPrepTimeline({ sport: 'marathon', arrivalDays: 2 });
+  const items = buildPrepTimeline({ kind: 'road', arrivalDays: 2 });
   const race = parseDay('2027-07-04');
   const at = (day: string | null, checked: string[] = []) =>
     stepProgress(items, new Set(checked), day ? parseDay(day) : null, race);

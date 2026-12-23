@@ -41,6 +41,15 @@
           "value": [{ "text": "フルは6時間" }],
           "source": "https://www.hkmarathon.com/race-information",
           "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "スタートは尖沙咀の Nathan Road、フィニッシュは Victoria Park。別の場所" },
+            { "text": "チャレンジは6:00、Run 1 は6:25、Run 2 は6:50にスタート" }
+          ],
+          "source": "https://www.hkmarathon.com/race-information",
+          "checkedOn": "2026-12-23"
         }
       }
     }

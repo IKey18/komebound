@@ -1,0 +1,241 @@
+{
+  "jp": {
+    "nameJa": "日本",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "国際線は100mL以下の容器だけ",
+        "text": "国際線の機内に持ち込める液体・ジェルは、100mL以下の容器に入れ、1L以下の透明な再封できる袋にまとめたものだけ。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "国際線の機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://www.mlit.go.jp/koku/15_bf_000006.html",
+        "checkedOn": "2026-12-23",
+        "athletes": "エナジージェルもジェルに当たる。数が多ければ預け荷物に入れる。"
+      },
+      {
+        "id": "co2",
+        "topic": "co2",
+        "short": "50mL以下を1人4個まで。航空会社の承認が要る",
+        "text": "日本の基準では、50mL以下のカートリッジを1人4個まで。国際基準では航空会社の承認が要る。",
+        "for": {
+          "passports": "any",
+          "trip": "both"
+        },
+        "status": "confirmed",
+        "source": "https://www.mlit.go.jp/koku/koku_fr2_000007.html",
+        "checkedOn": "2026-12-18"
+      }
+    ]
+  },
+  "us": {
+    "nameJa": "アメリカ",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は3.4オンス（100mL）以下",
+        "text": "液体・ジェルは、1つ3.4オンス（100mL）以下でないと機内に持ち込めない。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      },
+      {
+        "id": "powder",
+        "topic": "powder",
+        "short": "12オンス（350mL）を超える粉末は別に検査",
+        "text": "機内にも預け荷物にも入れられる。350mLを超える粉末は別のトレーに出し、追加の検査を受けることがある。預け荷物に入れることが勧められている。",
+        "for": {
+          "passports": "any",
+          "trip": "both"
+        },
+        "status": "confirmed",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-or-energy-powders",
+        "checkedOn": "2026-12-23"
+      },
+      {
+        "id": "co2",
+        "topic": "co2",
+        "short": "機内も預け荷物も不可",
+        "text": "中身の入ったカートリッジは、機内にも預け荷物にも入れられない。",
+        "for": {
+          "passports": "any",
+          "trip": "both"
+        },
+        "status": "confirmed",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/co2-cartridge",
+        "checkedOn": "2026-12-23"
+      }
+    ]
+  },
+  "gb": {
+    "nameJa": "イギリス",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "多くの空港で100mL以下。空港によって違う",
+        "text": "多くの空港では100mLを超える容器を持ち込めない。2Lまで認める空港もある。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://www.gov.uk/hand-luggage-restrictions/liquids",
+        "checkedOn": "2026-12-23",
+        "athletes": "出発する空港の決まりを確かめる。"
+      }
+    ]
+  },
+  "hk": {
+    "nameJa": "香港",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "液体・ジェルは100mL以下の容器に入れ、1L以下の透明な再封できる袋にまとめる。中身が少なくても、100mLを超える容器は持ち込めない。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://www.cad.gov.hk/english/packing_tips.html",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  },
+  "sg": {
+    "nameJa": "シンガポール",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "100mLを超える液体・ジェルは、中身が少なくても預け荷物に入れる。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://www.caas.gov.sg/public-passengers/before-your-flight/pack-it-right-for-your-flight",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  },
+  "de": {
+    "nameJa": "ドイツ",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "EUの空港から出発するとき、液体・ジェルは100mL以下の容器に入れ、1L以下の透明な袋にまとめる。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  },
+  "fr": {
+    "nameJa": "フランス",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "EUの空港から出発するとき、液体・ジェルは100mL以下の容器に入れ、1L以下の透明な袋にまとめる。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  },
+  "es": {
+    "nameJa": "スペイン",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "EUの空港から出発するとき、液体・ジェルは100mL以下の容器に入れ、1L以下の透明な袋にまとめる。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  },
+  "it": {
+    "nameJa": "イタリア",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "EUの空港から出発するとき、液体・ジェルは100mL以下の容器に入れ、1L以下の透明な袋にまとめる。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  },
+  "at": {
+    "nameJa": "オーストリア",
+    "rules": [
+      {
+        "id": "liquids",
+        "topic": "liquids",
+        "short": "機内は100mL以下の容器だけ",
+        "text": "EUの空港から出発するとき、液体・ジェルは100mL以下の容器に入れ、1L以下の透明な袋にまとめる。",
+        "for": {
+          "passports": "any",
+          "trip": "both",
+          "condition": "機内持ち込み"
+        },
+        "status": "confirmed",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm",
+        "checkedOn": "2026-12-23",
+        "athletes": "余ったジェルは預け荷物に入れる。"
+      }
+    ]
+  }
+}

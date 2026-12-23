@@ -1,4 +1,4 @@
-import { Sport } from './types';
+import { GEAR_CHECK, GUIDE_CHECKS, PrepKind, RACE_EVE } from './athlete-prep';
 import { JetLag } from './travel';
 
 export interface TimelineItem {
@@ -16,42 +16,26 @@ export interface TimelineItem {
 }
 
 interface TimelineOptions {
-  sport: Sport;
+  kind: PrepKind;
   jetLag?: JetLag;
   arrivalDays: number;
   /** Short entry requirement (e.g. ESTA) for the host country, if known. */
   entrySummary?: string;
 }
 
-const GEAR_CHECK: Record<Sport, string> = {
-  triathlon: 'バイクのオーバーホールと輪行箱（ハードケース）の準備。ペダル・ディレイラーの外し方を練習しておく',
-  marathon: 'レースで履くシューズを 50–100km 慣らし、ウェア・ジェルの組み合わせを長距離走で試す',
-  hyrox: 'シューズとグローブ、ウェアを本番仕様で試す。ステーション種目の公式重量を確認',
-  ultramarathon: '必携装備リストを公式で確認し、ライト・レインウェア・ポールを本番構成で試走',
-  other: '本番で使う用具を一式そろえ、練習で試しておく',
-};
-
-const RACE_EVE: Record<Sport, string> = {
-  triathlon: '受付・ゼッケン受け取りとバイクチェックイン。スイム会場の水温とウェットスーツ可否を確認',
-  marathon: '受付（EXPO）でゼッケン受け取り。スタート地点までの移動手段と所要時間を確認',
-  hyrox: '受付とウェーブ（スタート時刻）の確認。会場の動線を下見',
-  ultramarathon: '受付と装備チェック。ドロップバッグの預け入れ',
-  other: '受付と当日の動線を確認',
-};
-
 /**
- * A prep plan counted back from race day. Items depend on the sport and, when the race is
+ * A prep plan counted back from race day. Items depend on the kind of race and, when the race is
  * known, on the time difference and the host country's entry requirement.
  */
-export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: TimelineOptions): TimelineItem[] {
+export function buildPrepTimeline({ kind, jetLag, arrivalDays, entrySummary }: TimelineOptions): TimelineItem[] {
   const items: TimelineItem[] = [
     {
       daysBefore: 120,
       title: '宿を押さえる',
       detail:
-        sport === 'triathlon'
-          ? 'トランジションとスタート地点の近くから埋まる。キャンセル無料プランで先に確保'
-          : 'スタート地点に歩ける範囲から埋まる。キャンセル無料プランで先に確保',
+        kind === 'triathlon'
+          ? 'スイム会場・トランジション・フィニッシュの位置を見て選ぶ。近い宿から埋まるため、取り消せる条件で先に確保'
+          : 'スタートと受付の場所を見て選ぶ。近い宿から埋まるため、取り消せる条件で先に確保',
       tag: 'travel',
       tasks: ['hotel'],
     },
@@ -59,11 +43,11 @@ export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: 
       daysBefore: 90,
       title: '航空券を予約',
       detail:
-        sport === 'triathlon'
-          ? 'バイク輸送の料金と事前申請の要否を航空会社ごとに比較してから決める'
+        kind === 'triathlon'
+          ? 'バイクを運ぶか現地で借りるかを先に決める。運ぶなら、航空会社ごとの条件と料金を比べてから便を選ぶ'
           : '到着日はレースの' + arrivalDays + '日前を目安に',
       tag: 'travel',
-      tasks: sport === 'triathlon' ? ['flight', 'bike_ship'] : ['flight'],
+      tasks: kind === 'triathlon' ? ['flight', 'bike_ship'] : ['flight'],
     },
     {
       daysBefore: 60,
@@ -79,7 +63,14 @@ export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: 
       tag: 'entry',
       tasks: ['visa', 'forex', 'esim'],
     },
-    { daysBefore: 21, title: '機材の最終準備', detail: GEAR_CHECK[sport], tag: 'gear' },
+    { daysBefore: 21, title: '機材の最終準備', detail: GEAR_CHECK[kind], tag: 'gear', ...(kind === 'triathlon' && { tasks: ['bike_service', 'bike_fit'] }) },
+    {
+      daysBefore: 14,
+      title: '大会の選手向け案内を読む',
+      detail: `確かめること：${GUIDE_CHECKS[kind]}。公開は大会の直前になることも多い`,
+      tag: 'race',
+      tasks: ['guide'],
+    },
   ];
 
   if (jetLag && jetLag.direction !== 'none') {
@@ -116,13 +107,13 @@ export function buildPrepTimeline({ sport, jetLag, arrivalDays, entrySummary }: 
       detail: '1日に体重1kgあたり8–10gの炭水化物が目安。現地で食べ慣れた主食を確保（米・パスタ）',
       tag: 'body',
     },
-    { daysBefore: 1, title: '受付・前日準備', detail: RACE_EVE[sport], tag: 'race' },
+    { daysBefore: 1, title: '受付・前日準備', detail: RACE_EVE[kind], tag: 'race', tasks: ['checkin'] },
     { daysBefore: 0, title: 'レース当日', detail: '朝食はスタート3時間前まで。普段どおりのルーティンで', tag: 'race' },
     {
       daysBefore: -1,
       title: 'リカバリーと帰国準備',
       detail:
-        sport === 'triathlon'
+        kind === 'triathlon'
           ? 'バイクを分解して梱包。帰国便の預け入れ手続きは早めにカウンターへ'
           : '軽い散歩で血流を促す。帰国便では着圧ソックスと水分補給を',
       tag: 'body',

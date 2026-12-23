@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased — What an athlete needs on site (Phase 7F.2)
+
+- Preparation by kind of race: triathlon, road, road ultra, trail, HYROX. It now covers the days
+  between arrival and the way home
+- The checklist starts with what the race itself requires, item by item, from its confirmed record
+- Start, bags, bike check-in, aid stations, getting there and where to stay for 19 races. Last year's
+  details are shown as reference only while the next edition's are not out
+- Food import rules for Hong Kong, Singapore, Vietnam, Malaysia and Indonesia; liquid rules at more
+  airports for the flight home; local transport for six countries and regions
+- An unlisted race whose name or venue is in a country at danger level 2 or higher is stopped or
+  warned about. Any other unlisted race says that its place has not been checked
+
+## Unreleased — Travel facts with sources, by passport (Phase 7F.1)
+
+- Entry, customs, airport security and danger information for 71 countries and regions, one file
+  each, every rule with its source, the day it was read, and the passports it is for
+- Plans and race pages show them directly. A rule for Japanese passports is never shown for
+  another one, a rule that ends before the trip is marked, and what nobody has checked says so
+- Customs, airport security (outbound and return) and airline conditions are kept apart
+- Danger levels are for the host town, not for the country
+- Races in an area of danger level 2 are listed with a warning; no plan can be made for them and
+  there are no booking links. From level 3 they leave the lists. Both follow from the travel data.
+  New: Dubai, Abu Dhabi, Muscat and Petra Desert Marathon
+- Values without a recorded source (sockets, tipping and some others) are marked as such
+- The model gets the rules that fit the traveller; plans are made again when a rule changes
+- `npm run travel` checks the data and lists what to read again
+- Fix: text typed into the race search before the page was ready disappeared
+
 ## Unreleased — More races, and keeping them up to date (Phase 7D-2)
 
 - 383 active races (271 before): more road and trail races, HYROX in Europe and the Americas,

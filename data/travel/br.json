@@ -1,0 +1,136 @@
+{
+  "id": "br",
+  "country": "Brazil",
+  "nameJa": "ブラジル",
+  "timeZone": "America/Sao_Paulo",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "BRL",
+        "nameJa": "レアル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/brazil/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ポルトガル語",
+      "source": "https://www.mofa.go.jp/mofaj/area/brazil/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "N",
+          "C"
+        ],
+        "voltage": "127V / 220V（地域で異なる）",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "190（警察） / 192（救急） / 193（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_259.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "10%のサービス料が加算されることが多い"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "必ずしも安全ではない。ミネラルウォーターか、沸かした水を飲む",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_259.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光などの短期滞在は、90日以内ならビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_259.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-04"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "動植物と食品の一部は、検疫のため持ち込めない。違反すると没収される。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_259.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-09-04"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T015.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-02-20",
+    "areas": [
+      {
+        "level": 1,
+        "area": "大サンパウロ圏、大リオ圏、大フォルタレーザ圏などの都市圏と、ロライマ州北部"
+      }
+    ],
+    "races": {
+      "challenge-florianopolis": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "ironman-brazil": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "paraty-brazil": {
+        "level": 0,
+        "area": "大リオ圏の外",
+        "basis": "rest"
+      },
+      "challenge-fortaleza": {
+        "level": 1,
+        "area": "大フォルタレーザ圏",
+        "basis": "named"
+      },
+      "hyrox-sao-paulo": {
+        "level": 1,
+        "area": "大サンパウロ圏",
+        "basis": "named"
+      },
+      "ironman-70-3-rio-de-janeiro": {
+        "level": 1,
+        "area": "大リオ圏",
+        "basis": "named"
+      },
+      "rio-marathon": {
+        "level": 1,
+        "area": "大リオ圏",
+        "basis": "named"
+      }
+    }
+  }
+}

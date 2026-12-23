@@ -1,0 +1,71 @@
+{
+  "id": "dubai-marathon",
+  "name": "Dubai Marathon",
+  "nameJa": "ドバイマラソン",
+  "discipline": "road-running",
+  "website": "https://www.dubaimarathon.org/",
+  "place": { "country": "UAE", "city": "Dubai", "cityJa": "ドバイ", "coords": [55.19, 25.14] },
+  "month": 1,
+  "basics": { "status": "confirmed", "source": "https://www.dubaimarathon.org/", "checkedOn": "2026-12-23" },
+  "description": "ブルジュ・アル・アラブの近くから走り出すマラソン。10kmと4kmもある。",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "マラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.dubaimarathon.org/race-info/general-info/",
+        "checkedOn": "2026-12-23"
+      }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": {
+        "status": "confirmed",
+        "source": "https://www.dubaimarathon.org/race-info/general-info/",
+        "checkedOn": "2026-12-23"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-17" },
+        "source": "https://www.dubaimarathon.org/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.dubaimarathon.org/" },
+      "facts": {
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの受け取りに、最後の確認メールと、写真付きの身分証が必要" }],
+          "source": "https://www.dubaimarathon.org/faq/",
+          "checkedOn": "2026-12-23"
+        },
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "マラソンは6時間" }],
+          "source": "https://www.dubaimarathon.org/race-info/general-info/",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Dubai Media City の The Agenda。1月13日 12〜22時、14〜15日 10〜22時、16日は17時まで。当日の受け取りは無い"
+            }
+          ],
+          "source": "https://www.dubaimarathon.org/faq/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    }
+  ]
+}

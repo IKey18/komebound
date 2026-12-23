@@ -1,0 +1,174 @@
+{
+  "id": "nz",
+  "country": "New Zealand",
+  "nameJa": "ニュージーランド",
+  "timeZone": "Pacific/Auckland",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "NZD",
+        "nameJa": "NZドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/nz/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語、マオリ語、手話",
+      "source": "https://www.mofa.go.jp/mofaj/area/nz/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "I"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "111",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのまま飲める",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "3か月以内はビザ不要（NZeTA が条件）",
+      "text": "観光などは、NZeTA を取得すれば1回3か月まで滞在できる。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-01-21"
+    },
+    {
+      "id": "nzeta",
+      "topic": "authorisation",
+      "short": "NZeTA（電子渡航認証）と観光税 IVL が必要",
+      "text": "渡航の前に NZeTA を取得し、観光税（IVL）を払う。旅行者は2年間有効。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+      "checkedOn": "2026-12-23",
+      "action": "NZeTA を申請",
+      "apply": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta"
+    },
+    {
+      "id": "nzeta-transit",
+      "topic": "authorisation",
+      "short": "オークランド空港での乗り継ぎにも NZeTA が必要",
+      "text": "オークランド国際空港で24時間以内の乗り継ぎをする場合も NZeTA が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "trip": "transit"
+      },
+      "status": "confirmed",
+      "source": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+      "checkedOn": "2026-12-23",
+      "apply": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "到着前に NZTD（渡航者申告）を提出",
+      "text": "ニュージーランドに入る全員が、渡航者申告（New Zealand Traveller Declaration）を提出する。無料。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.travellerdeclaration.govt.nz/",
+      "checkedOn": "2026-12-23",
+      "action": "NZTD を提出",
+      "apply": "https://www.travellerdeclaration.govt.nz/",
+      "window": "旅行の開始の24時間前から",
+      "fee": "無料"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券は滞在終了から3か月以上",
+      "text": "パスポートの残存期間が、滞在の終わりから3か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-01-21",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "documents",
+      "topic": "documents",
+      "short": "帰りの航空券と滞在費の証明",
+      "text": "帰りか次の目的地への航空券と、滞在費があることの証明を求められる。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-01-21"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品は必ず申告。申告漏れは即時に罰金",
+      "text": "動物・植物検疫が厳しく、食品はすべて申告する。申告漏れは、その場で400NZドルの罰金になる。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_074.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-01-21",
+      "athletes": "ジェル、バー、粉末、サプリメントも食品として申告する。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_074.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

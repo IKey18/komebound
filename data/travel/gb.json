@@ -1,0 +1,149 @@
+{
+  "id": "gb",
+  "country": "UK",
+  "nameJa": "イギリス",
+  "officialName": "英国（グレートブリテン及び北アイルランド連合王国）",
+  "timeZone": "Europe/London",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "GBP",
+        "nameJa": "英ポンド"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/uk/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語（ウェールズ語、ゲール語等使用地域あり）",
+      "source": "https://www.mofa.go.jp/mofaj/area/uk/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "G"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "999",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_154.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_154.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10–12.5%。サービス料が含まれていれば不要"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "6か月以内はビザ不要（ETA が条件）",
+      "text": "観光などの短期滞在は6か月までビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_154.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-08-19"
+    },
+    {
+      "id": "eta",
+      "topic": "authorisation",
+      "short": "ETA（電子渡航認証）が必要",
+      "text": "ビザの要らない国の人は、渡航の前に ETA を取得する。2年間有効。",
+      "for": {
+        "passports": [
+          "日本",
+          "アメリカ",
+          "ドイツ",
+          "フランス",
+          "オーストラリア",
+          "カナダ",
+          "韓国",
+          "シンガポール"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.gov.uk/eta",
+      "checkedOn": "2026-12-23",
+      "action": "ETA を申請",
+      "apply": "https://www.gov.uk/eta",
+      "window": "渡航の3営業日前まで",
+      "fee": "20ポンド"
+    },
+    {
+      "id": "eta-transit",
+      "topic": "authorisation",
+      "short": "英国で入国審査を通る乗り継ぎにも ETA が必要",
+      "text": "英国の空港で入国審査を通って乗り継ぐ場合は ETA が要る。",
+      "for": {
+        "passports": [
+          "日本",
+          "アメリカ",
+          "ドイツ",
+          "フランス",
+          "オーストラリア",
+          "カナダ",
+          "韓国",
+          "シンガポール"
+        ],
+        "trip": "transit",
+        "condition": "入国審査を通る乗り継ぎ"
+      },
+      "status": "confirmed",
+      "source": "https://www.gov.uk/eta",
+      "checkedOn": "2026-12-23",
+      "apply": "https://www.gov.uk/eta",
+      "fee": "20ポンド"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "肉・乳製品は持ち込めない",
+      "text": "EU の外からは、肉、乳、それらを使った製品を持ち込めない。",
+      "for": {
+        "passports": "any",
+        "condition": "EU 域外から"
+      },
+      "status": "confirmed",
+      "source": "https://www.gov.uk/bringing-food-into-great-britain/meat-dairy-fish-animal-products",
+      "checkedOn": "2026-12-23",
+      "athletes": "ホエイプロテインが「乳製品」に当たるかは、このページでは分からない。"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "規制成分を含む薬は証明が必要",
+      "text": "規制薬物に当たる成分を含む薬は、自分に処方されたことを示す書類が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.gov.uk/travelling-controlled-drugs",
+      "checkedOn": "2026-12-23"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_154.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

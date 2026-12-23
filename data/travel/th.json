@@ -1,0 +1,158 @@
+{
+  "id": "th",
+  "country": "Thailand",
+  "nameJa": "タイ",
+  "timeZone": "Asia/Bangkok",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "THB",
+        "nameJa": "バーツ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/thailand/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "タイ語",
+      "source": "https://www.mofa.go.jp/mofaj/area/thailand/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B",
+          "C",
+          "O"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "191（警察。救急車も可） / 1155（観光警察）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_007.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランはサービス料込みが多い。無ければ端数〜10%"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日以内はビザ不要",
+      "text": "観光目的で30日以内はビザが要らない。2026年9月15日に、60日から短くなった。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 30
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_007.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-02",
+      "from": "2026-09-15"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "TDAC（デジタル入国カード）が必要",
+      "text": "外国人は全員、到着の前にオンラインで登録する。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_007.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-02",
+      "action": "TDAC を登録",
+      "apply": "https://tdac.immigration.go.th/",
+      "window": "到着日を含む3日前から"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "米、植物、果物などの持ち込みは規制されている。電子たばこも禁止。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_007.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-02",
+      "athletes": "おにぎりやパック米を持ち込む前に確かめる。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T076.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-07-02",
+    "areas": [
+      {
+        "level": 3,
+        "area": "カンボジア国境から30km以内、ナラティワート県、ヤラー県、パッターニー県、ソンクラー県の一部"
+      },
+      {
+        "level": 2,
+        "area": "カンボジア国境から30km〜50km、ソンクラー県のそのほか"
+      }
+    ],
+    "races": {
+      "buriram-marathon": {
+        "level": 2,
+        "area": "ブリラム県のうち、カンボジア国境から50km以内",
+        "basis": "unclear",
+        "note": "ブリラム県は、国境からの距離でレベルが変わる（30km以内は3、50km以内は2、それより遠ければ指定なし）。会場がどこに当たるかは確認できていない。"
+      },
+      "amazing-thailand-marathon-bangkok": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "chiang-mai-marathon": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "chiang-mai-thailand-utmb": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "hyrox-bangkok": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "khon-kaen-marathon": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "laguna-phuket-marathon": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      },
+      "laguna-phuket-triathlon": {
+        "level": 0,
+        "area": "指定の外",
+        "basis": "rest"
+      }
+    }
+  }
+}

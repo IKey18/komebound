@@ -1,0 +1,54 @@
+{
+  "id": "aq",
+  "country": "Antarctica",
+  "nameJa": "南極",
+  "timeZone": "America/Punta_Arenas",
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "USD",
+        "nameJa": "米ドル"
+      }
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "主催者の案内による"
+        ],
+        "voltage": "主催者の案内による",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "主催者の案内に従う"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要"
+    }
+  },
+  "rules": [
+    {
+      "id": "documents",
+      "topic": "documents",
+      "short": "環境省への手続きが必要。出発地の入国条件も確認",
+      "text": "日本の法律に基づき、環境省への確認申請などが要る。出発地のチリの入国条件も満たす必要がある。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.env.go.jp/nature/nankyoku/kankyohogo/",
+      "checkedOn": "2026-12-23",
+      "action": "主催者に、環境省への手続きを確かめる"
+    }
+  ]
+}

@@ -52,18 +52,49 @@ export function splitConditions(items: ContextItem[]): { shown: ContextItem[]; u
 }
 
 /** What helps to choose and prepare for a race, apart from the conditions for starting. */
-const DETAIL_KEYS = [
-  'dates', 'registration', 'fee', 'course', 'climate', 'waterTemp', 'wetsuit', 'aid', 'checkIn', 'equipment', 'airports',
-] as const;
+export const DETAIL_GROUPS = {
+  basics: { title: '開催とエントリー', keys: ['dates', 'registration', 'fee'] },
+  stay: { title: '移動と宿泊', keys: ['airports', 'access', 'stay', 'rental'] },
+  flow: { title: '受付からフィニッシュまで', keys: ['checkIn', 'startFinish', 'transition', 'bags'] },
+  course: { title: 'コースと補給', keys: ['course', 'climate', 'waterTemp', 'wetsuit', 'equipment', 'aid'] },
+} as const;
+export type DetailGroupId = keyof typeof DETAIL_GROUPS;
+export interface DetailGroup {
+  id: DetailGroupId;
+  title: string;
+  items: ContextItem[];
+}
 
-/** For the race page, without a model call. Of the unknown ones, only the date and the entry are worth a row. */
-export function raceDetails(record: RaceContext): ContextItem[] {
-  return DETAIL_KEYS.flatMap((key) => {
-    const item = record.items.find((i) => i.key === key);
-    if (!item || (item.trust === 'unknown' && key !== 'dates' && key !== 'registration')) return [];
-    return [{ ...item, text: readableDays(item.text) }];
+const readable = (item: ContextItem): ContextItem => ({
+  ...item,
+  text: readableDays(item.text),
+  ...(item.lines && { lines: item.lines.map(readableDays) }),
+});
+
+/**
+ * For the race page and the plan, without a model call. Of the unknown ones, only the date and
+ * the entry are worth a row.
+ */
+export function raceDetails(record: RaceContext, ids = Object.keys(DETAIL_GROUPS) as DetailGroupId[]): DetailGroup[] {
+  return ids.flatMap((id) => {
+    const { title, keys } = DETAIL_GROUPS[id];
+    const items = keys.flatMap((key) => {
+      const item = record.items.find((i) => i.key === key);
+      if (!item || (item.trust === 'unknown' && key !== 'dates' && key !== 'registration')) return [];
+      return [readable(item)];
+    });
+    return items.length > 0 ? [{ id, title, items }] : [];
   });
 }
+
+/** What the edition before did, where this one has not said yet. */
+export const raceReference = (record: RaceContext | undefined) =>
+  record?.reference && { year: record.reference.year, items: record.reference.items.map(readable) };
+
+/** What somebody has to know in the race week. Without all of them the guide is still to be read. */
+const RACE_WEEK_KEYS = ['checkIn', 'startFinish', 'bags', 'aid'];
+export const raceWeekKnown = (record: RaceContext | undefined): boolean =>
+  RACE_WEEK_KEYS.every((key) => record?.items.some((item) => item.key === key && item.trust !== 'unknown'));
 
 /** 2027-05-09 → 2027年5月9日(日) */
 const readableDays = (text: string) => text.replace(/\d{4}-\d{2}-\d{2}/g, day);

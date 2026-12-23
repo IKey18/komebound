@@ -25,6 +25,28 @@
   "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
   "editions": [
     {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-12-04", "end": "2026-12-06" },
+        "source": "https://singaporeinternationalmarathon.com/faqs/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "guide": "https://singaporeinternationalmarathon.com/runnersguide/" },
+      "facts": {
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "6日の早朝は、MRTの一部が2:30から15分おきに運行。無料区間の最終は4:30" },
+            { "text": "最寄りは Promenade 駅（A出口）と City Hall 駅（A出口）" },
+            { "text": "有料のシャトルバスもある。早朝の電車が走るのは6日だけ" }
+          ],
+          "source": "https://singaporeinternationalmarathon.com/race-day-transport/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
       "year": 2027,
       "dates": {
         "status": "none",

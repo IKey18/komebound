@@ -1,0 +1,103 @@
+{
+  "schengen": {
+    "nameJa": "シェンゲン圏",
+    "guide": "https://www.mofa.go.jp/mofaj/toko/page4_000122.html",
+    "rules": [
+      {
+        "id": "schengen-visa",
+        "topic": "visa",
+        "short": "180日間で90日以内はビザ不要（シェンゲン圏の合計）",
+        "text": "観光などは、シェンゲン圏の国をすべて合わせて、どの180日間でも90日以内ならビザが要らない。",
+        "for": {
+          "passports": [
+            "日本"
+          ],
+          "maxDays": 90
+        },
+        "status": "confirmed",
+        "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_169.html",
+        "checkedOn": "2026-12-23",
+        "pageUpdatedOn": "2026-11-02"
+      },
+      {
+        "id": "schengen-passport",
+        "topic": "passport",
+        "short": "旅券は出国予定日から3か月以上、発行から10年以内",
+        "text": "パスポートの残存期間が、シェンゲン圏を出る予定の日から3か月以上要る。発行から10年以内のものに限る。",
+        "for": {
+          "passports": [
+            "日本"
+          ]
+        },
+        "status": "confirmed",
+        "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_169.html",
+        "checkedOn": "2026-12-23",
+        "pageUpdatedOn": "2026-11-02",
+        "action": "パスポートの残存期間を確かめる"
+      },
+      {
+        "id": "ees",
+        "topic": "biometrics",
+        "short": "EES（顔写真・指紋の登録）あり。事前の手続きは不要",
+        "text": "EU の出入域システムが2026年4月10日から全面的に動いている。最初に入る国の空港で、顔写真と指紋を登録する。渡航前の手続きは無い。",
+        "for": {
+          "passports": [
+            "日本",
+            "アメリカ",
+            "イギリス",
+            "オーストラリア",
+            "カナダ",
+            "韓国",
+            "中国",
+            "シンガポール"
+          ]
+        },
+        "status": "confirmed",
+        "source": "https://www.mofa.go.jp/mofaj/toko/pagew_000001_01637.html",
+        "checkedOn": "2026-12-23",
+        "pageUpdatedOn": "2026-07-16",
+        "from": "2026-04-10"
+      },
+      {
+        "id": "etias",
+        "topic": "authorisation",
+        "short": "ETIAS（事前渡航認証）はまだ始まっていない",
+        "text": "ETIAS はまだ動いておらず、申請も受け付けていない。開始日は数か月前に EU が発表する。",
+        "for": {
+          "passports": [
+            "日本",
+            "アメリカ",
+            "イギリス",
+            "オーストラリア",
+            "カナダ",
+            "韓国",
+            "シンガポール"
+          ]
+        },
+        "status": "none",
+        "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en",
+        "checkedOn": "2026-12-23",
+        "note": "申請を受け付けると称するサイトは公式ではない。"
+      }
+    ]
+  },
+  "eu-food": {
+    "nameJa": "EU（食品の持ち込み）",
+    "rules": [
+      {
+        "id": "eu-food",
+        "topic": "food",
+        "short": "肉・乳製品は持ち込めない",
+        "text": "EU の外からは、肉、乳、それらを使った製品を持ち込めない。乳児用の粉ミルクと医療上必要な食品は、2kg未満なら例外になる。",
+        "for": {
+          "passports": "any",
+          "condition": "EU 域外から"
+        },
+        "status": "confirmed",
+        "source": "https://food.ec.europa.eu/animals/animal-products-movements/personal-imports_en",
+        "checkedOn": "2026-12-23",
+        "athletes": "ホエイプロテインやカゼインが「乳製品」に当たるかは、このページでは分からない。植物性のものか、現地で買うものにすると確実。"
+      }
+    ]
+  }
+}

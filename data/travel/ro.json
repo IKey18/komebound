@@ -1,0 +1,67 @@
+{
+  "id": "ro",
+  "country": "Romania",
+  "nameJa": "ルーマニア",
+  "timeZone": "Europe/Bucharest",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "RON",
+        "nameJa": "レイ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/romania/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ルーマニア語（公用語）、ハンガリー語",
+      "source": "https://www.mofa.go.jp/mofaj/area/romania/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_177.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10%程度"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "配管の状態が悪く、濁ることがある",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_177.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_177.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

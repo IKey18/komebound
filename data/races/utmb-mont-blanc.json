@@ -81,6 +81,37 @@
           ],
           "source": "https://montblanc.utmb.world/es/races-runners/other-information/regulation",
           "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [
+            { "text": "ドロップバッグは、受付で渡される大会公式の30Lの袋だけ。前に受け取った袋があれば使い回す" },
+            { "text": "ポールは入れられない。引き取りは、レース終了の2時間後まで" }
+          ],
+          "source": "https://montblanc.utmb.world/es/races-runners/other-information/regulation",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "ジュネーブ空港からシャモニーまで約1時間30分。直通バスがある" },
+            { "text": "リヨン空港からは約2時間30分。列車とバスを乗り継ぐ" },
+            { "text": "車での来場は勧められていない。谷の中はバスと鉄道で移動する" }
+          ],
+          "source": "https://montblanc.utmb.world/discover/transportation/chamonixmontblanc",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "公式の旅行会社 Nirvana が、公式ホテルと宿の手配を扱う。シャモニーの観光局も宿を紹介している" }],
+          "source": "https://montblanc.utmb.world/discover/experience-the-place/accommodations",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [{ "text": "エイドで食べ物と飲み物が出る。ボトルに入れられるのは、水か電解質ドリンクだけ。次のエイドまでの量を自分で用意する" }],
+          "source": "https://montblanc.utmb.world/es/races-runners/other-information/regulation",
+          "checkedOn": "2026-12-23"
         }
       }
     }

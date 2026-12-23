@@ -62,10 +62,38 @@
       },
       "pages": { "race": "https://www.taupomarathon.co.nz/" },
       "facts": {
+        "cutoff": {
+          "status": "confirmed",
+          "value": [{ "text": "フィニッシュは16:00まで。21km地点の関門もある", "for": { "events": ["marathon"] } }],
+          "source": "https://www.taupomarathon.co.nz/marathon",
+          "checkedOn": "2026-12-23"
+        },
         "checkIn": {
           "status": "confirmed",
           "value": [{ "text": "8月6日 10〜19時、7日朝にグレートレイク・センターで受け取る" }],
           "source": "https://www.taupomarathon.co.nz/registration",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "Tongariro Street を7:45からスタート。15分前に説明がある。フィニッシュは Tongariro Domain",
+              "for": { "events": ["marathon"] }
+            }
+          ],
+          "source": "https://www.taupomarathon.co.nz/marathon",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            {
+              "text": "3.4・7.3・12.4・18.1・21・23.9・27.8・32.9・38.6km。どこにも水とR-Lineの電解質ドリンクがあり、一部に菓子と果物がある。ボトルかカップの持参が勧められている",
+              "for": { "events": ["marathon"] }
+            }
+          ],
+          "source": "https://www.taupomarathon.co.nz/marathon",
           "checkedOn": "2026-12-23"
         }
       }

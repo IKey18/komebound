@@ -1,0 +1,57 @@
+{
+  "id": "lt",
+  "country": "Lithuania",
+  "nameJa": "リトアニア",
+  "timeZone": "Europe/Vilnius",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/lithuania/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "リトアニア語",
+      "source": "https://www.mofa.go.jp/mofaj/area/lithuania/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_192.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "insurance",
+      "topic": "documents",
+      "short": "海外旅行保険への加入が必要",
+      "text": "海外旅行保険への加入が義務になっている。保険証券の原本を携行し、求められたらすぐに見せられるようにする。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_192.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-02-17",
+      "action": "海外旅行保険の証明書を用意"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_192.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

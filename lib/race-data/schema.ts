@@ -124,8 +124,14 @@ const topics = {
   wetsuit: { label: 'ウェットスーツの規定', scope: 'edition', disciplines: ['triathlon'] },
   cutoff: { label: '制限時間', scope: 'edition' },
   checkIn: { label: '選手受付', scope: 'edition' },
+  startFinish: { label: 'スタートとフィニッシュ', scope: 'edition' },
+  transition: { label: 'トランジションとバイク預託', scope: 'edition', disciplines: ['triathlon'] },
+  bags: { label: '荷物預け・ギアバッグ', scope: 'edition' },
+  access: { label: '会場への行き方', scope: 'edition' },
+  stay: { label: '宿泊エリアと公式の宿', scope: 'edition' },
   aid: { label: 'エイド・補給', scope: 'edition' },
   equipment: { label: '機材の規定', scope: 'edition', disciplines: ['triathlon'] },
+  rental: { label: 'バイクのレンタル', scope: 'edition', disciplines: ['triathlon'] },
 } satisfies Record<string, Topic>;
 export type TopicId = keyof typeof topics;
 export const TOPICS: Record<TopicId, Topic> = topics;

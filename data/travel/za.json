@@ -1,0 +1,166 @@
+{
+  "id": "za",
+  "country": "South Africa",
+  "nameJa": "南アフリカ",
+  "timeZone": "Africa/Johannesburg",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "ZAR",
+        "nameJa": "ランド"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/s_africa/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語、アフリカーンス語、ズールー語など12の公用語",
+      "source": "https://www.mofa.go.jp/mofaj/area/s_africa/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "M",
+          "N",
+          "C"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "10111（警察） / 10177（救急・消防） / 携帯から112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_122.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_122.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10–15%"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "大都市は定期的に検査されているが、地方では汚染がしばしば問題になる",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_122.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光は90日以内ならビザが要らない。帰りの航空券が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_122.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-08-22"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券は滞在期間に加えて30日以上、余白2ページ以上",
+      "text": "パスポートの残存期間が、滞在期間に30日を足した以上要る。空白の査証欄も2ページ以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_122.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-08-22",
+      "action": "パスポートの残存期間と余白を確かめる"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "食品はすべて検査の対象になる。日本の食品は係官になじみが無く、没収されることが多い。乳製品、卵、蜂蜜などは許可が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_122.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-08-22",
+      "athletes": "補給食は没収されることも考えて、現地でも手に入るものを選ぶ。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2025T042.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2025-04-28",
+    "areas": [
+      {
+        "level": 2,
+        "area": "ヨハネスブルグ市、ツワネ市、ダーバン市の中心業務地区（CBD）と周辺"
+      },
+      {
+        "level": 1,
+        "area": "上記を除く全土"
+      }
+    ],
+    "races": {
+      "comrades-marathon": {
+        "level": 2,
+        "area": "ダーバン市の中心業務地区（CBD）と周辺",
+        "basis": "unclear",
+        "note": "大会はダーバンとピーターマリッツバーグの間で行われる。会場やコースがCBDに掛かるかは確認できていない。CBDの外なら、レベル1。"
+      },
+      "big-five-marathon": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      },
+      "cape-town-marathon": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      },
+      "hyrox-cape-town": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      },
+      "ironman-70-3-nelson-mandela-bay": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      },
+      "ironman-south-africa": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      },
+      "mountain-ultra-trail": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      },
+      "two-oceans-marathon": {
+        "level": 1,
+        "area": "3都市の中心業務地区を除く全土",
+        "basis": "rest"
+      }
+    }
+  }
+}

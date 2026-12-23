@@ -1,0 +1,108 @@
+{
+  "id": "kh",
+  "country": "Cambodia",
+  "nameJa": "カンボジア",
+  "timeZone": "Asia/Phnom_Penh",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "KHR",
+        "nameJa": "リエル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/cambodia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "クメール語",
+      "source": "https://www.mofa.go.jp/mofaj/area/cambodia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "117（警察） / 119（救急） / 118（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_004.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "ビザが必要（e-VISA か到着ビザ）",
+      "text": "観光でもビザが要る。オンラインの e-VISA か、空港の到着ビザで取れる。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_004.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-03-25",
+      "action": "ビザを準備",
+      "apply": "https://www.evisa.gov.kh/",
+      "note": "手数料は公式で確かめる。"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_004.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-03-25",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "e-Arrival の登録が必要",
+      "text": "入国、税関、検疫の手続きは、到着の前にオンラインで済ませる。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_004.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-03-25",
+      "action": "e-Arrival を登録",
+      "apply": "https://www.arrival.gov.kh/",
+      "window": "到着の7日前から"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T075.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-07-02",
+    "areas": [
+      {
+        "level": 3,
+        "area": "タイ国境から30km以内"
+      },
+      {
+        "level": 2,
+        "area": "タイ国境から30km〜50km"
+      },
+      {
+        "level": 1,
+        "area": "上記を除く全土"
+      }
+    ],
+    "races": {
+      "angkor-wat-half-marathon": {
+        "level": 1,
+        "area": "タイ国境から50kmより遠い地域",
+        "basis": "rest"
+      }
+    }
+  }
+}

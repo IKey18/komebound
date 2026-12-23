@@ -1,0 +1,39 @@
+{
+  "id": "jp",
+  "country": "Japan",
+  "nameJa": "日本",
+  "timeZone": "Asia/Tokyo",
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "JPY",
+        "nameJa": "円"
+      }
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B"
+        ],
+        "voltage": "100V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "110（警察） / 119（救急）"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要"
+    }
+  },
+  "rules": []
+}

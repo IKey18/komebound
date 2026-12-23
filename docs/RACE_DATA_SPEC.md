@@ -95,6 +95,12 @@ data/races/<id>.json   1大会1ファイル。人が直すのはここだけ
 | `kit` 必携装備 | 開催年 | トレイル | ● |
 | `cutoff` 制限時間、`checkIn` 選手受付、`aid` エイド・補給 | 開催年 | 全競技 | |
 | `wetsuit`・`equipment` 機材の規定 | 開催年 | トライアスロン | |
+| `startFinish` スタートとフィニッシュ、`bags` 荷物預け、`access` 会場への行き方、`stay` 宿泊エリアと公式の宿 | 開催年 | 全競技 | |
+| `transition` トランジションとバイク預託、`rental` バイクのレンタル | 開催年 | トライアスロン | |
+
+最後の2行は画面だけに出し、指示文には渡さない（`lib/race-data/prompt.ts` の `PAGE_ONLY`）。値が2件以上あるときは、画面で箇条書きになる。必携装備は1つずつ別の文にする（チェックリストの項目になる）。
+
+**前回大会の参考。** 次の大会で調べていない受付・会場・荷物・行き方などは、いちばん新しい開催済みの年の `facts` から「前回の内容：参考」として出る。前回の内容は必ずその年に書き、次の年に写さない。開催済みと判定するため、`dates` が要る。指示文とチェックリストには入らない。
 
 値は日本語の文のリスト。一部の人だけに当たる条件は `for` で絞る。
 
@@ -277,7 +283,7 @@ example-half-sabah,Example 70.3 Sabah,架空の70.3 サバ,triathlon,https://hal
 1. `data/country-iso.json`（国旗。`npm run flags`）
 2. `lib/race-filter.ts` の `REGION_COUNTRIES`（地域）
 3. `race-tools/country-boxes.ts`（座標の範囲）
-4. `lib/countries.ts` の `COUNTRIES`（通貨・電源・入国など）。**まだ調べていなければ `NAMES_ONLY` に日本語名だけを書き、その国の大会には `timeZone` を入れる。** 大会は載り、画面には「まだ確認していません」と外務省へのリンクが出る。`review` には「国の渡航情報が無い」と出続ける
+4. `data/travel/<国コード>.json`（通貨・電源・入国など。`docs/TRAVEL_DATA_SPEC.md`）。開催地の危険レベルが2なら警告つきの掲載になり、3以上は載せない。**まだ調べていなければ `lib/countries.ts` の `NAMES_ONLY` に日本語名だけを書き、その国の大会には `timeZone` を入れる。** 大会は載り、画面には「まだ確認していません」と外務省へのリンクが出る。`review` には「国の渡航情報が無い」と出続ける
 
 ## 12. プラン生成との関係
 

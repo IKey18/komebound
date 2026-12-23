@@ -1,0 +1,131 @@
+{
+  "id": "hk",
+  "country": "Hong Kong",
+  "nameJa": "香港",
+  "partOf": "cn",
+  "timeZone": "Asia/Hong_Kong",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "HKD",
+        "nameJa": "香港ドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/hongkong/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "広東語、英語、中国語（マンダリン）ほか",
+      "source": "https://www.mofa.go.jp/mofaj/area/hongkong/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "G"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "999",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_016.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要（サービス料10%込みが多い）"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "そのままでは飲用に適さない。沸かすか、ミネラルウォーターを飲む",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_016.html",
+      "checkedOn": "2026-12-23"
+    },
+    "transport": {
+      "status": "confirmed",
+      "value": "タクシーは2026年4月から、2種類以上の電子決済に対応することが運転手に義務づけられている",
+      "source": "https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/index.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光などの短期滞在は、90日以内ならビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_016.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-05-26"
+    },
+    {
+      "id": "documents",
+      "topic": "documents",
+      "short": "帰りか次の目的地への航空券",
+      "text": "訪問者は、帰りか次の目的地への航空券と、滞在費を持っていることが求められる。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "規制成分を含む医薬品は、自分の治療用でも、事前に香港政府当局の承認が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_016.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-05-26"
+    },
+    {
+      "topic": "food",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "checkedOn": "2026-12-23",
+      "id": "food",
+      "short": "火の通りきっていない肉・卵は、証明書が無いと持ち込めない",
+      "text": "肉、鶏肉、卵は、自分用でも、原産地の衛生証明書か香港当局の許可が要る。真空パックでも同じ。違反は最高5万香港ドルの罰金と6か月の禁錮。",
+      "source": "https://www.cfs.gov.hk/english/press/20261010_12662.html",
+      "athletes": "生ハムや半熟卵など、火の通りきっていないものは持って行かない。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2021T079.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2021-08-27",
+    "areas": [
+      {
+        "level": 1,
+        "area": "全土",
+        "whole": true
+      }
+    ]
+  }
+}

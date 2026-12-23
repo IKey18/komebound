@@ -91,7 +91,13 @@
       "facts": {
         "kit": {
           "status": "confirmed",
-          "value": [{ "text": "種目ごとに必携装備の指定がある。持ち物は公式の一覧で、自分の種目の欄を確かめて用意する" }],
+          "value": [
+            {
+              "text": "ザック、スマートフォン（LiveTrail と HKSOS のアプリ）、カップ、食器、水1L、ライト2個と予備電池、サバイバルブランケット、笛、行動食、フード付き防水ジャケット、中間着",
+              "for": { "events": ["104k"] }
+            },
+            { "text": "ポールを使うなら、最初から最後まで持つ" }
+          ],
           "source": "https://translantau.utmb.world/races-runners/runners/mandatory-gear",
           "checkedOn": "2026-12-23"
         },
@@ -99,6 +105,40 @@
           "status": "confirmed",
           "value": [{ "text": "TransLantau100：27時間、TransLantau50：11時間、TransLantau25：6時間、TransLantau15：4時間" }],
           "source": "https://translantau.utmb.world/races/tl100",
+          "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "大会の前の週に旺角の店舗、または会場で受け取り" }],
+          "source": "https://translantau.utmb.world/discover/the-event/schedule",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "会場は梅窩（Mui Wo）の River Silver Garden" },
+            { "text": "19:30と19:45の2回に分けてスタート", "for": { "events": ["104k"] } },
+            { "text": "9:00〜9:30にスタート", "for": { "events": ["45k"] } },
+            { "text": "9:30と9:45にスタート", "for": { "events": ["27k"] } },
+            { "text": "10:30スタート", "for": { "events": ["15k"] } }
+          ],
+          "source": "https://translantau.utmb.world/discover/the-event/schedule",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "空港から青いタクシーで約30分" },
+            { "text": "セントラルの6番ふ頭からフェリーで35〜55分、下船後に徒歩約8分" },
+            { "text": "東涌（Tung Chung）からバス3Mで約45分" }
+          ],
+          "source": "https://translantau.utmb.world/discover/transportation/access",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "会場のある梅窩のほか、東涌、セントラル・上環、尖沙咀が案内されている" }],
+          "source": "https://translantau.utmb.world/discover/experience-the-place/accommodation",
           "checkedOn": "2026-12-23"
         }
       }

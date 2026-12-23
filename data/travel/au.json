@@ -1,0 +1,125 @@
+{
+  "id": "au",
+  "country": "Australia",
+  "nameJa": "オーストラリア",
+  "timeZone": "Australia/Sydney",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "AUD",
+        "nameJa": "豪ドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/australia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "英語",
+      "source": "https://www.mofa.go.jp/mofaj/area/australia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "I"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "000",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_071.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_071.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要。特に良いサービスに10%程度"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "ETA があれば1回3か月まで滞在できる",
+      "text": "観光などは ETA（サブクラス601）で、1回につき3か月まで滞在できる。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_071.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-03-19"
+    },
+    {
+      "id": "eta",
+      "topic": "authorisation",
+      "short": "ETA（サブクラス601）が必要",
+      "text": "渡航の前に「Australian ETA」アプリで申請する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+      "checkedOn": "2026-12-23",
+      "action": "ETA を公式アプリで申請",
+      "apply": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+      "fee": "アプリの利用料 20豪ドル"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品は必ず申告。肉・乳製品・果物は原則禁止",
+      "text": "食品、動物・植物由来のものは入国時に申告する。肉類、乳製品、果物は原則として持ち込めない。申告しないと罰金やビザの取り消しがある。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_071.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-03-19",
+      "athletes": "補給食、粉末、サプリメントも食品として申告する。"
+    },
+    {
+      "id": "equipment",
+      "topic": "equipment",
+      "short": "バイクやシューズは土を落として申告",
+      "text": "靴、スポーツ用品、自転車は、土、種、草が付いていない、乾いた状態にする。農村部や動物の近くで使ったものは申告する。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.agriculture.gov.au/biosecurity-trade/travelling/to-australia",
+      "checkedOn": "2026-12-23",
+      "athletes": "トレイルシューズの溝、タイヤ、クリートの土を落としてから荷造りする。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_071.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  },
+  "practical": {
+    "transport": {
+      "status": "confirmed",
+      "value": "シドニーを含むニューサウスウェールズ州の公共交通は、タッチ決済のカードで乗れる。海外発行のカードは、カード会社の手数料がかかることがある",
+      "source": "https://transportnsw.info/tickets-fares/fares/best-ways-for-visitors-to-pay",
+      "checkedOn": "2026-12-23"
+    }
+  }
+}

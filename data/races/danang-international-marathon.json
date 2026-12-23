@@ -56,16 +56,46 @@
           "checkedOn": "2026-12-23",
           "note": "公式のフルの案内にあるのは年齢（18歳以上）の条件だけ"
         },
+        "documents": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの受け取りに、パスポートの原本と、ゼッケン番号の載った確認メールが必要" }],
+          "source": "https://rundanang.com/en/42km-full-marathon/",
+          "checkedOn": "2026-12-23"
+        },
         "cutoff": {
           "status": "confirmed",
-          "value": [{ "text": "フルは7時間（午前3時スタート）" }],
-          "source": "https://rundanang.com/en/42km-full-marathon/",
+          "value": [
+            {
+              "text": "7時間（号砲から）。関門は13.5km 5:30、25.5km 7:10、33km 8:20、39km 9:30",
+              "for": { "events": ["marathon"] }
+            },
+            { "text": "4時間", "for": { "events": ["half"] } },
+            { "text": "2時間30分", "for": { "events": ["10k"] } }
+          ],
+          "source": "https://rundanang.com/en/race-info/",
           "checkedOn": "2026-12-23"
         },
         "checkIn": {
           "status": "confirmed",
           "value": [{ "text": "3月19日 9〜19時、3月20日 9〜18時。会場は East Sea Park" }],
           "source": "https://rundanang.com/en/10km/",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "スタートもフィニッシュも East Sea Park（Vo Nguyen Giap 通り）" },
+            { "text": "3:00スタート。2:40から整列", "for": { "events": ["marathon"] } },
+            { "text": "4:30スタート。4:00から整列", "for": { "events": ["half"] } },
+            { "text": "5:30スタート。5:10から整列", "for": { "events": ["10k"] } }
+          ],
+          "source": "https://rundanang.com/en/race-info/",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [{ "text": "3月21日 2〜10時、East Sea Park。貴重品・電子機器・現金は預けないよう案内されている" }],
+          "source": "https://rundanang.com/en/race-info/",
           "checkedOn": "2026-12-23"
         }
       }

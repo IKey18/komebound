@@ -1,0 +1,143 @@
+{
+  "id": "sg",
+  "country": "Singapore",
+  "nameJa": "シンガポール",
+  "timeZone": "Asia/Singapore",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "SGD",
+        "nameJa": "シンガポール・ドル"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/singapore/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "国語はマレー語。公用語として英語、中国語、マレー語、タミール語。",
+      "source": "https://www.mofa.go.jp/mofaj/area/singapore/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "G"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "999（警察） / 995（救急・消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_005.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "left"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要（サービス料10%込みが多い）"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "直接飲めるが、一度沸かすことが勧められている",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_005.html",
+      "checkedOn": "2026-12-23"
+    },
+    "transport": {
+      "status": "confirmed",
+      "value": "電車（MRT/LRT）とバスは、タッチ決済のクレジットカードやスマートフォンで乗れる。登録は要らない。現金が使えるのはバスだけ",
+      "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/plan_your_journey.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "短期の観光はビザ不要",
+      "text": "観光や商用で3か月以内ならビザが要らない。ただし入国時に押される許可は14日から30日で、それを超えるなら延長の手続きが要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_005.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-12-21"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_005.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-12-21",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "SG Arrival Card が必要",
+      "text": "電子入国カードを提出する。無料。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card",
+      "checkedOn": "2026-12-23",
+      "action": "SG Arrival Card を提出",
+      "apply": "https://eservices.ica.gov.sg/sgarrivalcard/",
+      "window": "到着日を含む3日前から",
+      "fee": "無料"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "医薬品を持ち込むときは、医師の処方箋の英訳を携行する。電子たばことチューインガムは持ち込めない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_005.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-12-21"
+    },
+    {
+      "topic": "food",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "checkedOn": "2026-12-23",
+      "id": "food",
+      "short": "自分用の食品は量の上限がある。加工食品は合計5kgまで",
+      "text": "肉・魚・卵・果物・野菜を除く加工食品は、合わせて5kgまで。肉は認められた国のものだけで、種類ごとに5kgまで。日本の牛肉・豚肉・鶏肉は対象に入っている。果物と野菜は手で持てる程度の量まで。",
+      "source": "https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/list-of-food---food-products-allowed",
+      "athletes": "バーや粉末、レトルト食品は、合わせた重さを量っておく。"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_005.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

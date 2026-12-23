@@ -89,14 +89,30 @@ describe('POST /api/generate', () => {
   });
 
   it('writes the plan from the directory record and stores it under that record', async () => {
-    const { conditionsKey, raceDataVersion } = await import('./cache');
+    const { conditionsKey, planDataVersion } = await import('./cache');
     await events(await post());
-    const race = generateBriefing.mock.calls[0][1].race;
+    const { race, travel } = generateBriefing.mock.calls[0][1];
+    expect(travel).toMatchObject({ country: 'Vietnam', passport: '日本' });
     expect(race).toMatchObject({ id: 'ironman-vietnam', edition: { year: 2027 } });
-    expect([...plans.keys()]).toEqual([conditionsKey(body() as BriefingInput, raceDataVersion(race))]);
+    expect([...plans.keys()]).toEqual([conditionsKey(body() as BriefingInput, planDataVersion(race, travel))]);
 
     await events(await post({ raceName: 'IRONMAN Kathmandu Nepal' }));
-    expect(generateBriefing.mock.calls[1][1].race).toBeNull();
+    expect(generateBriefing.mock.calls[1][1]).toMatchObject({ race: null, travel: null });
+
+    // The rules for another passport are other rules, so it is another plan.
+    await events(await post({ passportCountry: 'アメリカ' }));
+    expect(generateBriefing.mock.calls[2][1].travel).toMatchObject({ passport: 'アメリカ' });
+    expect(plans.size).toBe(3);
+  });
+
+  it('makes and hands out no plan for a race in an area of danger level 2', async () => {
+    for (const raceName of ['Dubai Marathon', 'ドバイマラソン', 'Dubai Marathon 2027 10km', 'Ras Al Khaimah Half Marathon', 'Berlin Marathon Dubai']) {
+      const res = await post({ raceName });
+      expect(res.status, raceName).toBe(403);
+      expect((await res.json()).error).toContain('不要不急の渡航は止めてください');
+    }
+    expect(generateBriefing).not.toHaveBeenCalled();
+    expect(limitGeneration).not.toHaveBeenCalled();
   });
 
   it('passes the time limit on', async () => {

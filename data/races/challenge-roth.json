@@ -5,6 +5,7 @@
   "discipline": "triathlon",
   "series": ["challenge"],
   "website": "https://challengefamily.com/races/challenge-roth/",
+  "officialHosts": ["challenge-roth.com"],
   "place": { "country": "Germany", "city": "Roth", "cityJa": "ロート", "coords": [11.091, 49.246] },
   "month": 7,
   "basics": {
@@ -48,6 +49,81 @@
     }
   },
   "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-07-05" },
+        "source": "https://www.challenge-roth.com/en/news-area/date-set-for-datev-challenge-roth-2026.html",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://www.challenge-roth.com/en/" },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "Roth の Triathlon Park にある選手窓口。身分証と、大会の週に届くQRコードが必要。競技団体のライセンスがあれば持っていく" }],
+          "source": "https://www.challenge-roth.com/en/important-info-for-your-start.html",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [{ "text": "スイムは6:30から。フィニッシュは Roth のスタジアム" }],
+          "source": "https://www.challenge-roth.com/en/course-info.html",
+          "checkedOn": "2026-12-23"
+        },
+        "transition": {
+          "status": "confirmed",
+          "value": [
+            { "text": "バイクの預け入れは土曜の12:30〜17:30だけ。ヘルメットはバイクに付けておく" },
+            { "text": "T1とT2は別の場所。計測チップは、バイクを預けるときに受け取る" },
+            { "text": "靴・補給食・ゴーグルは、バイクに付けたまま一晩置ける" }
+          ],
+          "source": "https://www.challenge-roth.com/en/important-info-for-your-start.html",
+          "checkedOn": "2026-12-23"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [
+            { "text": "赤（バイク用）と青（ラン用）の袋は、土曜にバイクと一緒に預ける。青は日曜には入れ直せない" },
+            { "text": "緑（レース後用）の袋は、日曜、スイムのスタート30分前までにT1で預ける" },
+            { "text": "赤と青は、レース後にT2でバイクと一緒に受け取る" }
+          ],
+          "source": "https://www.challenge-roth.com/en/important-info-for-your-start.html",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "空港はニュルンベルク、ミュンヘン、フランクフルト" },
+            { "text": "当日 4:00〜7:00に、Roth の学校からスイム会場への無料シャトル。バイクは載せられない" }
+          ],
+          "source": "https://www.challenge-roth.com/en/arrival-and-shuttles.html",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            { "text": "バイク：約17.5kmおき。水、バナナ、電解質ドリンク、バー、ジェル" },
+            { "text": "ラン：約2kmおき。電解質ドリンク、水、コーラ、ジェル、バー、果物、スープ、塩など" },
+            { "text": "補給品は Powerbar。使う製品の名前が公式に載っている" }
+          ],
+          "source": "https://www.challenge-roth.com/en/aid-stations.html",
+          "checkedOn": "2026-12-23"
+        },
+        "equipment": {
+          "status": "confirmed",
+          "value": [{ "text": "ヘッドホンやイヤホンは、どの種目でも使えない" }, { "text": "給水用のザックは、バイクとランで使える" }],
+          "source": "https://www.challenge-roth.com/en/important-info-for-your-start.html",
+          "checkedOn": "2026-12-23"
+        },
+        "rental": {
+          "status": "confirmed",
+          "value": [{ "text": "選手向けの公式レンタル（France Bike Rentals）がある。受け取りは会場のエキスポ" }],
+          "source": "https://www.challenge-roth.com/en/arrival-and-shuttles.html",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
     {
       "year": 2027,
       "dates": {

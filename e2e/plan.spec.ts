@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import type { RaceContext } from '../lib/race-data/context';
+import type { TravelRecord } from '../lib/travel-data/context';
 import type { Briefing } from '../lib/types';
 import { BRIEFING, BRIEFING_ID, expect, expectNoA11yViolations, seedBriefing, test } from './helpers';
 
@@ -18,13 +19,13 @@ test.describe('plan page', () => {
 
     await next.getByRole('button', { name: '完了にする' }).click();
     await expect(next).toContainText('宿を押さえる');
-    await expect(page.getByLabel('大会エントリー確認')).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /大会エントリーと登録内容の確認/ })).toBeChecked();
 
     await page.reload();
-    await expect(page.getByLabel('大会エントリー確認')).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /大会エントリーと登録内容の確認/ })).toBeChecked();
     await expect(next).toContainText('宿を押さえる');
 
-    await page.getByLabel('大会エントリー確認').uncheck();
+    await page.getByRole('checkbox', { name: /大会エントリーと登録内容の確認/ }).uncheck();
     await expect(next).toContainText('大会にエントリー');
   });
 
@@ -176,6 +177,29 @@ test.describe('plan page', () => {
     await expect(page.locator('a[href="https://www.ironman.com/"]')).toHaveCount(0);
   });
 
+  test('a stored plan for an area of danger level 2 warns and links to no booking', async ({ page }) => {
+    await seedBriefing(page, BRIEFING_ID, {
+      ...BRIEFING,
+      raceName: 'Dubai Marathon',
+      raceMeta: { ...BRIEFING.raceMeta!, venue: 'Dubai, UAE' },
+      input: { ...BRIEFING.input!, raceName: 'Dubai Marathon' },
+    });
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await expect(page.getByRole('note', { name: '危険情報' })).toContainText('不要不急の渡航は止めてください');
+    await expect(page.locator('#booking')).toHaveCount(0);
+    await expect(page.locator('a[href="#booking"]')).toHaveCount(0);
+    await expectNoA11yViolations(page);
+  });
+
+  test('an unlisted race: a venue at danger level 2 warns, any other venue is not called checked', async ({ page }) => {
+    const unlisted = (venue: string): Briefing => ({ ...vietnam({ venue }), raceName: 'Desert Night Run' });
+    await open(page, unlisted('Aqaba, Jordan'));
+    await expect(page.getByRole('note', { name: '危険情報' })).toContainText('ヨルダン');
+    await expect(page.locator('#booking')).toHaveCount(0);
+    await open(page, unlisted('Windhoek, Namibia'));
+    await expect(page.locator('#overview')).toContainText('開催地の危険情報を確かめていません');
+  });
+
   test('a plan for an ended race says so', async ({ page }) => {
     await open(page, { ...vietnam({ venue: 'Tempe, Arizona, USA' }), raceName: 'IRONMAN Arizona' });
     await expect(issues(page)).toContainText('この大会は開催を終了しています');
@@ -256,6 +280,28 @@ test.describe('facts from the race database', () => {
     await expectNoA11yViolations(page);
   });
 
+  test('race week: this year’s facts, last year’s marked as such, and the kit on the checklist', async ({ page }) => {
+    const fact = { trust: 'confirmed' as const, ...seen, validThrough: '2027-03-18' };
+    await open(page, kona({}, {
+      ...KONA,
+      items: [
+        ...KONA.items,
+        { key: 'kit', label: '必携装備', text: '笛\nライト', lines: ['笛', 'ライト'], ...fact },
+        { key: 'startFinish', label: 'スタートとフィニッシュ', text: '港の広場を6:30にスタート', ...fact },
+        { key: 'access', label: '会場への行き方', text: '空港から車で15分', ...fact },
+      ],
+      reference: { year: 2026, items: [{ key: 'bags', label: '荷物預け', text: '青い袋は前日に預ける', ...fact }] },
+    }));
+    const week = page.locator('#race-week');
+    await expect(week).toContainText('港の広場を6:30にスタート');
+    await expect(week).toContainText('前回（2026年）の内容：参考');
+    await expect(week).toContainText('青い袋は前日に預ける');
+    await expect(page.locator('#race-stay')).toContainText('空港から車で15分');
+    await expect(page.getByRole('checkbox', { name: /笛/ })).toBeVisible();
+    await expect(page.getByRole('checkbox', { name: /青い袋/ })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+  });
+
   test('a fact past its re-check day is not shown as confirmed, and disagreeing sources are both shown', async ({ page }) => {
     await open(page, kona());
     const medical = conditions(page).locator('dl > div').filter({ hasText: '健康診断書' });
@@ -304,6 +350,54 @@ test.describe('facts from the race database', () => {
     await expect(section).toContainText('身分証を求められるのが一般的');
     await expect(section.getByText('未確認', { exact: true })).toHaveCount(0);
     await expectNoA11yViolations(page);
+  });
+});
+
+test.describe('travel facts stored with the plan', () => {
+  test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-24T03:00:00Z')));
+
+  const item = { source: 'https://immi.homeaffairs.gov.au/', checkedOn: '2026-12-23', trust: 'confirmed' as const, validThrough: '2027-03-23' };
+  const record: TravelRecord = {
+    country: 'Australia',
+    nameJa: 'オーストラリア',
+    passport: 'アメリカ',
+    entry: [
+      { ...item, key: 'visa', topic: 'visa', label: 'ビザ', short: '米国旅券の決まり', text: '米国の旅券の人の条件。' },
+      { ...item, key: 'later', topic: 'documents', label: '必要書類', short: '新しい書類', text: '新しい書類が要る。', from: '2027-08-01' },
+    ],
+    customs: [{ ...item, key: 'food', topic: 'food', label: '食品・補給食', short: '食品は申告', text: '食品はすべて申告する。' }],
+    security: [
+      { leg: 'outbound', from: 'アメリカ', items: [] },
+      { leg: 'return', from: 'オーストラリア', items: [] },
+    ],
+    transit: [],
+  };
+
+  test('are shown for that passport, on that date, and never the Japanese rule', async ({ page }) => {
+    await seedBriefing(page, BRIEFING_ID, {
+      ...BRIEFING,
+      input: { ...BRIEFING.input!, passportCountry: 'アメリカ', departureCountry: 'アメリカ', travelDate: '2027-06-30' },
+      travelRecord: record,
+    });
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    const rules = page.locator('#rules');
+    await expect(rules).toContainText('入国の条件（アメリカの普通旅券）');
+    await expect(rules).toContainText('2027年8月1日に始まる決まり。渡航の時期にはまだ始まっていない');
+    await expect(rules).toContainText('空港の保安検査：行き（アメリカの空港）');
+    // The summary has what holds on the day of the trip only.
+    const essentials = page.locator('#travel');
+    await expect(essentials).toContainText('米国旅券の決まり。');
+    await expect(essentials).not.toContainText('新しい書類');
+    await expect(essentials).not.toContainText('日本国籍');
+    await expect(page.getByText('食品はすべて申告する。').first()).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
+  test('a plan from before they were stored still opens, with the short rule', async ({ page }) => {
+    await seedBriefing(page, BRIEFING_ID, BRIEFING);
+    await page.goto(`/briefing/${BRIEFING_ID}`);
+    await expect(page.locator('#travel')).toContainText('入国（日本国籍）');
+    await expect(page.locator('#rules')).toHaveCount(0);
   });
 });
 

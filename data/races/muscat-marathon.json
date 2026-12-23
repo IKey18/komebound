@@ -1,0 +1,46 @@
+{
+  "id": "muscat-marathon",
+  "name": "Muscat Marathon",
+  "nameJa": "マスカットマラソン",
+  "discipline": "road-running",
+  "website": "https://muscatmarathon.om/",
+  "place": { "country": "Oman", "city": "Muscat", "cityJa": "マスカット", "coords": [58.43, 23.6] },
+  "month": 1,
+  "basics": { "status": "confirmed", "source": "https://muscatmarathon.om/", "checkedOn": "2026-12-23" },
+  "description": "2012年に始まったオマーンの大会。5kmからフルマラソンまで選べる。",
+  "events": [
+    {
+      "id": "marathon",
+      "name": "マラソン",
+      "format": "marathon",
+      "distanceKm": 42.195,
+      "check": { "status": "confirmed", "source": "https://muscatmarathon.om/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "half",
+      "name": "ハーフマラソン",
+      "format": "half-marathon",
+      "distanceKm": 21.0975,
+      "check": { "status": "confirmed", "source": "https://muscatmarathon.om/", "checkedOn": "2026-12-23" }
+    },
+    {
+      "id": "10k",
+      "name": "10km",
+      "format": "road-other",
+      "distanceKm": 10,
+      "check": { "status": "confirmed", "source": "https://muscatmarathon.om/", "checkedOn": "2026-12-23" }
+    }
+  ],
+  "editions": [
+    {
+      "year": 2027,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2027-01-29", "end": "2027-01-30" },
+        "source": "https://muscatmarathon.om/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": { "race": "https://muscatmarathon.om/" }
+    }
+  ]
+}

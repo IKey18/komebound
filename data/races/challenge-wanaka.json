@@ -5,6 +5,7 @@
   "discipline": "triathlon",
   "series": ["challenge"],
   "website": "https://challengefamily.com/races/challenge-wanaka/",
+  "officialHosts": ["challenge-wanaka.com"],
   "place": { "country": "New Zealand", "city": "Wānaka", "cityJa": "ワナカ", "coords": [169.132, -44.697] },
   "month": 2,
   "basics": {
@@ -46,9 +47,45 @@
       "value": [{ "text": "公式の目安で平均水温は約16℃。当日の値ではない" }],
       "source": "https://challengefamily.com/races/challenge-wanaka/",
       "checkedOn": "2026-12-23"
+    },
+    "airports": {
+      "status": "confirmed",
+      "value": [{ "text": "クイーンズタウン空港" }],
+      "source": "https://challenge-wanaka.com/race-information/travel-accomodation/",
+      "checkedOn": "2026-12-23"
     }
   },
   "editions": [
+    {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-02-21" },
+        "source": "https://challenge-wanaka.com/race-information/race-rules/",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {  },
+      "facts": {
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "決められた時間に受付を済ませ、説明会に必ず出る" }],
+          "source": "https://challenge-wanaka.com/race-information/race-rules/",
+          "checkedOn": "2026-12-23"
+        },
+        "transition": {
+          "status": "confirmed",
+          "value": [{ "text": "バイクは決められた時間に預ける。例外は無い" }],
+          "source": "https://challenge-wanaka.com/race-information/race-rules/",
+          "checkedOn": "2026-12-23"
+        },
+        "equipment": {
+          "status": "confirmed",
+          "value": [{ "text": "スマートゴーグル（FORMなど）は使えない" }],
+          "source": "https://challenge-wanaka.com/race-information/race-rules/",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
     {
       "year": 2027,
       "dates": {
@@ -57,7 +94,39 @@
         "source": "https://challengefamily.com/races/challenge-wanaka/",
         "checkedOn": "2026-12-23"
       },
-      "pages": { "race": "https://challengefamily.com/races/challenge-wanaka/" }
+      "pages": { "race": "https://challengefamily.com/races/challenge-wanaka/" },
+      "facts": {
+        "wetsuit": {
+          "status": "confirmed",
+          "value": [{ "text": "着用が必須になる見込み。例年の水温は15〜17℃で、主催者の判断で変わることがある" }],
+          "source": "https://challenge-wanaka.com/races/challenge-wanaka-100/",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [{ "text": "2月20日 7:05、ワナカ湖畔（Ardmore St）をスタート" }],
+          "source": "https://challenge-wanaka.com/race-information/event-schedule/",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [{ "text": "クイーンズタウン空港から車で約90分。バイクを載せられる送迎会社（Yello）が案内されている" }],
+          "source": "https://challenge-wanaka.com/race-information/travel-accomodation/",
+          "checkedOn": "2026-12-23"
+        },
+        "stay": {
+          "status": "confirmed",
+          "value": [{ "text": "スタートはワナカの町なか。湖畔と町の周りに、いろいろな宿がある" }],
+          "source": "https://challenge-wanaka.com/race-information/travel-accomodation/",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [{ "text": "ランのエイドは、スタートとフィニッシュの付近と Bremner Bay など" }],
+          "source": "https://challenge-wanaka.com/races/challenge-wanaka-100/",
+          "checkedOn": "2026-12-23"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,146 @@
+{
+  "id": "tz",
+  "country": "Tanzania",
+  "nameJa": "タンザニア",
+  "timeZone": "Africa/Dar_es_Salaam",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "TZS",
+        "nameJa": "タンザニア・シリング"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/tanzania/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "スワヒリ語（国語）、英語（公用語）",
+      "source": "https://www.mofa.go.jp/mofaj/area/tanzania/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "D",
+          "G"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "unverified",
+      "value": "112"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_111.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10%程度。ガイドには別に渡すのが慣例"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "ビザが必要（オンライン申請）",
+      "text": "観光でもビザが要る。オンラインで申請する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_111.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-09",
+      "action": "ビザをオンラインで申請",
+      "apply": "https://visa.immigration.go.tz/"
+    },
+    {
+      "id": "insurance",
+      "topic": "documents",
+      "short": "指定の旅行保険への加入が必要",
+      "text": "外国人は、入国の前に指定の旅行保険（本土から入るなら NIC、ザンジバルから入るなら ZIC）に入る。92日間有効。加入証明書と QR コードを携行する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_111.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-09",
+      "from": "2026-10-01",
+      "action": "指定の旅行保険に加入",
+      "fee": "44米ドル"
+    },
+    {
+      "id": "health-form",
+      "topic": "documents",
+      "short": "健康調査票の提出が必要",
+      "text": "入国する人は、オンラインの健康調査票を提出する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_111.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-09",
+      "from": "2026-10-17",
+      "action": "健康調査票を提出",
+      "apply": "https://afyamsafiri.moh.go.tz/"
+    },
+    {
+      "id": "yellow-fever",
+      "topic": "documents",
+      "short": "黄熱の流行国を経由するなら予防接種証明書",
+      "text": "黄熱の流行国から、または経由して入国する人は、予防接種証明書が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "condition": "黄熱の流行国を経由する場合"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_111.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-11-09"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2025T100.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2025-11-03",
+    "areas": [
+      {
+        "level": 3,
+        "area": "キゴマ州西部など、ブルンジとの国境付近"
+      },
+      {
+        "level": 2,
+        "area": "ムトワラ州"
+      },
+      {
+        "level": 1,
+        "area": "上記を除く地域"
+      }
+    ],
+    "races": {
+      "kilimanjaro-marathon": {
+        "level": 1,
+        "area": "国境地域などを除く全土",
+        "basis": "rest"
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "pl",
+  "country": "Poland",
+  "nameJa": "ポーランド",
+  "timeZone": "Europe/Warsaw",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "PLN",
+        "nameJa": "ズウォティ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/poland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "ポーランド語",
+      "source": "https://www.mofa.go.jp/mofaj/area/poland/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "E"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112 / 997（警察） / 999（救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_173.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "レストランは10%程度"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_173.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

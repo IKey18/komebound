@@ -1,0 +1,60 @@
+{
+  "id": "it",
+  "country": "Italy",
+  "nameJa": "イタリア",
+  "timeZone": "Europe/Rome",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/italy/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "イタリア語（地域によりドイツ語、フランス語等少数言語あり）",
+      "source": "https://www.mofa.go.jp/mofaj/area/italy/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F",
+          "L"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112 / 113（警察） / 115（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_153.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "コペルト（席料）が加算されることが多い。チップは任意"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_153.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

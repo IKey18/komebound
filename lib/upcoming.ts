@@ -1,4 +1,5 @@
 import { Photo, RACE_PHOTOS } from './photos';
+import { raceDanger } from './danger';
 import { monthsUntil } from './race-filter';
 import { ACTIVE_RACES, Race } from './races';
 
@@ -6,7 +7,7 @@ import { ACTIVE_RACES, Race } from './races';
 export function upcomingWithPhotos(now: Date, count: number): { race: Race; photo: Photo }[] {
   const seen = new Set<string>();
   const wait = monthsUntil(now);
-  return [...ACTIVE_RACES]
+  return ACTIVE_RACES.filter((race) => !raceDanger(race)) // the home page recommends
     .sort((a, b) => wait(a.month) - wait(b.month))
     .flatMap((race) => {
       const photo = RACE_PHOTOS[race.slug];

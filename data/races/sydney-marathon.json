@@ -22,6 +22,40 @@
   "events": [{ "id": "marathon", "name": "フルマラソン", "format": "marathon", "distanceKm": 42.195 }],
   "editions": [
     {
+      "year": 2026,
+      "dates": {
+        "status": "confirmed",
+        "value": { "start": "2026-08-30" },
+        "source": "https://www.tcssydneymarathon.com/marathon",
+        "checkedOn": "2026-12-23"
+      },
+      "pages": {  },
+      "facts": {
+        "startFinish": {
+          "status": "confirmed",
+          "value": [{ "text": "スタートはノースシドニーの Miller Street、フィニッシュはオペラハウス。別の場所" }],
+          "source": "https://www.tcssydneymarathon.com/marathon",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "紫とオレンジの組は、鉄道の North Sydney 駅か、メトロの Victoria Cross 駅" },
+            { "text": "緑の組は、メトロの Crows Nest 駅" },
+            { "text": "ゼッケンを見せると、公共交通に無料で乗れる（空港駅の利用料は除く）" }
+          ],
+          "source": "https://www.tcssydneymarathon.com/marathon",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [{ "text": "飲み物・ジェル・電解質ドリンクが出る" }],
+          "source": "https://www.tcssydneymarathon.com/marathon",
+          "checkedOn": "2026-12-23"
+        }
+      }
+    },
+    {
       "year": 2027,
       "dates": {
         "status": "confirmed",

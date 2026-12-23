@@ -356,8 +356,8 @@ it('notices every change to what shapes a plan', () => {
     model: 'claude-haiku-5-5',
     effort: 'medium',
     maxSearches: 5,
-    planVersion: 3,
-    promptHash: 'a9ef06b8f9e3',
+    planVersion: 4,
+    promptHash: 'b33a875902b8',
   });
   expect(hasPrice(setup.model)).toBe(true);
   // Every race file and the country facts. Not pinned: race data changes without a decision.

@@ -1,0 +1,186 @@
+{
+  "id": "my",
+  "country": "Malaysia",
+  "nameJa": "マレーシア",
+  "timeZone": "Asia/Kuala_Lumpur",
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "MYR",
+        "nameJa": "リンギット"
+      }
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "マレー語（国語）、中国語、タミール語及び英語",
+      "source": "https://www.mofa.go.jp/mofaj/area/malaysia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "G"
+        ],
+        "voltage": "240V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "999",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "left",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "不要（サービス料込みが多い）"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "直接飲むのには適さない",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23"
+    },
+    "transport": {
+      "status": "confirmed",
+      "value": "流しのタクシーは避け、料金を先に確かめられる配車アプリを使うことが勧められている",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "3か月以内はビザ不要",
+      "text": "観光などは3か月以内ならビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-12-24"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-12-24",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "MDAC（デジタル入国カード）が必要",
+      "text": "到着の前にオンラインで登録する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-12-24",
+      "action": "MDAC を登録",
+      "apply": "https://imigresen-online.imi.gov.my/mdac/main",
+      "window": "出発の3日前から"
+    },
+    {
+      "topic": "food",
+      "for": {
+        "passports": "any"
+      },
+      "status": "reported",
+      "checkedOn": "2026-12-23",
+      "id": "food",
+      "short": "肉・乳製品などの動物製品には輸入許可が要る",
+      "text": "動物と動物製品の輸入には、検疫当局（MAQIS）などの許可が要る。旅行者の少量の携帯品に例外があるかは、公式の案内で確認できていない。",
+      "source": "https://importlicensing.wto.org/content/animal-and-animal-products-5",
+      "athletes": "肉の入った食品は持って行かないほうが確実。乳成分の入った補給食は、MAQISに確かめる。"
+    },
+    {
+      "topic": "food",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "checkedOn": "2026-12-23",
+      "id": "food-duty",
+      "short": "調理済み食品の免税は150リンギットまで",
+      "text": "調理済みの食品は、150リンギットを超えると免税の範囲を外れる。",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_017.html"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T065.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2026-06-15",
+    "areas": [
+      {
+        "level": 2,
+        "area": "サバ州東側の島（バンジ島などを除く）"
+      },
+      {
+        "level": 1,
+        "area": "サバ州東側のバンジ島など、クダットからタワウまでの沿岸"
+      }
+    ],
+    "races": {
+      "borneo-international-marathon": {
+        "level": 0,
+        "area": "サバ州西側（指定の外）",
+        "basis": "rest"
+      },
+      "ironman-70-3-desaru-coast": {
+        "level": 0,
+        "area": "マレー半島（指定の外）",
+        "basis": "rest"
+      },
+      "ironman-70-3-langkawi": {
+        "level": 0,
+        "area": "マレー半島（指定の外）",
+        "basis": "rest"
+      },
+      "ironman-malaysia": {
+        "level": 0,
+        "area": "マレー半島（指定の外）",
+        "basis": "rest"
+      },
+      "malaysia-ultra-trail": {
+        "level": 0,
+        "area": "マレー半島（指定の外）",
+        "basis": "rest"
+      },
+      "penang-bridge-marathon": {
+        "level": 0,
+        "area": "マレー半島（指定の外）",
+        "basis": "rest"
+      }
+    }
+  }
+}

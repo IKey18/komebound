@@ -1,0 +1,126 @@
+{
+  "id": "co",
+  "country": "Colombia",
+  "nameJa": "コロンビア",
+  "timeZone": "America/Bogota",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "COP",
+        "nameJa": "コロンビア・ペソ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/colombia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "スペイン語",
+      "source": "https://www.mofa.go.jp/mofaj/area/colombia/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "123（警察・消防） / 125（救急）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_248.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "confirmed",
+      "value": "right",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_248.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "大都市では問題が少ないとされるが、未開封のミネラルウォーターのほうが安全",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_248.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "90日以内はビザ不要",
+      "text": "観光などの短期滞在は、90日以内ならビザが要らない。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 90
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_248.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-10-16"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "Check-Mig の事前登録が必要",
+      "text": "搭乗の前に、移民庁の Check-Mig に入国の情報を登録する。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_248.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-10-16",
+      "action": "Check-Mig を登録",
+      "apply": "https://apps.migracioncolombia.gov.co/pre-registro/en"
+    },
+    {
+      "id": "documents",
+      "topic": "documents",
+      "short": "ブラジルなどを経由するなら黄熱の予防接種証明書",
+      "text": "ブラジルなど、黄熱の流行地を経由して入国する人は、予防接種証明書の提示が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "condition": "黄熱の流行地を経由する場合"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_248.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2024-10-16"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2024T091.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2024-10-08",
+    "areas": [
+      {
+        "level": 3,
+        "area": "アラウカ県、カウカ県西部、ナリーニョ県西部、ノルテ・デ・サンタンデル県北部"
+      },
+      {
+        "level": 2,
+        "area": "ボリーバル県南部、チョコ県など"
+      },
+      {
+        "level": 1,
+        "area": "上記を除く地域"
+      }
+    ],
+    "races": {
+      "bogota-half-marathon": {
+        "level": 1,
+        "area": "レベル2・3の地域を除く全域",
+        "basis": "rest"
+      },
+      "ironman-70-3-cartagena": {
+        "level": 1,
+        "area": "ボリーバル県南部などを除く地域",
+        "basis": "rest"
+      }
+    }
+  }
+}

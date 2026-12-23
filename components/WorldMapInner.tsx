@@ -10,7 +10,8 @@ import Flag from './Flag';
 import { placeLabel } from '@/lib/race-places';
 import { Sport, SPORT_LABELS } from '@/lib/types';
 import Icon, { SPORT_ICONS } from './ui/Icon';
-import { button, card } from './ui/styles';
+import { raceDanger } from '@/lib/danger';
+import { badge, button, card } from './ui/styles';
 
 /** Dark enough to read on the light map. The legend and the popup name the sport as well. */
 const SPORT_COLOR: Record<Sport, string> = {
@@ -158,6 +159,7 @@ export default function WorldMapInner({ races }: Props) {
 }
 
 function MapRace({ race }: { race: Race }) {
+  const danger = raceDanger(race);
   return (
     <div>
       <div className="pr-4 font-display text-xl font-bold leading-tight text-ink">{race.name}</div>
@@ -173,16 +175,24 @@ function MapRace({ race }: { race: Race }) {
         </span>
         <span>{race.distance}</span>
       </div>
+      {danger && (
+        <div className={`${badge('caution')} mt-2`}>
+          <Icon name="alert" size={12} />
+          外務省 危険レベル{danger.level}
+        </div>
+      )}
       <div className="mt-3 flex gap-1.5">
         <Link href={`/races/${race.slug}`} className={`${button('primary', 'sm')} flex-1 !px-2 !text-ink`}>
           詳細を見る
         </Link>
-        <Link
-          href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
-          className={`${button('secondary', 'sm')} flex-1 !px-2 !text-ink`}
-        >
-          プランを作る
-        </Link>
+        {!danger && (
+          <Link
+            href={`/?race=${encodeURIComponent(race.name)}&sport=${race.sport}`}
+            className={`${button('secondary', 'sm')} flex-1 !px-2 !text-ink`}
+          >
+            プランを作る
+          </Link>
+        )}
       </div>
     </div>
   );

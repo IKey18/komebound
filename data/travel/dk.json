@@ -1,0 +1,60 @@
+{
+  "id": "dk",
+  "country": "Denmark",
+  "nameJa": "デンマーク",
+  "timeZone": "Europe/Copenhagen",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "DKK",
+        "nameJa": "デンマーク・クローネ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/denmark/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "デンマーク語",
+      "source": "https://www.mofa.go.jp/mofaj/area/denmark/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F",
+          "K"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "112",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_164.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込み。チップは不要"
+    }
+  },
+  "rules": [],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_164.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

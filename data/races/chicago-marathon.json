@@ -62,6 +62,40 @@
           "value": [{ "text": "6時間30分" }],
           "source": "https://www.chicagomarathon.com/event-info/event-faqs/",
           "checkedOn": "2026-12-23"
+        },
+        "checkIn": {
+          "status": "confirmed",
+          "value": [{ "text": "会場は McCormick Place の Health & Fitness Expo（10月7〜9日）。本人だけが受け取れ、当日の受け取りは無い" }],
+          "source": "https://www.chicagomarathon.com/event-info/event-faqs/",
+          "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "会場は Grant Park。5:30に開場" },
+            { "text": "第1ウェーブ 7:35（整列は7:20まで）、第2 8:00（7:45まで）、第3 8:35（8:10まで）" }
+          ],
+          "source": "https://www.chicagomarathon.com/event-info/participant-information/",
+          "checkedOn": "2026-12-23",
+          "note": "時刻は変わることがある"
+        },
+        "bags": {
+          "status": "confirmed",
+          "value": [{ "text": "ゼッケンの色で決まる場所に預ける。5:30〜16:00" }],
+          "source": "https://www.chicagomarathon.com/event-info/event-faqs/",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [{ "text": "会場へは電車とバス（CTA）が勧められている" }],
+          "source": "https://www.chicagomarathon.com/event-info/transportation-parking/",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [{ "text": "20か所、約1〜2マイルおき。どこにも Gatorade Endurance（レモンライム）がある" }],
+          "source": "https://www.chicagomarathon.com/event-info/event-faqs/",
+          "checkedOn": "2026-12-23"
         }
       }
     }

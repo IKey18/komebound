@@ -62,6 +62,34 @@
           "value": [{ "text": "ハワイ・コンベンションセンターのエキスポで、大会前日までに受け取る（12月9〜11日）" }],
           "source": "https://www.honolulumarathon.org/race-week/expo-packet-pick-up/",
           "checkedOn": "2026-12-23"
+        },
+        "startFinish": {
+          "status": "confirmed",
+          "value": [
+            { "text": "5:00に全員が一斉にスタート。Ala Moana Boulevard と Piikoi Street の角" },
+            { "text": "フィニッシュは Kapiolani Park。スタートとは別の場所" }
+          ],
+          "source": "https://www.honolulumarathon.org/race-week/getting-to-the-start/",
+          "checkedOn": "2026-12-23"
+        },
+        "access": {
+          "status": "confirmed",
+          "value": [
+            { "text": "ワイキキの多くの宿から、スタートまで歩ける" },
+            { "text": "ホノルル動物園からの無料シャトルは2:00〜4:00。数に限りがあり、間に合う保証は無い" }
+          ],
+          "source": "https://www.honolulumarathon.org/race-week/getting-to-the-start/",
+          "checkedOn": "2026-12-23"
+        },
+        "aid": {
+          "status": "confirmed",
+          "value": [
+            { "text": "水は、スタートとフィニッシュを含めて19か所。うち14か所にスポーツドリンクもある" },
+            { "text": "ジェル（PF 30）：9・12・15・20マイル。チューズ：15・20マイル" }
+          ],
+          "source": "https://www.honolulumarathon.org/race-week/the-course/",
+          "checkedOn": "2026-12-23",
+          "note": "コース図は2026年版"
         }
       }
     }

@@ -1,0 +1,164 @@
+{
+  "id": "ph",
+  "country": "Philippines",
+  "nameJa": "フィリピン",
+  "timeZone": "Asia/Manila",
+  "basics": {
+    "currency": {
+      "status": "unverified",
+      "value": {
+        "code": "PHP",
+        "nameJa": "フィリピン・ペソ"
+      }
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "国語はフィリピノ語、公用語はフィリピノ語及び英語。180以上の言語がある。",
+      "source": "https://www.mofa.go.jp/mofaj/area/philippines/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "voltage": "220V",
+        "japanesePlugFits": true
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "911",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_013.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料がなければ5–10%程度"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日以内はビザ不要",
+      "text": "観光などは30日以内ならビザが要らない。帰りか次の目的地への航空券が要る。",
+      "for": {
+        "passports": [
+          "日本"
+        ],
+        "maxDays": 30
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_013.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-21"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券は滞在日数に加えて6か月以上",
+      "text": "パスポートの残存期間は、滞在日数に6か月を足した以上が強く勧められている。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_013.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-21",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "arrivalCard",
+      "topic": "arrivalCard",
+      "short": "eTravel の登録が必要",
+      "text": "出発の前にオンラインで登録する。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_013.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-21",
+      "action": "eTravel を登録",
+      "apply": "https://etravel.gov.ph/"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "動物、肉類、果物、植物、水産物、薬品類などは、持ち込みに許可や申告が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_013.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-21"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "滞在日数に見合わないほど大量の医薬品は、持ち込めない。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_013.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-21"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2024T098.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2024-12-19",
+    "areas": [
+      {
+        "level": 3,
+        "area": "ミンダナオ地方の一部（サンボアンガ、コタバト、スールー諸島など）"
+      },
+      {
+        "level": 2,
+        "area": "パラワン州南部、ミンダナオ地方の一部"
+      },
+      {
+        "level": 1,
+        "area": "ダバオ市、マニラ首都圏を含む、そのほかの全地域"
+      }
+    ],
+    "races": {
+      "ironman-70-3-davao": {
+        "level": 1,
+        "area": "ダバオ市",
+        "basis": "named"
+      },
+      "ironman-philippines": {
+        "level": 1,
+        "area": "ダバオ市",
+        "basis": "named"
+      },
+      "ironman-70-3-laoag": {
+        "level": 1,
+        "area": "そのほかの全地域",
+        "basis": "rest"
+      },
+      "ironman-70-3-lapu-lapu": {
+        "level": 1,
+        "area": "そのほかの全地域",
+        "basis": "rest"
+      }
+    }
+  }
+}

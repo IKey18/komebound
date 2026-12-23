@@ -1,0 +1,133 @@
+{
+  "id": "lk",
+  "country": "Sri Lanka",
+  "nameJa": "スリランカ",
+  "timeZone": "Asia/Colombo",
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "LKR",
+        "nameJa": "スリランカ・ルピー"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/srilanka/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "シンハラ語及びタミル語（公用語）、英語（連結語）",
+      "source": "https://www.mofa.go.jp/mofaj/area/srilanka/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "119（警察） / 1990（救急） / 110（消防）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_006.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "practical": {
+    "water": {
+      "status": "confirmed",
+      "value": "生水は避ける。沸かした水か、ミネラルウォーターを飲む",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_006.html",
+      "checkedOn": "2026-12-23"
+    }
+  },
+  "rules": [
+    {
+      "id": "visa",
+      "topic": "visa",
+      "short": "30日以内の観光は無料の ETA で入国できる",
+      "text": "日本など40か国余りの人は、観光の ETA が無料になった。30日間有効で、2回入国できる。",
+      "for": {
+        "passports": [
+          "日本",
+          "アメリカ",
+          "イギリス",
+          "ドイツ",
+          "フランス",
+          "オーストラリア",
+          "カナダ",
+          "韓国",
+          "中国",
+          "シンガポール"
+        ],
+        "maxDays": 30
+      },
+      "status": "confirmed",
+      "source": "https://eta.gov.lk/slvisa/",
+      "checkedOn": "2026-12-23",
+      "from": "2026-05-25"
+    },
+    {
+      "id": "eta",
+      "topic": "authorisation",
+      "short": "ETA（電子渡航認証）が必要",
+      "text": "無料の対象の国の人も含め、外国人は渡航の前に ETA を取る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://eta.gov.lk/slvisa/",
+      "checkedOn": "2026-12-23",
+      "action": "ETA を申請",
+      "apply": "https://eta.gov.lk/slvisa/"
+    },
+    {
+      "id": "passport",
+      "topic": "passport",
+      "short": "旅券の残存期間は6か月以上",
+      "text": "パスポートの残存期間が6か月以上要る。帰りの航空券も求められる。",
+      "for": {
+        "passports": [
+          "日本"
+        ]
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_006.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-16",
+      "action": "パスポートの残存期間を確かめる"
+    },
+    {
+      "id": "food",
+      "topic": "food",
+      "short": "食品の持ち込みに制限",
+      "text": "動植物、肉類の持ち込みには許可が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_006.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-16"
+    },
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "個人で使う量を超える薬品は、許可が要る。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_006.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2025-10-16"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2024T118.html",
+    "checkedOn": "2026-12-23",
+    "issuedOn": "2024-12-20",
+    "areas": [
+      {
+        "level": 1,
+        "area": "全土",
+        "whole": true
+      }
+    ]
+  }
+}

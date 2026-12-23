@@ -29,10 +29,12 @@
 - 生成費用の上限（1日30件・1か月300件・同時3件・IPごと1時間5件、環境変数で変更可、同じ条件の同時依頼は1回だけ生成）。仕様は `docs/COST_CONTROL.md`
 - 生成品質の評価（`npm run eval`、12ケース、正解は公式で確認）。使い方は `docs/EVALUATION.md`
 - 大会データの検査・取込・見直し（`npm run races`）。仕様は `docs/RACE_DATA_SPEC.md`
-- 383大会のレースディレクトリ（ロードマラソン128、トレイル・ウルトラ91、IRONMAN 70.3 54、IRONMAN Full 42、HYROX 34、Challenge 23、その他のトライアスロン11）。`ironman.com` などが自動での閲覧を断っている大会は第三者の情報（`reported`、画面では「要再確認」）。人が公式で確かめる一覧は `docs/RACE_HAND_CHECKS.md`、内訳は `docs/PHASE_7D2_REPORT.md`
+- 387大会のレースディレクトリ（ロードマラソン132、トレイル・ウルトラ91、IRONMAN 70.3 54、IRONMAN Full 42、HYROX 34、Challenge 23、その他のトライアスロン11）。`ironman.com` などが自動での閲覧を断っている大会は第三者の情報（`reported`、画面では「要再確認」）。人が公式で確かめる一覧は `docs/RACE_HAND_CHECKS.md`、内訳は `docs/PHASE_7D2_REPORT.md`
+- 渡航情報（`data/travel/`、71の国・地域）: 入国・税関・保安検査・危険情報を、国籍・期間・出典・確認日つきで持つ。大会ページと結果ページに直接出し、生成にも渡す。仕様は `docs/TRAVEL_DATA_SPEC.md`、点検は `npm run travel`
+- **危険レベル**（`lib/danger.ts`）: 開催地がレベル2の大会は、警告つきで載せてプランは作らせない（APIも403）。予約リンクも出さない。レベル3以上は一覧・地図・候補から外れ、ページだけ残る。どれも `data/travel/` のレベルから決まる
 - 国の渡航情報が無くても大会は載せられる（`lib/countries.ts` の `NAMES_ONLY` に日本語名、大会に `timeZone`）。画面は「まだ確認していません」と外務省へのリンクを出す
-- 各レース個別ページ SSG（385 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、大会の情報（開催日・エントリー・参加費など、記録から直接）、参加条件、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
-- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、日本国籍の入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。60か国・地域。大会のある残り9は未整備
+- 各レース個別ページ SSG（389 ページ。うち2つは開催終了の案内だけ）= 大会ガイド: 概要、大会の情報（開催日・エントリー・参加費など、記録から直接）、参加条件、渡航の基本、準備タイムライン、時差調整プラン、大会別 OG 画像
+- **渡航の基本**（`lib/countries.ts` + `lib/travel.ts`、静的データ・生成しない）: 時差（Intl longOffset で夏時間対応）、成田からの距離・直行便換算、入国条件+公式URL、通貨、電源、緊急番号、通行方向、チップ。出典の無い値は「出典未確認」と表示
 - **準備タイムライン**（`lib/prep-timeline.ts`）: レース日から逆算。結果ページでは raceDate から実日付、過去は薄く・次を強調（「今日」はマウント後に取得）
 - **時差調整プラン**（`lib/jetlag-plan.ts`）: 東回り=前倒し / 西回り=後ろ倒し、出発前最大3時間、当日の残りずれ。2時間未満のずれでは出さない
 - `/sample`: 実際の生成結果（`data/sample-briefing.json`、E2E と共用）をプリレンダー。生成コストゼロで出力例を見せる
@@ -41,7 +43,8 @@
 - Web App Manifest + アプリアイコン（`app/icon.tsx` / `apple-icon.tsx`）
 - **インタラクティブ世界地図** (`/races` Map view、react-leaflet + OpenStreetMap タイル)
 - レースまでの日数と「次にやること」（`lib/plan-view.ts`。チェックリストと連動）
-- スポーツ別チェックリスト（45項目以上、localStorage 永続）
+- 競技別の準備とチェックリスト（`lib/athlete-prep.ts`、localStorage 永続）。先頭に、大会の記録から必携装備と書類を1件ずつ出す。仕様は `docs/ATHLETE_KNOWLEDGE_SPEC.md`
+- 当日の動き・移動・宿（19大会）。次の大会の案内が無ければ前回の内容を参考として出す。`docs/PHASE_7F2_REPORT.md`
 - PDF 出力（印刷用 CSS）
 - シェアバー（X / LINE / URLコピー / Native Share）
 - .ics カレンダー追加
@@ -57,7 +60,7 @@
 ### ⚠️ 既知の制限
 - **公式ページが検索に出ない**: 2026-12-20 のベースライン（`eval/baselines/2026-12-20-phase7b`、12件で$0.745）は誤り0。ただし公式の大会サイトが検索結果に出たのは12件中1件で、開催日の「不明」3件と出場資格の書き漏れ2件があった（7E で大会データベースの記録を渡して解消）
 - **検索で書いた参加条件は正しいとは限らない**: 未確認の参加条件をモデルが検索して書くと、別の大会の規約や裏付けの無い内容が混ざった（UTMB の健康診断書。`docs/PHASE_7E1_REPORT.md` §9）。そのため、確認済みでない条件は検索させず、本文にも書かせない（画面が「未確認」と公式サイトへのリンクを出す）。12件の比較の基準は `eval/baselines/2026-12-22-phase7e1-all`（12件で$0.759、12件とも生成。指示文はこのあと条件の部分だけ変え、`2026-12-22-phase7e1-confirmed-only` の3件で確認）。指示文やモデルを変えたら、これと比べる
-- **静的な国情報の鮮度**: 入国条件などは 2026年12月時点（`COUNTRY_INFO_AS_OF`）。変更検知は手動
+- **渡航情報の鮮度**: 変更検知は手動。`npm run travel review` で期限の来た項目を確かめる。危険情報は30日で「要再確認」に変わる。電源・チップは全件が出典なし
 - **Upstash の障害と復旧**（2026-12）: Upstash 側で DB が削除され、共有URL・キャッシュ・レート制限が止まった（ログは `getaddrinfo ENOTFOUND`）。2026-12-17 に東京リージョンで新しい DB を作り、Vercel の `UPSTASH_REDIS_REST_URL` / `_TOKEN` を差し替えて接続は復旧（`/api/health` が `cacheReachable:true`）。Redis 障害時のレート制限は通す（fail-open）。費用の上限は Anthropic の利用上限で守る
 
 ---
@@ -107,8 +110,10 @@ components/
   CriticalInfo.tsx            # 優先して確認すること（先頭に、記録から出す「大会の参加条件」）
   RecordFact.tsx              # 記録の事実1件（状態・確認日・出典）と条件の一覧。結果ページと大会ページで共用
   RaceDetails.tsx             # 大会ページの「大会の情報」。開催日・エントリー・参加費・コース・気温・空港を記録から出す
+  DangerNotice.tsx            # 危険レベル2以上の警告（大会ページ・入力欄・プラン）
   RaceConditions.tsx          # 大会ページの「大会の参加条件」。ビルド後も開いた日で古さを計算し直す
   SourceChips.tsx             # 出典リンク（safeHttpUrl を通ったものだけ表示）
+  PracticalInfo.tsx           # 現地での移動・支払い・通信（渡航情報から）
   AppList.tsx                 # 現地アプリの一覧（Store 検索リンク）
   RaceFeature.tsx             # ホームの写真付き大会
   RaceList.tsx                # /races 検索・並び順・一覧/地図。条件は URL に保存
@@ -122,6 +127,8 @@ components/
   QuickLinks.tsx              # フライト/ホテル/eSIM アフィリ動線
   RecentPlans.tsx             # 履歴
   LoadingScreen.tsx           # 生成中UI（NDJSON の実イベントで 検索中/整理中/作成中 + 9項目グリッド）
+  TravelRules.tsx             # 入国・税関・保安検査・乗り継ぎ・危険情報を1件ずつ、状態と出典つきで
+  RaceTravelRules.tsx         # 大会ページ用。開いた日で古さを計算し直す
   TravelEssentials.tsx        # 渡航の基本（サーバーでも描画可。日本発・日本国籍以外では該当項目を隠す）
   PrepTimeline.tsx            # 準備タイムライン（段階別。進み具合は親から渡す）
   JetLagPlan.tsx              # 時差調整プラン
@@ -143,11 +150,16 @@ lib/
   redis.ts                    # Upstash クライアント（4秒で打ち切り。cache・budget・rate-limit で共用）
   races.ts                    # 大会一覧（data/race-index.json を読むだけ。手で足さない）
   race-data/                  # 大会データの型 schema / 確かさと鮮度 facts / 生成に渡す形 context / その文章 prompt / load
-  countries.ts                # 国別の静的渡航情報（日本国籍向け）
+  countries.ts                # 国別の短い一覧（data/travel-index.json を読むだけ）
+  travel-data/                # 渡航情報の型 schema / 国籍・期間・鮮度 facts / 選んで渡す形 context / その文章 prompt / load
+  travel-facts.ts             # 画面が渡航情報から直接出すもの：渡航日での有効・失効、入国の要約、開催地の危険情報（React なし）
   travel.ts                   # raceTimeZone / hoursFromJapan / greatCircleKm / jetLag / raceTravel / findRaceByName
   prep-timeline.ts / jetlag-plan.ts
   race-check.ts               # 検索結果と大会データの突き合わせ（開催地・開催月・終了）、公式リンクの選び方（React なし）
   race-facts.ts               # 結果画面が記録から直接出すもの：参加条件、開催日・エントリー（記録が優先、食い違いは知らせる）、開いた日での古さ（React なし）
+  danger.ts                   # 開催地の危険レベルと、掲載・プラン作成の可否
+  danger-name.ts              # 一覧に無い大会を、名前と開催地から判定（見つからない＝安全、ではない）
+  athlete-prep.ts             # 競技別の一般的な準備（大会の決まりは書かない）
   day.ts                      # 日付の検証・曜日の計算・日本の今日
   co2.ts                      # CO2カートリッジの案内と出典
   plan-view.ts                # 未確認の検出・出典の分類・優先事項・次にやること（React なし）
@@ -161,14 +173,16 @@ lib/
   types.ts                    # 型定義 + SPORTS / SECTION_TITLES などの定数
   url.ts                      # BASE URL ヘルパー（layout の metadataBase で使用）
 
+data/travel/<iso2>.json       # 渡航情報の正本。travel-areas.json（シェンゲン・EU共通）、travel-security.json（出発国の保安検査）、travel-index.json（自動生成）
+travel-tools/                 # 渡航情報の検査・見直し・一覧作り（npm run travel）
 data/races/<id>.json          # 大会データの正本。1大会1ファイル（出典・確認日・開催年つき）
 data/race-index.json          # 画面用の一覧。race-photos.json とともに npm run races build が作る
 race-tools/                   # 大会データの検査・取込・見直し・リンク確認（npm run races）。アプリからは読まない
 
 eval/                         # 品質の評価: cases（正解）/ metrics / score / report / cli。baselines はコミットし、runs はしない
 
-lib/*.test.ts, race-tools/*.test.ts  # Vitest 単体テスト 539件（生成ループは偽クライアントで検証）
-e2e/*.spec.ts                 # Playwright E2E 140件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
+lib/**/*.test.ts, race-tools, travel-tools  # Vitest 単体テスト 619件（生成ループは偽クライアントで検証）
+e2e/*.spec.ts                 # Playwright E2E 158件（desktop + Pixel 7、axe WCAG 2.2 AA、生成はブラウザ内スタブ、別TZでのハイドレーション、横スクロール検査）
 .github/workflows/ci.yml      # GitHub Actions CI
 ```
 
@@ -198,7 +212,7 @@ e2e/*.spec.ts                 # Playwright E2E 140件（desktop + Pixel 7、axe 
 
 ### キャッシュ多層化
 - 大会情報は数ヶ月単位で変化しない → TTL 30 日
-- `briefing:<乱数ID>` にプラン、`conditions:<SHA-256(PLAN_VERSION×レース×出発×競技×パスポート×大会の記録の版)>` に ID を保存する。大会の記録が変われば（ファイルの修正、確認から日が経った）同じ条件でも作り直す。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
+- `briefing:<乱数ID>` にプラン、`conditions:<SHA-256(PLAN_VERSION×レース×出発×競技×パスポート×大会と渡航情報の記録の版)>` に ID を保存する。大会の記録が変われば（ファイルの修正、確認から日が経った）同じ条件でも作り直す。プロンプトや規則の誤りを直して、古いプランを使い回したくないときは `PLAN_VERSION` を上げる（古い共有URLは残る）
 - 出発予定日は、プロンプト・キー・保存内容のどれにも入れない（プランは他人と共用）。API の応答にだけ本人の日付を付け、画面側で大会日と突き合わせる
 - バックエンド優先順位:
   1. **Upstash Redis** (env vars 設定時) → 共有URL本格化
@@ -213,7 +227,7 @@ e2e/*.spec.ts                 # Playwright E2E 140件（desktop + Pixel 7、axe 
 - /races は全大会を静的 HTML に含む（Suspense の fallback が無条件の `RaceBrowser`）。URL の条件はブラウザで反映
 - 大会の追加・修正は `docs/RACE_DATA_SPEC.md` に従い、`data/races/` と `npm run races` で行う。`race-index.json` は手で直さない（ずれるとテストが失敗）
 - 大会データで調べていない項目は書かない。公式で「無い」と確かめたときだけ `none`。`ironman.com`・`hyrox.com`・`comrades.com` は robots.txt が自動取得を断っているので、人がブラウザで読む
-- /races/[slug] は `generateStaticParams` で全385ページ事前ビルド
+- /races/[slug] は `generateStaticParams` で全389ページ事前ビルド
 - 開催が終わった大会は消さず `ended` を付ける（URL を残すため）。一覧・地図・候補・件数・サイトマップは `ACTIVE_RACES`、ページと大会名の照合は `RACES` を使う
 - 個別レースは中身が変わらない → 静的最強
 - /briefing/[id] は動的（生成内容ごと違う）
@@ -263,8 +277,8 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY を設定
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 539 tests（ネットワーク不要）
-npm run test:e2e     # 要 npm run build。140 E2E（API 不要）
+npm test             # 619 tests（ネットワーク不要）
+npm run test:e2e     # 要 npm run build。158 E2E（API 不要）
 npm run screenshots  # docs/screenshots/ を再生成
 npm run build        # 本番ビルド検証
 ```

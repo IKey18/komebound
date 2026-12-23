@@ -1,4 +1,5 @@
 import type { RaceContext } from './race-data/context';
+import type { TravelRecord } from './travel-data/context';
 
 export const SPORTS = ['triathlon', 'marathon', 'hyrox', 'ultramarathon', 'other'] as const;
 export type Sport = (typeof SPORTS)[number];
@@ -72,6 +73,8 @@ export interface Briefing {
    * on facts that came after it. Plans made before 2026-12-21 have none.
    */
   raceRecord?: RaceContext;
+  /** The travel facts it was written from, for this passport and departure. Missing on plans made before 2026-12-23. */
+  travelRecord?: TravelRecord;
 }
 
 export interface GenerateResponse {

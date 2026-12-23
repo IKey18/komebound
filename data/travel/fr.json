@@ -1,0 +1,73 @@
+{
+  "id": "fr",
+  "country": "France",
+  "nameJa": "フランス",
+  "timeZone": "Europe/Paris",
+  "areas": [
+    "schengen",
+    "eu-food"
+  ],
+  "basics": {
+    "currency": {
+      "status": "confirmed",
+      "value": {
+        "code": "EUR",
+        "nameJa": "ユーロ"
+      },
+      "source": "https://www.mofa.go.jp/mofaj/area/france/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "languages": {
+      "status": "confirmed",
+      "value": "フランス語",
+      "source": "https://www.mofa.go.jp/mofaj/area/france/data.html",
+      "checkedOn": "2026-12-23"
+    },
+    "power": {
+      "status": "unverified",
+      "value": {
+        "plugs": [
+          "C",
+          "F"
+        ],
+        "voltage": "230V",
+        "japanesePlugFits": false
+      }
+    },
+    "emergency": {
+      "status": "confirmed",
+      "value": "17（警察） / 112（携帯電話から）",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_170.html",
+      "checkedOn": "2026-12-23"
+    },
+    "driving": {
+      "status": "unverified",
+      "value": "right"
+    },
+    "tipping": {
+      "status": "unverified",
+      "value": "サービス料込みが基本。良いサービスに端数〜5%程度"
+    }
+  },
+  "rules": [
+    {
+      "id": "medicine",
+      "topic": "medicine",
+      "short": "医薬品の持ち込みに条件",
+      "text": "処方箋（英語かフランス語）があれば、書かれた期間の分を持ち込める。無ければ、個人用に3か月分まで。",
+      "for": {
+        "passports": "any"
+      },
+      "status": "confirmed",
+      "source": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_170.html",
+      "checkedOn": "2026-12-23",
+      "pageUpdatedOn": "2026-05-22"
+    }
+  ],
+  "advisory": {
+    "issuer": "外務省",
+    "source": "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_170.html",
+    "checkedOn": "2026-12-23",
+    "areas": []
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cacheLookupById, conditionsKey, isValidBriefingId, raceDataVersion } from './cache';
+import { cacheLookupById, conditionsKey, isValidBriefingId, planDataVersion } from './cache';
 import { findRaceContext } from './race-data/context';
 import type { BriefingInput } from './types';
 
@@ -60,15 +60,15 @@ describe('conditionsKey', () => {
   it('changes with the directory record the plan is written from', async () => {
     const now = new Date('2026-12-21T03:00:00Z');
     const race = await findRaceContext('IRONMAN Texas', now);
-    const version = raceDataVersion(race);
+    const version = planDataVersion(race);
     expect(version).toMatch(/^[0-9a-f]{16}$/);
-    expect(raceDataVersion(await findRaceContext('IRONMAN Texas', now))).toBe(version);
+    expect(planDataVersion(await findRaceContext('IRONMAN Texas', now))).toBe(version);
     expect(conditionsKey(baseInput, version)).not.toBe(conditionsKey(baseInput));
 
     // A fact that grows old, or a new date in the file, is a new record: the old plan is not reused.
     const changed = { ...race!, items: race!.items.map((i) => ({ ...i, trust: 'verify' as const })) };
-    expect(raceDataVersion(changed)).not.toBe(version);
-    expect(raceDataVersion(undefined)).toBeUndefined();
+    expect(planDataVersion(changed)).not.toBe(version);
+    expect(planDataVersion(undefined)).toBeUndefined();
   });
 });
 
